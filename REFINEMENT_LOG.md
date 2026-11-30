@@ -241,3 +241,6 @@
 
 ## 2026-11-30 — Method security
 - Added the method security lesson: @PreAuthorize with ownership beans, self-invocation, @PostAuthorize with transactions, meta-annotations, masking.
+
+## 2026-11-30 — CSRF and CORS
+- Added the CSRF and CORS lesson: forged transfers, tokens, csrf.spa(), bearer APIs, preflights, wildcard origins with credentials.

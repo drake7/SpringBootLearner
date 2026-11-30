@@ -292,7 +292,7 @@
  "sec-csrf-cors": {
   "total": 17,
   "unique": 16,
-  "covered": 0
+  "covered": 16
  },
  "sec-filter-chain": {
   "total": 10,

@@ -6655,7 +6655,8 @@
   "difficulty": 3,
   "rawQuestion": "How does Spring handle CORS in RESTful services?",
   "lesson": "sec-csrf-cors",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0520",
@@ -6939,7 +6940,8 @@
   "difficulty": 2,
   "rawQuestion": "What is CSRF protection in Spring, and when should you",
   "lesson": "sec-csrf-cors",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0542",
@@ -11701,7 +11703,8 @@
   "difficulty": 1,
   "rawQuestion": "What are security headers, and how can they be added in a Java",
   "lesson": "sec-csrf-cors",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0909",
@@ -12075,7 +12078,8 @@
   "difficulty": 3,
   "rawQuestion": "How can you prevent advanced XSS attacks in Java web",
   "lesson": "sec-csrf-cors",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0938",
@@ -12087,7 +12091,8 @@
   "difficulty": 2,
   "rawQuestion": "How can you defend against CSRF attacks in Java",
   "lesson": "sec-csrf-cors",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0939",
@@ -12112,7 +12117,8 @@
   "difficulty": 1,
   "rawQuestion": "What are common security headers in Java web applications,",
   "lesson": "sec-csrf-cors",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0941",
@@ -12318,7 +12324,8 @@
   "difficulty": 2,
   "rawQuestion": "What are effective strategies for preventing XSS in Java",
   "lesson": "sec-csrf-cors",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0957",
@@ -12330,7 +12337,8 @@
   "difficulty": 2,
   "rawQuestion": "How does Spring Security handle CSRF protection in Java web",
   "lesson": "sec-csrf-cors",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0958",
@@ -12420,7 +12428,8 @@
   "difficulty": 2,
   "rawQuestion": "How do you handle CORS securely in Java web applications?",
   "lesson": "sec-csrf-cors",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0965",
@@ -13120,7 +13129,8 @@
   "difficulty": 2,
   "rawQuestion": "Locking Down CORS for a Public API",
   "lesson": "sec-csrf-cors",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-1019",
@@ -13353,7 +13363,8 @@
   "difficulty": 3,
   "rawQuestion": "Implementing Content Security Policy (CSP) for Java",
   "lesson": "sec-csrf-cors",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-1037",
@@ -16026,7 +16037,8 @@
   "difficulty": 2,
   "rawQuestion": "What is CSRF protection in Spring Security, and how does it work?",
   "lesson": "sec-csrf-cors",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-1243",
@@ -16322,7 +16334,8 @@
   "difficulty": 3,
   "rawQuestion": "How do you handle CORS in Spring Boot?",
   "lesson": "sec-csrf-cors",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-1266",
@@ -17477,7 +17490,8 @@
   "difficulty": 2,
   "rawQuestion": "CSRF Protection in Spring Security",
   "lesson": "sec-csrf-cors",
-  "dupOf": "src-1242"
+  "dupOf": "src-1242",
+  "covered": true
  },
  {
   "id": "src-1355",
@@ -22569,7 +22583,8 @@
   "difficulty": 2,
   "rawQuestion": "Global CORS Configuration in Spring Boot",
   "lesson": "sec-csrf-cors",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-1747",
@@ -23438,7 +23453,8 @@
   "difficulty": 3,
   "rawQuestion": "Implementing CSRF Protection for Web Forms",
   "lesson": "sec-csrf-cors",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-1814",
@@ -23488,7 +23504,8 @@
   "difficulty": 3,
   "rawQuestion": "Enabling HTTPS and Security Headers",
   "lesson": "sec-csrf-cors",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-1818",
