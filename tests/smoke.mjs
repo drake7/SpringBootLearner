@@ -20,6 +20,11 @@ const ROUTES = ['/', '/progress', ...CHAPTERS.map((c) => `/c/${c.id}`),
 
 // Per-lesson flow checks: open a scenario tab, jump to the end, expect the computed outcome.
 const DEMO_CHECKS = {
+  'mp-observability': [
+    { scenario: 'broken', outcome: 'Trace breaks at payments' },
+    { scenario: 'cardinality', outcome: 'Millions of time series' },
+    { scenario: 'sampling', outcome: '90% of traces not kept' },
+  ],
   'mp-caching': [
     { scenario: 'self', outcome: 'Cache never used' },
     { scenario: 'stale', outcome: '3 pods show the old price' },

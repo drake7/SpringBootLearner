@@ -2336,7 +2336,8 @@
   "difficulty": 3,
   "rawQuestion": "Automating method entry and exit logging using",
   "lesson": "mp-observability",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0195",
@@ -5087,7 +5088,8 @@
   "difficulty": 2,
   "rawQuestion": "How do you test logging in Java applications?",
   "lesson": "mp-observability",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0415",
@@ -5633,7 +5635,8 @@
   "difficulty": 2,
   "rawQuestion": "Batch processing with skip + error logging",
   "lesson": "mp-observability",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0460",
@@ -5681,7 +5684,8 @@
   "difficulty": 2,
   "rawQuestion": "Logging user activities to file — test writing content",
   "lesson": "mp-observability",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0464",
@@ -5717,7 +5721,8 @@
   "difficulty": 3,
   "rawQuestion": "Order processing logs success — test logging",
   "lesson": "mp-observability",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0467",
@@ -6600,7 +6605,8 @@
   "difficulty": 3,
   "rawQuestion": "How do you configure logging in Spring Boot?",
   "lesson": "mp-observability",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0539",
@@ -7149,7 +7155,8 @@
   "difficulty": 3,
   "rawQuestion": "What is centralized logging in microservices, and how is it",
   "lesson": "mp-observability",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0583",
@@ -7161,7 +7168,8 @@
   "difficulty": 3,
   "rawQuestion": "What is distributed tracing, and how do you implement it in",
   "lesson": "mp-observability",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0584",
@@ -7405,7 +7413,8 @@
   "difficulty": 3,
   "rawQuestion": "Centralized JSON logging with trace IDs and sensitive-",
   "lesson": "mp-observability",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0604",
@@ -11347,7 +11356,8 @@
   "difficulty": 2,
   "rawQuestion": "What are the key differences between symmetric and",
   "lesson": "mp-observability",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0914",
@@ -11383,7 +11393,8 @@
   "difficulty": 2,
   "rawQuestion": "How does Java handle key generation for asymmetric",
   "lesson": "mp-observability",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0917",
@@ -11551,7 +11562,8 @@
   "difficulty": 3,
   "rawQuestion": "How do you implement advanced logging with sensitive data",
   "lesson": "mp-observability",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0931",
@@ -13116,7 +13128,8 @@
   "difficulty": 2,
   "rawQuestion": "What are distributed tracing tools, and how can they be",
   "lesson": "mp-observability",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-1061",
@@ -13421,7 +13434,8 @@
   "difficulty": 2,
   "rawQuestion": "How do Java applications implement audit logging in cloud",
   "lesson": "mp-observability",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-1086",
@@ -13433,7 +13447,8 @@
   "difficulty": 2,
   "rawQuestion": "How can Java applications implement centralized logging in",
   "lesson": "mp-observability",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-1087",
@@ -13457,7 +13472,8 @@
   "difficulty": 3,
   "rawQuestion": "How can Java applications integrate distributed tracing for",
   "lesson": "mp-observability",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-1089",
@@ -13912,7 +13928,8 @@
   "difficulty": 3,
   "rawQuestion": "How can Java applications expose custom business metrics in",
   "lesson": "mp-observability",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-1126",
@@ -13924,7 +13941,8 @@
   "difficulty": 3,
   "rawQuestion": "How can Java applications set up alerting in cloud",
   "lesson": "mp-observability",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-1127",
@@ -14571,7 +14589,8 @@
   "difficulty": 3,
   "rawQuestion": "Observability in a Cloud-Native Java Application",
   "lesson": "mp-observability",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-1180",
@@ -15466,7 +15485,8 @@
   "difficulty": 3,
   "rawQuestion": "What is distributed tracing, and how is it implemented in Spring",
   "lesson": "mp-observability",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-1251",
@@ -15478,7 +15498,8 @@
   "difficulty": 2,
   "rawQuestion": "How does Spring Boot handle logging?",
   "lesson": "mp-observability",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-1252",
@@ -15824,7 +15845,8 @@
   "difficulty": 2,
   "rawQuestion": "How do you set up centralized logging for Spring Boot in",
   "lesson": "mp-observability",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-1280",
@@ -16569,7 +16591,8 @@
   "difficulty": 1,
   "rawQuestion": "Observability in Spring Boot (Logs, Metrics, Tracing)",
   "lesson": "mp-observability",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-1338",
@@ -16654,7 +16677,8 @@
   "difficulty": 3,
   "rawQuestion": "Distributed Tracing with Sleuth and Zipkin",
   "lesson": "mp-observability",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-1345",
@@ -16691,7 +16715,8 @@
   "difficulty": 2,
   "rawQuestion": "Centralized Logging with ELK / EFK",
   "lesson": "mp-observability",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-1348",
@@ -22232,7 +22257,8 @@
   "difficulty": 2,
   "rawQuestion": "Metrics with Micrometer + Counter",
   "lesson": "mp-observability",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-1779",
@@ -22570,7 +22596,8 @@
   "difficulty": 2,
   "rawQuestion": "Request/Response Logging Without Sensitive Data",
   "lesson": "mp-observability",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-1806",
@@ -22801,7 +22828,8 @@
   "difficulty": 3,
   "rawQuestion": "Distributed Tracing with Sleuth + Zipkin (Spring Boot",
   "lesson": "mp-observability",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-1825",
@@ -22813,7 +22841,8 @@
   "difficulty": 3,
   "rawQuestion": "Centralized Logging with ELK (Elastic + Logstash +",
   "lesson": "mp-observability",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-1826",
@@ -24005,7 +24034,8 @@
   "difficulty": 1,
   "rawQuestion": "Logging on EC2",
   "lesson": "mp-observability",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-1920",
@@ -28153,7 +28183,8 @@
   "difficulty": 2,
   "rawQuestion": "How do you implement exception logging best practices in",
   "lesson": "mp-observability",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2263",
@@ -33138,7 +33169,8 @@
   "difficulty": 2,
   "rawQuestion": "Multi-threaded logging where StringBuffer is safer",
   "lesson": "mp-observability",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2673",
@@ -35392,7 +35424,8 @@
   "difficulty": 3,
   "rawQuestion": "Runtime-pluggable logging behaviors via dynamic",
   "lesson": "mp-observability",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2857",

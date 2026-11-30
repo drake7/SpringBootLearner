@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Observability (Micrometer, tracing) · SpringBootJavaInterviewPrep</title>
+<meta name="description" content="Observability for Spring Boot microservices: Micrometer metrics, Observations, distributed tracing with OpenTelemetry, trace context propagation, trace ids in logs, metric cardinality, percentiles and histograms, and trace sampling.">
+<link rel="canonical" href="https://springbootjavainterviewprep.vercel.app/l/mp-observability">
+<meta name="theme-color" content="#f7f8fa">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231d5fd1'/%3E%3Ctext x='16' y='22' font-size='16' text-anchor='middle' fill='white' font-family='monospace'%3E%7B%7D%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="/assets/style.css">
+<script type="module" src="/assets/app.js"></script>
+</head>
+<body>
+<a class="skip" href="#app">Skip to content</a>
+<header class="top">
+  <a class="brand" href="/"><span class="logo" aria-hidden="true">{}</span> SpringBootJavaInterviewPrep</a>
+  <div id="stats" class="stats"></div>
+</header>
+<main id="app" tabindex="-1">
+<!--ssr-->
+<p><a href="/c/microservices">12. Microservices and production</a></p>
+<h1>Observability (Micrometer, tracing)</h1>
+<h2>Say it first</h2>
+<blockquote>I use metrics to know something is wrong, traces to see where, and logs to see why. Spring Boot does most of it through Micrometer: an Observation around each request produces a timer like http.server.requests and a trace span, and the trace id goes into every log line. Traces only connect across services if the context is propagated, so I build clients from the auto-configured builders. On metrics I keep tags low-cardinality and put ids on spans instead, and I alert on percentiles and error rates from histograms, never on averages. Traces are sampled, 10% by default, so for errors I prefer tail sampling in a collector.</blockquote>
+<h2>Code</h2>
+<h3>Tags</h3><pre><code>Timer.builder(&quot;checkout&quot;)
+    .tag(&quot;user&quot;, userId)          // millions of values
+    .tag(&quot;path&quot;, request.getRequestURI())   // /orders/5512, /orders/5513, …
+    .register(registry);</code></pre><pre><code>Timer.builder(&quot;checkout&quot;)
+    .tag(&quot;payment.method&quot;, method)          // a handful of values
+    .tag(&quot;outcome&quot;, ok ? &quot;success&quot; : &quot;failure&quot;)
+    .register(registry);
+// ids go on the span: highCardinalityKeyValue(&quot;user.id&quot;, userId)</code></pre>
+<h3>Clients</h3><pre><code>RestClient client = RestClient.create(&quot;http://inventory&quot;);</code></pre><pre><code>@Bean
+RestClient inventory(RestClient.Builder builder) {
+    return builder.baseUrl(&quot;http://inventory&quot;).build();
+}
+// adds http.client.requests metrics and trace headers</code></pre>
+<h3>Alerts</h3><pre><code>Golden signals per service
+  traffic      rate(http_server_requests_seconds_count[5m])
+  errors       share of status=5xx
+  latency      p99 from http_server_requests_seconds_bucket
+  saturation   hikaricp_connections_pending, jvm memory, CPU, Kafka lag
+
+Alert on symptoms users feel (errors, p99), page on SLO burn,
+and use traces and logs to find the cause.</code></pre>
+<h2>Things candidates get wrong</h2>
+<ol><li><p><strong>Myth:</strong> Average latency tells you how fast the service is.</p><p><strong>Correction:</strong> Averages hide the slow tail. Use p95 and p99 from histograms.</p></li><li><p><strong>Myth:</strong> Adding ids as metric tags makes debugging easier.</p><p><strong>Correction:</strong> It creates a time series per value and can take down the metrics system. Ids belong on spans and logs.</p></li><li><p><strong>Myth:</strong> Tracing works across services once the dependency is added.</p><p><strong>Correction:</strong> Only if the context is propagated. Clients built by hand, thread pools and messaging need instrumentation too.</p></li><li><p><strong>Myth:</strong> Every request has a trace in the backend.</p><p><strong>Correction:</strong> By default only 10% are sampled. The trace id still appears in logs for every request.</p></li><li><p><strong>Myth:</strong> Percentiles from each pod can be averaged.</p><p><strong>Correction:</strong> Percentiles cannot be combined. Publish histograms and compute percentiles in the backend across all pods.</p></li></ol>
+<h2>Follow-up questions</h2>
+<details><summary>What is the difference between monitoring and observability?</summary><p>Monitoring checks known questions, such as &quot;is the error rate above 1%&quot;. Observability is being able to answer new questions about unexpected behavior from the data you already collect, usually by moving between metrics, traces and logs.</p></details>
+<details><summary>What is a Micrometer Observation?</summary><p>An API for timing a piece of work once and letting handlers turn it into metrics, spans and log context. Spring uses it for HTTP servers and clients, data access and messaging, and you can create your own with the ObservationRegistry.</p></details>
+<details><summary>How does trace context get through Kafka?</summary><p>Spring Kafka can add the trace context to record headers when sending and continue the trace when receiving, once observation is enabled on the template and the listener container.</p></details>
+<details><summary>Head-based or tail-based sampling?</summary><p>Head-based decides at the start of a request, which is cheap but can drop the rare failing request. Tail-based decides after seeing the whole trace, usually in a collector, so it can keep every error or slow trace.</p></details>
+<details><summary>What are SLOs and error budgets?</summary><p>An SLO is a target such as 99.9% of checkouts succeed in under 1 s over 30 days. The error budget is the 0.1% allowed to fail. Alerting on how fast the budget is being used catches real problems without paging for every blip.</p></details>
+<p>The interactive demo and scored review load with JavaScript.</p>
+<!--/ssr-->
+</main>
+<noscript><p class="wrap">The interactive demos need JavaScript. The lesson text above still works without it.</p></noscript>
+<footer class="foot"><p>Java 25 LTS · Spring Boot 4.x · Progress stays in your browser.</p></footer>
+</body>
+</html>

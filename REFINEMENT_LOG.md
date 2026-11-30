@@ -121,3 +121,6 @@
 
 ## 2026-11-30 — Caching
 - Added the caching lesson: @Cacheable proxies, self-invocation, stampedes and sync, stale local caches, the simple fallback, Redis, plus a 5-question quiz.
+
+## 2026-11-30 — Observability
+- Added the observability lesson: traces across services, broken propagation, trace ids in logs, cardinality, percentiles, sampling, plus a 5-question quiz.

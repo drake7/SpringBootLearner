@@ -272,7 +272,7 @@
  "mp-observability": {
   "total": 33,
   "unique": 33,
-  "covered": 0
+  "covered": 33
  },
  "mp-platform": {
   "total": 150,
