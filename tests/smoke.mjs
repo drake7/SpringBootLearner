@@ -20,6 +20,11 @@ const ROUTES = ['/', '/progress', ...CHAPTERS.map((c) => `/c/${c.id}`),
 
 // Per-lesson flow checks: open a scenario tab, jump to the end, expect the computed outcome.
 const DEMO_CHECKS = {
+  'mp-graceful-shutdown': [
+    { scenario: 'race', outcome: 'Errors on every deploy' },
+    { scenario: 'prestop', outcome: 'Zero errors during rollout' },
+    { scenario: 'liveness', outcome: 'Every pod restarted at once' },
+  ],
   'mp-observability': [
     { scenario: 'broken', outcome: 'Trace breaks at payments' },
     { scenario: 'cardinality', outcome: 'Millions of time series' },

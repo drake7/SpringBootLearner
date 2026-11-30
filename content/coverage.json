@@ -257,7 +257,7 @@
  "mp-graceful-shutdown": {
   "total": 11,
   "unique": 11,
-  "covered": 0
+  "covered": 11
  },
  "mp-kafka": {
   "total": 31,

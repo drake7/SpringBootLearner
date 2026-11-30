@@ -5808,7 +5808,8 @@
   "difficulty": 3,
   "rawQuestion": "Handling invalid JSON parsing gracefully",
   "lesson": "mp-graceful-shutdown",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0474",
@@ -15572,7 +15573,8 @@
   "difficulty": 2,
   "rawQuestion": "How does Spring Boot handle graceful shutdown?",
   "lesson": "mp-graceful-shutdown",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-1258",
@@ -15833,7 +15835,8 @@
   "difficulty": 2,
   "rawQuestion": "How does Spring Boot integrate with Kubernetes health checks?",
   "lesson": "mp-graceful-shutdown",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-1279",
@@ -16740,7 +16743,8 @@
   "difficulty": 2,
   "rawQuestion": "Kubernetes Integration (Readiness & Liveness)",
   "lesson": "mp-graceful-shutdown",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-1350",
@@ -22245,7 +22249,8 @@
   "difficulty": 2,
   "rawQuestion": "Custom Health Indicator",
   "lesson": "mp-graceful-shutdown",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-1778",
@@ -22283,7 +22288,8 @@
   "difficulty": 2,
   "rawQuestion": "Graceful Shutdown",
   "lesson": "mp-graceful-shutdown",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-1781",
@@ -26997,7 +27003,8 @@
   "difficulty": 2,
   "rawQuestion": "Gracefully shutting down an ExecutorService",
   "lesson": "mp-graceful-shutdown",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2165",
@@ -27119,7 +27126,8 @@
   "difficulty": 3,
   "rawQuestion": "Graceful cancellation of long-running tasks",
   "lesson": "mp-graceful-shutdown",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2175",
@@ -27748,7 +27756,8 @@
   "difficulty": 3,
   "rawQuestion": "Graceful shutdown of multi-consumer pipeline",
   "lesson": "mp-graceful-shutdown",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2227",
@@ -29633,7 +29642,8 @@
   "difficulty": 2,
   "rawQuestion": "Stock price API health check",
   "lesson": "mp-graceful-shutdown",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2383",
@@ -30445,7 +30455,8 @@
   "difficulty": 3,
   "rawQuestion": "Tuning TCP socket options (latency, liveness, buffers)",
   "lesson": "mp-graceful-shutdown",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2450",

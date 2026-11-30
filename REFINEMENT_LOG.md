@@ -124,3 +124,6 @@
 
 ## 2026-11-30 — Observability
 - Added the observability lesson: traces across services, broken propagation, trace ids in logs, cardinality, percentiles, sampling, plus a 5-question quiz.
+
+## 2026-11-30 — Graceful shutdown and probes
+- Added the graceful shutdown and health probes lesson: SIGTERM flow, endpoint race and preStop, grace period budget, liveness vs readiness, PID 1, plus a quiz. Facts checked against Kubernetes and Spring Boot doc sources.
