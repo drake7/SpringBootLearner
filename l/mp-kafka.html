@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kafka consumer groups and offsets · SpringBootJavaInterviewPrep</title>
+<meta name="description" content="Kafka consumer groups explained for Spring Boot: topics, partitions and offsets, how partitions are assigned, why more consumers than partitions sit idle, key-based ordering, committing offsets, at-least-once reprocessing, max.poll.interval.ms rebalance loops and auto.offset.reset.">
+<link rel="canonical" href="https://springbootjavainterviewprep.vercel.app/l/mp-kafka">
+<meta name="theme-color" content="#f7f8fa">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231d5fd1'/%3E%3Ctext x='16' y='22' font-size='16' text-anchor='middle' fill='white' font-family='monospace'%3E%7B%7D%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="/assets/style.css">
+<script type="module" src="/assets/app.js"></script>
+</head>
+<body>
+<a class="skip" href="#app">Skip to content</a>
+<header class="top">
+  <a class="brand" href="/"><span class="logo" aria-hidden="true">{}</span> SpringBootJavaInterviewPrep</a>
+  <div id="stats" class="stats"></div>
+</header>
+<main id="app" tabindex="-1">
+<!--ssr-->
+<p><a href="/c/microservices">12. Microservices and production</a></p>
+<h1>Kafka consumer groups and offsets</h1>
+<h2>Say it first</h2>
+<blockquote>A Kafka topic is split into partitions, and each partition is an ordered log addressed by offsets. Consumers with the same group id share the partitions, one consumer per partition, so the partition count caps parallelism, and records with the same key stay in order because they land in the same partition. The consumer commits the offset after processing, and the broker stores it per group, so after a crash or rebalance the next owner continues from there, which means some records can be processed twice. I size partitions for the parallelism I need, key by the entity that needs ordering, keep processing per poll well under max.poll.interval.ms, and make consumers idempotent.</blockquote>
+<h2>Code</h2>
+<h3>Keys</h3><pre><code>kafka.send(&quot;orders&quot;, new OrderShipped(orderId));
+// spread across partitions: Shipped may be handled before Paid</code></pre><pre><code>kafka.send(&quot;orders&quot;, orderId.toString(), new OrderShipped(orderId));
+// every event of this order goes to one partition, in order</code></pre>
+<h3>Poll size</h3><pre><code># max.poll.records 500, each record calls a 1 s API
+# 500 s per batch &gt; 300 s allowed: removed from the group, endless rebalances</code></pre><pre><code>spring.kafka.consumer.max-poll-records: 50
+
+// and keep slow calls bounded
+rf.setReadTimeout(Duration.ofSeconds(2));</code></pre>
+<h3>Lag</h3><pre><code>$ kafka-consumer-groups.sh --bootstrap-server kafka:9092 --describe --group billing
+
+PARTITION  CURRENT-OFFSET  LOG-END-OFFSET  LAG
+0          120400          120410          10
+1          118230          131900          13670   &lt;- one hot or stuck partition
+2          119950          119955          5
+
+Lag on one partition: a hot key or a slow record.
+Lag on all partitions: consumers too slow or too few.</code></pre>
+<h2>Things candidates get wrong</h2>
+<ol><li><p><strong>Myth:</strong> Adding consumers always increases throughput.</p><p><strong>Correction:</strong> Only up to the number of partitions. Extra consumers in the same group sit idle.</p></li><li><p><strong>Myth:</strong> Kafka keeps messages in order.</p><p><strong>Correction:</strong> Only within a partition. Use the same key for records that must be processed in order.</p></li><li><p><strong>Myth:</strong> A record is consumed once and then deleted.</p><p><strong>Correction:</strong> Records stay for the retention period no matter who read them. Each group just tracks its own offset.</p></li><li><p><strong>Myth:</strong> Committing an offset means one record was acknowledged.</p><p><strong>Correction:</strong> The committed offset is a position: everything before it counts as done for that group and partition.</p></li><li><p><strong>Myth:</strong> A rebalance loop means the broker is unhealthy.</p><p><strong>Correction:</strong> Usually the consumer takes longer than max.poll.interval.ms to process one poll&#39;s records and is removed from the group.</p></li></ol>
+<h2>Follow-up questions</h2>
+<details><summary>How many partitions should a topic have?</summary><p>Enough for the consumer parallelism you expect in the future, since adding partitions later changes which partition a key maps to. Too many add overhead on brokers and slow rebalances. Start from the target throughput divided by what one consumer can handle.</p></details>
+<details><summary>What causes a rebalance?</summary><p>A consumer joining or leaving, a consumer missing heartbeats for longer than session.timeout.ms, a consumer not calling poll() within max.poll.interval.ms, or a change in subscribed partitions. Static membership and the newer consumer group protocol reduce how disruptive rebalances are.</p></details>
+<details><summary>How does Spring Kafka commit offsets?</summary><p>Spring turns off Kafka&#39;s auto-commit and commits itself. With the default ack mode, BATCH, it commits after all records returned by a poll have been processed by the listener. MANUAL modes let the listener acknowledge explicitly.</p></details>
+<details><summary>How would you process one partition faster than a single thread can?</summary><p>Process records in parallel by key within the consumer, for example with a key-ordered worker pool, and commit only offsets whose records are all done. Or increase partitions. Keep per-key ordering either way.</p></details>
+<details><summary>What is consumer lag telling you?</summary><p>Lag growing on every partition means consumers are too slow or too few. Lag on one partition means a hot key or a record that is slow or failing. Alert on lag growth and on how old the oldest unprocessed record is.</p></details>
+<p>The interactive demo and scored review load with JavaScript.</p>
+<!--/ssr-->
+</main>
+<noscript><p class="wrap">The interactive demos need JavaScript. The lesson text above still works without it.</p></noscript>
+<footer class="foot"><p>Java 25 LTS · Spring Boot 4.x · Progress stays in your browser.</p></footer>
+</body>
+</html>

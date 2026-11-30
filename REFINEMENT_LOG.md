@@ -112,3 +112,6 @@
 
 ## 2026-11-30 — Circuit breaker
 - Added the circuit breaker lesson: states, slow-call and low-traffic defaults, which exceptions count, plus three review cases.
+
+## 2026-11-30 — Kafka consumer groups
+- Added the Kafka consumer groups and offsets lesson with six flows (partitions, idle consumers, keys, replay, poll timeouts, auto.offset.reset) and three review cases.

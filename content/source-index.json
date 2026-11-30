@@ -5170,7 +5170,8 @@
   "difficulty": 3,
   "rawQuestion": "How do you test event-driven architectures in Java?",
   "lesson": "mp-kafka",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0422",
@@ -7019,7 +7020,8 @@
   "difficulty": 1,
   "rawQuestion": "What is the Saga pattern in microservices, and how does it",
   "lesson": "mp-kafka",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0573",
@@ -8099,7 +8101,8 @@
   "difficulty": 2,
   "rawQuestion": "How can you use Collectors.partitioningBy() to divide elements",
   "lesson": "mp-kafka",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0661",
@@ -9251,7 +9254,8 @@
   "difficulty": 3,
   "rawQuestion": "Customer segmentation – partitioning with",
   "lesson": "mp-kafka",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0751",
@@ -13248,7 +13252,8 @@
   "difficulty": 2,
   "rawQuestion": "How can Java applications implement event-driven",
   "lesson": "mp-kafka",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-1073",
@@ -13488,7 +13493,8 @@
   "difficulty": 3,
   "rawQuestion": "How can Java applications implement the CQRS pattern in",
   "lesson": "mp-kafka",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-1093",
@@ -13500,7 +13506,8 @@
   "difficulty": 3,
   "rawQuestion": "How do Java applications use Event Sourcing in cloud",
   "lesson": "mp-kafka",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-1094",
@@ -13723,7 +13730,8 @@
   "difficulty": 2,
   "rawQuestion": "How can Java applications implement pub-sub messaging",
   "lesson": "mp-kafka",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-1112",
@@ -14110,7 +14118,8 @@
   "difficulty": 3,
   "rawQuestion": "Real-Time Event Processing with Kafka",
   "lesson": "mp-kafka",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-1144",
@@ -14206,7 +14215,8 @@
   "difficulty": 3,
   "rawQuestion": "Event-Driven File Processing on AWS with Java",
   "lesson": "mp-kafka",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-1152",
@@ -14231,7 +14241,8 @@
   "difficulty": 3,
   "rawQuestion": "Event-Driven File Processing on AWS with Java",
   "lesson": "mp-kafka",
-  "dupOf": "src-1151"
+  "dupOf": "src-1151",
+  "covered": true
  },
  {
   "id": "src-1154",
@@ -14644,7 +14655,8 @@
   "difficulty": 3,
   "rawQuestion": "Cloud-Native Messaging for Java Applications",
   "lesson": "mp-kafka",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-1188",
@@ -15574,7 +15586,8 @@
   "difficulty": 3,
   "rawQuestion": "What is event-driven programming in Spring, and how are events",
   "lesson": "mp-kafka",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-1262",
@@ -15586,7 +15599,8 @@
   "difficulty": 2,
   "rawQuestion": "How does Spring Boot integrate with messaging systems like Kafka",
   "lesson": "mp-kafka",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-1263",
@@ -16638,7 +16652,8 @@
   "difficulty": 3,
   "rawQuestion": "Messaging with Kafka and RabbitMQ",
   "lesson": "mp-kafka",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-1346",
@@ -19177,7 +19192,8 @@
   "difficulty": 3,
   "rawQuestion": "How do you integrate Hibernate with event-driven systems like",
   "lesson": "mp-kafka",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-1545",
@@ -22819,7 +22835,8 @@
   "difficulty": 3,
   "rawQuestion": "Distributed Transactions with the Saga Pattern",
   "lesson": "mp-kafka",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-1831",
@@ -23631,7 +23648,8 @@
   "difficulty": 3,
   "rawQuestion": "Partitioning and Remote Chunking (distribute large",
   "lesson": "mp-kafka",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-1895",
@@ -23643,7 +23661,8 @@
   "difficulty": 3,
   "rawQuestion": "Simple Kafka Producer & Consumer (publish to a",
   "lesson": "mp-kafka",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-1896",
@@ -23655,7 +23674,8 @@
   "difficulty": 2,
   "rawQuestion": "Consumer Groups and Rebalancing (share partitions",
   "lesson": "mp-kafka",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-1897",
@@ -23716,7 +23736,8 @@
   "difficulty": 3,
   "rawQuestion": "Kafka Streams with Spring (real-time aggregations",
   "lesson": "mp-kafka",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-1902",
@@ -23728,7 +23749,8 @@
   "difficulty": 3,
   "rawQuestion": "Event-Driven Microservices (notifications fan-out",
   "lesson": "mp-kafka",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-1903",
@@ -23740,7 +23762,8 @@
   "difficulty": 3,
   "rawQuestion": "RabbitMQ Integration (Spring AMQP queues,",
   "lesson": "mp-kafka",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-1904",
@@ -23836,7 +23859,8 @@
   "difficulty": 3,
   "rawQuestion": "Integrating WebFlux with Kafka (reactive consumer",
   "lesson": "mp-kafka",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-1912",
@@ -30951,7 +30975,8 @@
   "difficulty": 3,
   "rawQuestion": "Explain how Collectors.partitioningBy() works in Java Streams.",
   "lesson": "mp-kafka",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2500",
@@ -32238,7 +32263,8 @@
   "difficulty": 2,
   "rawQuestion": "Messaging buffer — add/remove from both ends",
   "lesson": "mp-kafka",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2605",
@@ -34737,7 +34763,8 @@
   "difficulty": 3,
   "rawQuestion": "How would you secure a messaging system using context-",
   "lesson": "mp-kafka",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2810",
@@ -35006,7 +35033,8 @@
   "difficulty": 3,
   "rawQuestion": "Securing deserialization in a payment-messaging",
   "lesson": "mp-kafka",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2832",
@@ -35212,7 +35240,8 @@
   "difficulty": 3,
   "rawQuestion": "Reducing heap fragmentation in a messaging service",
   "lesson": "mp-kafka",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2849",
@@ -35494,7 +35523,8 @@
   "difficulty": 3,
   "rawQuestion": "Securing deserialization in a payment-messaging",
   "lesson": "mp-kafka",
-  "dupOf": "src-2831"
+  "dupOf": "src-2831",
+  "covered": true
  },
  {
   "id": "src-2872",
@@ -35700,7 +35730,8 @@
   "difficulty": 3,
   "rawQuestion": "Reducing heap fragmentation in a messaging service",
   "lesson": "mp-kafka",
-  "dupOf": "src-2848"
+  "dupOf": "src-2848",
+  "covered": true
  },
  {
   "id": "src-2889",

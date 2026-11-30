@@ -20,6 +20,11 @@ const ROUTES = ['/', '/progress', ...CHAPTERS.map((c) => `/c/${c.id}`),
 
 // Per-lesson flow checks: open a scenario tab, jump to the end, expect the computed outcome.
 const DEMO_CHECKS = {
+  'mp-kafka': [
+    { scenario: 'idle', outcome: '2 consumers idle' },
+    { scenario: 'crash', outcome: 'Records 100-139 processed twice' },
+    { scenario: 'newgroup', outcome: 'New group skips old records' },
+  ],
   'mp-circuit-breaker': [
     { scenario: 'open', outcome: 'Calls rejected in microseconds' },
     { scenario: 'lowtraffic', outcome: 'Never opens at low traffic' },
