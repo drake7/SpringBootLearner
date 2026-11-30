@@ -88,3 +88,6 @@
 
 ## 2026-11-30 — Data: JPA mapping
 - Added the JPA mapping lesson: owning side, IDENTITY vs SEQUENCE, EAGER to-one default, ORDINAL enums, orphanRemoval, entity equals/hashCode.
+
+## 2026-11-30 — Data: Spring Data
+- Added the Spring Data lesson: derived queries, startup validation, save() with assigned ids, Page vs Slice, stale reads after @Modifying, derived deletes.

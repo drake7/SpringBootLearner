@@ -20,6 +20,11 @@ const ROUTES = ['/', '/progress', ...CHAPTERS.map((c) => `/c/${c.id}`),
 
 // Per-lesson flow checks: open a scenario tab, jump to the end, expect the computed outcome.
 const DEMO_CHECKS = {
+  'data-spring-data': [
+    { scenario: 'typo', outcome: 'Startup fails: No property emial found' },
+    { scenario: 'assigned', outcome: 'Extra SELECT before every INSERT' },
+    { scenario: 'modifying', outcome: 'Stale value read' },
+  ],
   'data-jpa-mapping': [
     { scenario: 'owning', outcome: 'order_id saved as null' },
     { scenario: 'eager', outcome: '101 SELECTs' },

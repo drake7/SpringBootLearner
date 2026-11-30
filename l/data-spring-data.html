@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Spring Data repositories and queries · SpringBootJavaInterviewPrep</title>
+<meta name="description" content="Spring Data JPA explained: repository proxies, derived queries checked at startup, @Query, save() and isNew, Page vs Slice, projections, @Modifying bulk updates, and the default transactions of repository methods.">
+<link rel="canonical" href="https://springbootjavainterviewprep.vercel.app/l/data-spring-data">
+<meta name="theme-color" content="#f7f8fa">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231d5fd1'/%3E%3Ctext x='16' y='22' font-size='16' text-anchor='middle' fill='white' font-family='monospace'%3E%7B%7D%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="/assets/style.css">
+<script type="module" src="/assets/app.js"></script>
+</head>
+<body>
+<a class="skip" href="#app">Skip to content</a>
+<header class="top">
+  <a class="brand" href="/"><span class="logo" aria-hidden="true">{}</span> SpringBootJavaInterviewPrep</a>
+  <div id="stats" class="stats"></div>
+</header>
+<main id="app" tabindex="-1">
+<!--ssr-->
+<p><a href="/c/data">9. Data</a></p>
+<h1>Spring Data repositories and queries</h1>
+<h2>Say it first</h2>
+<blockquote>Spring Data JPA generates repository implementations from interfaces. Query methods are derived from names or written with @Query, and both are validated at startup, so a typo fails the build instead of production. save() persists new entities and merges existing ones, deciding by a null id or version, which matters for assigned ids. Repository methods run in read-only transactions by default and join my service transaction. I return projections when I only need a few columns, use Slice or keyset paging instead of Page when the count is expensive, and remember that @Modifying bulk queries bypass the persistence context.</blockquote>
+<h2>Code</h2>
+<h3>Projections</h3><pre><code>List&lt;Customer&gt; all = customers.findByActiveTrue();
+return all.stream()
+    .map(c -&gt; new Row(c.getId(), c.getName(), c.getOrders().size()))  // lazy load per row
+    .toList();</code></pre><pre><code>record CustomerRow(long id, String name, long orderCount) { }
+
+@Query(&quot;&quot;&quot;
+    select new com.acme.CustomerRow(c.id, c.name, count(o))
+    from Customer c left join c.orders o
+    where c.active = true
+    group by c.id, c.name&quot;&quot;&quot;)
+List&lt;CustomerRow&gt; activeRows();</code></pre>
+<h3>Service and repository</h3><pre><code>@PostMapping(&quot;/{id}/deactivate&quot;)
+void deactivate(@PathVariable long id) {
+    Customer c = customers.findById(id).orElseThrow();  // tx 1, read-only
+    c.setActive(false);
+    customers.save(c);                                  // tx 2, merge
+    audit.save(new AuditEntry(id, &quot;deactivated&quot;));      // tx 3
+}</code></pre><pre><code>@Transactional
+public void deactivate(long id) {
+    Customer c = customers.findById(id).orElseThrow();
+    c.setActive(false);                                 // dirty checking
+    audit.save(new AuditEntry(id, &quot;deactivated&quot;));      // same transaction
+}</code></pre>
+<h3>Custom fragment</h3><pre><code>// When a query is too dynamic for a method name or @Query
+interface CustomerSearch {
+    List&lt;Customer&gt; search(CustomerFilter f);
+}
+
+class CustomerSearchImpl implements CustomerSearch {   // &quot;Impl&quot; suffix is found automatically
+    @PersistenceContext EntityManager em;
+    public List&lt;Customer&gt; search(CustomerFilter f) {
+        var cb = em.getCriteriaBuilder();
+        // build predicates only for the filters that are set
+        ...
+    }
+}
+
+interface CustomerRepository extends JpaRepository&lt;Customer, Long&gt;, CustomerSearch { }</code></pre>
+<h2>Things candidates get wrong</h2>
+<ol><li><p><strong>Myth:</strong> You must call save() after changing an entity you loaded.</p><p><strong>Correction:</strong> Inside a transaction the entity is managed, and dirty checking writes the change. save() on it just returns it.</p></li><li><p><strong>Myth:</strong> save() always runs an INSERT for a new object.</p><p><strong>Correction:</strong> It calls merge when the id is already set (and there is no null @Version), which costs an extra SELECT. Implement Persistable or add @Version for assigned ids.</p></li><li><p><strong>Myth:</strong> Derived delete methods run one DELETE statement.</p><p><strong>Correction:</strong> They load the matching entities and remove them one by one, so callbacks and cascades run. Use a @Modifying @Query for bulk deletes.</p></li><li><p><strong>Myth:</strong> Page is always the right return type for paging.</p><p><strong>Correction:</strong> Page runs a count query on every call. Slice, or keyset pagination, avoids it when the total is not needed.</p></li><li><p><strong>Myth:</strong> Repository methods are not transactional unless you add @Transactional.</p><p><strong>Correction:</strong> SimpleJpaRepository is transactional: read-only for queries, read-write for save and delete. Your own @Transactional on a service widens the boundary.</p></li></ol>
+<h2>Follow-up questions</h2>
+<details><summary>How do you avoid N+1 with Spring Data?</summary><p>Use @EntityGraph(attributePaths = ...) on the repository method or a join fetch in @Query, or return a projection. Measure with SQL logging or Hibernate statistics.</p></details>
+<details><summary>What is the difference between findById and getReferenceById?</summary><p>findById loads the entity (or returns empty). getReferenceById returns a lazy proxy without a query, useful to set a foreign key: order.setCustomer(customers.getReferenceById(id)). Touching its fields later loads it, or throws if it does not exist.</p></details>
+<details><summary>How do you write a dynamic search with optional filters?</summary><p>Use Specifications (JpaSpecificationExecutor), Query by Example, Querydsl, or a custom repository fragment with the Criteria API. Avoid string-building JPQL.</p></details>
+<details><summary>How does auditing work?</summary><p>Enable it with @EnableJpaAuditing, add @EntityListeners(AuditingEntityListener.class) and fields like @CreatedDate and @LastModifiedBy. An AuditorAware bean supplies the current user.</p></details>
+<details><summary>Why does saveAll not batch inserts?</summary><p>Batching depends on Hibernate, not on saveAll: set hibernate.jdbc.batch_size, and use SEQUENCE ids, since IDENTITY forces immediate inserts.</p></details>
+<p>The interactive demo and scored review load with JavaScript.</p>
+<!--/ssr-->
+</main>
+<noscript><p class="wrap">The interactive demos need JavaScript. The lesson text above still works without it.</p></noscript>
+<footer class="foot"><p>Java 25 LTS · Spring Boot 4.x · Progress stays in your browser.</p></footer>
+</body>
+</html>

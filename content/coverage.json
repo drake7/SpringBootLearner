@@ -177,7 +177,7 @@
  "data-spring-data": {
   "total": 37,
   "unique": 31,
-  "covered": 0
+  "covered": 31
  },
  "data-transactional": {
   "total": 14,

@@ -5746,7 +5746,8 @@
   "difficulty": 2,
   "rawQuestion": "Mocking database to test repository CRUD (save +",
   "lesson": "data-spring-data",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0471",
@@ -6374,7 +6375,8 @@
   "difficulty": 2,
   "rawQuestion": "How do you implement pagination in Spring Data JPA?",
   "lesson": "data-spring-data",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0523",
@@ -6423,7 +6425,8 @@
   "difficulty": 3,
   "rawQuestion": "How does the @Query annotation work in Spring Data JPA?",
   "lesson": "data-spring-data",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0527",
@@ -6795,7 +6798,8 @@
   "difficulty": 2,
   "rawQuestion": "What are projections in JPA, and why are they used?",
   "lesson": "data-spring-data",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0557",
@@ -6807,7 +6811,8 @@
   "difficulty": 3,
   "rawQuestion": "What is the Criteria API in JPA, and when would you use it?",
   "lesson": "data-spring-data",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0558",
@@ -6882,7 +6887,8 @@
   "difficulty": 3,
   "rawQuestion": "What is the difference between JPQL and Criteria API in JPA?",
   "lesson": "data-spring-data",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0564",
@@ -9083,7 +9089,8 @@
   "difficulty": 1,
   "rawQuestion": "User repository – Optional with logging and default",
   "lesson": "data-spring-data",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0740",
@@ -10813,7 +10820,8 @@
   "difficulty": 2,
   "rawQuestion": "Repository / DAO — Postgres + Redis behind a clean",
   "lesson": "data-spring-data",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0882",
@@ -14148,7 +14156,8 @@
   "difficulty": 3,
   "rawQuestion": "CI/CD on AWS for a Java Repository",
   "lesson": "data-spring-data",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-1159",
@@ -14681,7 +14690,8 @@
   "difficulty": 1,
   "rawQuestion": "Spring Data JPA",
   "lesson": "data-spring-data",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-1203",
@@ -14731,7 +14741,8 @@
   "difficulty": 1,
   "rawQuestion": "What is Spring Data JPA, and how does it relate to Hibernate?",
   "lesson": "data-spring-data",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-1207",
@@ -14769,7 +14780,8 @@
   "difficulty": 1,
   "rawQuestion": "What is the purpose of @Repository in Spring?",
   "lesson": "data-spring-data",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-1210",
@@ -14856,7 +14868,8 @@
   "difficulty": 2,
   "rawQuestion": "What is the purpose of @Query in Spring Data JPA?",
   "lesson": "data-spring-data",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-1217",
@@ -14868,7 +14881,8 @@
   "difficulty": 1,
   "rawQuestion": "What is the difference between CrudRepository and JpaRepository",
   "lesson": "data-spring-data",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-1218",
@@ -14955,7 +14969,8 @@
   "difficulty": 1,
   "rawQuestion": "How can you write custom SQL queries in Spring Data JPA?",
   "lesson": "data-spring-data",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-1225",
@@ -14979,7 +14994,8 @@
   "difficulty": 1,
   "rawQuestion": "What is the difference between JPQL and Criteria API in JPA?",
   "lesson": "data-spring-data",
-  "dupOf": "src-0563"
+  "dupOf": "src-0563",
+  "covered": true
  },
  {
   "id": "src-1227",
@@ -17243,7 +17259,8 @@
   "difficulty": 3,
   "rawQuestion": "What are Projections in Hibernate, and how are they used for",
   "lesson": "data-spring-data",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-1408",
@@ -17268,7 +17285,8 @@
   "difficulty": 3,
   "rawQuestion": "How do you use the Criteria API for dynamic queries in Hibernate?",
   "lesson": "data-spring-data",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-1410",
@@ -17509,7 +17527,8 @@
   "difficulty": 2,
   "rawQuestion": "What is the Criteria API in Hibernate, and when should it be used?",
   "lesson": "data-spring-data",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-1429",
@@ -17801,7 +17820,8 @@
   "difficulty": 2,
   "rawQuestion": "How do you integrate Hibernate with Spring Data JPA?",
   "lesson": "data-spring-data",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-1452",
@@ -17915,7 +17935,8 @@
   "difficulty": 2,
   "rawQuestion": "What’s the difference between Hibernate Criteria API, JPQL, and",
   "lesson": "data-spring-data",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-1461",
@@ -18104,7 +18125,8 @@
   "difficulty": 2,
   "rawQuestion": "How does Hibernate integrate with Spring Data JPA?",
   "lesson": "data-spring-data",
-  "dupOf": "src-1451"
+  "dupOf": "src-1451",
+  "covered": true
  },
  {
   "id": "src-1476",
@@ -18245,7 +18267,8 @@
   "difficulty": 2,
   "rawQuestion": "How can Hibernate map DTO projections instead of Entities?",
   "lesson": "data-spring-data",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-1487",
@@ -18411,7 +18434,8 @@
   "difficulty": 2,
   "rawQuestion": "What are Projections in Hibernate, and when are they used?",
   "lesson": "data-spring-data",
-  "dupOf": "src-1407"
+  "dupOf": "src-1407",
+  "covered": true
  },
  {
   "id": "src-1500",
@@ -18474,7 +18498,8 @@
   "difficulty": 2,
   "rawQuestion": "What are the differences between Hibernate Criteria API and",
   "lesson": "data-spring-data",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-1505",
@@ -18589,7 +18614,8 @@
   "difficulty": 2,
   "rawQuestion": "What are Projections in Hibernate, and why are they useful?",
   "lesson": "data-spring-data",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-1514",
@@ -18601,7 +18627,8 @@
   "difficulty": 3,
   "rawQuestion": "How does Hibernate integrate with QueryDSL for dynamic",
   "lesson": "data-spring-data",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-1515",
@@ -18665,7 +18692,8 @@
   "difficulty": 2,
   "rawQuestion": "What are DTO Projections in Hibernate, and why are they used?",
   "lesson": "data-spring-data",
-  "dupOf": "src-1407"
+  "dupOf": "src-1407",
+  "covered": true
  },
  {
   "id": "src-1520",
@@ -19810,7 +19838,8 @@
   "difficulty": 2,
   "rawQuestion": "What are Hibernate Projections, and how are they used?",
   "lesson": "data-spring-data",
-  "dupOf": "src-1407"
+  "dupOf": "src-1407",
+  "covered": true
  },
  {
   "id": "src-1610",
@@ -19822,7 +19851,8 @@
   "difficulty": 2,
   "rawQuestion": "What is the difference between native SQL, HQL, and Criteria API",
   "lesson": "data-spring-data",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-1611",
@@ -21257,7 +21287,8 @@
   "difficulty": 2,
   "rawQuestion": "Custom Queries with @Query",
   "lesson": "data-spring-data",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-1723",
@@ -21269,7 +21300,8 @@
   "difficulty": 2,
   "rawQuestion": "Pagination with Spring Data JPA",
   "lesson": "data-spring-data",
-  "dupOf": "src-0522"
+  "dupOf": "src-0522",
+  "covered": true
  },
  {
   "id": "src-1724",
@@ -21480,7 +21512,8 @@
   "difficulty": 2,
   "rawQuestion": "Implementing Custom Auditing in Spring Data JPA",
   "lesson": "data-spring-data",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-1741",
@@ -21492,7 +21525,8 @@
   "difficulty": 2,
   "rawQuestion": "Building Dynamic Queries with Criteria API",
   "lesson": "data-spring-data",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-1742",
@@ -22861,7 +22895,8 @@
   "difficulty": 2,
   "rawQuestion": "DTO Projection (lightweight order summary for grids)",
   "lesson": "data-spring-data",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-1852",
@@ -22873,7 +22908,8 @@
   "difficulty": 2,
   "rawQuestion": "Criteria API Dynamic Search (optional filters on",
   "lesson": "data-spring-data",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-1853",
@@ -23171,7 +23207,8 @@
   "difficulty": 2,
   "rawQuestion": "Partial Updates with JPQL (bulk set status efficiently)",
   "lesson": "data-spring-data",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-1877",
