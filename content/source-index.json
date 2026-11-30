@@ -344,7 +344,8 @@
   "difficulty": 2,
   "rawQuestion": "Summing Sales Data in a 2D Array",
   "lesson": "col-list-costs",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0028",
@@ -470,7 +471,8 @@
   "difficulty": 2,
   "rawQuestion": "Removing Duplicates from an Integer Array",
   "lesson": "col-list-costs",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0038",
@@ -482,7 +484,8 @@
   "difficulty": 2,
   "rawQuestion": "Formatting a List of Integers into a Comma-Separated",
   "lesson": "col-list-costs",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0039",
@@ -649,7 +652,8 @@
   "difficulty": 2,
   "rawQuestion": "Second-Smallest Element (Distinct) in an Array",
   "lesson": "col-list-costs",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0052",
@@ -661,7 +665,8 @@
   "difficulty": 3,
   "rawQuestion": "Rotate Array Right by k Positions (Cyclic Rotation)",
   "lesson": "col-list-costs",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0053",
@@ -1009,7 +1014,8 @@
   "difficulty": 2,
   "rawQuestion": "Explain how memory allocation works in Java, especially stack and",
   "lesson": "col-list-costs",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0080",
@@ -4653,7 +4659,8 @@
   "difficulty": 3,
   "rawQuestion": "Work with data offline using RowSet",
   "lesson": "col-list-costs",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0361",
@@ -5721,7 +5728,8 @@
   "difficulty": 1,
   "rawQuestion": "Removing duplicates from a list",
   "lesson": "col-list-costs",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0448",
@@ -23599,7 +23607,8 @@
   "difficulty": 2,
   "rawQuestion": "Attribute Converters (Persist List<String> as CSV or",
   "lesson": "col-list-costs",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-1842",
@@ -24025,7 +24034,8 @@
   "difficulty": 2,
   "rawQuestion": "Ordering Collections (keep comments ordered by",
   "lesson": "col-list-costs",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-1875",
@@ -25679,7 +25689,8 @@
   "difficulty": 2,
   "rawQuestion": "Order with inner Item class, encapsulating item list inside",
   "lesson": "col-list-costs",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2003",
@@ -28199,7 +28210,8 @@
   "difficulty": 2,
   "rawQuestion": "Speed up independent element processing over a big list",
   "lesson": "col-list-costs",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2197",
@@ -29885,7 +29897,8 @@
   "difficulty": 2,
   "rawQuestion": "Handling failed payments without stopping queued",
   "lesson": "col-list-costs",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2327",
@@ -29923,7 +29936,8 @@
   "difficulty": 2,
   "rawQuestion": "Resilient sensor data collection with faulty sensors",
   "lesson": "col-list-costs",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2330",
@@ -31443,7 +31457,8 @@
   "difficulty": 3,
   "rawQuestion": "Listing all network interfaces and IPs",
   "lesson": "col-list-costs",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2448",
@@ -31609,7 +31624,8 @@
   "difficulty": 1,
   "rawQuestion": "Overview of Collections",
   "lesson": "col-list-costs",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2461",
@@ -31621,7 +31637,8 @@
   "difficulty": 1,
   "rawQuestion": "List Implementations",
   "lesson": "col-list-costs",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2462",
@@ -31633,7 +31650,8 @@
   "difficulty": 1,
   "rawQuestion": "Set Implementations",
   "lesson": "col-list-costs",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2463",
@@ -31658,7 +31676,8 @@
   "difficulty": 1,
   "rawQuestion": "Queue and Deque",
   "lesson": "col-list-costs",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2465",
@@ -31719,7 +31738,8 @@
   "difficulty": 1,
   "rawQuestion": "How do you use the Collections utility class?",
   "lesson": "col-list-costs",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2470",
@@ -31731,7 +31751,8 @@
   "difficulty": 1,
   "rawQuestion": "What is the Queue interface in Java, and when should you use",
   "lesson": "col-list-costs",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2471",
@@ -31743,7 +31764,8 @@
   "difficulty": 1,
   "rawQuestion": "What is the Deque interface, and how is it different from Queue?",
   "lesson": "col-list-costs",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2472",
@@ -31767,7 +31789,8 @@
   "difficulty": 1,
   "rawQuestion": "What are the key differences between an ArrayList and an",
   "lesson": "col-list-costs",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2474",
@@ -31779,7 +31802,8 @@
   "difficulty": 1,
   "rawQuestion": "How does the remove() method work in a List and a Set?",
   "lesson": "col-list-costs",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2475",
@@ -31842,7 +31866,8 @@
   "difficulty": 2,
   "rawQuestion": "What is the difference between forEach and forEachRemaining",
   "lesson": "col-list-costs",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2480",
@@ -31968,7 +31993,8 @@
   "difficulty": 3,
   "rawQuestion": "How do you implement a custom Iterable collection in Java?",
   "lesson": "col-list-costs",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2490",
@@ -32006,7 +32032,8 @@
   "difficulty": 3,
   "rawQuestion": "How can you safely iterate over a collection while modifying it",
   "lesson": "col-list-costs",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2493",
@@ -32030,7 +32057,8 @@
   "difficulty": 1,
   "rawQuestion": "What is a Deque, and how can it be used as a stack and queue?",
   "lesson": "col-list-costs",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2495",
@@ -32159,7 +32187,8 @@
   "difficulty": 2,
   "rawQuestion": "What is the difference between findFirst() and findAny() in",
   "lesson": "col-list-costs",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2505",
@@ -32223,7 +32252,8 @@
   "difficulty": 1,
   "rawQuestion": "What is the difference between anyMatch(), allMatch(), and",
   "lesson": "col-list-costs",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2510",
@@ -32582,7 +32612,8 @@
   "difficulty": 2,
   "rawQuestion": "How does computeIfAbsent() differ from computeIfPresent()?",
   "lesson": "col-list-costs",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2538",
@@ -32633,7 +32664,8 @@
   "difficulty": 3,
   "rawQuestion": "What is the difference between shallow copy and deep copy in",
   "lesson": "col-list-costs",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2542",
@@ -32671,7 +32703,8 @@
   "difficulty": 3,
   "rawQuestion": "Why is it important to set initial capacity for collections like",
   "lesson": "col-list-costs",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2545",
@@ -32735,7 +32768,8 @@
   "difficulty": 3,
   "rawQuestion": "What are best practices for choosing the right collection in",
   "lesson": "col-list-costs",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2550",
@@ -32760,7 +32794,8 @@
   "difficulty": 1,
   "rawQuestion": "Event registration list",
   "lesson": "col-list-costs",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2552",
@@ -32772,7 +32807,8 @@
   "difficulty": 1,
   "rawQuestion": "User favorite products",
   "lesson": "col-list-costs",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2553",
@@ -32810,7 +32846,8 @@
   "difficulty": 2,
   "rawQuestion": "Tracking min and max in a dynamic dataset",
   "lesson": "col-list-costs",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2556",
@@ -32822,7 +32859,8 @@
   "difficulty": 2,
   "rawQuestion": "Student ranking in descending order with uniqueness",
   "lesson": "col-list-costs",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2557",
@@ -32834,7 +32872,8 @@
   "difficulty": 3,
   "rawQuestion": "Fast user lookups by unique numerical ID",
   "lesson": "col-list-costs",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2558",
@@ -32846,7 +32885,8 @@
   "difficulty": 2,
   "rawQuestion": "Task scheduling with priorities",
   "lesson": "col-list-costs",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2559",
@@ -32870,7 +32910,8 @@
   "difficulty": 2,
   "rawQuestion": "Contact list with two-way navigation and frequent",
   "lesson": "col-list-costs",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2561",
@@ -32882,7 +32923,8 @@
   "difficulty": 2,
   "rawQuestion": "Gaming leaderboard with unique scores in",
   "lesson": "col-list-costs",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2562",
@@ -32907,7 +32949,8 @@
   "difficulty": 1,
   "rawQuestion": "Chat messages with add/remove from both ends",
   "lesson": "col-list-costs",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2564",
@@ -32932,7 +32975,8 @@
   "difficulty": 1,
   "rawQuestion": "Borrowing history in a library system",
   "lesson": "col-list-costs",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2566",
@@ -32944,7 +32988,8 @@
   "difficulty": 1,
   "rawQuestion": "Unique product recommendations in an e-commerce",
   "lesson": "col-list-costs",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2567",
@@ -32956,7 +33001,8 @@
   "difficulty": 2,
   "rawQuestion": "News articles in published order without duplicates",
   "lesson": "col-list-costs",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2568",
@@ -32980,7 +33026,8 @@
   "difficulty": 2,
   "rawQuestion": "Log analysis with timestamp-based range queries",
   "lesson": "col-list-costs",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2570",
@@ -32992,7 +33039,8 @@
   "difficulty": 1,
   "rawQuestion": "Notifications in order without duplicates",
   "lesson": "col-list-costs",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2571",
@@ -33004,7 +33052,8 @@
   "difficulty": 1,
   "rawQuestion": "Collaborative document revisions in chronological",
   "lesson": "col-list-costs",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2572",
@@ -33016,7 +33065,8 @@
   "difficulty": 3,
   "rawQuestion": "Warehouse inventory ordered by access frequency",
   "lesson": "col-list-costs",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2573",
@@ -33028,7 +33078,8 @@
   "difficulty": 2,
   "rawQuestion": "Autocomplete suggestions in alphabetical order",
   "lesson": "col-list-costs",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2574",
@@ -33040,7 +33091,8 @@
   "difficulty": 2,
   "rawQuestion": "Employee directory with alphabetical names and",
   "lesson": "col-list-costs",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2575",
@@ -33052,7 +33104,8 @@
   "difficulty": 1,
   "rawQuestion": "Social media post likes with order preserved and",
   "lesson": "col-list-costs",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2576",
@@ -33077,7 +33130,8 @@
   "difficulty": 2,
   "rawQuestion": "Efficient min and max retrieval for a number set",
   "lesson": "col-list-costs",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2578",
@@ -33089,7 +33143,8 @@
   "difficulty": 3,
   "rawQuestion": "Auto-complete with alphabetical suggestions and",
   "lesson": "col-list-costs",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2579",
@@ -33101,7 +33156,8 @@
   "difficulty": 2,
   "rawQuestion": "Dynamic leaderboard with fast top-scorer retrieval",
   "lesson": "col-list-costs",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2580",
@@ -33138,7 +33194,8 @@
   "difficulty": 2,
   "rawQuestion": "Storing user action logs with chronological order and",
   "lesson": "col-list-costs",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2583",
@@ -33150,7 +33207,8 @@
   "difficulty": 2,
   "rawQuestion": "Social media timeline with front insertions and back",
   "lesson": "col-list-costs",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2584",
@@ -33162,7 +33220,8 @@
   "difficulty": 1,
   "rawQuestion": "Chat system storing sequential messages (with",
   "lesson": "col-list-costs",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2585",
@@ -33200,7 +33259,8 @@
   "difficulty": 1,
   "rawQuestion": "Music playlist preserving order with duplicates",
   "lesson": "col-list-costs",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2588",
@@ -33212,7 +33272,8 @@
   "difficulty": 1,
   "rawQuestion": "Displaying recent search queries uniquely and in",
   "lesson": "col-list-costs",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2589",
@@ -33224,7 +33285,8 @@
   "difficulty": 2,
   "rawQuestion": "Task manager with priority-based execution",
   "lesson": "col-list-costs",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2590",
@@ -33236,7 +33298,8 @@
   "difficulty": 1,
   "rawQuestion": "Library system tracking borrowed books",
   "lesson": "col-list-costs",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2591",
@@ -33248,7 +33311,8 @@
   "difficulty": 1,
   "rawQuestion": "User management with unique email IDs",
   "lesson": "col-list-costs",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2592",
@@ -33260,7 +33324,8 @@
   "difficulty": 1,
   "rawQuestion": "Word counter for a document",
   "lesson": "col-list-costs",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2593",
@@ -33272,7 +33337,8 @@
   "difficulty": 1,
   "rawQuestion": "Ride-sharing app with indexed ride access",
   "lesson": "col-list-costs",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2594",
@@ -33284,7 +33350,8 @@
   "difficulty": 2,
   "rawQuestion": "Music player with frequent insertions/removals",
   "lesson": "col-list-costs",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2595",
@@ -33296,7 +33363,8 @@
   "difficulty": 2,
   "rawQuestion": "Undo/redo feature with bi-directional navigation",
   "lesson": "col-list-costs",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2596",
@@ -33308,7 +33376,8 @@
   "difficulty": 1,
   "rawQuestion": "Blog tag system with uniqueness, order doesn’t",
   "lesson": "col-list-costs",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2597",
@@ -33320,7 +33389,8 @@
   "difficulty": 2,
   "rawQuestion": "Recent searches—unique and shown in the exact",
   "lesson": "col-list-costs",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2598",
@@ -33332,7 +33402,8 @@
   "difficulty": 2,
   "rawQuestion": "Student ranking—unique scores in ascending order",
   "lesson": "col-list-costs",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2599",
@@ -33344,7 +33415,8 @@
   "difficulty": 1,
   "rawQuestion": "Dictionary app with word-to-meaning mapping",
   "lesson": "col-list-costs",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2600",
@@ -33381,7 +33453,8 @@
   "difficulty": 1,
   "rawQuestion": "Ticket booking — first-come, first-served processing",
   "lesson": "col-list-costs",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2603",
@@ -33393,7 +33466,8 @@
   "difficulty": 3,
   "rawQuestion": "Task scheduler — higher priority first",
   "lesson": "col-list-costs",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2604",
@@ -33418,7 +33492,8 @@
   "difficulty": 2,
   "rawQuestion": "Bi-directional contact browsing",
   "lesson": "col-list-costs",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2606",
@@ -33430,7 +33505,8 @@
   "difficulty": 1,
   "rawQuestion": "Safely removing elements while iterating",
   "lesson": "col-list-costs",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2607",
@@ -33502,7 +33578,8 @@
   "difficulty": 2,
   "rawQuestion": "Binary search for quick existence check",
   "lesson": "col-list-costs",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2613",
@@ -33514,7 +33591,8 @@
   "difficulty": 1,
   "rawQuestion": "Shuffling a playlist randomly",
   "lesson": "col-list-costs",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2614",
@@ -33539,7 +33617,8 @@
   "difficulty": 2,
   "rawQuestion": "Getting top 5 highest-rated movies",
   "lesson": "col-list-costs",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2616",
@@ -33577,7 +33656,8 @@
   "difficulty": 3,
   "rawQuestion": "Read-heavy subscribers list with infrequent writes",
   "lesson": "col-list-costs",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2619",
@@ -33615,7 +33695,8 @@
   "difficulty": 3,
   "rawQuestion": "Delayed execution / scheduled jobs",
   "lesson": "col-list-costs",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2622",
@@ -34625,7 +34706,8 @@
   "difficulty": 1,
   "rawQuestion": "How can you convert a string to a character array in Java?",
   "lesson": "col-list-costs",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2700",
@@ -38573,7 +38655,8 @@
   "difficulty": 2,
   "rawQuestion": "Saving and loading large lists of strings",
   "lesson": "col-list-costs",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-3010",
@@ -39237,7 +39320,8 @@
   "difficulty": 1,
   "rawQuestion": "What is an array?",
   "lesson": "col-list-costs",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-3064",
@@ -39249,7 +39333,8 @@
   "difficulty": 1,
   "rawQuestion": "What are the types of an array?",
   "lesson": "col-list-costs",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-3065",
@@ -39261,7 +39346,8 @@
   "difficulty": 1,
   "rawQuestion": "What is an array in Java, and how is it different from a collection like",
   "lesson": "col-list-costs",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-3066",
@@ -39273,7 +39359,8 @@
   "difficulty": 1,
   "rawQuestion": "Can an array hold both primitive types and objects in Java? How are they",
   "lesson": "col-list-costs",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-3067",
@@ -39285,7 +39372,8 @@
   "difficulty": 1,
   "rawQuestion": "What is the difference between array.length and array.length()?",
   "lesson": "col-list-costs",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-3068",
@@ -39297,7 +39385,8 @@
   "difficulty": 1,
   "rawQuestion": "How many ways to find the duplicate elements in an array?",
   "lesson": "col-list-costs",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-3069",
@@ -39309,7 +39398,8 @@
   "difficulty": 1,
   "rawQuestion": "What is the difference between Array and ArrayList?",
   "lesson": "col-list-costs",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-3070",
@@ -39321,7 +39411,8 @@
   "difficulty": 1,
   "rawQuestion": "what are the advantages and disadvantages of an array?",
   "lesson": "col-list-costs",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-3071",
@@ -39567,7 +39658,8 @@
   "difficulty": 1,
   "rawQuestion": "What is the Collection framework?",
   "lesson": "col-list-costs",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-3090",
@@ -39579,7 +39671,8 @@
   "difficulty": 1,
   "rawQuestion": "Difference between ArrayList and LinkedList?",
   "lesson": "col-list-costs",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-3091",
@@ -39604,7 +39697,8 @@
   "difficulty": 1,
   "rawQuestion": "What is the difference between List, Set, and Map?",
   "lesson": "col-list-costs",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-3093",

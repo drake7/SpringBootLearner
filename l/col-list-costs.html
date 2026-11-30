@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ArrayList vs LinkedList and friends · SpringBootJavaInterviewPrep</title>
+<meta name="description" content="ArrayList versus LinkedList and other Java lists explained: indexed access costs, inserting at the front, ArrayList growth, ArrayDeque for stacks and queues, removing while looping with removeIf, CopyOnWriteArrayList, and sequenced collections.">
+<link rel="canonical" href="https://springbootjavainterviewprep.vercel.app/l/col-list-costs">
+<meta name="theme-color" content="#f7f8fa">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231d5fd1'/%3E%3Ctext x='16' y='22' font-size='16' text-anchor='middle' fill='white' font-family='monospace'%3E%7B%7D%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="/assets/style.css">
+<script type="module" src="/assets/app.js"></script>
+</head>
+<body>
+<a class="skip" href="#app">Skip to content</a>
+<header class="top">
+  <a class="brand" href="/"><span class="logo" aria-hidden="true">{}</span> SpringBootJavaInterviewPrep</a>
+  <div id="stats" class="stats"></div>
+</header>
+<main id="app" tabindex="-1">
+<!--ssr-->
+<p><a href="/c/collections">2. Collections internals</a></p>
+<h1>ArrayList vs LinkedList and friends</h1>
+<h2>Say it first</h2>
+<blockquote>ArrayList is my default list: it is one array, so get by index is O(1), appends are amortised O(1) with growth of about 1.5 times, and iteration is very cache friendly; inserting or removing in the middle shifts elements, which is O(n) but a fast memory copy. LinkedList has O(n) indexed access and a node object per element, so an indexed loop over it is quadratic; its O(1) inserts only help when you already hold an iterator at the position. For stacks and queues I use ArrayDeque, not Stack or LinkedList, and BlockingQueue across threads. I remove with removeIf rather than index loops, presize lists when I know the size, and keep CopyOnWriteArrayList for read-mostly lists like listeners, since every write copies the array.</blockquote>
+<h2>Code</h2>
+<h3>Costs</h3><pre><code>                     ArrayList     LinkedList    ArrayDeque
+get(i)               O(1)          O(n)          n/a
+add at end           O(1)*         O(1)          O(1)*
+add at front         O(n)          O(1)          O(1)*
+remove in middle     O(n)          O(n) to find  n/a
+memory per element   ~4-8 bytes    ~24+ bytes    ~4-8 bytes
+iteration            fast          slow (cache)  fast
+* amortised</code></pre>
+<h3>Removing</h3><pre><code>for (int i = 0; i &lt; items.size(); i++) {
+    if (items.get(i).expired()) items.remove(i);   // skips neighbours
+}</code></pre><pre><code>items.removeIf(Item::expired);</code></pre>
+<h3>Sequenced</h3><pre><code>List&lt;String&gt; list = new ArrayList&lt;&gt;(List.of(&quot;a&quot;, &quot;b&quot;, &quot;c&quot;));
+list.getFirst();      // &quot;a&quot;
+list.getLast();       // &quot;c&quot;
+list.reversed();      // view: [c, b, a]
+
+LinkedHashMap&lt;String, Integer&gt; m = new LinkedHashMap&lt;&gt;();
+m.firstEntry();       // also sequenced (SequencedMap)</code></pre>
+<h2>Things candidates get wrong</h2>
+<ol><li><p><strong>Myth:</strong> LinkedList is faster for inserts and removes.</p><p><strong>Correction:</strong> Only at a position you already hold. Finding the position is O(n), and node allocation and cache misses make it slow in practice.</p></li><li><p><strong>Myth:</strong> ArrayList.add is always O(1).</p><p><strong>Correction:</strong> Amortised O(1); occasionally it copies the whole array to grow.</p></li><li><p><strong>Myth:</strong> Stack is the right class for a stack.</p><p><strong>Correction:</strong> It is a synchronised legacy Vector. Use ArrayDeque.</p></li><li><p><strong>Myth:</strong> CopyOnWriteArrayList is a general thread-safe list.</p><p><strong>Correction:</strong> It is for read-mostly data. Each write copies the whole array.</p></li><li><p><strong>Myth:</strong> new ArrayList&lt;&gt;(n) creates a list with n elements.</p><p><strong>Correction:</strong> It creates an empty list with capacity n. size() is 0.</p></li></ol>
+<h2>Follow-up questions</h2>
+<details><summary>When is LinkedList actually the right choice?</summary><p>Rarely: when you insert and remove at positions reached through a ListIterator in a long list, and never need indexed access. Even then, measure.</p></details>
+<details><summary>What is the RandomAccess interface?</summary><p>A marker on lists like ArrayList whose get(i) is fast, so algorithms can choose indexed loops over iterators.</p></details>
+<details><summary>How do List.of and Arrays.asList differ?</summary><p>List.of is unmodifiable and rejects nulls. Arrays.asList is fixed-size but allows set, and writes through to the array.</p></details>
+<details><summary>How do you make a thread-safe list?</summary><p>Collections.synchronizedList (lock per call, and lock manually while iterating), CopyOnWriteArrayList for read-mostly data, or a concurrent queue if it is really a queue.</p></details>
+<details><summary>What does subList return?</summary><p>A view of a range of the original list. Changing the original structurally makes the view fail with ConcurrentModificationException.</p></details>
+<p>The interactive demo and scored review load with JavaScript.</p>
+<!--/ssr-->
+</main>
+<noscript><p class="wrap">The interactive demos need JavaScript. The lesson text above still works without it.</p></noscript>
+<footer class="foot"><p>Java 25 LTS · Spring Boot 4.x · Progress stays in your browser.</p></footer>
+</body>
+</html>

@@ -205,3 +205,6 @@
 
 ## 2026-11-30 — ConcurrentHashMap
 - Added the ConcurrentHashMap lesson: CAS and bin locks, atomic compute methods, slow loaders, nulls, weak iteration, counters.
+
+## 2026-11-30 — ArrayList vs LinkedList
+- Added the list costs lesson: indexed access, front inserts, growth, ArrayDeque, removeIf, CopyOnWriteArrayList, sequenced collections.

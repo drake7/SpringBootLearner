@@ -20,6 +20,11 @@ const ROUTES = ['/', '/progress', ...CHAPTERS.map((c) => `/c/${c.id}`),
 
 // Per-lesson flow checks: open a scenario tab, jump to the end, expect the computed outcome.
 const DEMO_CHECKS = {
+  'col-list-costs': [
+    { scenario: 'getindex', outcome: 'Quadratic loop' },
+    { scenario: 'remove', outcome: 'Adjacent items skipped' },
+    { scenario: 'cow', outcome: 'Copy per write overwhelms the JVM' },
+  ],
   'col-concurrenthashmap': [
     { scenario: 'checkact', outcome: 'Duplicate loads from a race' },
     { scenario: 'slowcompute', outcome: 'Slow loader blocks other writers' },
