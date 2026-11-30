@@ -178,3 +178,6 @@
 
 ## 2026-11-30 — Immutability and final
 - Added the immutability review lesson: final vs immutable, defensive copies, unmodifiable views vs List.copyOf, shallow records, final field publication.
+
+## 2026-11-30 — Strings and the string pool
+- Added the strings lesson: pool and interning, == vs equals, constant folding, StringBuilder, compact strings, locale, secrets, plus predict and quiz.

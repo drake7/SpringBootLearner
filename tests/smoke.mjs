@@ -20,6 +20,11 @@ const ROUTES = ['/', '/progress', ...CHAPTERS.map((c) => `/c/${c.id}`),
 
 // Per-lesson flow checks: open a scenario tab, jump to the end, expect the computed outcome.
 const DEMO_CHECKS = {
+  'core-strings': [
+    { scenario: 'newstring', outcome: '== false for equal text' },
+    { scenario: 'loop', outcome: 'Quadratic copying' },
+    { scenario: 'locale', outcome: 'Comparison fails in one locale' },
+  ],
   'core-immutability': [
     { scenario: 'nocopy', outcome: 'Caller changed the object' },
     { scenario: 'view', outcome: 'Read-only view still changes' },

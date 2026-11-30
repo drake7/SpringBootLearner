@@ -137,7 +137,7 @@
  "core-strings": {
   "total": 97,
   "unique": 96,
-  "covered": 0
+  "covered": 96
  },
  "data-hikari": {
   "total": 9,

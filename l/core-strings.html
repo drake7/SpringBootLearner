@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>String pool and strings · SpringBootJavaInterviewPrep</title>
+<meta name="description" content="Java strings explained: immutability, the string pool and interning, == versus equals, compile-time constant folding, StringBuilder versus concatenation in loops, compact strings, locale-safe case conversion, split surprises, and handling secrets.">
+<link rel="canonical" href="https://springbootjavainterviewprep.vercel.app/l/core-strings">
+<meta name="theme-color" content="#f7f8fa">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231d5fd1'/%3E%3Ctext x='16' y='22' font-size='16' text-anchor='middle' fill='white' font-family='monospace'%3E%7B%7D%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="/assets/style.css">
+<script type="module" src="/assets/app.js"></script>
+</head>
+<body>
+<a class="skip" href="#app">Skip to content</a>
+<header class="top">
+  <a class="brand" href="/"><span class="logo" aria-hidden="true">{}</span> SpringBootJavaInterviewPrep</a>
+  <div id="stats" class="stats"></div>
+</header>
+<main id="app" tabindex="-1">
+<!--ssr-->
+<p><a href="/c/java-core">1. Java core</a></p>
+<h1>String pool and strings</h1>
+<h2>Say it first</h2>
+<blockquote>Strings are immutable, which lets the JVM share them: literals and compile-time constants are interned in the string pool, so equal literals are the same object, while strings built at runtime are new objects. That is why I always compare with equals; == only compares references and works by accident with literals. Immutability also means += in a loop copies the whole string every time, so I use StringBuilder or String.join there, although a single a + b + c expression is fine. Since Java 9 compact strings store Latin-1 text in one byte per character. I use Locale.ROOT for case conversion of identifiers to avoid the Turkish i problem, and I keep secrets out of strings and logs where I can, because strings cannot be wiped.</blockquote>
+<h2>Code</h2>
+<h3>Compare</h3><pre><code>if (status == &quot;ACTIVE&quot;) { ... }           // false for parsed strings
+if (status.equals(&quot;ACTIVE&quot;)) { ... }       // NPE when status is null</code></pre><pre><code>if (&quot;ACTIVE&quot;.equals(status)) { ... }
+if (Objects.equals(a, b)) { ... }
+if (code.equalsIgnoreCase(&quot;eur&quot;)) { ... }</code></pre>
+<h3>Build</h3><pre><code>String out = &quot;&quot;;
+for (Order o : orders) out += o.id() + &quot;,&quot;;</code></pre><pre><code>String out = orders.stream().map(Order::id).collect(Collectors.joining(&quot;,&quot;));
+
+// or
+StringBuilder sb = new StringBuilder();
+for (Order o : orders) sb.append(o.id()).append(&#39;,&#39;);</code></pre>
+<h3>Useful methods</h3><pre><code>&quot;  hi  &quot;.strip();            // &quot;hi&quot; (Unicode aware; trim() only removes &lt;= &#39; &#39;)
+&quot;   &quot;.isBlank();             // true
+&quot;ab&quot;.repeat(3);              // &quot;ababab&quot;
+&quot;a\nb\n&quot;.lines().count();  // 2
+&quot;Hi %s&quot;.formatted(name);     // like String.format
+&quot;&quot;&quot;
+    {&quot;id&quot;: 1}
+    &quot;&quot;&quot;;                     // text block</code></pre>
+<h2>Things candidates get wrong</h2>
+<ol><li><p><strong>Myth:</strong> == works for strings because they are pooled.</p><p><strong>Correction:</strong> Only literals and constants are pooled automatically. Strings from parsing, I/O or concatenation at runtime are new objects.</p></li><li><p><strong>Myth:</strong> Any use of + for strings is slow.</p><p><strong>Correction:</strong> A single expression is compiled efficiently. The cost comes from += inside loops.</p></li><li><p><strong>Myth:</strong> Calling s.toUpperCase() changes s.</p><p><strong>Correction:</strong> It returns a new string. s is unchanged unless you assign the result.</p></li><li><p><strong>Myth:</strong> Interning everything saves memory.</p><p><strong>Correction:</strong> The pool has a cost too. Intern only many repeated values, or let G1 deduplicate.</p></li><li><p><strong>Myth:</strong> split(&quot;,&quot;) returns one element per comma-separated field.</p><p><strong>Correction:</strong> Trailing empty strings are removed. Use split(&quot;,&quot;, -1) to keep them.</p></li></ol>
+<h2>Follow-up questions</h2>
+<details><summary>How is a + b compiled in modern Java?</summary><p>Since Java 9 it compiles to an invokedynamic call to StringConcatFactory, which picks an efficient strategy at runtime. Before that, javac generated StringBuilder code.</p></details>
+<details><summary>Why is String final?</summary><p>So no subclass can break its immutability, which the pool, hash caching, security checks and thread safety all depend on.</p></details>
+<details><summary>What is the difference between StringBuilder and StringBuffer?</summary><p>StringBuffer synchronises every method; StringBuilder does not and is the normal choice. A builder is rarely shared between threads.</p></details>
+<details><summary>Why does String cache its hash code?</summary><p>Strings are common map keys. Since the contents never change, the hash is computed once on first use and stored.</p></details>
+<details><summary>What do text blocks do with indentation?</summary><p>They remove the common leading whitespace, determined by the least indented line including the closing delimiter, and normalise line endings to \n.</p></details>
+<p>The interactive demo and scored review load with JavaScript.</p>
+<!--/ssr-->
+</main>
+<noscript><p class="wrap">The interactive demos need JavaScript. The lesson text above still works without it.</p></noscript>
+<footer class="foot"><p>Java 25 LTS · Spring Boot 4.x · Progress stays in your browser.</p></footer>
+</body>
+</html>

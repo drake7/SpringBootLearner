@@ -313,7 +313,8 @@
   "difficulty": 2,
   "rawQuestion": "Safe String-to-Integer Conversion",
   "lesson": "core-strings",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0027",
@@ -397,7 +398,8 @@
   "difficulty": 2,
   "rawQuestion": "Character Frequency in a String",
   "lesson": "core-strings",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0034",
@@ -687,7 +689,8 @@
   "difficulty": 2,
   "rawQuestion": "Remove Vowels from a String",
   "lesson": "core-strings",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0058",
@@ -810,7 +813,8 @@
   "difficulty": 1,
   "rawQuestion": "String status = (age >= 18) ? \"Eligible\" : \"Not Eligible\";",
   "lesson": "core-strings",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0068",
@@ -934,7 +938,8 @@
   "difficulty": 1,
   "rawQuestion": "What is the purpose of the String class in Java?",
   "lesson": "core-strings",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0078",
@@ -1364,7 +1369,8 @@
   "difficulty": 1,
   "rawQuestion": "What is the difference between String literal and new String() in",
   "lesson": "core-strings",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0113",
@@ -3489,7 +3495,8 @@
   "difficulty": 2,
   "rawQuestion": "How can you get information about constructors, methods, and",
   "lesson": "core-strings",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0285",
@@ -3775,7 +3782,8 @@
   "difficulty": 1,
   "rawQuestion": "Display all travelers in tabular format",
   "lesson": "core-strings",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0308",
@@ -5589,7 +5597,8 @@
   "difficulty": 2,
   "rawQuestion": "Date Formatting",
   "lesson": "core-strings",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0453",
@@ -22659,7 +22668,8 @@
   "difficulty": 2,
   "rawQuestion": "Internationalization (i18n)",
   "lesson": "core-strings",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-1787",
@@ -25229,7 +25239,8 @@
   "difficulty": 3,
   "rawQuestion": "Gaming app, characters override attack() differently",
   "lesson": "core-strings",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-1990",
@@ -25472,7 +25483,8 @@
   "difficulty": 2,
   "rawQuestion": "Student management app, overriding toString() for",
   "lesson": "core-strings",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2010",
@@ -29606,7 +29618,8 @@
   "difficulty": 1,
   "rawQuestion": "How can you retrieve local host information using Java",
   "lesson": "core-strings",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2340",
@@ -29807,7 +29820,8 @@
   "difficulty": 1,
   "rawQuestion": "What is the purpose of URL encoding in Java networking?",
   "lesson": "core-strings",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2356",
@@ -30721,7 +30735,8 @@
   "difficulty": 3,
   "rawQuestion": "Encoding and decoding URL parameters",
   "lesson": "core-strings",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2429",
@@ -33047,7 +33062,8 @@
   "difficulty": 1,
   "rawQuestion": "Removing empty strings from search queries",
   "lesson": "core-strings",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2617",
@@ -33173,7 +33189,8 @@
   "difficulty": 1,
   "rawQuestion": "Normalizing irregular spacing in user input",
   "lesson": "core-strings",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2627",
@@ -33185,7 +33202,8 @@
   "difficulty": 1,
   "rawQuestion": "Case-insensitive keyword search",
   "lesson": "core-strings",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2628",
@@ -33197,7 +33215,8 @@
   "difficulty": 2,
   "rawQuestion": "Extracting dates from text with multiple formats",
   "lesson": "core-strings",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2629",
@@ -33209,7 +33228,8 @@
   "difficulty": 1,
   "rawQuestion": "Normalizing whitespace in user input",
   "lesson": "core-strings",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2630",
@@ -33221,7 +33241,8 @@
   "difficulty": 1,
   "rawQuestion": "Extracting hashtags from text",
   "lesson": "core-strings",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2631",
@@ -33233,7 +33254,8 @@
   "difficulty": 1,
   "rawQuestion": "Formatting user input text",
   "lesson": "core-strings",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2632",
@@ -33245,7 +33267,8 @@
   "difficulty": 1,
   "rawQuestion": "Efficient string concatenation for large text files",
   "lesson": "core-strings",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2633",
@@ -33257,7 +33280,8 @@
   "difficulty": 1,
   "rawQuestion": "Case-insensitive string comparison",
   "lesson": "core-strings",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2634",
@@ -33282,7 +33306,8 @@
   "difficulty": 2,
   "rawQuestion": "Case-insensitive keyword search in text",
   "lesson": "core-strings",
-  "dupOf": "src-2627"
+  "dupOf": "src-2627",
+  "covered": true
  },
  {
   "id": "src-2636",
@@ -33294,7 +33319,8 @@
   "difficulty": 2,
   "rawQuestion": "Counting occurrences of a word in text (case-",
   "lesson": "core-strings",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2637",
@@ -33306,7 +33332,8 @@
   "difficulty": 2,
   "rawQuestion": "Extracting words starting with “J” (case-insensitive)",
   "lesson": "core-strings",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2638",
@@ -33318,7 +33345,8 @@
   "difficulty": 1,
   "rawQuestion": "Reversing the order of words in a sentence",
   "lesson": "core-strings",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2639",
@@ -33330,7 +33358,8 @@
   "difficulty": 1,
   "rawQuestion": "Detecting if a string contains numeric digits",
   "lesson": "core-strings",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2640",
@@ -33354,7 +33383,8 @@
   "difficulty": 2,
   "rawQuestion": "Extracting paragraphs containing a keyword (case-",
   "lesson": "core-strings",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2642",
@@ -33391,7 +33421,8 @@
   "difficulty": 2,
   "rawQuestion": "Extracting words or phrases inside square brackets",
   "lesson": "core-strings",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2645",
@@ -33403,7 +33434,8 @@
   "difficulty": 2,
   "rawQuestion": "Case-insensitive search for multiple keywords in any",
   "lesson": "core-strings",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2646",
@@ -33415,7 +33447,8 @@
   "difficulty": 1,
   "rawQuestion": "Extracting hashtags from a tweet",
   "lesson": "core-strings",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2647",
@@ -33439,7 +33472,8 @@
   "difficulty": 2,
   "rawQuestion": "Normalizing phone numbers into a standard format",
   "lesson": "core-strings",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2649",
@@ -33451,7 +33485,8 @@
   "difficulty": 2,
   "rawQuestion": "Extracting and categorizing log messages by severity",
   "lesson": "core-strings",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2650",
@@ -33463,7 +33498,8 @@
   "difficulty": 3,
   "rawQuestion": "Escaping special regex characters in keywords",
   "lesson": "core-strings",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2651",
@@ -33501,7 +33537,8 @@
   "difficulty": 1,
   "rawQuestion": "Extracting email addresses from text",
   "lesson": "core-strings",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2654",
@@ -33539,7 +33576,8 @@
   "difficulty": 1,
   "rawQuestion": "Normalizing product names for consistency",
   "lesson": "core-strings",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2657",
@@ -33551,7 +33589,8 @@
   "difficulty": 2,
   "rawQuestion": "Extracting timestamps from log entries",
   "lesson": "core-strings",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2658",
@@ -33563,7 +33602,8 @@
   "difficulty": 2,
   "rawQuestion": "Extracting text inside double quotes",
   "lesson": "core-strings",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2659",
@@ -33588,7 +33628,8 @@
   "difficulty": 3,
   "rawQuestion": "Efficient multiple find-and-replace in large text",
   "lesson": "core-strings",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2661",
@@ -33600,7 +33641,8 @@
   "difficulty": 2,
   "rawQuestion": "Checking if a string starts with a specific word (case-",
   "lesson": "core-strings",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2662",
@@ -33625,7 +33667,8 @@
   "difficulty": 2,
   "rawQuestion": "Extracting words of a specific length from text",
   "lesson": "core-strings",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2664",
@@ -33649,7 +33692,8 @@
   "difficulty": 1,
   "rawQuestion": "Splitting CSV text into fields",
   "lesson": "core-strings",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2666",
@@ -33661,7 +33705,8 @@
   "difficulty": 1,
   "rawQuestion": "Safely handling empty or null strings (isEmpty() vs",
   "lesson": "core-strings",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2667",
@@ -33673,7 +33718,8 @@
   "difficulty": 1,
   "rawQuestion": "Finding substrings (substring(), indexOf(),",
   "lesson": "core-strings",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2668",
@@ -33748,7 +33794,8 @@
   "difficulty": 1,
   "rawQuestion": "Reversing a string efficiently with",
   "lesson": "core-strings",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2674",
@@ -33760,7 +33807,8 @@
   "difficulty": 1,
   "rawQuestion": "Formatting invoice numbers as INV-0001 using",
   "lesson": "core-strings",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2675",
@@ -33772,7 +33820,8 @@
   "difficulty": 1,
   "rawQuestion": "Formatting a floating-point number to 2 decimal",
   "lesson": "core-strings",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2676",
@@ -33835,7 +33884,8 @@
   "difficulty": 1,
   "rawQuestion": "Checking if a string contains only alphabets",
   "lesson": "core-strings",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2681",
@@ -33873,7 +33923,8 @@
   "difficulty": 3,
   "rawQuestion": "Escaping user search terms and combining them in",
   "lesson": "core-strings",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2684",
@@ -33885,7 +33936,8 @@
   "difficulty": 2,
   "rawQuestion": "String pooling and intern()",
   "lesson": "core-strings",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2685",
@@ -33897,7 +33949,8 @@
   "difficulty": 3,
   "rawQuestion": "Advanced formatting with MessageFormat and",
   "lesson": "core-strings",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2686",
@@ -33909,7 +33962,8 @@
   "difficulty": 2,
   "rawQuestion": "Extracting the domain from an email using regex",
   "lesson": "core-strings",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2687",
@@ -33947,7 +34001,8 @@
   "difficulty": 1,
   "rawQuestion": "String Comparison and Formatting",
   "lesson": "core-strings",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2690",
@@ -33959,7 +34014,8 @@
   "difficulty": 2,
   "rawQuestion": "Regular Expressions (Regex)",
   "lesson": "core-strings",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2691",
@@ -33984,7 +34040,8 @@
   "difficulty": 2,
   "rawQuestion": "What is the purpose of the StringBuffer class in Java?",
   "lesson": "core-strings",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2693",
@@ -33996,7 +34053,8 @@
   "difficulty": 1,
   "rawQuestion": "What are some common methods of the String class in Java?",
   "lesson": "core-strings",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2694",
@@ -34021,7 +34079,8 @@
   "difficulty": 2,
   "rawQuestion": "What is string pooling in Java?",
   "lesson": "core-strings",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2696",
@@ -34033,7 +34092,8 @@
   "difficulty": 1,
   "rawQuestion": "How can we format strings in Java?",
   "lesson": "core-strings",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2697",
@@ -34057,7 +34117,8 @@
   "difficulty": 1,
   "rawQuestion": "What is the substring() method in Java, and how does it work?",
   "lesson": "core-strings",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2699",
@@ -34081,7 +34142,8 @@
   "difficulty": 1,
   "rawQuestion": "What is the purpose of the String.valueOf() method in Java?",
   "lesson": "core-strings",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2701",
@@ -34093,7 +34155,8 @@
   "difficulty": 1,
   "rawQuestion": "How do you check if a string is empty in Java?",
   "lesson": "core-strings",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2702",
@@ -34118,7 +34181,8 @@
   "difficulty": 1,
   "rawQuestion": "How can you convert a string to uppercase or lowercase in",
   "lesson": "core-strings",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2704",
@@ -34142,7 +34206,8 @@
   "difficulty": 1,
   "rawQuestion": "How do you split a string in Java using a delimiter?",
   "lesson": "core-strings",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2706",
@@ -34154,7 +34219,8 @@
   "difficulty": 2,
   "rawQuestion": "What are regular expressions in Java, and how are they used",
   "lesson": "core-strings",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2707",
@@ -34166,7 +34232,8 @@
   "difficulty": 2,
   "rawQuestion": "What is string interning in Java, and why is it beneficial?",
   "lesson": "core-strings",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2708",
@@ -34178,7 +34245,8 @@
   "difficulty": 2,
   "rawQuestion": "How does the String.matches() method work with regular",
   "lesson": "core-strings",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2709",
@@ -34190,7 +34258,8 @@
   "difficulty": 2,
   "rawQuestion": "What is the difference between String.replace() and",
   "lesson": "core-strings",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2710",
@@ -34215,7 +34284,8 @@
   "difficulty": 2,
   "rawQuestion": "What is the purpose of the String.split() method's limit",
   "lesson": "core-strings",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2712",
@@ -34266,7 +34336,8 @@
   "difficulty": 3,
   "rawQuestion": "How do backreferences work in Java regular expressions, and",
   "lesson": "core-strings",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2716",
@@ -34278,7 +34349,8 @@
   "difficulty": 1,
   "rawQuestion": "What is the String.format() method, and how does it differ from",
   "lesson": "core-strings",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2717",
@@ -34290,7 +34362,8 @@
   "difficulty": 1,
   "rawQuestion": "How can you efficiently reverse a string in Java without using",
   "lesson": "core-strings",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2718",
@@ -34314,7 +34387,8 @@
   "difficulty": 3,
   "rawQuestion": "Explain the difference between String.format() and",
   "lesson": "core-strings",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2720",
@@ -34338,7 +34412,8 @@
   "difficulty": 3,
   "rawQuestion": "What are regular expression lookahead and lookbehind",
   "lesson": "core-strings",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2722",
@@ -34363,7 +34438,8 @@
   "difficulty": 3,
   "rawQuestion": "How does Java handle Unicode characters in strings?",
   "lesson": "core-strings",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2724",
@@ -34375,7 +34451,8 @@
   "difficulty": 2,
   "rawQuestion": "How can you prevent StringIndexOutOfBoundsException when",
   "lesson": "core-strings",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2725",
@@ -34400,7 +34477,8 @@
   "difficulty": 2,
   "rawQuestion": "How do you use String.format() for padding and alignment in",
   "lesson": "core-strings",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2727",
@@ -34412,7 +34490,8 @@
   "difficulty": 1,
   "rawQuestion": "How does the contains() method work in Java Strings?",
   "lesson": "core-strings",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2728",
@@ -34424,7 +34503,8 @@
   "difficulty": 1,
   "rawQuestion": "What is the difference between startsWith() and endsWith() in",
   "lesson": "core-strings",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2729",
@@ -34449,7 +34529,8 @@
   "difficulty": 2,
   "rawQuestion": "What is the intern() method in Java Strings and when would you",
   "lesson": "core-strings",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2731",
@@ -34487,7 +34568,8 @@
   "difficulty": 3,
   "rawQuestion": "How does Matcher.replaceAll() differ from String.replaceAll()?",
   "lesson": "core-strings",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2734",
@@ -34524,7 +34606,8 @@
   "difficulty": 1,
   "rawQuestion": "How do you escape special characters in Java regular",
   "lesson": "core-strings",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2737",
@@ -35415,7 +35498,8 @@
   "difficulty": 2,
   "rawQuestion": "How does SplittableRandom improve Monte Carlo simulations",
   "lesson": "core-strings",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2808",
@@ -37260,7 +37344,8 @@
   "difficulty": 2,
   "rawQuestion": "How does Java NIO handle character encoding and decoding with",
   "lesson": "core-strings",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2956",
@@ -37471,7 +37556,8 @@
   "difficulty": 3,
   "rawQuestion": "How do you do incremental decoding/encoding with",
   "lesson": "core-strings",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2973",
@@ -37532,7 +37618,8 @@
   "difficulty": 1,
   "rawQuestion": "What is PathMatcher and how do glob vs regex matching differ in",
   "lesson": "core-strings",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2978",
@@ -37644,7 +37731,8 @@
   "difficulty": 2,
   "rawQuestion": "How do you handle newlines and charsets portably for text files?",
   "lesson": "core-strings",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2987",
@@ -37850,7 +37938,8 @@
   "difficulty": 2,
   "rawQuestion": "Serializing and deserializing user information in binary",
   "lesson": "core-strings",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-3004",
@@ -38224,7 +38313,8 @@
   "difficulty": 3,
   "rawQuestion": "Splitting a large file into fixed-size chunks",
   "lesson": "core-strings",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-3034",
@@ -38657,7 +38747,8 @@
   "difficulty": 1,
   "rawQuestion": "what is string in java?",
   "lesson": "core-strings",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-3072",
@@ -38682,7 +38773,8 @@
   "difficulty": 1,
   "rawQuestion": "How is a String object created in Java?",
   "lesson": "core-strings",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-3074",
@@ -38694,7 +38786,8 @@
   "difficulty": 1,
   "rawQuestion": "What is String Pool in Java and how does it work?",
   "lesson": "core-strings",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-3075",
@@ -38719,7 +38812,8 @@
   "difficulty": 1,
   "rawQuestion": "What is the purpose of the intern() method in Java?",
   "lesson": "core-strings",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-3077",
@@ -38731,7 +38825,8 @@
   "difficulty": 1,
   "rawQuestion": "What is the time complexity of common String operations such as",
   "lesson": "core-strings",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-3078",
@@ -38743,7 +38838,8 @@
   "difficulty": 1,
   "rawQuestion": "How would you reverse a String in Java?",
   "lesson": "core-strings",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-3079",
@@ -38755,7 +38851,8 @@
   "difficulty": 1,
   "rawQuestion": "Difference between String and StringBuffer in Java.",
   "lesson": "core-strings",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-3080",
