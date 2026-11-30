@@ -1012,7 +1012,8 @@
   "difficulty": 2,
   "rawQuestion": "How does exception handling work in Java, and what is the",
   "lesson": "core-exceptions",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0084",
@@ -1024,7 +1025,8 @@
   "difficulty": 1,
   "rawQuestion": "What is the purpose of the finally block in Java, and how is it used?",
   "lesson": "core-exceptions",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0085",
@@ -2848,7 +2850,8 @@
   "difficulty": 2,
   "rawQuestion": "Error Handling & Best Practices",
   "lesson": "core-exceptions",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0234",
@@ -5699,7 +5702,8 @@
   "difficulty": 2,
   "rawQuestion": "Banking app — withdraw should throw on insufficient",
   "lesson": "core-exceptions",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0461",
@@ -5849,7 +5853,8 @@
   "difficulty": 3,
   "rawQuestion": "Verifying exceptions and custom error messages",
   "lesson": "core-exceptions",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0473",
@@ -6144,7 +6149,8 @@
   "difficulty": 1,
   "rawQuestion": "Session and Error Handling",
   "lesson": "core-exceptions",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0497",
@@ -26340,7 +26346,8 @@
   "difficulty": 1,
   "rawQuestion": "Explain try-catch-finally blocks in Java.",
   "lesson": "core-exceptions",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2080",
@@ -28250,7 +28257,8 @@
   "difficulty": 1,
   "rawQuestion": "Exception Hierarchy",
   "lesson": "core-exceptions",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2228",
@@ -28262,7 +28270,8 @@
   "difficulty": 1,
   "rawQuestion": "Checked vs Unchecked",
   "lesson": "core-exceptions",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2229",
@@ -28274,7 +28283,8 @@
   "difficulty": 1,
   "rawQuestion": "Try, Catch, Finally",
   "lesson": "core-exceptions",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2230",
@@ -28286,7 +28296,8 @@
   "difficulty": 1,
   "rawQuestion": "Throw and Throws",
   "lesson": "core-exceptions",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2231",
@@ -28298,7 +28309,8 @@
   "difficulty": 1,
   "rawQuestion": "Custom Exceptions & Best Practices",
   "lesson": "core-exceptions",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2232",
@@ -28310,7 +28322,8 @@
   "difficulty": 1,
   "rawQuestion": "How does the throws keyword differ from throw in Java?",
   "lesson": "core-exceptions",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2233",
@@ -28322,7 +28335,8 @@
   "difficulty": 2,
   "rawQuestion": "How do you create a custom exception in Java?",
   "lesson": "core-exceptions",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2234",
@@ -28334,7 +28348,8 @@
   "difficulty": 2,
   "rawQuestion": "What are some best practices for exception handling in Java?",
   "lesson": "core-exceptions",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2235",
@@ -28346,7 +28361,8 @@
   "difficulty": 1,
   "rawQuestion": "Can we have multiple catch blocks for a single try block in Java?",
   "lesson": "core-exceptions",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2236",
@@ -28358,7 +28374,8 @@
   "difficulty": 2,
   "rawQuestion": "What is a nested try-catch block in Java?",
   "lesson": "core-exceptions",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2237",
@@ -28370,7 +28387,8 @@
   "difficulty": 2,
   "rawQuestion": "Can we catch multiple exceptions in a single catch block in",
   "lesson": "core-exceptions",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2238",
@@ -28382,7 +28400,8 @@
   "difficulty": 1,
   "rawQuestion": "What happens if an exception is not caught in Java?",
   "lesson": "core-exceptions",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2239",
@@ -28407,7 +28426,8 @@
   "difficulty": 2,
   "rawQuestion": "How does exception propagation work in Java?",
   "lesson": "core-exceptions",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2241",
@@ -28419,7 +28439,8 @@
   "difficulty": 1,
   "rawQuestion": "Can a finally block exist without a try block?",
   "lesson": "core-exceptions",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2242",
@@ -28431,7 +28452,8 @@
   "difficulty": 1,
   "rawQuestion": "Can a catch block exist without a try block?",
   "lesson": "core-exceptions",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2243",
@@ -28443,7 +28465,8 @@
   "difficulty": 3,
   "rawQuestion": "What will happen if an exception is thrown in a finally block?",
   "lesson": "core-exceptions",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2244",
@@ -28455,7 +28478,8 @@
   "difficulty": 2,
   "rawQuestion": "Can we rethrow an exception in Java?",
   "lesson": "core-exceptions",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2245",
@@ -28467,7 +28491,8 @@
   "difficulty": 1,
   "rawQuestion": "Can we write a try block without a catch or finally block?",
   "lesson": "core-exceptions",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2246",
@@ -28479,7 +28504,8 @@
   "difficulty": 2,
   "rawQuestion": "Can we handle both checked and unchecked exceptions in a",
   "lesson": "core-exceptions",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2247",
@@ -28491,7 +28517,8 @@
   "difficulty": 3,
   "rawQuestion": "How does exception chaining work in Java, and why is it",
   "lesson": "core-exceptions",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2248",
@@ -28515,7 +28542,8 @@
   "difficulty": 2,
   "rawQuestion": "How do you create a custom checked exception in Java, and",
   "lesson": "core-exceptions",
-  "dupOf": "src-2233"
+  "dupOf": "src-2233",
+  "covered": true
  },
  {
   "id": "src-2250",
@@ -28527,7 +28555,8 @@
   "difficulty": 3,
   "rawQuestion": "How can we suppress multiple exceptions in a try-with-",
   "lesson": "core-exceptions",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2251",
@@ -28539,7 +28568,8 @@
   "difficulty": 1,
   "rawQuestion": "What is the difference between throw and throws in Java?",
   "lesson": "core-exceptions",
-  "dupOf": "src-2230"
+  "dupOf": "src-2230",
+  "covered": true
  },
  {
   "id": "src-2252",
@@ -28551,7 +28581,8 @@
   "difficulty": 2,
   "rawQuestion": "Can a constructor throw an exception in Java?",
   "lesson": "core-exceptions",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2253",
@@ -28563,7 +28594,8 @@
   "difficulty": 2,
   "rawQuestion": "How can we create and use custom runtime exceptions in Java?",
   "lesson": "core-exceptions",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2254",
@@ -28575,7 +28607,8 @@
   "difficulty": 1,
   "rawQuestion": "How does the finally block behave if an exception occurs in the",
   "lesson": "core-exceptions",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2255",
@@ -28587,7 +28620,8 @@
   "difficulty": 2,
   "rawQuestion": "Can we have a try block without catch or finally? If yes, in what",
   "lesson": "core-exceptions",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2256",
@@ -28599,7 +28633,8 @@
   "difficulty": 3,
   "rawQuestion": "How does System.exit() affect the execution of a finally block?",
   "lesson": "core-exceptions",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2257",
@@ -28611,7 +28646,8 @@
   "difficulty": 3,
   "rawQuestion": "Can we catch an exception thrown in the static initialization",
   "lesson": "core-exceptions",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2258",
@@ -28662,7 +28698,8 @@
   "difficulty": 2,
   "rawQuestion": "How does the Closeable interface support exception handling in",
   "lesson": "core-exceptions",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2262",
@@ -28700,7 +28737,8 @@
   "difficulty": 1,
   "rawQuestion": "How can catch blocks handle specific exception types, while a",
   "lesson": "core-exceptions",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2265",
@@ -28712,7 +28750,8 @@
   "difficulty": 3,
   "rawQuestion": "Can we rethrow a checked exception in Java without declaring",
   "lesson": "core-exceptions",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2266",
@@ -28737,7 +28776,8 @@
   "difficulty": 2,
   "rawQuestion": "What happens if you catch Exception instead of specific",
   "lesson": "core-exceptions",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2268",
@@ -28749,7 +28789,8 @@
   "difficulty": 3,
   "rawQuestion": "Can a finally block override the return value of a try or catch",
   "lesson": "core-exceptions",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2269",
@@ -28761,7 +28802,8 @@
   "difficulty": 3,
   "rawQuestion": "What happens if both the try and finally blocks throw",
   "lesson": "core-exceptions",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2270",
@@ -28773,7 +28815,8 @@
   "difficulty": 2,
   "rawQuestion": "How would you design a custom exception class for an online",
   "lesson": "core-exceptions",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2271",
@@ -28785,7 +28828,8 @@
   "difficulty": 3,
   "rawQuestion": "Why are Errors part of the exception hierarchy, and why should",
   "lesson": "core-exceptions",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2272",
@@ -28797,7 +28841,8 @@
   "difficulty": 1,
   "rawQuestion": "How does Java differentiate between multiple catch blocks if",
   "lesson": "core-exceptions",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2273",
@@ -28809,7 +28854,8 @@
   "difficulty": 3,
   "rawQuestion": "What is the difference between propagating a checked",
   "lesson": "core-exceptions",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2274",
@@ -28821,7 +28867,8 @@
   "difficulty": 3,
   "rawQuestion": "Explain how suppressed exceptions work with multiple",
   "lesson": "core-exceptions",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2275",
@@ -28833,7 +28880,8 @@
   "difficulty": 3,
   "rawQuestion": "Why is it not recommended to throw exceptions from within",
   "lesson": "core-exceptions",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2276",
@@ -28870,7 +28918,8 @@
   "difficulty": 2,
   "rawQuestion": "What are some common mistakes developers make with",
   "lesson": "core-exceptions",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2279",
@@ -28895,7 +28944,8 @@
   "difficulty": 1,
   "rawQuestion": "Preventing division by zero in a calculator",
   "lesson": "core-exceptions",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2281",
@@ -28907,7 +28957,8 @@
   "difficulty": 2,
   "rawQuestion": "Handling insufficient balance in a digital wallet",
   "lesson": "core-exceptions",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2282",
@@ -28932,7 +28983,8 @@
   "difficulty": 1,
   "rawQuestion": "Handling unavailable books in a rental system",
   "lesson": "core-exceptions",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2284",
@@ -28957,7 +29009,8 @@
   "difficulty": 1,
   "rawQuestion": "Preventing invalid quantity in an online cart",
   "lesson": "core-exceptions",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2286",
@@ -28982,7 +29035,8 @@
   "difficulty": 1,
   "rawQuestion": "Preventing division by zero with a custom exception in",
   "lesson": "core-exceptions",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2288",
@@ -28994,7 +29048,8 @@
   "difficulty": 1,
   "rawQuestion": "Preventing orders beyond available stock in a",
   "lesson": "core-exceptions",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2289",
@@ -29006,7 +29061,8 @@
   "difficulty": 1,
   "rawQuestion": "Restricting users from borrowing more than allowed",
   "lesson": "core-exceptions",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2290",
@@ -29018,7 +29074,8 @@
   "difficulty": 1,
   "rawQuestion": "Preventing withdrawals beyond balance in a banking",
   "lesson": "core-exceptions",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2291",
@@ -29030,7 +29087,8 @@
   "difficulty": 1,
   "rawQuestion": "Stopping ticket bookings after the event starts",
   "lesson": "core-exceptions",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2292",
@@ -29042,7 +29100,8 @@
   "difficulty": 1,
   "rawQuestion": "Rejecting orders beyond serviceable delivery distance",
   "lesson": "core-exceptions",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2293",
@@ -29054,7 +29113,8 @@
   "difficulty": 1,
   "rawQuestion": "Preventing enrollments when a course is full",
   "lesson": "core-exceptions",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2294",
@@ -29066,7 +29126,8 @@
   "difficulty": 1,
   "rawQuestion": "Enforcing higher bids in an online auction system",
   "lesson": "core-exceptions",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2295",
@@ -29078,7 +29139,8 @@
   "difficulty": 1,
   "rawQuestion": "Preventing bookings for trains that have already",
   "lesson": "core-exceptions",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2296",
@@ -29090,7 +29152,8 @@
   "difficulty": 1,
   "rawQuestion": "Preventing orders that exceed available inventory in a",
   "lesson": "core-exceptions",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2297",
@@ -29102,7 +29165,8 @@
   "difficulty": 1,
   "rawQuestion": "Preventing ride assignments when a driver is",
   "lesson": "core-exceptions",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2298",
@@ -29114,7 +29178,8 @@
   "difficulty": 1,
   "rawQuestion": "Preventing submissions after the exam timer ends",
   "lesson": "core-exceptions",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2299",
@@ -29126,7 +29191,8 @@
   "difficulty": 1,
   "rawQuestion": "Preventing overbooking of event seats",
   "lesson": "core-exceptions",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2300",
@@ -29138,7 +29204,8 @@
   "difficulty": 1,
   "rawQuestion": "Restricting gym access for expired memberships",
   "lesson": "core-exceptions",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2301",
@@ -29163,7 +29230,8 @@
   "difficulty": 1,
   "rawQuestion": "Blocking hotel bookings for past dates",
   "lesson": "core-exceptions",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2303",
@@ -29175,7 +29243,8 @@
   "difficulty": 1,
   "rawQuestion": "Enforcing maximum course registrations per student",
   "lesson": "core-exceptions",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2304",
@@ -29187,7 +29256,8 @@
   "difficulty": 1,
   "rawQuestion": "Preventing late exam submissions",
   "lesson": "core-exceptions",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2305",
@@ -29199,7 +29269,8 @@
   "difficulty": 1,
   "rawQuestion": "Blocking orders when stock is depleted",
   "lesson": "core-exceptions",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2306",
@@ -29224,7 +29295,8 @@
   "difficulty": 1,
   "rawQuestion": "Preventing players from joining full game rooms",
   "lesson": "core-exceptions",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2308",
@@ -29249,7 +29321,8 @@
   "difficulty": 2,
   "rawQuestion": "Preventing double booking of seats in airline",
   "lesson": "core-exceptions",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2310",
@@ -29261,7 +29334,8 @@
   "difficulty": 1,
   "rawQuestion": "Preventing payments below the minimum amount in a",
   "lesson": "core-exceptions",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2311",
@@ -29273,7 +29347,8 @@
   "difficulty": 1,
   "rawQuestion": "Preventing re-enrollment in already completed",
   "lesson": "core-exceptions",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2312",
@@ -29285,7 +29360,8 @@
   "difficulty": 1,
   "rawQuestion": "Preventing item removals beyond stock in a",
   "lesson": "core-exceptions",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2313",
@@ -29297,7 +29373,8 @@
   "difficulty": 1,
   "rawQuestion": "Blocking underage drivers in a car rental system",
   "lesson": "core-exceptions",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2314",
@@ -29322,7 +29399,8 @@
   "difficulty": 1,
   "rawQuestion": "Preventing duplicate job applications in a recruitment",
   "lesson": "core-exceptions",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2316",
@@ -29360,7 +29438,8 @@
   "difficulty": 1,
   "rawQuestion": "Blocking bids below the minimum requirement in a",
   "lesson": "core-exceptions",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2319",
@@ -29372,7 +29451,8 @@
   "difficulty": 1,
   "rawQuestion": "Rejecting orders when requested quantity exceeds",
   "lesson": "core-exceptions",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2320",
@@ -29384,7 +29464,8 @@
   "difficulty": 2,
   "rawQuestion": "Handling invalid signup inputs without stopping other",
   "lesson": "core-exceptions",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2321",
@@ -29435,7 +29516,8 @@
   "difficulty": 2,
   "rawQuestion": "Processing a batch while skipping corrupted records",
   "lesson": "core-exceptions",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2325",
@@ -29472,7 +29554,8 @@
   "difficulty": 2,
   "rawQuestion": "Processing multiple book requests even if some are",
   "lesson": "core-exceptions",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2328",
@@ -29484,7 +29567,8 @@
   "difficulty": 2,
   "rawQuestion": "Scheduler resilience when individual tasks fail",
   "lesson": "core-exceptions",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2329",
@@ -32435,7 +32519,8 @@
   "difficulty": 1,
   "rawQuestion": "Classroom registry with alphabetical names, no",
   "lesson": "core-exceptions",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2565",
@@ -33462,7 +33547,8 @@
   "difficulty": 2,
   "rawQuestion": "Extracting ERROR events from log files",
   "lesson": "core-exceptions",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2648",
@@ -34402,7 +34488,8 @@
   "difficulty": 2,
   "rawQuestion": "How can you handle a NullPointerException when working with",
   "lesson": "core-exceptions",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2721",
@@ -37928,7 +38015,8 @@
   "difficulty": 1,
   "rawQuestion": "Saving text input line-by-line with proper exception",
   "lesson": "core-exceptions",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-3003",
@@ -38509,7 +38597,8 @@
   "difficulty": 1,
   "rawQuestion": "What is the difference between checked and unchecked expceptions ?",
   "lesson": "core-exceptions",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-3052",
@@ -38879,7 +38968,8 @@
   "difficulty": 1,
   "rawQuestion": "What are Java Exceptions?",
   "lesson": "core-exceptions",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-3082",
@@ -38891,7 +38981,8 @@
   "difficulty": 1,
   "rawQuestion": "Difference between Error and Exception",
   "lesson": "core-exceptions",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-3083",
@@ -38903,7 +38994,8 @@
   "difficulty": 1,
   "rawQuestion": "What is exception handling?",
   "lesson": "core-exceptions",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-3084",
@@ -38915,7 +39007,8 @@
   "difficulty": 1,
   "rawQuestion": "What is the difference between checked and unchecked exceptions?",
   "lesson": "core-exceptions",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-3085",
@@ -38927,7 +39020,8 @@
   "difficulty": 1,
   "rawQuestion": "What is the use of throw and throws?",
   "lesson": "core-exceptions",
-  "dupOf": "src-2230"
+  "dupOf": "src-2230",
+  "covered": true
  },
  {
   "id": "src-3086",
@@ -38939,7 +39033,8 @@
   "difficulty": 1,
   "rawQuestion": "What is try-catch in Java?",
   "lesson": "core-exceptions",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-3087",
@@ -38951,7 +39046,8 @@
   "difficulty": 1,
   "rawQuestion": "What is finally block?",
   "lesson": "core-exceptions",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-3088",
@@ -39538,7 +39634,8 @@
   "difficulty": 1,
   "rawQuestion": "What are some common exceptions or errors you must handle in a",
   "lesson": "core-exceptions",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-3134",

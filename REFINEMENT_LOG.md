@@ -184,3 +184,6 @@
 
 ## 2026-11-30 — Pass-by-value
 - Added the pass-by-value lesson: primitives, shared objects, reassigned parameters, the swap test, Integer, side effects, plus predict and quiz.
+
+## 2026-11-30 — Exceptions and try-with-resources
+- Added the exceptions lesson: checked vs unchecked and rollback, swallowing, causes, try-with-resources and suppressed, finally, interrupts, plus predict and quiz.

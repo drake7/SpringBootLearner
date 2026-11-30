@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Exceptions and try-with-resources · SpringBootJavaInterviewPrep</title>
+<meta name="description" content="Java exceptions explained: checked versus unchecked, Spring rollback rules, swallowed exceptions, wrapping with a cause, try-with-resources with reverse close order and suppressed exceptions, return in finally, and handling InterruptedException.">
+<link rel="canonical" href="https://springbootjavainterviewprep.vercel.app/l/core-exceptions">
+<meta name="theme-color" content="#f7f8fa">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231d5fd1'/%3E%3Ctext x='16' y='22' font-size='16' text-anchor='middle' fill='white' font-family='monospace'%3E%7B%7D%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="/assets/style.css">
+<script type="module" src="/assets/app.js"></script>
+</head>
+<body>
+<a class="skip" href="#app">Skip to content</a>
+<header class="top">
+  <a class="brand" href="/"><span class="logo" aria-hidden="true">{}</span> SpringBootJavaInterviewPrep</a>
+  <div id="stats" class="stats"></div>
+</header>
+<main id="app" tabindex="-1">
+<!--ssr-->
+<p><a href="/c/java-core">1. Java core</a></p>
+<h1>Exceptions and try-with-resources</h1>
+<h2>Say it first</h2>
+<blockquote>Checked exceptions are enforced by the compiler and suit conditions a caller can really handle; unchecked ones signal bugs or broken preconditions, and most application code uses specific unchecked types. At runtime they behave the same, but Spring&#39;s @Transactional only rolls back on unchecked exceptions by default. I catch only where I can add value, I never swallow exceptions, and when I translate one I pass the original as the cause. For resources I use try-with-resources, which closes them in reverse order and keeps close failures as suppressed exceptions instead of losing the original. I never return from finally, because it discards the exception, and when I catch InterruptedException I restore the interrupt flag or exit.</blockquote>
+<h2>Code</h2>
+<h3>Resources</h3><pre><code>InputStream in = Files.newInputStream(p);
+try {
+    return in.readAllBytes();
+} finally {
+    in.close();          // if this throws, it replaces the read error
+}</code></pre><pre><code>try (InputStream in = Files.newInputStream(p)) {
+    return in.readAllBytes();
+}                        // close errors become suppressed</code></pre>
+<h3>Translate</h3><pre><code>catch (IOException e) {
+    throw new ReportException(&quot;failed&quot;);
+}</code></pre><pre><code>catch (IOException e) {
+    throw new ReportException(&quot;Report &quot; + reportId + &quot; could not be written to &quot; + path, e);
+}</code></pre>
+<h3>Custom exception</h3><pre><code>public class InsufficientFundsException extends RuntimeException {
+    private final AccountId account;
+    private final Money shortBy;
+
+    public InsufficientFundsException(AccountId account, Money shortBy) {
+        super(&quot;Account &quot; + account + &quot; is short by &quot; + shortBy);
+        this.account = account;
+        this.shortBy = shortBy;
+    }
+    public AccountId account() { return account; }
+    public Money shortBy() { return shortBy; }
+}</code></pre>
+<h2>Things candidates get wrong</h2>
+<ol><li><p><strong>Myth:</strong> Catching Exception everywhere makes code robust.</p><p><strong>Correction:</strong> It hides bugs and catches things you cannot handle. Catch specific types where you can act.</p></li><li><p><strong>Myth:</strong> finally does not run if the try block returns.</p><p><strong>Correction:</strong> It runs on return, on exceptions and on break. Only System.exit or a JVM crash skips it.</p></li><li><p><strong>Myth:</strong> A changed variable in finally changes the returned value.</p><p><strong>Correction:</strong> The return value is computed before finally runs. Changing a local primitive in finally has no effect on it.</p></li><li><p><strong>Myth:</strong> @Transactional rolls back on every exception.</p><p><strong>Correction:</strong> By default only on RuntimeException and Error. Checked exceptions commit unless rollbackFor says otherwise.</p></li><li><p><strong>Myth:</strong> Exceptions are too slow to use.</p><p><strong>Correction:</strong> Throwing is not free, mostly due to stack trace capture, but for genuinely exceptional cases the cost does not matter. Do not use them for normal control flow.</p></li></ol>
+<h2>Follow-up questions</h2>
+<details><summary>Should you ever catch Throwable or Error?</summary><p>Almost never. Errors like OutOfMemoryError leave the JVM in an unknown state. Top-level frameworks may catch them to log before exiting.</p></details>
+<details><summary>What is exception chaining?</summary><p>Wrapping one exception in another as its cause. The stack trace prints each level with &quot;Caused by&quot;, so context is added without losing the root.</p></details>
+<details><summary>What happens to an exception in a thread nobody joins?</summary><p>It ends that thread and goes to the thread&#39;s UncaughtExceptionHandler, which by default prints it. With an ExecutorService, it is stored in the Future instead.</p></details>
+<details><summary>Can you rethrow a checked exception from a lambda?</summary><p>Not from the standard functional interfaces, which do not declare checked exceptions. Wrap it in an unchecked one, such as UncheckedIOException, or use a custom interface.</p></details>
+<details><summary>When is a custom exception type worth it?</summary><p>When callers or handlers treat it differently, for example mapping it to a specific HTTP status, or when it carries useful data like the account and amount.</p></details>
+<p>The interactive demo and scored review load with JavaScript.</p>
+<!--/ssr-->
+</main>
+<noscript><p class="wrap">The interactive demos need JavaScript. The lesson text above still works without it.</p></noscript>
+<footer class="foot"><p>Java 25 LTS · Spring Boot 4.x · Progress stays in your browser.</p></footer>
+</body>
+</html>

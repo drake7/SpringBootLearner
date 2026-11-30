@@ -20,6 +20,11 @@ const ROUTES = ['/', '/progress', ...CHAPTERS.map((c) => `/c/${c.id}`),
 
 // Per-lesson flow checks: open a scenario tab, jump to the end, expect the computed outcome.
 const DEMO_CHECKS = {
+  'core-exceptions': [
+    { scenario: 'swallow', outcome: 'Failures invisible' },
+    { scenario: 'cause', outcome: 'Root cause lost' },
+    { scenario: 'finally', outcome: 'Exception silently discarded' },
+  ],
   'core-pass-by-value': [
     { scenario: 'reassign', outcome: 'Reassignment invisible to caller' },
     { scenario: 'swap', outcome: 'Variables cannot be swapped' },
