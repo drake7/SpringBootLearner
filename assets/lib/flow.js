@@ -26,7 +26,7 @@ function svg(tag, attrs = {}, ...kids) {
 
 const HORIZ_MIN = 640;
 // Allow line breaks after dots and arrows so OrderService.placeOrder() wraps as "OrderService." / "placeOrder()".
-const withBreaks = (t) => String(t).split(/(?<=[.→])|(?=\()/).flatMap((part, i) => (i ? [document.createElement('wbr'), part] : [part]));
+const withBreaks = (t) => String(t).split(/(?<=[.→]|\$\$)|(?=\()/).flatMap((part, i) => (i ? [document.createElement('wbr'), part] : [part]));
 const reduceMotion = () => typeof matchMedia === 'function' && matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 export function renderFlow(root, { scenarios, label = 'Flow scenarios' }) {

@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Proxies: JDK vs CGLIB · SpringBootJavaInterviewPrep</title>
+<meta name="description" content="Spring proxies explained: JDK dynamic proxies vs CGLIB subclasses, Spring Boot&#39;s default, final classes and methods, injecting by class, and how to tell what you got.">
+<link rel="canonical" href="https://springbootjavainterviewprep.vercel.app/l/spring-proxies">
+<meta name="theme-color" content="#f7f8fa">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231d5fd1'/%3E%3Ctext x='16' y='22' font-size='16' text-anchor='middle' fill='white' font-family='monospace'%3E%7B%7D%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="/assets/style.css">
+<script type="module" src="/assets/app.js"></script>
+</head>
+<body>
+<a class="skip" href="#app">Skip to content</a>
+<header class="top">
+  <a class="brand" href="/"><span class="logo" aria-hidden="true">{}</span> SpringBootJavaInterviewPrep</a>
+  <div id="stats" class="stats"></div>
+</header>
+<main id="app" tabindex="-1">
+<!--ssr-->
+<p><a href="/c/spring-core">6. Spring core</a></p>
+<h1>Proxies: JDK vs CGLIB</h1>
+<h2>Say it first</h2>
+<blockquote>Spring adds behavior like transactions by wrapping a bean in a proxy. A JDK dynamic proxy implements the bean&#39;s interfaces, so you must inject the interface. A CGLIB proxy subclasses the class, so it cannot handle final classes, final methods or private methods. Spring Boot uses CGLIB by default. Either way, only calls that come from outside through the proxy are intercepted, and this.method() calls are not.</blockquote>
+<h2>Code</h2>
+<h3>Final method</h3><pre><code>@Service
+class Billing {
+  private final Clock clock;
+  Billing(Clock c) { this.clock = c; }
+
+  @Transactional
+  public final void charge() {
+    clock.instant(); // NPE, no tx
+  }
+}</code></pre><pre><code>@Service
+class Billing {
+  private final Clock clock;
+  Billing(Clock c) { this.clock = c; }
+
+  @Transactional
+  public void charge() {
+    clock.instant(); // target&#39;s field
+  }
+}</code></pre>
+<h3>What did I get?</h3><pre><code>Object bean = ctx.getBean(&quot;cardPayments&quot;);
+
+AopUtils.isAopProxy(bean);       // any Spring proxy
+AopUtils.isJdkDynamicProxy(bean);
+AopUtils.isCglibProxy(bean);
+AopUtils.getTargetClass(bean);   // CardPayments
+
+// In a debugger, the class name tells you too:
+//   jdk.proxy2.$Proxy52            -&gt; JDK
+//   CardPayments$SpringCGLIB$0   -&gt; CGLIB</code></pre>
+<h3>Choose the proxy type</h3><pre><code># application.properties
+# Boot default is true (CGLIB). false = use JDK
+# proxies when the bean has interfaces.
+spring.aop.proxy-target-class=false
+
+// Plain Spring (no Boot): per feature, e.g.
+@EnableTransactionManagement(proxyTargetClass = true)
+@EnableAsync(proxyTargetClass = true)</code></pre>
+<h2>Things candidates get wrong</h2>
+<ol><li><p><strong>Myth:</strong> Spring always uses a JDK proxy when the bean has an interface.</p><p><strong>Correction:</strong> Plain Spring does by default, but Spring Boot sets spring.aop.proxy-target-class=true, so Boot apps get CGLIB proxies even for beans with interfaces.</p></li><li><p><strong>Myth:</strong> CGLIB calls the bean&#39;s constructor twice.</p><p><strong>Correction:</strong> Spring creates the proxy instance with Objenesis, which skips the constructor. The constructor runs once, for the target. That is also why the proxy&#39;s own fields are null.</p></li><li><p><strong>Myth:</strong> A final method on a proxied bean is still intercepted.</p><p><strong>Correction:</strong> A subclass cannot override a final method, so the call runs the original code directly on the proxy object. Advice is skipped and the proxy&#39;s null fields cause NullPointerExceptions.</p></li><li><p><strong>Myth:</strong> The proxy and the bean are the same object.</p><p><strong>Correction:</strong> They are two instances: the proxy and the target. Advice runs on the proxy, and your code runs on the target. Inside the target, this refers to the target, which is why self-calls skip advice.</p></li><li><p><strong>Myth:</strong> Private methods can be @Transactional if the class is proxied with CGLIB.</p><p><strong>Correction:</strong> Private methods are never intercepted, by either proxy type. Since Spring Framework 6.0, CGLIB proxies do cover protected and package-private methods for @Transactional.</p></li></ol>
+<h2>Follow-up questions</h2>
+<details><summary>When would you prefer JDK proxies over CGLIB?</summary><p>When beans are always used through interfaces and you want the proxy to expose only that contract, or when classes must stay final. In Boot that means setting spring.aop.proxy-target-class=false. CGLIB is the default mostly because injecting by class is common and fails with JDK proxies.</p></details>
+<details><summary>How are proxies handled in a GraalVM native image?</summary><p>Native images cannot generate classes at runtime. Spring&#39;s AOT processing generates the CGLIB proxy classes at build time, and JDK proxy interfaces are registered as hints, so the same proxies exist in the native image.</p></details>
+<details><summary>Can a bean be proxied twice?</summary><p>Usually no. Spring applies all advisors (transactions, caching, security, your aspects) through one proxy with an ordered interceptor chain. You can only get a proxy of a proxy if two different post-processors each wrap the bean, which is rare and usually a configuration mistake.</p></details>
+<details><summary>How do you get the real object behind a proxy?</summary><p>AopUtils.getTargetClass(bean) gives the class. For the instance, cast to Advised and call getTargetSource().getTarget(), or use AopTestUtils.getTargetObject in tests. Production code should not need this; it bypasses the advice.</p></details>
+<details><summary>Why do Kotlin Spring apps need a special compiler plugin?</summary><p>Kotlin classes and methods are final by default, and CGLIB cannot subclass or override them. The kotlin-spring (all-open) plugin opens classes annotated with Spring stereotypes, @Transactional and similar, so proxying works.</p></details>
+<p>The interactive demo and scored review load with JavaScript.</p>
+<!--/ssr-->
+</main>
+<noscript><p class="wrap">The interactive demos need JavaScript. The lesson text above still works without it.</p></noscript>
+<footer class="foot"><p>Java 25 LTS · Spring Boot 4.x · Progress stays in your browser.</p></footer>
+</body>
+</html>

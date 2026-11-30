@@ -388,7 +388,7 @@ export const CHAPTERS = [
         kind: "quiz",
         predict: true,
         tier: "free",
-        ready: false
+        ready: true
       },
       {
         id: "spring-aop",

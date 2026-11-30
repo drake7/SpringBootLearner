@@ -1677,7 +1677,8 @@
   "difficulty": 3,
   "rawQuestion": "How can Java Reflection be used to create dynamic proxies?",
   "lesson": "spring-proxies",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0141",
@@ -2434,7 +2435,8 @@
   "difficulty": 3,
   "rawQuestion": "Adding logging via dynamic proxy",
   "lesson": "spring-proxies",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0204",
@@ -2675,7 +2677,8 @@
   "difficulty": 3,
   "rawQuestion": "Dynamic proxy for logging method calls of an",
   "lesson": "spring-proxies",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0224",
@@ -3456,7 +3459,8 @@
   "difficulty": 3,
   "rawQuestion": "What is a dynamic proxy in Java and how is it created using",
   "lesson": "spring-proxies",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0289",
@@ -9237,7 +9241,8 @@
   "difficulty": 2,
   "rawQuestion": "What is the Proxy Design Pattern in Java?",
   "lesson": "spring-proxies",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0770",
@@ -9249,7 +9254,8 @@
   "difficulty": 2,
   "rawQuestion": "What are the benefits of the Proxy Design Pattern?",
   "lesson": "spring-proxies",
-  "dupOf": "src-0769"
+  "dupOf": "src-0769",
+  "covered": true
  },
  {
   "id": "src-0771",
@@ -9455,7 +9461,8 @@
   "difficulty": 3,
   "rawQuestion": "How does the Proxy Pattern improve performance in large",
   "lesson": "spring-proxies",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0788",
@@ -9539,7 +9546,8 @@
   "difficulty": 3,
   "rawQuestion": "What are some real-world scenarios for the Proxy Design",
   "lesson": "spring-proxies",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0795",
@@ -9841,7 +9849,8 @@
   "difficulty": 2,
   "rawQuestion": "Proxy — product details in e-commerce",
   "lesson": "spring-proxies",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0820",
@@ -10321,7 +10330,8 @@
   "difficulty": 1,
   "rawQuestion": "Proxy — lazy-loading large images in a gallery",
   "lesson": "spring-proxies",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0860",
@@ -17428,7 +17438,8 @@
   "difficulty": 2,
   "rawQuestion": "What are Hibernate Proxies, and how do they support Lazy",
   "lesson": "spring-proxies",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-1449",
@@ -17680,7 +17691,8 @@
   "difficulty": 3,
   "rawQuestion": "What are Hibernate Proxies, and what is",
   "lesson": "spring-proxies",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-1470",
@@ -19665,7 +19677,8 @@
   "difficulty": 3,
   "rawQuestion": "What are Hibernate proxies, and how do they work?",
   "lesson": "spring-proxies",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-1635",
@@ -19845,7 +19858,8 @@
   "difficulty": 2,
   "rawQuestion": "What are Hibernate proxies, and why are they used?",
   "lesson": "spring-proxies",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-1650",
@@ -20002,7 +20016,8 @@
   "difficulty": 2,
   "rawQuestion": "What is a proxy in Hibernate, and how does it support lazy",
   "lesson": "spring-proxies",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-1663",
@@ -20256,7 +20271,8 @@
   "difficulty": 2,
   "rawQuestion": "What is a Proxy Object in Hibernate?",
   "lesson": "spring-proxies",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-1684",
@@ -23101,7 +23117,8 @@
   "difficulty": 1,
   "rawQuestion": "Configure NGINX as Reverse Proxy",
   "lesson": "spring-proxies",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-1918",
@@ -28241,7 +28258,8 @@
   "difficulty": 2,
   "rawQuestion": "How do you configure proxy settings in Java for HTTP",
   "lesson": "spring-proxies",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2346",
@@ -28745,7 +28763,8 @@
   "difficulty": 3,
   "rawQuestion": "Different proxies for different APIs in analytics",
   "lesson": "spring-proxies",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2388",
@@ -29333,7 +29352,8 @@
   "difficulty": 3,
   "rawQuestion": "Connecting through a proxy with authentication",
   "lesson": "spring-proxies",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2437",
@@ -32981,7 +33001,8 @@
   "difficulty": 2,
   "rawQuestion": "Dynamic Proxy & Reflection",
   "lesson": "spring-proxies",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2741",
@@ -33317,7 +33338,8 @@
   "difficulty": 2,
   "rawQuestion": "What are the benefits of using dynamic proxies in frameworks",
   "lesson": "spring-proxies",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2769",
@@ -33582,7 +33604,8 @@
   "difficulty": 2,
   "rawQuestion": "Compare JDK Dynamic Proxy vs CGLIB. When does Spring use",
   "lesson": "spring-proxies",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2791",

@@ -332,7 +332,7 @@
  "spring-proxies": {
   "total": 23,
   "unique": 22,
-  "covered": 0
+  "covered": 22
  },
  "spring-scopes": {
   "total": 13,

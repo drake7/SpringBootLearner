@@ -20,6 +20,11 @@ const ROUTES = ['/', '/progress', ...CHAPTERS.map((c) => `/c/${c.id}`),
 
 // Per-lesson flow checks: open a scenario tab, jump to the end, expect the computed outcome.
 const DEMO_CHECKS = {
+  'spring-proxies': [
+    { scenario: 'jdk', outcome: 'Call intercepted (JDK proxy)' },
+    { scenario: 'final', outcome: 'NullPointerException in a final method' },
+    { scenario: 'type', outcome: 'BeanNotOfRequiredTypeException' },
+  ],
   'spring-circular': [
     { scenario: 'ctor', outcome: 'BeanCurrentlyInCreationException' },
     { scenario: 'allowed', outcome: 'Context starts' },

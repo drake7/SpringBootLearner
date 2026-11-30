@@ -42,3 +42,6 @@
 ## 2026-11-30 — Spring core: Circular dependencies
 - New lesson spring-circular. It has Basics, 5 flows (constructor cycle, field cycle under the Boot default, allowed with an early reference, @Lazy, extract a third bean), 3 code tabs and 2 scored reviews (a Boot upgrade failure, @Async in a cycle).
 - game.js now shows review options in a stable shuffled order, so the best answer is no longer always first.
+
+## 2026-11-30 — Spring core: Proxies, JDK vs CGLIB
+- New lesson spring-proxies. It has Basics, 5 call-path flows (JDK proxy, CGLIB proxy, final method on the proxy, injecting by class with JDK proxies, final class), 3 code tabs, 3 predict items and a 5-question quiz. Covers 22/22 source items. Flow labels can now break after "$$".
