@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Annotations and reflection · SpringBootJavaInterviewPrep</title>
+<meta name="description" content="Java annotations and reflection explained: retention policies, how Spring scans and reads annotations, meta-annotations and @AliasFor, strong encapsulation and --add-opens, reflection performance with MethodHandles, and reading records reflectively.">
+<link rel="canonical" href="https://springbootjavainterviewprep.vercel.app/l/core-reflection">
+<meta name="theme-color" content="#f7f8fa">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231d5fd1'/%3E%3Ctext x='16' y='22' font-size='16' text-anchor='middle' fill='white' font-family='monospace'%3E%7B%7D%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="/assets/style.css">
+<script type="module" src="/assets/app.js"></script>
+</head>
+<body>
+<a class="skip" href="#app">Skip to content</a>
+<header class="top">
+  <a class="brand" href="/"><span class="logo" aria-hidden="true">{}</span> SpringBootJavaInterviewPrep</a>
+  <div id="stats" class="stats"></div>
+</header>
+<main id="app" tabindex="-1">
+<!--ssr-->
+<p><a href="/c/java-core">1. Java core</a></p>
+<h1>Annotations and reflection</h1>
+<h2>Say it first</h2>
+<blockquote>Annotations are metadata; they only matter when something reads them. For a framework to see one at run time it needs RUNTIME retention, because the default is CLASS, and a @Target to prevent misuse. Spring scans packages, reads annotation metadata, and treats annotations like @Service as components because they are meta-annotated with @Component; I can build composed annotations the same way with @AliasFor. Reflection lets frameworks find constructors, fields and methods and invoke them, but it has limits: since JDK 17 JDK internals are strongly encapsulated, so old libraries may need --add-opens until upgraded. It also has costs, so in hot paths I cache Method or MethodHandle objects, or use code generation. For records, getRecordComponents gives reliable, ordered metadata.</blockquote>
+<h2>Code</h2>
+<h3>Declare</h3><pre><code>public @interface FeatureFlag {
+    String value();
+}</code></pre><pre><code>@Retention(RetentionPolicy.RUNTIME)
+@Target({ElementType.TYPE, ElementType.METHOD})
+@Documented
+public @interface FeatureFlag {
+    String value();
+    boolean defaultOn() default false;
+}</code></pre>
+<h3>Read in Spring</h3><pre><code>// finds the annotation on the method, on interfaces it implements, and through meta-annotations
+FeatureFlag flag = AnnotatedElementUtils.findMergedAnnotation(method, FeatureFlag.class);
+
+// the real class behind a Spring proxy
+Class&lt;?&gt; target = AopUtils.getTargetClass(bean);</code></pre>
+<h3>Retention</h3><pre><code>SOURCE    compiler and annotation processors only     @Override, @SuppressWarnings
+CLASS     in the class file, not via reflection        default; bytecode tools
+RUNTIME   available through reflection                 @Transactional, @Entity, @JsonProperty</code></pre>
+<h2>Things candidates get wrong</h2>
+<ol><li><p><strong>Myth:</strong> Annotations change what code does by themselves.</p><p><strong>Correction:</strong> They are inert metadata. A processor or framework must read them and act.</p></li><li><p><strong>Myth:</strong> Every annotation is visible through reflection.</p><p><strong>Correction:</strong> Only RUNTIME retention. The default, CLASS, is not visible.</p></li><li><p><strong>Myth:</strong> setAccessible(true) can open anything.</p><p><strong>Correction:</strong> Since JDK 17 it cannot reach into JDK internals unless the package is opened with --add-opens.</p></li><li><p><strong>Myth:</strong> Reflection is too slow to use.</p><p><strong>Correction:</strong> Repeated lookups are slow; invoking cached handles is fast enough for frameworks. Avoid lookups in hot loops.</p></li><li><p><strong>Myth:</strong> getMethods() and getDeclaredMethods() return the same thing.</p><p><strong>Correction:</strong> getMethods returns public methods including inherited ones; getDeclaredMethods returns all methods declared in that class only.</p></li></ol>
+<h2>Follow-up questions</h2>
+<details><summary>What is an annotation processor?</summary><p>A compiler plug-in that reads SOURCE or CLASS annotations during compilation and can generate code or report errors, as Lombok-style tools, MapStruct and Spring&#39;s configuration metadata processor do.</p></details>
+<details><summary>How does Spring AOT relate to reflection?</summary><p>For native images, Spring computes bean definitions at build time and records reflection hints, because GraalVM needs to know in advance which classes are accessed reflectively.</p></details>
+<details><summary>Why might @Transactional on a private method be ignored?</summary><p>Spring applies it through a proxy that can only intercept calls that go through the proxy; private methods and calls from inside the same class bypass it.</p></details>
+<details><summary>What is the difference between Class.forName and ClassLoader.loadClass?</summary><p>Class.forName initialises the class by default, running static initialisers; loadClass only loads it.</p></details>
+<details><summary>How do you read generic type information reflectively?</summary><p>Through getGenericType, getGenericReturnType or getGenericSuperclass, which return ParameterizedType for declarations like List&lt;Order&gt;.</p></details>
+<p>The interactive demo and scored review load with JavaScript.</p>
+<!--/ssr-->
+</main>
+<noscript><p class="wrap">The interactive demos need JavaScript. The lesson text above still works without it.</p></noscript>
+<footer class="foot"><p>Java 25 LTS · Spring Boot 4.x · Progress stays in your browser.</p></footer>
+</body>
+</html>

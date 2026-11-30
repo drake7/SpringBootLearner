@@ -20,6 +20,11 @@ const ROUTES = ['/', '/progress', ...CHAPTERS.map((c) => `/c/${c.id}`),
 
 // Per-lesson flow checks: open a scenario tab, jump to the end, expect the computed outcome.
 const DEMO_CHECKS = {
+  'core-reflection': [
+    { scenario: 'retention', outcome: 'Annotation ignored at run time' },
+    { scenario: 'encapsulation', outcome: 'JDK internals closed to reflection' },
+    { scenario: 'cost', outcome: 'Lookups dominate the cost' },
+  ],
   'core-oop': [
     { scenario: 'fields', outcome: 'Field hidden, method overridden' },
     { scenario: 'constructor', outcome: 'Subclass method sees null field' },

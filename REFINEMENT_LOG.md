@@ -193,3 +193,6 @@
 
 ## 2026-11-30 — OOP mechanics
 - Added the OOP lesson: overloading vs overriding, field hiding, constructor calls, default method conflicts, composition over inheritance, plus predict and quiz.
+
+## 2026-11-30 — Annotations and reflection
+- Added the annotations and reflection lesson: retention, Spring scanning and meta-annotations, @AliasFor, strong encapsulation, MethodHandles, records.

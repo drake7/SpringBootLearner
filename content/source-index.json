@@ -1236,7 +1236,8 @@
   "difficulty": 3,
   "rawQuestion": "What is reflection in Java, and when would you use it?",
   "lesson": "core-reflection",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0098",
@@ -1456,7 +1457,8 @@
   "difficulty": 1,
   "rawQuestion": "Annotations Basics",
   "lesson": "core-reflection",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0115",
@@ -1468,7 +1470,8 @@
   "difficulty": 1,
   "rawQuestion": "Custom and Meta-Annotations",
   "lesson": "core-reflection",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0116",
@@ -1480,7 +1483,8 @@
   "difficulty": 1,
   "rawQuestion": "Reflection API",
   "lesson": "core-reflection",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0117",
@@ -1492,7 +1496,8 @@
   "difficulty": 1,
   "rawQuestion": "Annotation Processing",
   "lesson": "core-reflection",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0118",
@@ -1504,7 +1509,8 @@
   "difficulty": 2,
   "rawQuestion": "What are custom annotations in Java, and how are they created?",
   "lesson": "core-reflection",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0119",
@@ -1516,7 +1522,8 @@
   "difficulty": 3,
   "rawQuestion": "What is annotation processing in Java?",
   "lesson": "core-reflection",
-  "dupOf": "src-0117"
+  "dupOf": "src-0117",
+  "covered": true
  },
  {
   "id": "src-0120",
@@ -1528,7 +1535,8 @@
   "difficulty": 2,
   "rawQuestion": "What is the Reflection API in Java?",
   "lesson": "core-reflection",
-  "dupOf": "src-0116"
+  "dupOf": "src-0116",
+  "covered": true
  },
  {
   "id": "src-0121",
@@ -1553,7 +1561,8 @@
   "difficulty": 1,
   "rawQuestion": "What are some common use cases for Java Reflection?",
   "lesson": "core-reflection",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0123",
@@ -1578,7 +1587,8 @@
   "difficulty": 1,
   "rawQuestion": "How do you specify retention policies in custom annotations,",
   "lesson": "core-reflection",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0125",
@@ -1590,7 +1600,8 @@
   "difficulty": 1,
   "rawQuestion": "What are the target types in Java annotations, and how do you",
   "lesson": "core-reflection",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0126",
@@ -1602,7 +1613,8 @@
   "difficulty": 2,
   "rawQuestion": "How do you access annotation information at runtime using",
   "lesson": "core-reflection",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0127",
@@ -1614,7 +1626,8 @@
   "difficulty": 1,
   "rawQuestion": "What are marker annotations in Java?",
   "lesson": "core-reflection",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0128",
@@ -1626,7 +1639,8 @@
   "difficulty": 1,
   "rawQuestion": "How does the @Documented annotation affect custom",
   "lesson": "core-reflection",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0129",
@@ -1638,7 +1652,8 @@
   "difficulty": 1,
   "rawQuestion": "How can you create an annotation with default values in Java?",
   "lesson": "core-reflection",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0130",
@@ -1650,7 +1665,8 @@
   "difficulty": 2,
   "rawQuestion": "What is the purpose of the @Repeatable annotation in Java?",
   "lesson": "core-reflection",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0131",
@@ -1662,7 +1678,8 @@
   "difficulty": 2,
   "rawQuestion": "How does Java handle annotation inheritance?",
   "lesson": "core-reflection",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0132",
@@ -1699,7 +1716,8 @@
   "difficulty": 2,
   "rawQuestion": "How can you use Java Reflection to inspect and invoke a",
   "lesson": "core-reflection",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0135",
@@ -1724,7 +1742,8 @@
   "difficulty": 2,
   "rawQuestion": "How can you use reflection to analyze the inheritance hierarchy",
   "lesson": "core-reflection",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0137",
@@ -1736,7 +1755,8 @@
   "difficulty": 2,
   "rawQuestion": "How can annotations be used with dependency injection",
   "lesson": "core-reflection",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0138",
@@ -1748,7 +1768,8 @@
   "difficulty": 3,
   "rawQuestion": "How can reflection and annotations be used to create custom",
   "lesson": "core-reflection",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0139",
@@ -1760,7 +1781,8 @@
   "difficulty": 2,
   "rawQuestion": "How do you use reflection to modify a field's value at runtime?",
   "lesson": "core-reflection",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0140",
@@ -1785,7 +1807,8 @@
   "difficulty": 1,
   "rawQuestion": "What is the @Retention meta-annotation, and why is it",
   "lesson": "core-reflection",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0142",
@@ -1797,7 +1820,8 @@
   "difficulty": 3,
   "rawQuestion": "How do you use annotations and reflection to implement",
   "lesson": "core-reflection",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0143",
@@ -1809,7 +1833,8 @@
   "difficulty": 3,
   "rawQuestion": "How can custom annotations be processed at compile time",
   "lesson": "core-reflection",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0144",
@@ -1821,7 +1846,8 @@
   "difficulty": 3,
   "rawQuestion": "How can reflection be used to dynamically change the behavior",
   "lesson": "core-reflection",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0145",
@@ -1846,7 +1872,8 @@
   "difficulty": 2,
   "rawQuestion": "How can you use Java Reflection to access and modify static",
   "lesson": "core-reflection",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0147",
@@ -1858,7 +1885,8 @@
   "difficulty": 3,
   "rawQuestion": "How can annotations and reflection be used to implement a",
   "lesson": "core-reflection",
-  "dupOf": "src-0142"
+  "dupOf": "src-0142",
+  "covered": true
  },
  {
   "id": "src-0148",
@@ -1883,7 +1911,8 @@
   "difficulty": 3,
   "rawQuestion": "How can annotations and reflection be used to implement a",
   "lesson": "core-reflection",
-  "dupOf": "src-0142"
+  "dupOf": "src-0142",
+  "covered": true
  },
  {
   "id": "src-0150",
@@ -1895,7 +1924,8 @@
   "difficulty": 3,
   "rawQuestion": "How can annotations and reflection be used to create a",
   "lesson": "core-reflection",
-  "dupOf": "src-0138"
+  "dupOf": "src-0138",
+  "covered": true
  },
  {
   "id": "src-0151",
@@ -1907,7 +1937,8 @@
   "difficulty": 2,
   "rawQuestion": "How can reflection be used to analyze and print all methods and",
   "lesson": "core-reflection",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0152",
@@ -1919,7 +1950,8 @@
   "difficulty": 3,
   "rawQuestion": "How can reflection be used to create and manage plugin",
   "lesson": "core-reflection",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0153",
@@ -1944,7 +1976,8 @@
   "difficulty": 1,
   "rawQuestion": "What is the difference between getAnnotations() and",
   "lesson": "core-reflection",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0155",
@@ -1956,7 +1989,8 @@
   "difficulty": 1,
   "rawQuestion": "What is the difference between reflection and introspection in",
   "lesson": "core-reflection",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0156",
@@ -1968,7 +2002,8 @@
   "difficulty": 2,
   "rawQuestion": "How can you improve the performance of reflection-heavy",
   "lesson": "core-reflection",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0157",
@@ -1980,7 +2015,8 @@
   "difficulty": 2,
   "rawQuestion": "Can annotations be applied to local variables or type uses?",
   "lesson": "core-reflection",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0158",
@@ -1992,7 +2028,8 @@
   "difficulty": 1,
   "rawQuestion": "What are meta-annotations in Java? Can you name a few?",
   "lesson": "core-reflection",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0159",
@@ -2004,7 +2041,8 @@
   "difficulty": 2,
   "rawQuestion": "How can reflection break encapsulation, and how do",
   "lesson": "core-reflection",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0160",
@@ -2016,7 +2054,8 @@
   "difficulty": 2,
   "rawQuestion": "How do frameworks like Jackson or Gson use annotations and",
   "lesson": "core-reflection",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0161",
@@ -2041,7 +2080,8 @@
   "difficulty": 2,
   "rawQuestion": "Can you explain how Spring uses reflection and annotations",
   "lesson": "core-reflection",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0163",
@@ -2053,7 +2093,8 @@
   "difficulty": 1,
   "rawQuestion": "What’s the difference between runtime annotations and",
   "lesson": "core-reflection",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0164",
@@ -2065,7 +2106,8 @@
   "difficulty": 2,
   "rawQuestion": "How does JUnit use reflection and annotations to discover and",
   "lesson": "core-reflection",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0165",
@@ -2077,7 +2119,8 @@
   "difficulty": 2,
   "rawQuestion": "What are the security concerns with using reflection?",
   "lesson": "core-reflection",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0166",
@@ -2089,7 +2132,8 @@
   "difficulty": 2,
   "rawQuestion": "What are parameter annotations, and how can they be used with",
   "lesson": "core-reflection",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0167",
@@ -2101,7 +2145,8 @@
   "difficulty": 1,
   "rawQuestion": "Can annotations be applied multiple times without",
   "lesson": "core-reflection",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0168",
@@ -2113,7 +2158,8 @@
   "difficulty": 3,
   "rawQuestion": "How does Hibernate use annotations and reflection for ORM?",
   "lesson": "core-reflection",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0169",
@@ -2138,7 +2184,8 @@
   "difficulty": 2,
   "rawQuestion": "What are type annotations, and how are they different from",
   "lesson": "core-reflection",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0171",
@@ -2150,7 +2197,8 @@
   "difficulty": 3,
   "rawQuestion": "How do libraries like Lombok use annotation processing",
   "lesson": "core-reflection",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0172",
@@ -2162,7 +2210,8 @@
   "difficulty": 1,
   "rawQuestion": "Can annotations have inheritance hierarchies like classes?",
   "lesson": "core-reflection",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0173",
@@ -2187,7 +2236,8 @@
   "difficulty": 2,
   "rawQuestion": "Defining custom annotations to tag method metadata",
   "lesson": "core-reflection",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0175",
@@ -2199,7 +2249,8 @@
   "difficulty": 3,
   "rawQuestion": "Using annotation processors for automated code",
   "lesson": "core-reflection",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0176",
@@ -2211,7 +2262,8 @@
   "difficulty": 2,
   "rawQuestion": "Accessing private class members using reflection for",
   "lesson": "core-reflection",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0177",
@@ -2249,7 +2301,8 @@
   "difficulty": 2,
   "rawQuestion": "Adding default values to custom annotations",
   "lesson": "core-reflection",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0180",
@@ -2261,7 +2314,8 @@
   "difficulty": 3,
   "rawQuestion": "Retrieving custom annotation data at runtime",
   "lesson": "core-reflection",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0181",
@@ -2299,7 +2353,8 @@
   "difficulty": 1,
   "rawQuestion": "Selectively suppressing compiler warnings in legacy",
   "lesson": "core-reflection",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0184",
@@ -2311,7 +2366,8 @@
   "difficulty": 2,
   "rawQuestion": "Creating annotations to identify test methods",
   "lesson": "core-reflection",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0185",
@@ -2323,7 +2379,8 @@
   "difficulty": 3,
   "rawQuestion": "Using annotations to mark methods for logging",
   "lesson": "core-reflection",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0186",
@@ -2335,7 +2392,8 @@
   "difficulty": 2,
   "rawQuestion": "Designing annotations usable on multiple element",
   "lesson": "core-reflection",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0187",
@@ -2347,7 +2405,8 @@
   "difficulty": 2,
   "rawQuestion": "Instantiating classes by their name using reflection",
   "lesson": "core-reflection",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0188",
@@ -2359,7 +2418,8 @@
   "difficulty": 3,
   "rawQuestion": "Using qualifier annotations for dependency injection",
   "lesson": "core-reflection",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0189",
@@ -2449,7 +2509,8 @@
   "difficulty": 3,
   "rawQuestion": "Automatic exception logging with custom annotations",
   "lesson": "core-reflection",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0196",
@@ -2513,7 +2574,8 @@
   "difficulty": 3,
   "rawQuestion": "Automating exception handling using annotations",
   "lesson": "core-reflection",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0201",
@@ -2564,7 +2626,8 @@
   "difficulty": 3,
   "rawQuestion": "Designing a REST API router using annotations",
   "lesson": "core-reflection",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0205",
@@ -2589,7 +2652,8 @@
   "difficulty": 3,
   "rawQuestion": "Role-based access control using a custom annotation",
   "lesson": "core-reflection",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0207",
@@ -2614,7 +2678,8 @@
   "difficulty": 1,
   "rawQuestion": "Defining how long annotations are retained",
   "lesson": "core-reflection",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0209",
@@ -2626,7 +2691,8 @@
   "difficulty": 1,
   "rawQuestion": "Using reflection to retrieve all methods of a class",
   "lesson": "core-reflection",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0210",
@@ -2638,7 +2704,8 @@
   "difficulty": 2,
   "rawQuestion": "Enforcing non-null fields with a custom annotation",
   "lesson": "core-reflection",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0211",
@@ -2650,7 +2717,8 @@
   "difficulty": 2,
   "rawQuestion": "Adding metadata to fields for documentation",
   "lesson": "core-reflection",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0212",
@@ -2675,7 +2743,8 @@
   "difficulty": 3,
   "rawQuestion": "Creating instances using reflection and default",
   "lesson": "core-reflection",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0214",
@@ -2700,7 +2769,8 @@
   "difficulty": 3,
   "rawQuestion": "Creating a custom annotation to track API versioning",
   "lesson": "core-reflection",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0216",
@@ -2712,7 +2782,8 @@
   "difficulty": 3,
   "rawQuestion": "Runtime processing of custom annotations for",
   "lesson": "core-reflection",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0217",
@@ -2724,7 +2795,8 @@
   "difficulty": 2,
   "rawQuestion": "Listing all fields and their annotations in a class",
   "lesson": "core-reflection",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0218",
@@ -2761,7 +2833,8 @@
   "difficulty": 2,
   "rawQuestion": "Custom annotation with multiple parameters and",
   "lesson": "core-reflection",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0221",
@@ -2773,7 +2846,8 @@
   "difficulty": 1,
   "rawQuestion": "Suppressing specific warnings in a legacy codebase",
   "lesson": "core-reflection",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0222",
@@ -2785,7 +2859,8 @@
   "difficulty": 3,
   "rawQuestion": "Creating an annotation processor to generate",
   "lesson": "core-reflection",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0223",
@@ -2810,7 +2885,8 @@
   "difficulty": 3,
   "rawQuestion": "Modifying field values dynamically for configuration",
   "lesson": "core-reflection",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0225",
@@ -2848,7 +2924,8 @@
   "difficulty": 3,
   "rawQuestion": "Using reflection to handle multiple constructors and",
   "lesson": "core-reflection",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0228",
@@ -2860,7 +2937,8 @@
   "difficulty": 3,
   "rawQuestion": "Creating a custom annotation to mark deprecated",
   "lesson": "core-reflection",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0229",
@@ -3275,7 +3353,8 @@
   "difficulty": 3,
   "rawQuestion": "What is the role of ResultSetMetaData and how is it used in",
   "lesson": "core-reflection",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0261",
@@ -3404,7 +3483,8 @@
   "difficulty": 3,
   "rawQuestion": "What is DatabaseMetaData in JDBC and how is it used?",
   "lesson": "core-reflection",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0271",
@@ -3442,7 +3522,8 @@
   "difficulty": 2,
   "rawQuestion": "What are repeatable annotations in Java?",
   "lesson": "core-reflection",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0274",
@@ -3454,7 +3535,8 @@
   "difficulty": 3,
   "rawQuestion": "What are some real-world use cases of custom annotations?",
   "lesson": "core-reflection",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0275",
@@ -3479,7 +3561,8 @@
   "difficulty": 1,
   "rawQuestion": "What are marker annotations in Java?",
   "lesson": "core-reflection",
-  "dupOf": "src-0127"
+  "dupOf": "src-0127",
+  "covered": true
  },
  {
   "id": "src-0277",
@@ -3491,7 +3574,8 @@
   "difficulty": 1,
   "rawQuestion": "What are single-value annotations in Java?",
   "lesson": "core-reflection",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0278",
@@ -3503,7 +3587,8 @@
   "difficulty": 2,
   "rawQuestion": "Can annotations be inherited in Java?",
   "lesson": "core-reflection",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0279",
@@ -3515,7 +3600,8 @@
   "difficulty": 2,
   "rawQuestion": "What is the Reflection API in Java and why is it used?",
   "lesson": "core-reflection",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0280",
@@ -3540,7 +3626,8 @@
   "difficulty": 2,
   "rawQuestion": "How do you access private fields and methods using reflection?",
   "lesson": "core-reflection",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0282",
@@ -3552,7 +3639,8 @@
   "difficulty": 2,
   "rawQuestion": "How do you dynamically invoke methods using reflection?",
   "lesson": "core-reflection",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0283",
@@ -3564,7 +3652,8 @@
   "difficulty": 2,
   "rawQuestion": "How do you create objects dynamically using reflection?",
   "lesson": "core-reflection",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0284",
@@ -3589,7 +3678,8 @@
   "difficulty": 3,
   "rawQuestion": "How do you use reflection to work with annotations?",
   "lesson": "core-reflection",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0286",
@@ -3601,7 +3691,8 @@
   "difficulty": 2,
   "rawQuestion": "What are some disadvantages of using reflection in Java?",
   "lesson": "core-reflection",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0287",
@@ -3639,7 +3730,8 @@
   "difficulty": 3,
   "rawQuestion": "How can you analyze method parameter names and annotations",
   "lesson": "core-reflection",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0290",
@@ -3651,7 +3743,8 @@
   "difficulty": 3,
   "rawQuestion": "How does reflection impact performance and how can it be",
   "lesson": "core-reflection",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0291",
@@ -3663,7 +3756,8 @@
   "difficulty": 2,
   "rawQuestion": "What is the difference between reflection and introspection in",
   "lesson": "core-reflection",
-  "dupOf": "src-0155"
+  "dupOf": "src-0155",
+  "covered": true
  },
  {
   "id": "src-0292",
@@ -3675,7 +3769,8 @@
   "difficulty": 3,
   "rawQuestion": "What are the security risks of using reflection in Java?",
   "lesson": "core-reflection",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0293",
@@ -3687,7 +3782,8 @@
   "difficulty": 3,
   "rawQuestion": "How is reflection used in serialization frameworks?",
   "lesson": "core-reflection",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0294",
@@ -3699,7 +3795,8 @@
   "difficulty": 3,
   "rawQuestion": "How can reflection be used to implement a plugin architecture?",
   "lesson": "core-reflection",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0295",
@@ -3711,7 +3808,8 @@
   "difficulty": 3,
   "rawQuestion": "Can reflection be disabled or restricted in Java?",
   "lesson": "core-reflection",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0296",
@@ -4589,7 +4687,8 @@
   "difficulty": 2,
   "rawQuestion": "Retrieving database metadata for auditing",
   "lesson": "core-reflection",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0364",
@@ -6356,7 +6455,8 @@
   "difficulty": 2,
   "rawQuestion": "How does the @RequestMapping annotation work in Spring",
   "lesson": "core-reflection",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0507",
@@ -6598,7 +6698,8 @@
   "difficulty": 2,
   "rawQuestion": "How do you create and use custom annotations in Java?",
   "lesson": "core-reflection",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0526",
@@ -7671,7 +7772,8 @@
   "difficulty": 2,
   "rawQuestion": "Image metadata API with presigned URL (S3) at scale",
   "lesson": "core-reflection",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0610",
@@ -11769,7 +11871,8 @@
   "difficulty": 1,
   "rawQuestion": "What are security annotations in Java, and how are they used?",
   "lesson": "core-reflection",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0929",
@@ -15271,7 +15374,8 @@
   "difficulty": 1,
   "rawQuestion": "What are JPA annotations in Hibernate, and why are they important?",
   "lesson": "core-reflection",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-1206",
@@ -16936,7 +17040,8 @@
   "difficulty": 2,
   "rawQuestion": "What are Meta-Annotations in Spring?",
   "lesson": "core-reflection",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-1335",
@@ -24378,7 +24483,8 @@
   "difficulty": 3,
   "rawQuestion": "Router Functions vs Annotations (functional",
   "lesson": "core-reflection",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-1911",
@@ -26509,7 +26615,8 @@
   "difficulty": 2,
   "rawQuestion": "What are Java Annotations, and how are they used?",
   "lesson": "core-reflection",
-  "dupOf": "src-0166"
+  "dupOf": "src-0166",
+  "covered": true
  },
  {
   "id": "src-2076",
@@ -26521,7 +26628,8 @@
   "difficulty": 3,
   "rawQuestion": "What is Reflection in Java, and how is it used?",
   "lesson": "core-reflection",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2077",
@@ -38047,7 +38155,8 @@
   "difficulty": 2,
   "rawQuestion": "How do you preserve timestamps and metadata when copying/moving",
   "lesson": "core-reflection",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2986",
@@ -39816,7 +39925,8 @@
   "difficulty": 1,
   "rawQuestion": "Can you use annotations instead of web.xml? If so, which annotation",
   "lesson": "core-reflection",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-3128",

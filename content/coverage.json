@@ -132,7 +132,7 @@
  "core-reflection": {
   "total": 110,
   "unique": 102,
-  "covered": 0
+  "covered": 102
  },
  "core-strings": {
   "total": 97,
