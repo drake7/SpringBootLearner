@@ -5633,7 +5633,8 @@
   "difficulty": 2,
   "rawQuestion": "How do you test APIs that require authentication tokens?",
   "lesson": "sec-jwt-oauth2",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0439",
@@ -6925,7 +6926,8 @@
   "difficulty": 3,
   "rawQuestion": "What is JWT, and how do you implement it in Spring Boot?",
   "lesson": "sec-jwt-oauth2",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0541",
@@ -7698,7 +7700,8 @@
   "difficulty": 3,
   "rawQuestion": "Stateless auth with JWT in a horizontally scaled",
   "lesson": "sec-jwt-oauth2",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0601",
@@ -7762,7 +7765,8 @@
   "difficulty": 2,
   "rawQuestion": "BCrypt + JWT for stateless login in a customer portal",
   "lesson": "sec-jwt-oauth2",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0606",
@@ -11489,7 +11493,8 @@
   "difficulty": 1,
   "rawQuestion": "Spring Security and OAuth",
   "lesson": "sec-jwt-oauth2",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0893",
@@ -11966,7 +11971,8 @@
   "difficulty": 2,
   "rawQuestion": "How can you implement token-based authentication in a Java",
   "lesson": "sec-jwt-oauth2",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0930",
@@ -12042,7 +12048,8 @@
   "difficulty": 2,
   "rawQuestion": "What are refresh tokens in JWT-based authentication, and how",
   "lesson": "sec-jwt-oauth2",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0936",
@@ -12813,7 +12820,8 @@
   "difficulty": 3,
   "rawQuestion": "Tokenizing a Food-Delivery API",
   "lesson": "sec-jwt-oauth2",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0996",
@@ -12825,7 +12833,8 @@
   "difficulty": 3,
   "rawQuestion": "Validating Access Tokens at the Gateway",
   "lesson": "sec-jwt-oauth2",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0997",
@@ -13200,7 +13209,8 @@
   "difficulty": 3,
   "rawQuestion": "Scope-Limited Access with OAuth2",
   "lesson": "sec-jwt-oauth2",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-1026",
@@ -13874,7 +13884,8 @@
   "difficulty": 2,
   "rawQuestion": "How can Java applications implement OAuth 2.0 in cloud",
   "lesson": "sec-jwt-oauth2",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-1078",
@@ -13886,7 +13897,8 @@
   "difficulty": 2,
   "rawQuestion": "What is JWT, and how is it used in securing Java cloud",
   "lesson": "sec-jwt-oauth2",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-1079",
@@ -15987,7 +15999,8 @@
   "difficulty": 2,
   "rawQuestion": "How does JWT authentication work in Spring Boot?",
   "lesson": "sec-jwt-oauth2",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-1241",
@@ -15999,7 +16012,8 @@
   "difficulty": 2,
   "rawQuestion": "What is OAuth2, and how is it implemented in Spring Security?",
   "lesson": "sec-jwt-oauth2",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-1242",
@@ -17424,7 +17438,8 @@
   "difficulty": 2,
   "rawQuestion": "JWT Best Practices in Spring Security",
   "lesson": "sec-jwt-oauth2",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-1352",
@@ -17497,7 +17512,8 @@
   "difficulty": 3,
   "rawQuestion": "Keycloak / Okta Integration with Spring Boot",
   "lesson": "sec-jwt-oauth2",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-1358",
@@ -17626,7 +17642,8 @@
   "difficulty": 3,
   "rawQuestion": "SAML Authentication in Spring Boot",
   "lesson": "sec-jwt-oauth2",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-1368",
@@ -17703,7 +17720,8 @@
   "difficulty": 3,
   "rawQuestion": "What’s your key rotation strategy (JWT, DB encryption, TLS)?",
   "lesson": "sec-jwt-oauth2",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-1374",
@@ -23159,7 +23177,8 @@
   "difficulty": 3,
   "rawQuestion": "JWT Auth (Stateless Security)",
   "lesson": "sec-jwt-oauth2",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-1794",
@@ -23391,7 +23410,8 @@
   "difficulty": 3,
   "rawQuestion": "Securing APIs with JWT (Stateless Authentication)",
   "lesson": "sec-jwt-oauth2",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-1812",
@@ -23439,7 +23459,8 @@
   "difficulty": 3,
   "rawQuestion": "Refresh Token Flow with JWT",
   "lesson": "sec-jwt-oauth2",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-1816",
@@ -24644,7 +24665,8 @@
   "difficulty": 3,
   "rawQuestion": "Reactive Security with JWT (secure WebFlux",
   "lesson": "sec-jwt-oauth2",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-1909",
@@ -36849,7 +36871,8 @@
   "difficulty": 3,
   "rawQuestion": "Securing service-to-service calls with JWT",
   "lesson": "sec-jwt-oauth2",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2852",
@@ -37356,7 +37379,8 @@
   "difficulty": 3,
   "rawQuestion": "Securing service-to-service calls with JWT",
   "lesson": "sec-jwt-oauth2",
-  "dupOf": "src-2851"
+  "dupOf": "src-2851",
+  "covered": true
  },
  {
   "id": "src-2892",
@@ -39032,7 +39056,8 @@
   "difficulty": 3,
   "rawQuestion": "Streaming very large JSON with Jackson (token-by-",
   "lesson": "sec-jwt-oauth2",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-3022",

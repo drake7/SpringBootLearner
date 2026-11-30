@@ -235,3 +235,6 @@
 
 ## 2026-11-30 — Authentication vs authorization
 - Added the authn vs authz lesson: 401 vs 403, SecurityContext, password hashing, ROLE_ prefix, rule order, ownership (IDOR) checks.
+
+## 2026-11-30 — JWT and OAuth2
+- Added the JWT and OAuth2 review lesson: resource server validation, audience, expiry, revocation lag, PKCE, key rotation, browser token storage.

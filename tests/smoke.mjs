@@ -20,6 +20,11 @@ const ROUTES = ['/', '/progress', ...CHAPTERS.map((c) => `/c/${c.id}`),
 
 // Per-lesson flow checks: open a scenario tab, jump to the end, expect the computed outcome.
 const DEMO_CHECKS = {
+  'sec-jwt-oauth2': [
+    { scenario: 'validate', outcome: 'Token verified locally' },
+    { scenario: 'audience', outcome: 'Token for another API accepted' },
+    { scenario: 'revoked', outcome: 'Blocked user still accepted' },
+  ],
   'sec-authn-authz': [
     { scenario: 'anonymous', outcome: '401: identify yourself first' },
     { scenario: 'ownership', outcome: 'Another customer\'s balance returned' },

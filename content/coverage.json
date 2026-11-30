@@ -302,7 +302,7 @@
  "sec-jwt-oauth2": {
   "total": 25,
   "unique": 24,
-  "covered": 0
+  "covered": 24
  },
  "sec-method-security": {
   "total": 3,
