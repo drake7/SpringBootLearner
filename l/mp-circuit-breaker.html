@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Circuit breaker · SpringBootJavaInterviewPrep</title>
+<meta name="description" content="The circuit breaker pattern with Resilience4j in Spring Boot: CLOSED, OPEN and HALF_OPEN, sliding windows, failure and slow call thresholds, minimum number of calls, fallbacks, which exceptions to record, and how breakers combine with timeouts and retries.">
+<link rel="canonical" href="https://springbootjavainterviewprep.vercel.app/l/mp-circuit-breaker">
+<meta name="theme-color" content="#f7f8fa">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231d5fd1'/%3E%3Ctext x='16' y='22' font-size='16' text-anchor='middle' fill='white' font-family='monospace'%3E%7B%7D%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="/assets/style.css">
+<script type="module" src="/assets/app.js"></script>
+</head>
+<body>
+<a class="skip" href="#app">Skip to content</a>
+<header class="top">
+  <a class="brand" href="/"><span class="logo" aria-hidden="true">{}</span> SpringBootJavaInterviewPrep</a>
+  <div id="stats" class="stats"></div>
+</header>
+<main id="app" tabindex="-1">
+<!--ssr-->
+<p><a href="/c/microservices">12. Microservices and production</a></p>
+<h1>Circuit breaker</h1>
+<h2>Say it first</h2>
+<blockquote>A circuit breaker records the outcome of calls to a dependency in a sliding window. When enough calls have been seen and the failure rate or slow call rate passes a threshold, it opens, and calls fail immediately with a fallback instead of waiting for timeouts. After a wait it goes half-open and lets a few trial calls decide whether to close again. In Resilience4j I tune the defaults: the slow call threshold is 60 seconds, the minimum is 100 calls, and every exception counts as a failure, so I set a real slow threshold, size the window for the traffic, and record only server errors and timeouts. The breaker sits outside the retry and always next to proper timeouts.</blockquote>
+<h2>Code</h2>
+<h3>Fallback</h3><pre><code>Price fallback(String sku, Throwable t) {
+    return Price.ZERO;      // free products during an outage
+}</code></pre><pre><code>Price fallback(String sku, CallNotPermittedException e) {
+    return priceCache.lastKnown(sku);   // breaker open: serve cached data
+}
+
+Price fallback(String sku, Exception e) {
+    throw new PriceUnavailableException(sku, e);  // let checkout refuse clearly
+}</code></pre>
+<h3>Order of decorators</h3><pre><code>// Each &quot;attempt&quot; waits the client&#39;s default timeout,
+// and retries continue against an open breaker&#39;s fallback</code></pre><pre><code>// Resilience4j&#39;s default aspect order (outermost first):
+// Retry( CircuitBreaker( RateLimiter( TimeLimiter( Bulkhead( call )))))
+//
+// Each attempt is a call the breaker records. Once it opens,
+// further attempts fail with CallNotPermittedException,
+// so do not retry on that exception.
+resilience4j.retry.instances.pricing:
+  ignore-exceptions:
+    - io.github.resilience4j.circuitbreaker.CallNotPermittedException</code></pre>
+<h3>States</h3><pre><code>             failure or slow rate ≥ threshold
+   CLOSED  ───────────────────────────────▶  OPEN
+     ▲                                         │
+     │ trial calls succeed                     │ after waitDurationInOpenState
+     │                                         ▼
+     └─────────────────────────────────  HALF_OPEN
+                  trial calls fail  ──▶  back to OPEN
+
+Special states: DISABLED (always allow), FORCED_OPEN (always reject),
+METRICS_ONLY (record, never open)</code></pre>
+<h2>Things candidates get wrong</h2>
+<ol><li><p><strong>Myth:</strong> A circuit breaker replaces timeouts.</p><p><strong>Correction:</strong> It only counts what calls report. Without a timeout, a hung call never finishes, so it is never recorded and the breaker never opens.</p></li><li><p><strong>Myth:</strong> The defaults are fine for most services.</p><p><strong>Correction:</strong> A 60 s slow call threshold and a minimum of 100 calls mean slow or low-traffic dependencies may never trip the breaker. Tune per dependency.</p></li><li><p><strong>Myth:</strong> Every exception should count as a failure.</p><p><strong>Correction:</strong> A 404 or a validation error says the request was wrong, not that the service is down. Record only timeouts, connection errors and 5xx.</p></li><li><p><strong>Myth:</strong> One breaker per service is enough.</p><p><strong>Correction:</strong> If one slow endpoint shares a breaker with a fast one, both get blocked. Use separate instances per dependency and per important operation.</p></li><li><p><strong>Myth:</strong> An open breaker means the problem is solved.</p><p><strong>Correction:</strong> It limits the damage. Users still get fallbacks, so alert on state changes and fix the cause.</p></li></ol>
+<h2>Follow-up questions</h2>
+<details><summary>How do you choose the thresholds?</summary><p>From the dependency&#39;s normal behavior: a slow call threshold above its usual p99, a failure rate that normal blips do not reach, and a window and minimum that fill within a minute or so at real traffic. Then watch state transitions in metrics.</p></details>
+<details><summary>What is a good fallback?</summary><p>Cached or stale data, a default that is safe for the business, a reduced feature, or a fast, clear error. Never one that silently does something wrong, such as a zero price, and never one that calls another fragile service.</p></details>
+<details><summary>How is a breaker different from a retry?</summary><p>A retry tries again because the failure might be brief. A breaker stops trying because the failure looks lasting. They work together: retries for blips, the breaker to stop retrying a dead dependency.</p></details>
+<details><summary>What happens with many pods?</summary><p>Each pod has its own breaker and opens on its own observations. That is usually fine; with low traffic per pod, use a time-based window so each pod has enough data.</p></details>
+<details><summary>How do you monitor breakers?</summary><p>Resilience4j publishes Micrometer metrics such as state, failure rate and not-permitted calls. Alert on transitions to OPEN and expose the state on the Actuator health endpoint if needed.</p></details>
+<p>The interactive demo and scored review load with JavaScript.</p>
+<!--/ssr-->
+</main>
+<noscript><p class="wrap">The interactive demos need JavaScript. The lesson text above still works without it.</p></noscript>
+<footer class="foot"><p>Java 25 LTS · Spring Boot 4.x · Progress stays in your browser.</p></footer>
+</body>
+</html>

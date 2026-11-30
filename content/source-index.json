@@ -2323,7 +2323,8 @@
   "difficulty": 3,
   "rawQuestion": "Circuit Breaker pattern implementation using",
   "lesson": "mp-circuit-breaker",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0194",
@@ -10967,7 +10968,8 @@
   "difficulty": 3,
   "rawQuestion": "Circuit Breaker / Retry / Timeout — stabilizing a flaky",
   "lesson": "mp-circuit-breaker",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0884",
@@ -13634,7 +13636,8 @@
   "difficulty": 2,
   "rawQuestion": "How can Java applications implement the Circuit Breaker",
   "lesson": "mp-circuit-breaker",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-1105",
@@ -15411,7 +15414,8 @@
   "difficulty": 3,
   "rawQuestion": "What is a Circuit Breaker pattern, and how does Spring Cloud",
   "lesson": "mp-circuit-breaker",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-1249",
@@ -16597,7 +16601,8 @@
   "difficulty": 3,
   "rawQuestion": "Resilience Patterns (Circuit Breaker, Retry, Fallback)",
   "lesson": "mp-circuit-breaker",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-1343",
@@ -22397,7 +22402,8 @@
   "difficulty": 3,
   "rawQuestion": "Resilience4j Circuit Breaker",
   "lesson": "mp-circuit-breaker",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-1797",
@@ -22763,7 +22769,8 @@
   "difficulty": 3,
   "rawQuestion": "Circuit Breaker with Resilience4j (Spring Cloud)",
   "lesson": "mp-circuit-breaker",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-1827",
@@ -30431,7 +30438,8 @@
   "difficulty": 2,
   "rawQuestion": "Detecting and closing idle/half-open TCP connections",
   "lesson": "mp-circuit-breaker",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2458",

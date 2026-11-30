@@ -109,3 +109,6 @@
 
 ## 2026-11-30 — Timeouts and retries
 - Added the timeouts, retries, backoff and bulkheads lesson with six flows and three review cases.
+
+## 2026-11-30 — Circuit breaker
+- Added the circuit breaker lesson: states, slow-call and low-traffic defaults, which exceptions count, plus three review cases.

@@ -20,6 +20,11 @@ const ROUTES = ['/', '/progress', ...CHAPTERS.map((c) => `/c/${c.id}`),
 
 // Per-lesson flow checks: open a scenario tab, jump to the end, expect the computed outcome.
 const DEMO_CHECKS = {
+  'mp-circuit-breaker': [
+    { scenario: 'open', outcome: 'Calls rejected in microseconds' },
+    { scenario: 'lowtraffic', outcome: 'Never opens at low traffic' },
+    { scenario: 'clienterr', outcome: 'Breaker opened by 404s' },
+  ],
   'mp-timeouts-retries': [
     { scenario: 'notimeout', outcome: 'All 200 threads stuck waiting' },
     { scenario: 'storm', outcome: '27 calls for one request' },

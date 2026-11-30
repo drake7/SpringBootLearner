@@ -252,7 +252,7 @@
  "mp-circuit-breaker": {
   "total": 8,
   "unique": 8,
-  "covered": 0
+  "covered": 8
  },
  "mp-graceful-shutdown": {
   "total": 11,
