@@ -268,3 +268,6 @@
 
 ## 2026-11-30 — Mockito pitfalls
 - Added the Mockito pitfalls lesson: strict stubs, matchers, BigDecimal stubs, spies, over-mocking, captors. Testing chapter complete.
+
+## 2026-11-30 — OutOfMemoryError types
+- Added the OutOfMemoryError lesson: heap, metaspace, native threads, direct buffers, OOMKilled pods, heap dumps on OOM.

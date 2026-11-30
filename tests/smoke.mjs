@@ -20,6 +20,11 @@ const ROUTES = ['/', '/progress', ...CHAPTERS.map((c) => `/c/${c.id}`),
 
 // Per-lesson flow checks: open a scenario tab, jump to the end, expect the computed outcome.
 const DEMO_CHECKS = {
+  'jvm-oom': [
+    { scenario: 'heap', outcome: 'Heap exhausted by one request' },
+    { scenario: 'container', outcome: 'Pod killed, no Java error' },
+    { scenario: 'capture', outcome: 'Dump saved, process restarted cleanly' },
+  ],
   'test-mockito': [
     { scenario: 'strict', outcome: 'Unused stub flagged' },
     { scenario: 'bigdecimal', outcome: 'Stub silently returns null' },
