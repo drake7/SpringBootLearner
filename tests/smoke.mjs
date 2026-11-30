@@ -20,6 +20,11 @@ const ROUTES = ['/', '/progress', ...CHAPTERS.map((c) => `/c/${c.id}`),
 
 // Per-lesson flow checks: open a scenario tab, jump to the end, expect the computed outcome.
 const DEMO_CHECKS = {
+  'batch-scaling': [
+    { scenario: 'bottleneck', outcome: 'More threads, same speed' },
+    { scenario: 'connections', outcome: 'Threads starved of connections' },
+    { scenario: 'partition', outcome: 'Reads and writes in parallel' },
+  ],
   'batch-restart': [
     { scenario: 'resourceless', outcome: 'Restart starts from scratch' },
     { scenario: 'skip', outcome: 'Bad lines skipped and recorded' },

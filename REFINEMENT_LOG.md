@@ -220,3 +220,6 @@
 
 ## 2026-11-30 — Restart, skip and retry
 - Added the batch restart review lesson: ExecutionContext, resourceless repository, skip limits, retry, chunk scanning, idempotent writers.
+
+## 2026-11-30 — Scaling batch jobs
+- Added the batch scaling lesson: multi-threaded steps, partitioning, parallel flows, remote workers, connection pool sizing.

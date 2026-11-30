@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Scaling batch jobs · SpringBootJavaInterviewPrep</title>
+<meta name="description" content="Scaling Spring Batch jobs: multi-threaded steps (parallel processing in Spring Batch 6), finding the bottleneck, partitioning by range with step-scoped readers, connection pool sizing, parallel flows with split, and remote chunking versus remote partitioning.">
+<link rel="canonical" href="https://springbootjavainterviewprep.vercel.app/l/batch-scaling">
+<meta name="theme-color" content="#f7f8fa">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231d5fd1'/%3E%3Ctext x='16' y='22' font-size='16' text-anchor='middle' fill='white' font-family='monospace'%3E%7B%7D%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="/assets/style.css">
+<script type="module" src="/assets/app.js"></script>
+</head>
+<body>
+<a class="skip" href="#app">Skip to content</a>
+<header class="top">
+  <a class="brand" href="/"><span class="logo" aria-hidden="true">{}</span> SpringBootJavaInterviewPrep</a>
+  <div id="stats" class="stats"></div>
+</header>
+<main id="app" tabindex="-1">
+<!--ssr-->
+<p><a href="/c/batch-files">13. Batch and file transfer</a></p>
+<h1>Scaling batch jobs</h1>
+<h2>Say it first</h2>
+<blockquote>I measure first, then scale the bottleneck. If the processor is slow, a multi-threaded step is the simplest option; in Spring Batch 6 the processor runs on worker threads while reading and writing stay on the main thread, so the processor must be thread safe and cannot rely on the chunk transaction. If reading or writing is the bottleneck, I partition: a Partitioner splits the input into ranges, and each partition runs as its own step execution with a step-scoped reader and writer, which also makes restart per partition. Independent steps can run in parallel with a split. Beyond one machine I prefer remote partitioning, where only range descriptions travel, over remote chunking, where items travel. In every case the connection pool must match the parallelism, because the database is usually the real limit.</blockquote>
+<h2>Code</h2>
+<h3>Worker reader</h3><pre><code>@Bean
+@StepScope
+JdbcCursorItemReader&lt;Order&gt; rangeReader(DataSource ds,
+        @Value(&quot;#{stepExecutionContext[&#39;minId&#39;]}&quot;) long minId,
+        @Value(&quot;#{stepExecutionContext[&#39;maxId&#39;]}&quot;) long maxId) {
+    return new JdbcCursorItemReaderBuilder&lt;Order&gt;()
+        .name(&quot;rangeReader&quot;)
+        .dataSource(ds)
+        .sql(&quot;select * from orders where id between ? and ? order by id&quot;)
+        .queryArguments(minId, maxId)
+        .rowMapper(new DataClassRowMapper&lt;&gt;(Order.class))
+        .build();
+}</code></pre>
+<h3>Thread safety</h3><pre><code>class PricingProcessor implements ItemProcessor&lt;Order, PricedOrder&gt; {
+    private final SimpleDateFormat fmt = new SimpleDateFormat(&quot;yyyy-MM-dd&quot;);   // not thread safe
+    private int count;                                                         // racy
+    public PricedOrder process(Order o) { count++; ... }
+}</code></pre><pre><code>class PricingProcessor implements ItemProcessor&lt;Order, PricedOrder&gt; {
+    private static final DateTimeFormatter FMT = DateTimeFormatter.ISO_LOCAL_DATE;   // immutable
+    public PricedOrder process(Order o) { return pricing.price(o); }                // no fields changed
+}</code></pre>
+<h3>Choosing</h3><pre><code>Bottleneck                     Technique
+slow processor                 multi-threaded step (or local chunking)
+slow reader or writer          partitioning (local threads)
+independent steps              split flow
+one machine at full CPU        remote partitioning (or remote chunking)
+the database itself            fewer, larger chunks; indexes; less parallelism</code></pre>
+<h2>Things candidates get wrong</h2>
+<ol><li><p><strong>Myth:</strong> More threads always make a batch job faster.</p><p><strong>Correction:</strong> Only if the bottleneck is parallelisable and the database and pools can keep up.</p></li><li><p><strong>Myth:</strong> In a multi-threaded step every component must be thread safe.</p><p><strong>Correction:</strong> In Spring Batch 6 the processor runs concurrently; the reader and writer run on the main thread.</p></li><li><p><strong>Myth:</strong> Partitions share one reader.</p><p><strong>Correction:</strong> Each partition has its own step-scoped reader and writer, reading only its range.</p></li><li><p><strong>Myth:</strong> Remote chunking and remote partitioning move the same data.</p><p><strong>Correction:</strong> Remote chunking sends every item over the broker; remote partitioning sends only partition descriptions.</p></li><li><p><strong>Myth:</strong> Parallelism removes the need for restartability.</p><p><strong>Correction:</strong> Each partition is a step execution that must still save state and be restartable.</p></li></ol>
+<h2>Follow-up questions</h2>
+<details><summary>How do you choose partition boundaries?</summary><p>Use ranges that give equal work, such as id ranges from min and max, or one partition per file. Skewed partitions leave threads idle while one runs long.</p></details>
+<details><summary>What is local chunking?</summary><p>A Spring Batch 6 feature that processes whole chunks in parallel worker threads in the same JVM, with each worker managing the transaction around its chunk.</p></details>
+<details><summary>How does a multi-threaded step affect restart?</summary><p>Items are processed out of order, so a precise restart position is harder to guarantee; partitioning keeps clean restart semantics per partition.</p></details>
+<details><summary>Can you partition by file?</summary><p>Yes. MultiResourcePartitioner creates one partition per file matching a pattern, and each worker reads its file.</p></details>
+<details><summary>Would virtual threads help a batch job?</summary><p>For processors that wait on I/O they let you use many concurrent tasks cheaply, but database pool size and the database still cap throughput.</p></details>
+<p>The interactive demo and scored review load with JavaScript.</p>
+<!--/ssr-->
+</main>
+<noscript><p class="wrap">The interactive demos need JavaScript. The lesson text above still works without it.</p></noscript>
+<footer class="foot"><p>Java 25 LTS · Spring Boot 4.x · Progress stays in your browser.</p></footer>
+</body>
+</html>
