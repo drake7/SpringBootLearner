@@ -232,7 +232,7 @@
  "mj-pattern-matching": {
   "total": 27,
   "unique": 24,
-  "covered": 0
+  "covered": 24
  },
  "mj-records-sealed": {
   "total": 20,

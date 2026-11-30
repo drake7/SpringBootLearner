@@ -64,3 +64,6 @@
 
 ## 2026-11-30 — Modern Java: Records and sealed
 - Added the Records and sealed lesson: generated members, compact constructor, shallow immutability, exhaustive switch, new subtype, unlisted subclass. Compiler messages checked on a JDK.
+
+## 2026-11-30 — Modern Java: Pattern matching
+- Added the Pattern matching lesson: guards, case null, dominance, nested record patterns, old switch fall-through, instanceof flow scoping. Modern Java chapter complete.

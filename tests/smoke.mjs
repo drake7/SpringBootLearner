@@ -20,6 +20,11 @@ const ROUTES = ['/', '/progress', ...CHAPTERS.map((c) => `/c/${c.id}`),
 
 // Per-lesson flow checks: open a scenario tab, jump to the end, expect the computed outcome.
 const DEMO_CHECKS = {
+  'mj-pattern-matching': [
+    { scenario: 'guard', outcome: 'big 42' },
+    { scenario: 'null', outcome: 'NullPointerException' },
+    { scenario: 'fall', outcome: 'three' },
+  ],
   'mj-records-sealed': [
     { scenario: 'equals', outcome: 'true' },
     { scenario: 'shallow', outcome: '[ana, bo]' },

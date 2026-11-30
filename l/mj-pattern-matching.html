@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pattern matching and switch expressions · SpringBootJavaInterviewPrep</title>
+<meta name="description" content="Java pattern matching explained: instanceof patterns, switch expressions, type patterns with guards, case null, dominance, record patterns and exhaustive switches over sealed types.">
+<link rel="canonical" href="https://springbootjavainterviewprep.vercel.app/l/mj-pattern-matching">
+<meta name="theme-color" content="#f7f8fa">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231d5fd1'/%3E%3Ctext x='16' y='22' font-size='16' text-anchor='middle' fill='white' font-family='monospace'%3E%7B%7D%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="/assets/style.css">
+<script type="module" src="/assets/app.js"></script>
+</head>
+<body>
+<a class="skip" href="#app">Skip to content</a>
+<header class="top">
+  <a class="brand" href="/"><span class="logo" aria-hidden="true">{}</span> SpringBootJavaInterviewPrep</a>
+  <div id="stats" class="stats"></div>
+</header>
+<main id="app" tabindex="-1">
+<!--ssr-->
+<p><a href="/c/modern-java">5. Modern Java (8 → 25)</a></p>
+<h1>Pattern matching and switch expressions</h1>
+<h2>Say it first</h2>
+<blockquote>Pattern matching combines a type test, a cast and data extraction into one construct. With instanceof I bind a variable directly, and in a switch I can match types, add guards with when, and deconstruct records, even nested ones. Cases are tried top to bottom, the compiler rejects cases that are dominated by earlier ones, and a switch over a sealed type is checked for exhaustiveness, so no default is needed. I add case null when null is possible, because otherwise the switch throws NullPointerException. Arrow cases never fall through.</blockquote>
+<h2>Code</h2>
+<h3>instanceof</h3><pre><code>if (obj instanceof Order) {
+    Order o = (Order) obj;
+    if (o.total() &gt; 100) {
+        vip(o);
+    }
+}</code></pre><pre><code>if (obj instanceof Order o &amp;&amp; o.total() &gt; 100) {
+    vip(o);
+}</code></pre>
+<h3>equals</h3><pre><code>@Override
+public boolean equals(Object other) {
+    if (!(other instanceof Money)) return false;
+    Money m = (Money) other;
+    return cents == m.cents &amp;&amp; currency.equals(m.currency);
+}</code></pre><pre><code>@Override
+public boolean equals(Object other) {
+    return other instanceof Money m
+        &amp;&amp; cents == m.cents
+        &amp;&amp; currency.equals(m.currency);
+}</code></pre>
+<h3>Handling a sealed result</h3><pre><code>sealed interface Result&lt;T&gt; permits Ok, Err { }
+record Ok&lt;T&gt;(T value) implements Result&lt;T&gt; { }
+record Err&lt;T&gt;(String code, Throwable cause) implements Result&lt;T&gt; { }
+
+ResponseEntity&lt;?&gt; toResponse(Result&lt;Order&gt; r) {
+    return switch (r) {
+        case Ok&lt;Order&gt;(var order)              -&gt; ResponseEntity.ok(order);
+        case Err&lt;Order&gt;(var code, var cause)
+                when code.equals(&quot;NOT_FOUND&quot;)  -&gt; ResponseEntity.notFound().build();
+        case Err&lt;Order&gt;(var code, var cause)   -&gt; ResponseEntity.internalServerError().body(code);
+    };   // exhaustive: no default
+}
+
+// Java 22+: unnamed pattern for parts you ignore
+// case Err&lt;Order&gt;(var code, _) -&gt; ...</code></pre>
+<h2>Things candidates get wrong</h2>
+<ol><li><p><strong>Myth:</strong> default also handles null in a pattern switch.</p><p><strong>Correction:</strong> It does not. A switch without case null throws NullPointerException on null. Write case null, default -&gt; ... to handle both.</p></li><li><p><strong>Myth:</strong> The order of cases does not matter, like in a lookup table.</p><p><strong>Correction:</strong> Cases are tried top to bottom and the first match wins. The compiler rejects a case dominated by an earlier one, such as String after CharSequence, or an unguarded Integer i before a guarded one.</p></li><li><p><strong>Myth:</strong> switch on objects is slow compared to an if-else chain.</p><p><strong>Correction:</strong> The compiler and the JVM can use type checks and invokedynamic-based dispatch. Choose it for clarity and the compiler checks, not to save nanoseconds.</p></li><li><p><strong>Myth:</strong> A pattern variable is in scope after an if that uses ||.</p><p><strong>Correction:</strong> Only where the match is guaranteed. With &amp;&amp;, the variable is usable on the right side and in the if body. With ||, it is not, because the left test may have failed.</p></li><li><p><strong>Myth:</strong> Switch expressions still fall through.</p><p><strong>Correction:</strong> Arrow cases never fall through. Only the old colon form does, and that form is still legal, so mixing styles in one codebase invites bugs.</p></li></ol>
+<h2>Follow-up questions</h2>
+<details><summary>What is the difference between a switch statement and a switch expression?</summary><p>A switch expression produces a value, must be exhaustive, and uses -&gt; or yield. A statement runs code for its side effects, and an old-style statement over an int or String does not need to cover every value.</p></details>
+<details><summary>What does yield do?</summary><p>It returns a value from a block inside a switch expression, case X -&gt; { ...; yield v; }. return would leave the whole method, so it is not allowed there.</p></details>
+<details><summary>What happens at run time if a new subtype appears that a compiled switch does not know?</summary><p>If a sealed hierarchy changes and only the switch&#39;s class is not recompiled, the switch throws MatchException at run time. Recompiling turns that into a compile error.</p></details>
+<details><summary>How do record patterns work with generics?</summary><p>You can write the type argument, case Box&lt;String&gt;(var s), or let it be inferred: case Box(var s). var in a record pattern takes the component&#39;s declared type.</p></details>
+<details><summary>When would you still use the visitor pattern?</summary><p>When the hierarchy is open to other teams or plugins, so it cannot be sealed, or when you need double dispatch across two hierarchies. For a closed hierarchy you own, a sealed type with a pattern switch is usually simpler.</p></details>
+<p>The interactive demo and scored review load with JavaScript.</p>
+<!--/ssr-->
+</main>
+<noscript><p class="wrap">The interactive demos need JavaScript. The lesson text above still works without it.</p></noscript>
+<footer class="foot"><p>Java 25 LTS · Spring Boot 4.x · Progress stays in your browser.</p></footer>
+</body>
+</html>

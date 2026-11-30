@@ -766,7 +766,8 @@
   "difficulty": 1,
   "rawQuestion": "Control Statements (if-else, switch)",
   "lesson": "mj-pattern-matching",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0065",
@@ -814,7 +815,8 @@
   "difficulty": 1,
   "rawQuestion": "Instanceof operator – To test if an object is of a certain type.",
   "lesson": "mj-pattern-matching",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0069",
@@ -1307,7 +1309,8 @@
   "difficulty": 1,
   "rawQuestion": "What is type inference with var in Java (introduced in Java 10)?",
   "lesson": "mj-pattern-matching",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0110",
@@ -7194,7 +7197,8 @@
   "difficulty": 2,
   "rawQuestion": "Notification service that switches channel at runtime",
   "lesson": "mj-pattern-matching",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0599",
@@ -29656,7 +29660,8 @@
   "difficulty": 3,
   "rawQuestion": "WebSocket client using Java 11 HttpClient",
   "lesson": "mj-pattern-matching",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2451",
@@ -29668,7 +29673,8 @@
   "difficulty": 3,
   "rawQuestion": "Making HTTP/2 multiplexed requests in Java 11",
   "lesson": "mj-pattern-matching",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2452",
@@ -29752,7 +29758,8 @@
   "difficulty": 2,
   "rawQuestion": "Streaming file upload over HTTP using Java 11",
   "lesson": "mj-pattern-matching",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2459",
@@ -33232,7 +33239,8 @@
   "difficulty": 1,
   "rawQuestion": "What is Pattern Matching in Java?",
   "lesson": "mj-pattern-matching",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2746",
@@ -33244,7 +33252,8 @@
   "difficulty": 2,
   "rawQuestion": "What is Pattern Matching for Switch (Java 17)?",
   "lesson": "mj-pattern-matching",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2747",
@@ -33268,7 +33277,8 @@
   "difficulty": 3,
   "rawQuestion": "What is the Vector API in Java (Java 17)?",
   "lesson": "mj-pattern-matching",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2749",
@@ -33292,7 +33302,8 @@
   "difficulty": 3,
   "rawQuestion": "What are Context-Specific Deserialization Filters (Java 17)?",
   "lesson": "mj-pattern-matching",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2751",
@@ -33304,7 +33315,8 @@
   "difficulty": 3,
   "rawQuestion": "What are Primitive Classes in Java (introduced in Java 23)?",
   "lesson": "mj-pattern-matching",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2752",
@@ -33341,7 +33353,8 @@
   "difficulty": 3,
   "rawQuestion": "How does Pattern Matching for Switch improve performance in",
   "lesson": "mj-pattern-matching",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2755",
@@ -33437,7 +33450,8 @@
   "difficulty": 1,
   "rawQuestion": "Explain the concept of pattern matching for instanceof with a",
   "lesson": "mj-pattern-matching",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2763",
@@ -33462,7 +33476,8 @@
   "difficulty": 2,
   "rawQuestion": "How do the new random number generators in Java 17 improve",
   "lesson": "mj-pattern-matching",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2765",
@@ -33535,7 +33550,8 @@
   "difficulty": 3,
   "rawQuestion": "How does Java 17's Vector API improve numerical",
   "lesson": "mj-pattern-matching",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2771",
@@ -33890,7 +33906,8 @@
   "difficulty": 1,
   "rawQuestion": "How does pattern matching simplify instanceof checks in a",
   "lesson": "mj-pattern-matching",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2800",
@@ -33902,7 +33919,8 @@
   "difficulty": 1,
   "rawQuestion": "What kinds of errors does pattern matching help prevent",
   "lesson": "mj-pattern-matching",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2801",
@@ -33914,7 +33932,8 @@
   "difficulty": 2,
   "rawQuestion": "How does pattern matching for switch improve exhaustiveness",
   "lesson": "mj-pattern-matching",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2802",
@@ -33926,7 +33945,8 @@
   "difficulty": 2,
   "rawQuestion": "How can pattern matching for switch be used with null values?",
   "lesson": "mj-pattern-matching",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2803",
@@ -34155,7 +34175,8 @@
   "difficulty": 2,
   "rawQuestion": "Cleaner type-specific logic using instanceof pattern",
   "lesson": "mj-pattern-matching",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2822",
@@ -34167,7 +34188,8 @@
   "difficulty": 3,
   "rawQuestion": "Using switch pattern matching for heterogeneous",
   "lesson": "mj-pattern-matching",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2823",
@@ -34252,7 +34274,8 @@
   "difficulty": 2,
   "rawQuestion": "Cleaner query handling with switch pattern matching",
   "lesson": "mj-pattern-matching",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2830",
@@ -34640,7 +34663,8 @@
   "difficulty": 3,
   "rawQuestion": "Cleaner type-specific logic using instanceof pattern",
   "lesson": "mj-pattern-matching",
-  "dupOf": "src-2821"
+  "dupOf": "src-2821",
+  "covered": true
  },
  {
   "id": "src-2862",
@@ -34652,7 +34676,8 @@
   "difficulty": 3,
   "rawQuestion": "Using switch pattern matching for heterogeneous",
   "lesson": "mj-pattern-matching",
-  "dupOf": "src-2822"
+  "dupOf": "src-2822",
+  "covered": true
  },
  {
   "id": "src-2863",
@@ -34737,7 +34762,8 @@
   "difficulty": 3,
   "rawQuestion": "Cleaner query handling with switch pattern matching",
   "lesson": "mj-pattern-matching",
-  "dupOf": "src-2829"
+  "dupOf": "src-2829",
+  "covered": true
  },
  {
   "id": "src-2870",
@@ -35149,7 +35175,8 @@
   "difficulty": 3,
   "rawQuestion": "Pattern matching for switch with guarded patterns",
   "lesson": "mj-pattern-matching",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2904",
