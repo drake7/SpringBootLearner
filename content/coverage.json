@@ -57,7 +57,7 @@
  "cc-virtual-threads": {
   "total": 1,
   "unique": 1,
-  "covered": 0
+  "covered": 1
  },
  "cc-volatile-jmm": {
   "total": 21,

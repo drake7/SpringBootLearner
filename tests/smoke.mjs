@@ -20,6 +20,11 @@ const ROUTES = ['/', '/progress', ...CHAPTERS.map((c) => `/c/${c.id}`),
 
 // Per-lesson flow checks: open a scenario tab, jump to the end, expect the computed outcome.
 const DEMO_CHECKS = {
+  'cc-virtual-threads': [
+    { scenario: 'cpu', outcome: 'No gain for CPU-bound work' },
+    { scenario: 'database', outcome: 'Thousands wait for 20 connections' },
+    { scenario: 'pooled', outcome: 'Pooling removes the benefit' },
+  ],
   'cc-deadlock': [
     { scenario: 'classic', outcome: 'Both threads wait forever' },
     { scenario: 'ordering', outcome: 'Transfers complete' },

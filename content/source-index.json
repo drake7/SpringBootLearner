@@ -37170,7 +37170,8 @@
   "difficulty": 3,
   "rawQuestion": "How do virtual threads (Project Loom) change I/O design compared to",
   "lesson": "cc-virtual-threads",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2970",

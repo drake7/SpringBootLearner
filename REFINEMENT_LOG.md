@@ -151,3 +151,6 @@
 
 ## 2026-11-30 — Deadlocks
 - Added the deadlock lesson: opposite lock order, global ordering, tryLock back off, thread dumps, slow calls and listeners under a lock, plus three review cases.
+
+## 2026-11-30 — Virtual threads
+- Added the virtual threads lesson: carriers and unmounting, CPU work, explicit limits, no pooling, pinning, ThreadLocal vs ScopedValue, plus a quiz. Concurrency chapter complete.
