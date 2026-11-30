@@ -1,0 +1,111 @@
+// Step-through flow diagram: scenario tabs, a column of nodes, and Back / Play / Step / End.
+// Each step highlights one node and shows a caption, so the reader can follow the request.
+//
+// renderFlow(root, {
+//   scenarios: [{ id, label, intro?,
+//     nodes: [{ id, label, sub?, state?: 'skipped' }],
+//     steps: [{ node, text, kind?: 'ok'|'bad'|'warn'|'tx' }],
+//     panel?: (stepIndex) => Element,   // optional side panel (e.g. DB state) for a step; -1 = before start
+//     extra?: () => Element }],         // optional content under the diagram (e.g. code)
+// })
+import { h, nextId } from './dom.js';
+
+const reduceMotion = () => typeof matchMedia === 'function' && matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+export function renderFlow(root, { scenarios, label = 'Flow scenarios' }) {
+  let sc = scenarios[0], step = -1, timer = null;
+  const listId = nextId('flow');
+
+  const tabs = scenarios.map((s, i) => h('button', {
+    type: 'button', role: 'tab', class: 'tab', id: `${listId}-t${i}`, 'aria-selected': i === 0 ? 'true' : 'false',
+    'aria-controls': `${listId}-panel`, tabindex: i === 0 ? '0' : '-1', dataset: { scenario: s.id },
+    onclick: () => select(i),
+    onkeydown: (e) => {
+      const n = scenarios.length;
+      const go = { ArrowRight: (i + 1) % n, ArrowLeft: (i - 1 + n) % n, Home: 0, End: n - 1 }[e.key];
+      if (go != null) { e.preventDefault(); select(go); tabs[go].focus(); }
+    },
+  }, s.label));
+
+  const introEl = h('p', { class: 'fl-intro' });
+  const nodesEl = h('ol', { class: 'fl-nodes', 'aria-label': 'Components in the call path' });
+  const caption = h('div', { class: 'fl-caption', role: 'status', 'aria-live': 'polite' });
+  const counter = h('span', { class: 'fl-count' });
+  const btn = (text, aria, fn, key) => h('button', { type: 'button', class: 'btn small', 'aria-label': aria, dataset: { ctl: key }, onclick: fn }, text);
+  const back = btn('◀ Back', 'Previous step', () => { stop(); go(step - 1); }, 'back');
+  const play = btn('▶ Play', 'Play all steps', () => (timer ? stop() : start()), 'play');
+  const next = btn('Step ▶', 'Next step', () => { stop(); go(step + 1); }, 'next');
+  const end = btn('End ⏭', 'Jump to the end', () => { stop(); go(sc.steps.length - 1); }, 'end');
+  const restart = btn('↺ Restart', 'Restart from the beginning', () => { stop(); go(-1); }, 'restart');
+  const panelEl = h('div', { class: 'fl-panel' });
+  const logEl = h('ol', { class: 'fl-log', 'aria-label': 'Steps so far' });
+  const extraEl = h('div', { class: 'fl-extra' });
+
+  root.append(
+    h('div', { class: 'tablist fl-tabs', role: 'tablist', 'aria-label': label }, tabs),
+    h('div', { id: `${listId}-panel`, role: 'tabpanel', class: 'fl' },
+      introEl,
+      h('div', { class: 'fl-body' },
+        h('div', { class: 'fl-ctl' },
+          h('div', { class: 'fl-controls', role: 'group', 'aria-label': 'Playback' }, back, play, next, end, restart, counter),
+          caption),
+        h('div', { class: 'fl-diagram' }, nodesEl),
+        panelEl,
+        h('details', { class: 'fl-logbox' }, h('summary', null, 'All steps so far'), logEl)),
+      extraEl));
+
+  function select(i) {
+    stop();
+    sc = scenarios[i];
+    tabs.forEach((t, j) => { t.setAttribute('aria-selected', String(i === j)); t.tabIndex = i === j ? 0 : -1; });
+    introEl.textContent = sc.intro || '';
+    introEl.hidden = !sc.intro;
+    nodesEl.replaceChildren(...sc.nodes.map((n) => h('li', { class: `fl-node${n.state === 'skipped' ? ' skipped' : ''}`, dataset: { node: n.id } },
+      h('span', { class: 'fl-nl' }, n.label),
+      n.sub ? h('span', { class: 'fl-ns' }, n.sub) : null,
+      n.state === 'skipped' ? h('span', { class: 'fl-tag' }, 'skipped') : null)));
+    extraEl.replaceChildren(...(sc.extra ? [sc.extra()] : []));
+    go(-1);
+  }
+
+  function go(i) {
+    step = Math.max(-1, Math.min(sc.steps.length - 1, i));
+    const s = sc.steps[step];
+    nodesEl.querySelectorAll('.fl-node').forEach((el) => {
+      const active = s && el.dataset.node === s.node;
+      el.classList.remove('k-ok', 'k-bad', 'k-warn', 'k-tx', 'k-plain');
+      el.classList.toggle('active', !!active);
+      if (active) el.classList.add(`k-${s.kind || 'plain'}`);
+      if (active) el.setAttribute('aria-current', 'step'); else el.removeAttribute('aria-current');
+      const visited = sc.steps.slice(0, step + 1).some((x) => x.node === el.dataset.node);
+      el.classList.toggle('visited', visited && !active);
+    });
+    if (s && !reduceMotion()) nodesEl.querySelector('.fl-node.active')?.scrollIntoView?.({ block: 'nearest', behavior: 'smooth' });
+    counter.textContent = `Step ${step + 1} of ${sc.steps.length}`;
+    caption.className = `fl-caption k-${s?.kind || 'plain'}`;
+    caption.replaceChildren(s
+      ? h('p', null, h('strong', null, `${step + 1}. ${nodeLabel(s.node)}: `), s.text)
+      : h('p', null, 'Press ▶ Play or Step ▶ to follow the request.'));
+    logEl.replaceChildren(...sc.steps.slice(0, step + 1).map((x) => h('li', { class: `k-${x.kind || 'plain'}` }, h('span', { class: 'who' }, nodeLabel(x.node)), ' ', x.text)));
+    panelEl.replaceChildren(...(sc.panel ? [sc.panel(step)] : []));
+    back.disabled = step < 0;
+    next.disabled = end.disabled = step >= sc.steps.length - 1;
+    root.dataset.step = String(step);
+    root.dataset.scenario = sc.id;
+  }
+
+  const nodeLabel = (id) => sc.nodes.find((n) => n.id === id)?.label || id;
+  function start() {
+    if (step >= sc.steps.length - 1) go(-1);
+    play.textContent = '❚❚ Pause'; play.setAttribute('aria-label', 'Pause');
+    timer = setInterval(() => { if (step >= sc.steps.length - 1) stop(); else go(step + 1); }, reduceMotion() ? 2200 : 1400);
+  }
+  function stop() {
+    if (timer) clearInterval(timer);
+    timer = null;
+    play.textContent = '▶ Play'; play.setAttribute('aria-label', 'Play all steps');
+  }
+
+  select(0);
+  return stop;
+}

@@ -21,14 +21,14 @@ const ROUTES = [
   '/l/data-transactional',
 ];
 
-// Per-lesson demo checks: click a preset, expect a computed outcome.
+// Per-lesson flow checks: open a scenario tab, jump to the end, expect the computed outcome.
 const DEMO_CHECKS = {
   'data-transactional': [
-    { preset: 'happy', outcome: '200 OK', table: { orders: '✓ Committed', audit_log: '✓ Committed' } },
-    { preset: 'self', outcome: 'IllegalStateException', table: { orders: '✓ Committed' } },
-    { preset: 'swallow', outcome: 'UnexpectedRollbackException', table: { orders: '✗ Rolled back' } },
-    { preset: 'new', outcome: 'IllegalStateException', table: { orders: '✗ Rolled back', audit_log: '✓ Committed' } },
-    { preset: 'nested', outcome: 'NestedTransactionNotSupportedException' },
+    { scenario: 'happy', outcome: '200 OK', table: { orders: '✓ Committed', audit_log: '✓ Committed' } },
+    { scenario: 'self', outcome: 'IllegalStateException', table: { orders: '✓ Committed' } },
+    { scenario: 'swallow', outcome: 'UnexpectedRollbackException', table: { orders: '✗ Rolled back' } },
+    { scenario: 'new', outcome: 'IllegalStateException', table: { orders: '✗ Rolled back', audit_log: '✓ Committed' } },
+    { scenario: 'nested', outcome: 'NestedTransactionNotSupportedException' },
   ],
 };
 
@@ -58,18 +58,21 @@ const problems = [];
 const fail = (route, msg) => problems.push(`${route}: ${msg}`);
 
 const browser = await chromium.launch();
-const context = await browser.newContext({ viewport: { width: 390, height: 844 } });
+const context = await browser.newContext({ viewport: { width: 390, height: 844 }, permissions: ['clipboard-read', 'clipboard-write'] });
 
 async function checkLesson(page, route, id) {
   const demo = page.locator(`[data-demo="${id}"]`);
   if (!(await demo.count()) || !(await demo.locator('*').count())) { fail(route, 'demo did not render'); return; }
   for (const c of DEMO_CHECKS[id] || []) {
-    await demo.locator(`[data-preset="${c.preset}"]`).click();
+    await demo.locator(`[data-scenario="${c.scenario}"]`).click();
+    await demo.locator('[data-ctl="next"]').click();
+    if ((await demo.getAttribute('data-step')) !== '0') fail(route, `scenario ${c.scenario}: Step did not advance`);
+    await demo.locator('[data-ctl="end"]').click();
     const out = await demo.locator('[data-outcome]').getAttribute('data-outcome');
-    if (out !== c.outcome) fail(route, `preset ${c.preset}: outcome "${out}", expected "${c.outcome}"`);
+    if (out !== c.outcome) fail(route, `scenario ${c.scenario}: outcome "${out}", expected "${c.outcome}"`);
     for (const [t, want] of Object.entries(c.table || {})) {
       const got = (await demo.locator(`td[data-table="${t}"]`).textContent())?.trim();
-      if (got !== want) fail(route, `preset ${c.preset}: ${t} "${got}", expected "${want}"`);
+      if (got !== want) fail(route, `scenario ${c.scenario}: ${t} "${got}", expected "${want}"`);
     }
   }
   // Answer every quiz/predict form (first option), then every review card.
@@ -87,8 +90,19 @@ async function checkLesson(page, route, id) {
   if (!done) fail(route, 'assessment did not complete');
   const xp = await page.evaluate(() => { try { return JSON.parse(localStorage.getItem('sbjip.progress.v1')).xp; } catch { return null; } });
   if (!(xp > 0)) fail(route, `XP not recorded (got ${xp})`);
-  // Keyboard: the first preset button must be reachable and show a focus style.
-  await page.locator('[data-preset]').first().focus();
+  // Code windows: every block has a Copy button and nothing scrolls sideways.
+  const code = await page.evaluate(() => [...document.querySelectorAll('pre.code')].map((p) => ({
+    copy: !!p.closest('.codebox')?.querySelector('.cb-copy'), wide: p.scrollWidth - p.clientWidth })));
+  if (code.some((c) => !c.copy)) fail(route, `${code.filter((c) => !c.copy).length} code blocks without a Copy button`);
+  if (code.some((c) => c.wide > 1)) fail(route, `${code.filter((c) => c.wide > 1).length} code blocks scroll sideways`);
+  const copyBtn = page.locator('.cb-copy:visible').first();
+  await copyBtn.click();
+  await page.waitForTimeout(250);
+  if (!/Copied ✓/.test(await copyBtn.textContent())) fail(route, `Copy button said "${await copyBtn.textContent()}"`);
+  const clip = await page.evaluate(() => navigator.clipboard.readText().catch(() => ''));
+  if (!clip.trim()) fail(route, 'clipboard is empty after Copy');
+  // Keyboard: the first scenario tab must be reachable and show a focus style.
+  await page.locator('[data-scenario]').first().focus();
   await page.keyboard.press('Shift+Tab');
   await page.keyboard.press('Tab');
   const outline = await page.evaluate(() => getComputedStyle(document.activeElement).outlineStyle);
@@ -117,7 +131,7 @@ for (const route of ROUTES) {
     const raw = await (await fetch(ORIGIN + route)).text();
     if (!/<!--ssr-->\s*[\s\S]*<h1>/.test(raw)) fail(route, 'prerendered HTML has no h1');
   } catch (e) {
-    fail(route, `exception: ${e.message.split('\n')[0]}`);
+    fail(route, `exception: ${e.message.split("\n").slice(0, 12).join(" | ")}`);
   }
   await page.close();
 }

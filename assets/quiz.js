@@ -3,12 +3,36 @@
 import { h, nextId } from './lib/dom.js';
 import { highlight } from './lib/highlight.js';
 
+// Code window: highlighted, wrapped to the container width, with a Copy button.
 export function codeBlock(code, lang = 'java', label) {
-  const pre = h('pre', { class: 'code', tabindex: '0', 'aria-label': label || `${lang} code` });
   const c = h('code', { class: `lang-${lang}` });
   c.innerHTML = highlight(code, lang);
-  pre.append(c);
-  return pre;
+  const status = h('span', { class: 'cb-status', role: 'status', 'aria-live': 'polite' });
+  const btn = h('button', { type: 'button', class: 'cb-copy', 'aria-label': `Copy ${label || lang + ' code'}` }, 'Copy');
+  btn.addEventListener('click', async () => {
+    const ok = await copyText(code);
+    btn.textContent = ok ? 'Copied ✓' : 'Copy failed';
+    status.textContent = ok ? 'Copied to clipboard' : 'Copy failed: select the code and copy it manually';
+    setTimeout(() => { btn.textContent = 'Copy'; status.textContent = ''; }, 1800);
+  });
+  return h('div', { class: 'codebox' },
+    h('div', { class: 'cb-bar' }, h('span', { class: 'cb-lang' }, lang), status, btn),
+    h('pre', { class: 'code', tabindex: '0', 'aria-label': label || `${lang} code` }, c));
+}
+
+async function copyText(text) {
+  try {
+    if (navigator.clipboard?.writeText) { await navigator.clipboard.writeText(text); return true; }
+  } catch { /* fall through to the legacy path */ }
+  try {
+    const ta = h('textarea', { 'aria-hidden': 'true', style: 'position:fixed;left:-9999px;top:0' });
+    ta.value = text;
+    document.body.append(ta);
+    ta.select();
+    const ok = document.execCommand('copy');
+    ta.remove();
+    return ok;
+  } catch { return false; }
 }
 
 function questionCard(item, index, total, onAnswered, { monoOptions = false } = {}) {

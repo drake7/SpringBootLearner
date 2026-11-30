@@ -252,3 +252,9 @@ The order is most-asked first, then grouped so demos can share engines (proxy di
 3. Baseline: **Java 25 LTS**.
 4. Baseline: **Spring Boot 4.x** (4.2 at the time of writing), with "3.x differs" notes.
 5–8 are still open and don't block anything. Defaults until you say otherwise: system design is parked, all 83 lessons, a hand-written highlighter, and the title "SpringBootJavaInterviewPrep".
+
+### Direction change (30 Nov 2026)
+
+6. **Demos are step-through flow diagrams**, not control-panel simulations. Each lesson has fixed scenario tabs with Play / Step / Back / End. Each step lights up one component and shows a caption plus the resulting state. Steps still come from a model computed in code where one exists (for example `@Transactional`). The "Demo" column above now describes the diagram's subject.
+7. **Code windows** have a Copy button and wrap to the container width, with no sideways scroll. Snippets are written with lines of about 44 characters or less.
+8. **In-browser Run** (CheerpJ, plain Java only, starting with predict-the-output) is a later, separate step. Spring code stays copy-only.

@@ -15,3 +15,7 @@
 - Prerender (16 pages + sitemap + robots), smoke test at 390px (console errors, overflow, labels, focus, demo→predict→review→XP), `tests/tx-model.mjs` (15 Spring-behaviour assertions). Remapped 16 false-positive "transaction" source items to their real lessons.
 
 - Added `scripts/serve.mjs` (`npm run serve`): zero-dependency local preview with the same routing as Vercel.
+
+## 2026-11-30 · Rework: flow diagrams + code windows
+- Replaced the @Transactional control panel with `lib/flow.js`: 6 scenario tabs, Play/Step/Back/End, active-node highlight, caption, DB state per step (incl. "pending"). Driven by the same `simulate()` model.
+- Every code block now has a Copy button and wraps to width; snippets rewritten to short lines. Smoke test checks copy + clipboard, no sideways code scroll, flow stepping.

@@ -1,7 +1,8 @@
 // Flagship lesson: @Transactional (proxy trap, propagation, rollback rules).
-// The demo runs a small, deterministic model of Spring's TransactionInterceptor +
+// The flow diagram is driven by a small, deterministic model of Spring's TransactionInterceptor +
 // AbstractPlatformTransactionManager, so every outcome shown is computed, not hard-coded.
-import { h, nextId } from '../lib/dom.js';
+import { h } from '../lib/dom.js';
+import { renderFlow } from '../lib/flow.js';
 import { codeBlock } from '../quiz.js';
 import { renderLesson } from '../lib/kit.js';
 
@@ -28,7 +29,8 @@ export function simulate(input) {
   const log = [];
   const db = { orders: 'none', audit_log: 'none' };
   let txSeq = 0, held = 0, peak = 0, cur = null;
-  const say = (who, msg, kind = '') => log.push({ who, msg, kind });
+  const NODE = { Controller: 'controller', TxManager: 'txm', 'placeOrder()': 'svc', OrderService: 'svc', 'record()': 'rec' };
+  const say = (who, msg, kind = '', node = NODE[who]) => log.push({ who, msg, kind, node, db: { ...db } });
   const rollbackOn = (ex) => !ex.checked || cfg.rollbackFor;
   const mkEx = () => (cfg.exType === 'checked' ? new SimEx('IOException', true) : new SimEx('IllegalStateException', false));
 
@@ -60,10 +62,12 @@ export function simulate(input) {
   function save(table, who) {
     if (cur) {
       cur.writes.push(table);
+      db[table] = 'pending';
       say(who, `repo.save() → INSERT ${table}, pending in ${cur.id}.`);
     } else {
       const tx = begin('repository save() is @Transactional on its own');
       tx.writes.push(table);
+      db[table] = 'pending';
       say(who, `repo.save() → INSERT ${table} with no outer transaction.`, 'warn');
       commit(tx);
     }
@@ -71,7 +75,9 @@ export function simulate(input) {
 
   // What the transactional proxy does around a method call.
   function intercept(method, prop, body) {
-    say('Proxy', `Intercepts ${method}(): @Transactional(${prop}).`, 'proxy');
+    const proxyNode = method === 'placeOrder' ? 'proxyA' : 'proxyB';
+    const sayP = (msg, kind = '') => say('Proxy', msg, kind, proxyNode);
+    sayP(`Intercepts ${method}(): @Transactional(${prop}).`, 'proxy');
     if (prop === 'NESTED' && cur && cfg.tm === 'jpa') {
       say('TxManager', 'JpaTransactionManager refuses NESTED: nestedTransactionAllowed is false by default since Spring Framework 7.', 'bad');
       throw new SimEx('NestedTransactionNotSupportedException', false);
@@ -115,9 +121,9 @@ export function simulate(input) {
       try { body(); } catch (ex) {
         if (rollbackOn(ex)) {
           tx.rollbackOnly = true;
-          say('Proxy', `${ex.exName} leaves ${method}(): mark ${tx.id} rollback-only (global).`, 'bad');
+          sayP(`${ex.exName} leaves ${method}(): mark ${tx.id} rollback-only (global).`, 'bad');
         } else {
-          say('Proxy', `${ex.exName} is checked: no rollback rule matched, ${tx.id} not marked.`, 'warn');
+          sayP(`${ex.exName} is checked: no rollback rule matched, ${tx.id} not marked.`, 'warn');
         }
         throw ex;
       }
@@ -195,105 +201,71 @@ export function configCode(c) {
 // ---------------------------------------------------------------------------
 // Demo UI
 // ---------------------------------------------------------------------------
-const PRESETS = [
-  { id: 'happy', label: 'Happy path', cfg: {} },
-  { id: 'self', label: 'Self-invocation trap', cfg: { entry: 'self', throwAt: 'outer' } },
-  { id: 'swallow', label: 'Swallowed inner exception', cfg: { throwAt: 'inner', catchInner: true } },
-  { id: 'checked', label: 'Checked exception commits', cfg: { throwAt: 'outer', exType: 'checked' } },
-  { id: 'new', label: 'REQUIRES_NEW audit survives', cfg: { prop: 'REQUIRES_NEW', throwAt: 'outer' } },
-  { id: 'nested', label: 'NESTED on JPA (Boot 4)', cfg: { prop: 'NESTED' } },
+// Fixed scenarios. Every step, the DB state and the outcome come from simulate(),
+// so the diagram can't drift from the model that tests/tx-model.mjs checks.
+const SCENARIOS = [
+  { id: 'happy', label: 'Happy path', cfg: {},
+    intro: 'placeOrder() saves an order and calls auditService.record(). Both run in one transaction.' },
+  { id: 'self', label: 'Self-invocation', cfg: { entry: 'self', throwAt: 'outer' },
+    intro: 'The controller calls process(), which calls this.placeOrder(). Then placeOrder() throws.' },
+  { id: 'swallow', label: 'Swallowed exception', cfg: { throwAt: 'inner', catchInner: true },
+    intro: 'record() (REQUIRED) throws, and placeOrder() catches it and carries on.' },
+  { id: 'checked', label: 'Checked exception', cfg: { throwAt: 'outer', exType: 'checked' },
+    intro: 'placeOrder() throws IOException, a checked exception, using the default rollback rules.' },
+  { id: 'new', label: 'REQUIRES_NEW', cfg: { prop: 'REQUIRES_NEW', throwAt: 'outer' },
+    intro: 'record() uses REQUIRES_NEW. Afterwards placeOrder() throws an unchecked exception.' },
+  { id: 'nested', label: 'NESTED (Boot 4)', cfg: { prop: 'NESTED' },
+    intro: 'record() uses NESTED with JpaTransactionManager, the default when Spring Boot uses JPA.' },
 ];
 
-const GROUPS = [
-  { key: 'entry', legend: 'How the controller enters', opts: [['proxy', 'placeOrder() via the bean (proxy)'], ['self', 'process() → this.placeOrder()']] },
-  { key: 'call', legend: 'How placeOrder() calls record()', opts: [['proxy', 'auditService.record() (other bean)'], ['self', 'this.record() (same class)']] },
-  { key: 'prop', legend: 'Propagation on record()', opts: [['REQUIRED', 'REQUIRED'], ['REQUIRES_NEW', 'REQUIRES_NEW'], ['NESTED', 'NESTED']] },
-  { key: 'throwAt', legend: 'Where an exception is thrown', opts: [['none', 'Nowhere'], ['inner', 'In record()'], ['outer', 'In placeOrder(), after record()']] },
-  { key: 'exType', legend: 'Exception type', opts: [['runtime', 'IllegalStateException (unchecked)'], ['checked', 'IOException (checked)']] },
-  { key: 'tm', legend: 'Transaction manager', opts: [['jpa', 'JpaTransactionManager (Boot + JPA)'], ['jdbc', 'DataSourceTransactionManager (JDBC)']] },
-];
+const STATE_TEXT = { committed: '✓ Committed', rolledback: '✗ Rolled back', pending: '… Pending', none: '– Not written' };
 
-const STATE_TEXT = { committed: '✓ Committed', rolledback: '✗ Rolled back', none: '– Not written' };
+function nodesFor(cfg) {
+  return [
+    { id: 'controller', label: 'Controller' },
+    cfg.entry === 'self'
+      ? { id: 'proxyA', label: 'TX proxy', sub: 'process() has no @Transactional; this.placeOrder() skips it', state: 'skipped' }
+      : { id: 'proxyA', label: 'TX proxy', sub: 'around placeOrder()' },
+    { id: 'svc', label: cfg.entry === 'self' ? 'OrderService.process() → placeOrder()' : 'OrderService.placeOrder()', sub: '@Transactional' },
+    cfg.call === 'self'
+      ? { id: 'proxyB', label: 'TX proxy', sub: 'this.record() skips it', state: 'skipped' }
+      : { id: 'proxyB', label: 'TX proxy', sub: 'around record()' },
+    { id: 'rec', label: `${cfg.call === 'self' ? 'OrderService' : 'AuditService'}.record()`, sub: `@Transactional(${cfg.prop})` },
+    { id: 'txm', label: 'Transaction manager', sub: cfg.tm === 'jpa' ? 'JpaTransactionManager' : 'DataSourceTransactionManager' },
+  ];
+}
 
-function diagram(cfg) {
-  const node = (label, cls = '', sub = '') => h('li', { class: `tx-node ${cls}` }, h('span', { class: 'tx-nl' }, label), sub ? h('span', { class: 'tx-ns' }, sub) : null);
-  const proxy = (active) => node(active ? 'TX proxy' : 'TX proxy', active ? 'proxy' : 'skipped', active ? 'TransactionInterceptor runs' : 'bypassed: no interception');
-  const items = [node('Controller')];
-  if (cfg.entry === 'self') items.push(proxy(true), node('process()', '', 'no @Transactional'), proxy(false));
-  else items.push(proxy(true));
-  items.push(node('placeOrder()', '', '@Transactional'));
-  items.push(proxy(cfg.call === 'proxy'));
-  items.push(node(`record()`, '', `${cfg.call === 'proxy' ? 'AuditService' : 'OrderService'} · ${cfg.prop}`));
-  return h('ol', { class: 'tx-flow', 'aria-label': 'Call path' }, items);
+function dbTable(db, label) {
+  return h('table', { class: 'tx-db' },
+    h('caption', null, label),
+    h('thead', null, h('tr', null, h('th', { scope: 'col' }, 'Table'), h('th', { scope: 'col' }, 'Row'))),
+    h('tbody', null, Object.entries(db).map(([t, s]) => h('tr', { class: `st-${s}` },
+      h('th', { scope: 'row' }, h('code', null, t)), h('td', { dataset: { table: t } }, STATE_TEXT[s])))));
 }
 
 function demo(root) {
-  let cfg = { ...DEFAULTS };
-  const presetBar = h('div', { class: 'tx-presets', role: 'group', 'aria-label': 'Presets' },
-    PRESETS.map((p) => h('button', { type: 'button', class: 'btn small', dataset: { preset: p.id }, onclick: () => apply({ ...DEFAULTS, ...p.cfg }) }, p.label)));
-
-  const form = h('form', { class: 'tx-controls', onsubmit: (e) => e.preventDefault() },
-    GROUPS.map((g) => {
-      const name = nextId(`tx-${g.key}`);
-      const inputs = g.opts.map(([v, label]) => {
-        const id = `${name}-${v}`;
-        const inp = h('input', { type: 'radio', name, id, value: v, checked: cfg[g.key] === v, onchange: () => { cfg[g.key] = v; update(); } });
-        return h('div', { class: 'opt' }, inp, h('label', { for: id }, label));
-      });
-      return h('fieldset', { dataset: { key: g.key } }, h('legend', null, g.legend), h('div', { class: 'opts row' }, inputs));
-    }),
-    h('fieldset', null, h('legend', null, 'Options'),
-      h('div', { class: 'opts row' },
-        ['rollbackFor', 'catchInner'].map((k) => {
-          const id = nextId(`tx-${k}`);
-          return h('div', { class: 'opt' },
-            h('input', { type: 'checkbox', id, dataset: { key: k }, onchange: (e) => { cfg[k] = e.target.checked; update(); } }),
-            h('label', { for: id }, k === 'rollbackFor' ? 'rollbackFor = Exception.class' : 'placeOrder() wraps record() in try/catch'));
-        }))));
-
-  const flowEl = h('div', { class: 'tx-flowwrap' });
-  const result = h('div', { class: 'tx-result', role: 'status', 'aria-live': 'polite' });
-  const logEl = h('ol', { class: 'tx-log', 'aria-label': 'Execution log' });
-  const codeEl = h('div', { class: 'tx-code' });
-  const note = h('p', { class: 'note tx-note' });
-
-  root.append(
-    h('p', { class: 'note' }, 'Pick a preset or set the controls. The log, database state and caller result are computed by a model of Spring\'s transaction interceptor.'),
-    presetBar, form, flowEl, note, result,
-    h('details', { class: 'tx-logbox', open: true }, h('summary', null, 'Step-by-step log'), logEl),
-    h('details', { class: 'tx-codebox' }, h('summary', null, 'Java for this setup'), codeEl));
-
-  function apply(next) {
-    cfg = next;
-    form.querySelectorAll('input[type=radio]').forEach((i) => { const k = i.closest('fieldset').dataset.key; i.checked = cfg[k] === i.value; });
-    form.querySelectorAll('input[type=checkbox]').forEach((i) => { i.checked = !!cfg[i.dataset.key]; });
-    update();
-  }
-
-  function update() {
+  const scenarios = SCENARIOS.map((s) => {
+    const cfg = { ...DEFAULTS, ...s.cfg };
     const r = simulate(cfg);
-    flowEl.replaceChildren(diagram(cfg));
-    const notes = [];
-    if (cfg.call === 'self' && cfg.prop !== 'REQUIRED') notes.push(`The ${cfg.prop} setting does nothing here: this.record() never reaches the proxy.`);
-    if (cfg.throwAt === 'none' && cfg.catchInner) notes.push('Nothing is thrown, so the try/catch never fires.');
-    if (cfg.exType === 'runtime' && cfg.rollbackFor) notes.push('rollbackFor only changes the outcome for checked exceptions.');
-    if (cfg.prop === 'NESTED' && cfg.tm === 'jdbc') notes.push('NESTED works here because DataSourceTransactionManager uses JDBC savepoints.');
-    note.textContent = notes.join(' ');
-    note.hidden = !notes.length;
-    result.replaceChildren(
-      h('table', { class: 'tx-db' },
-        h('caption', null, 'Database after the request'),
-        h('thead', null, h('tr', null, h('th', { scope: 'col' }, 'Table'), h('th', { scope: 'col' }, 'Row'))),
-        h('tbody', null, Object.entries(r.db).map(([t, s]) => h('tr', { class: `st-${s}` }, h('th', { scope: 'row' }, h('code', null, t)), h('td', { dataset: { table: t } }, STATE_TEXT[s]))))),
-      h('dl', { class: 'tx-facts' },
-        h('div', null, h('dt', null, 'Caller gets'), h('dd', { class: r.outcome.ok ? 'ok' : 'bad', dataset: { outcome: r.outcome.text } }, r.outcome.ok ? '✓ ' : '✗ ', r.outcome.text)),
-        h('div', null, h('dt', null, 'Physical transactions'), h('dd', null, String(r.transactions))),
-        h('div', null, h('dt', null, 'Peak connections per request'), h('dd', { class: r.peakConnections > 1 ? 'warn' : '' }, String(r.peakConnections), r.peakConnections > 1 ? ' ⚠ pool risk under load' : ''))));
-    logEl.replaceChildren(...r.log.map((e) => h('li', { class: `k-${e.kind || 'plain'}` }, h('span', { class: 'who' }, e.who), ' ', e.msg)));
-    codeEl.replaceChildren(codeBlock(configCode(cfg), 'java', 'Java for this setup'));
-  }
-  update();
-  return () => {};
+    const last = r.log.length - 1;
+    return {
+      id: s.id, label: s.label, intro: s.intro,
+      nodes: nodesFor(cfg),
+      steps: r.log.map((e) => ({ node: e.node, text: e.msg, kind: e.kind === 'proxy' ? 'tx' : e.kind })),
+      panel: (i) => {
+        const db = i < 0 ? { orders: 'none', audit_log: 'none' } : r.log[i].db;
+        const done = i === last;
+        return h('div', { class: 'tx-result' },
+          dbTable(db, done ? 'Database after the request' : 'Database so far'),
+          done ? h('dl', { class: 'tx-facts' },
+            h('div', null, h('dt', null, 'Caller gets'), h('dd', { class: r.outcome.ok ? 'ok' : 'bad', dataset: { outcome: r.outcome.text } }, r.outcome.ok ? '✓ ' : '✗ ', r.outcome.text)),
+            h('div', null, h('dt', null, 'Physical transactions'), h('dd', null, String(r.transactions))),
+            h('div', null, h('dt', null, 'Connections held at once'), h('dd', { class: r.peakConnections > 1 ? 'warn' : '' }, String(r.peakConnections), r.peakConnections > 1 ? ' ⚠ pool risk' : ''))) : null);
+      },
+      extra: () => h('details', { class: 'tx-codebox' }, h('summary', null, 'Java for this scenario'), codeBlock(configCode(cfg), 'java', 'Java for this scenario')),
+    };
+  });
+  return renderFlow(root, { scenarios, label: '@Transactional scenarios' });
 }
 
 // ---------------------------------------------------------------------------
@@ -304,8 +276,8 @@ export const lesson = {
   description: '@Transactional explained with a live proxy demo: self-invocation, REQUIRED vs REQUIRES_NEW vs NESTED, rollback rules for checked exceptions, and UnexpectedRollbackException.',
   versions: ['Spring Boot 4.x', 'Spring Framework 7', 'Java 25'],
   sayIt: '@Transactional is applied by a proxy. The proxy starts or joins a transaction before the call and commits or rolls back after it. So it only applies when the call goes through the proxy: a this.method() call inside the same class skips it. By default it rolls back only for unchecked exceptions and Errors, so a checked exception commits.',
-  demoTitle: 'The proxy trap, live',
-  demoIntro: 'An order is saved, then an audit row is written by record(). Change how the calls are made and where things fail, then watch which rows survive.',
+  demoTitle: 'Follow the call',
+  demoIntro: 'Pick a scenario, then step through the call. Each step lights up the component that acts, and the table shows which rows survive.',
   demo,
   code: [
     {
@@ -313,94 +285,118 @@ export const lesson = {
       note: 'The classic bug: the annotated method is called from inside its own class, so no transaction is ever started.',
       bad: { title: 'No transaction: the order stays saved when payment fails', code: `@Service
 public class OrderService {
-  private final OrderRepository orders;
-  private final PaymentClient payments;
 
-  public void process(OrderRequest req) {
-    validate(req);
-    placeOrder(req);              // this.placeOrder(): skips the proxy
+  public void process(OrderRequest r) {
+    validate(r);
+    // this.placeOrder(): skips the proxy
+    placeOrder(r);
   }
 
   @Transactional
-  public void placeOrder(OrderRequest req) {
-    orders.save(new Order(req));  // repository commits on its own
-    payments.charge(req);         // throws, but nothing rolls back
+  public void placeOrder(OrderRequest r) {
+    // repository commits on its own
+    orders.save(new Order(r));
+    // throws, but nothing rolls back
+    payments.charge(r);
   }
 }` },
       good: { title: 'Call through a bean, or use TransactionTemplate', code: `@Service
 public class OrderService {
-  private final OrderWriter writer;   // separate bean, so its proxy is used
+  // separate bean, so its proxy is used
+  private final OrderWriter writer;
 
-  public void process(OrderRequest req) {
-    validate(req);
-    writer.placeOrder(req);
+  public void process(OrderRequest r) {
+    validate(r);
+    writer.placeOrder(r);
   }
 }
 
 @Service
 class OrderWriter {
   @Transactional
-  public void placeOrder(OrderRequest req) {
-    orders.save(new Order(req));
-    payments.charge(req);         // throws, so the order rolls back
+  public void placeOrder(OrderRequest r) {
+    orders.save(new Order(r));
+    // throws, so the order rolls back
+    payments.charge(r);
   }
 }
 
-// Alternative: programmatic, with no proxy involved
-txTemplate.executeWithoutResult(status -> {
-  orders.save(new Order(req));
-  payments.charge(req);
+// Or programmatic, with no proxy at all
+tx.executeWithoutResult(status -> {
+  orders.save(new Order(r));
+  payments.charge(r);
 });` },
     },
     {
       label: 'Rollback rules',
-      code: `@Transactional                         // rolls back on RuntimeException and Error
-public void pay(Order o) throws PaymentDeclinedException {
+      code: `// Default: rolls back on RuntimeException
+// and Error only
+@Transactional
+public void pay(Order o)
+    throws PaymentDeclinedException {
   repo.save(o);
-  gateway.charge(o);                   // throws a checked exception, so this COMMITS
+  // a checked exception: this COMMITS
+  gateway.charge(o);
 }
 
 @Transactional(rollbackFor = Exception.class)
-public void payStrict(Order o) throws PaymentDeclinedException { ... }
+public void payStrict(Order o)
+    throws PaymentDeclinedException { ... }
 
-// Spring Framework 6.2+: change the default for the whole application
+// Spring Framework 6.2+: change the
+// default for the whole application
 @Configuration
-@EnableTransactionManagement(rollbackOn = RollbackOn.ALL_EXCEPTIONS)
+@EnableTransactionManagement(
+    rollbackOn = RollbackOn.ALL_EXCEPTIONS)
 class TxConfig { }`,
     },
     {
       label: 'REQUIRES_NEW vs NESTED',
       code: `@Service
 class AuditService {
-  // A separate physical transaction on a SECOND connection.
-  // It commits even if the caller later rolls back.
-  @Transactional(propagation = Propagation.REQUIRES_NEW)
-  public void record(long orderId) { auditRepo.save(new AuditEntry(orderId)); }
+  // A separate physical transaction on a
+  // SECOND connection. It commits even if
+  // the caller later rolls back.
+  @Transactional(
+      propagation = Propagation.REQUIRES_NEW)
+  public void record(long orderId) {
+    auditRepo.save(new AuditEntry(orderId));
+  }
 }
 
 @Service
 class LineItemService {
-  // A savepoint inside the caller's transaction, on the same connection.
-  // A failure here undoes only this part, and it rolls back with the caller.
-  // Needs savepoint support: works with DataSourceTransactionManager. On
-  // JpaTransactionManager it is off by default (Spring Framework 7).
-  @Transactional(propagation = Propagation.NESTED)
-  public void addLine(long orderId, Line l) { jdbc.update("insert ...", orderId, l.sku()); }
+  // A savepoint inside the caller's
+  // transaction, on the same connection.
+  // A failure undoes only this part, and it
+  // rolls back with the caller.
+  // Works with DataSourceTransactionManager.
+  // Off by default on JpaTransactionManager
+  // (Spring Framework 7).
+  @Transactional(
+      propagation = Propagation.NESTED)
+  public void addLine(long id, Line l) {
+    jdbc.update("insert ...", id, l.sku());
+  }
 }`,
     },
     {
       label: 'See it in the logs',
       lang: 'yaml',
-      code: `# application.yml: show what the proxy and transaction manager decide
+      code: `# application.yml
 logging:
   level:
-    org.springframework.transaction.interceptor: TRACE   # "Getting transaction for [...]"
+    # "Getting transaction for [...]"
+    org.springframework.transaction.interceptor: TRACE
     org.springframework.orm.jpa.JpaTransactionManager: DEBUG
-    # DEBUG lines to look for:
-    #   Creating new transaction with name [...]
-    #   Participating in existing transaction
-    #   Suspending current transaction, creating new transaction
-    #   Setting JPA transaction on EntityManager [...] rollback-only`,
+
+# DEBUG lines to look for:
+#   Creating new transaction with name [...]
+#   Participating in existing transaction
+#   Suspending current transaction,
+#     creating new transaction
+#   Setting JPA transaction on
+#     EntityManager [...] rollback-only`,
     },
   ],
   misconceptions: [
@@ -425,7 +421,8 @@ logging:
 public void place() {
   orders.save(new Order("A1"));
   try {
-    audit.record("A1");          // throws IllegalStateException
+    // throws IllegalStateException
+    audit.record("A1");
   } catch (IllegalStateException e) {
     System.out.println("caught");
   }
@@ -437,7 +434,8 @@ try {
   service.place();
   System.out.println("ok");
 } catch (Exception e) {
-  System.out.println(e.getClass().getSimpleName());
+  System.out.println(
+      e.getClass().getSimpleName());
 }
 System.out.println(orders.count());`,
       options: ['caught\ndone\nok\n1', 'caught\ndone\nUnexpectedRollbackException\n0', 'caught\ndone\nok\n0', 'caught\nIllegalStateException\n0'],
@@ -468,7 +466,7 @@ System.out.println(orders.count());`,
       code: `@Transactional
 public void place() {
   orders.save(new Order("C3"));
-  audit.record("C3");            // REQUIRES_NEW
+  audit.record("C3");  // REQUIRES_NEW
   throw new IllegalStateException("stock");
 }
 
@@ -478,7 +476,8 @@ try {
 } catch (RuntimeException e) {
   System.out.println(e.getMessage());
 }
-System.out.println(orders.count() + " " + audits.count());`,
+System.out.println(
+    orders.count() + " " + audits.count());`,
       options: ['stock\n0 0', 'stock\n1 1', 'stock\n0 1', '0 1'],
       answer: 2,
       explain: 'The audit row committed in its own transaction before place() threw. The outer transaction then rolled back the order. Output: "stock", then "0 1".',
@@ -499,7 +498,9 @@ public class OrderService {
   @Transactional
   public void persist(Order order) {
     orderRepo.save(order);
-    paymentClient.charge(order);   // throws PaymentException extends RuntimeException
+    // throws PaymentException
+    // (extends RuntimeException)
+    paymentClient.charge(order);
   }
 }` },
         { label: 'Log (JpaTransactionManager at DEBUG)', lang: 'log', code: `DEBUG JpaTransactionManager : Creating new transaction with name [SimpleJpaRepository.save]
@@ -534,7 +535,9 @@ ERROR OrderController       : checkout failed: PaymentException: card declined` 
 public void importAll(List<Row> rows) {
   for (Row r : rows) {
     try {
-      rowService.importRow(r);       // @Transactional (REQUIRED), may throw ValidationException (unchecked)
+      // @Transactional (REQUIRED); may throw
+      // ValidationException (unchecked)
+      rowService.importRow(r);
     } catch (ValidationException e) {
       log.warn("skipping row {}", r.id());
     }
@@ -571,7 +574,8 @@ ERROR ImportJob : org.springframework.transaction.UnexpectedRollbackException:
         { label: 'CheckoutService.java', code: `@Transactional
 public Receipt checkout(Cart cart) {
   var order = orderRepo.save(toOrder(cart));
-  auditService.record(order.getId());   // @Transactional(propagation = REQUIRES_NEW)
+  // REQUIRES_NEW
+  auditService.record(order.getId());
   return receipt(order);
 }` },
         { label: 'Log', lang: 'log', code: `WARN  HikariPool-1 : Connection is not available, request timed out after 30000ms
