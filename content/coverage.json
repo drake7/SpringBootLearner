@@ -92,7 +92,7 @@
  "core-design-patterns": {
   "total": 138,
   "unique": 129,
-  "covered": 0
+  "covered": 129
  },
  "core-equals-hashcode": {
   "total": 12,

@@ -20,6 +20,11 @@ const ROUTES = ['/', '/progress', ...CHAPTERS.map((c) => `/c/${c.id}`),
 
 // Per-lesson flow checks: open a scenario tab, jump to the end, expect the computed outcome.
 const DEMO_CHECKS = {
+  'core-design-patterns': [
+    { scenario: 'singleton', outcome: "Requests see each other's data" },
+    { scenario: 'strategy', outcome: 'Card strategy chosen without if/else' },
+    { scenario: 'observer', outcome: 'No email for a rolled-back order' },
+  ],
   'data-locking': [
     { scenario: 'optimistic', outcome: 'ObjectOptimisticLockingFailureException' },
     { scenario: 'pessimistic', outcome: 'Stock 8, T2 waited' },

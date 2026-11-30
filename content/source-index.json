@@ -938,7 +938,8 @@
   "difficulty": 1,
   "rawQuestion": "What is the difference between String, StringBuilder, and",
   "lesson": "core-design-patterns",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0079",
@@ -6996,7 +6997,8 @@
   "difficulty": 1,
   "rawQuestion": "What are resilience patterns in microservices, and how are they",
   "lesson": "core-design-patterns",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0572",
@@ -7248,7 +7250,8 @@
   "difficulty": 2,
   "rawQuestion": "RBAC in a healthcare system (Doctor/Nurse/Visitor)",
   "lesson": "core-design-patterns",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0593",
@@ -9353,7 +9356,8 @@
   "difficulty": 1,
   "rawQuestion": "Design Pattern Fundamentals",
   "lesson": "core-design-patterns",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0760",
@@ -9365,7 +9369,8 @@
   "difficulty": 1,
   "rawQuestion": "Creational Patterns",
   "lesson": "core-design-patterns",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0761",
@@ -9377,7 +9382,8 @@
   "difficulty": 1,
   "rawQuestion": "Structural Patterns",
   "lesson": "core-design-patterns",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0762",
@@ -9389,7 +9395,8 @@
   "difficulty": 2,
   "rawQuestion": "Behavioral Patterns",
   "lesson": "core-design-patterns",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0763",
@@ -9413,7 +9420,8 @@
   "difficulty": 2,
   "rawQuestion": "What are the benefits of the Builder Design Pattern?",
   "lesson": "core-design-patterns",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0765",
@@ -9425,7 +9433,8 @@
   "difficulty": 2,
   "rawQuestion": "What is the Adapter Design Pattern in Java?",
   "lesson": "core-design-patterns",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0766",
@@ -9437,7 +9446,8 @@
   "difficulty": 2,
   "rawQuestion": "What are the benefits of the Adapter Design Pattern?",
   "lesson": "core-design-patterns",
-  "dupOf": "src-0765"
+  "dupOf": "src-0765",
+  "covered": true
  },
  {
   "id": "src-0767",
@@ -9449,7 +9459,8 @@
   "difficulty": 2,
   "rawQuestion": "What is the Decorator Design Pattern in Java?",
   "lesson": "core-design-patterns",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0768",
@@ -9461,7 +9472,8 @@
   "difficulty": 2,
   "rawQuestion": "What are the advantages of the Decorator Design Pattern?",
   "lesson": "core-design-patterns",
-  "dupOf": "src-0767"
+  "dupOf": "src-0767",
+  "covered": true
  },
  {
   "id": "src-0769",
@@ -9499,7 +9511,8 @@
   "difficulty": 2,
   "rawQuestion": "What is the Strategy Design Pattern in Java?",
   "lesson": "core-design-patterns",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0772",
@@ -9511,7 +9524,8 @@
   "difficulty": 2,
   "rawQuestion": "What are the advantages of the Strategy Design Pattern?",
   "lesson": "core-design-patterns",
-  "dupOf": "src-0771"
+  "dupOf": "src-0771",
+  "covered": true
  },
  {
   "id": "src-0773",
@@ -9523,7 +9537,8 @@
   "difficulty": 2,
   "rawQuestion": "What is the Observer Design Pattern in Java?",
   "lesson": "core-design-patterns",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0774",
@@ -9535,7 +9550,8 @@
   "difficulty": 2,
   "rawQuestion": "What are the benefits of the Observer Design Pattern?",
   "lesson": "core-design-patterns",
-  "dupOf": "src-0773"
+  "dupOf": "src-0773",
+  "covered": true
  },
  {
   "id": "src-0775",
@@ -9547,7 +9563,8 @@
   "difficulty": 2,
   "rawQuestion": "What is the Command Design Pattern in Java?",
   "lesson": "core-design-patterns",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0776",
@@ -9559,7 +9576,8 @@
   "difficulty": 2,
   "rawQuestion": "What are the benefits of the Command Design Pattern?",
   "lesson": "core-design-patterns",
-  "dupOf": "src-0775"
+  "dupOf": "src-0775",
+  "covered": true
  },
  {
   "id": "src-0777",
@@ -9571,7 +9589,8 @@
   "difficulty": 1,
   "rawQuestion": "What is the Model-View-Controller (MVC) Pattern in Java?",
   "lesson": "core-design-patterns",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0778",
@@ -9583,7 +9602,8 @@
   "difficulty": 1,
   "rawQuestion": "What are the advantages of the MVC Pattern?",
   "lesson": "core-design-patterns",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0779",
@@ -9621,7 +9641,8 @@
   "difficulty": 2,
   "rawQuestion": "What is the difference between Singleton Pattern and",
   "lesson": "core-design-patterns",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0782",
@@ -9633,7 +9654,8 @@
   "difficulty": 3,
   "rawQuestion": "What are the real-world use cases of the Strategy Design",
   "lesson": "core-design-patterns",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0783",
@@ -9645,7 +9667,8 @@
   "difficulty": 3,
   "rawQuestion": "How is the Observer Pattern used in Event Handling Systems?",
   "lesson": "core-design-patterns",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0784",
@@ -9670,7 +9693,8 @@
   "difficulty": 3,
   "rawQuestion": "How does the Decorator Pattern compare to Subclassing?",
   "lesson": "core-design-patterns",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0786",
@@ -9719,7 +9743,8 @@
   "difficulty": 3,
   "rawQuestion": "What is the difference between Factory Method and Abstract",
   "lesson": "core-design-patterns",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0790",
@@ -9731,7 +9756,8 @@
   "difficulty": 3,
   "rawQuestion": "How does the Command Design Pattern handle Undo and Redo",
   "lesson": "core-design-patterns",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0791",
@@ -9743,7 +9769,8 @@
   "difficulty": 3,
   "rawQuestion": "What are the advantages and disadvantages of the Observer",
   "lesson": "core-design-patterns",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0792",
@@ -9755,7 +9782,8 @@
   "difficulty": 3,
   "rawQuestion": "How can the Decorator Pattern improve logging functionality?",
   "lesson": "core-design-patterns",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0793",
@@ -9792,7 +9820,8 @@
   "difficulty": 2,
   "rawQuestion": "How does the Builder Pattern simplify object construction in",
   "lesson": "core-design-patterns",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0796",
@@ -9804,7 +9833,8 @@
   "difficulty": 3,
   "rawQuestion": "How can the Strategy Pattern be used in AI decision-making",
   "lesson": "core-design-patterns",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0797",
@@ -9816,7 +9846,8 @@
   "difficulty": 3,
   "rawQuestion": "How does the Observer Pattern handle real-time notifications in",
   "lesson": "core-design-patterns",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0798",
@@ -9854,7 +9885,8 @@
   "difficulty": 3,
   "rawQuestion": "What is the Object Pool Pattern, and how is it useful for",
   "lesson": "core-design-patterns",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0801",
@@ -9866,7 +9898,8 @@
   "difficulty": 3,
   "rawQuestion": "What is the Composite Pattern, and where is it used in Java",
   "lesson": "core-design-patterns",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0802",
@@ -9878,7 +9911,8 @@
   "difficulty": 2,
   "rawQuestion": "What is the Facade Pattern, and how does it simplify subsystem",
   "lesson": "core-design-patterns",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0803",
@@ -9890,7 +9924,8 @@
   "difficulty": 3,
   "rawQuestion": "How does the Flyweight Pattern improve memory efficiency?",
   "lesson": "core-design-patterns",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0804",
@@ -9902,7 +9937,8 @@
   "difficulty": 3,
   "rawQuestion": "What is the Bridge Pattern, and how does it differ from Adapter?",
   "lesson": "core-design-patterns",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0805",
@@ -9914,7 +9950,8 @@
   "difficulty": 3,
   "rawQuestion": "What is the Template Method Pattern in Java, and where is it",
   "lesson": "core-design-patterns",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0806",
@@ -9926,7 +9963,8 @@
   "difficulty": 3,
   "rawQuestion": "What is the State Pattern, and how does it model object",
   "lesson": "core-design-patterns",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0807",
@@ -9938,7 +9976,8 @@
   "difficulty": 3,
   "rawQuestion": "What is the Mediator Pattern, and how does it simplify object",
   "lesson": "core-design-patterns",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0808",
@@ -9950,7 +9989,8 @@
   "difficulty": 3,
   "rawQuestion": "What is the Chain of Responsibility Pattern, and where do we",
   "lesson": "core-design-patterns",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0809",
@@ -9962,7 +10002,8 @@
   "difficulty": 3,
   "rawQuestion": "What is the Interpreter Pattern, and what are its real-world use",
   "lesson": "core-design-patterns",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0810",
@@ -9974,7 +10015,8 @@
   "difficulty": 3,
   "rawQuestion": "What is the Visitor Pattern, and how does it help with extending",
   "lesson": "core-design-patterns",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0811",
@@ -9986,7 +10028,8 @@
   "difficulty": 3,
   "rawQuestion": "What is the Memento Pattern, and how does it enable undo",
   "lesson": "core-design-patterns",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0812",
@@ -10010,7 +10053,8 @@
   "difficulty": 3,
   "rawQuestion": "Singleton — Central Audit Writer in a Multi-Threaded",
   "lesson": "core-design-patterns",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0814",
@@ -10022,7 +10066,8 @@
   "difficulty": 1,
   "rawQuestion": "Factory — notification channels (email / sms / push)",
   "lesson": "core-design-patterns",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0815",
@@ -10034,7 +10079,8 @@
   "difficulty": 1,
   "rawQuestion": "Builder — customizable travel itinerary",
   "lesson": "core-design-patterns",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0816",
@@ -10046,7 +10092,8 @@
   "difficulty": 2,
   "rawQuestion": "Adapter — unify different cloud storage SDKs",
   "lesson": "core-design-patterns",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0817",
@@ -10058,7 +10105,8 @@
   "difficulty": 1,
   "rawQuestion": "Strategy — shipping fee calculation",
   "lesson": "core-design-patterns",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0818",
@@ -10070,7 +10118,8 @@
   "difficulty": 2,
   "rawQuestion": "Decorator — styling chat messages",
   "lesson": "core-design-patterns",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0819",
@@ -10095,7 +10144,8 @@
   "difficulty": 2,
   "rawQuestion": "Strategy — robot behavior in a simulation",
   "lesson": "core-design-patterns",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0821",
@@ -10107,7 +10157,8 @@
   "difficulty": 1,
   "rawQuestion": "Observer — stock price alerts",
   "lesson": "core-design-patterns",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0822",
@@ -10119,7 +10170,8 @@
   "difficulty": 2,
   "rawQuestion": "Command — smart TV remote",
   "lesson": "core-design-patterns",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0823",
@@ -10131,7 +10183,8 @@
   "difficulty": 2,
   "rawQuestion": "Factory Method — payment methods in a fintech app",
   "lesson": "core-design-patterns",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0824",
@@ -10143,7 +10196,8 @@
   "difficulty": 1,
   "rawQuestion": "Strategy — dynamic themes in a code editor",
   "lesson": "core-design-patterns",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0825",
@@ -10155,7 +10209,8 @@
   "difficulty": 1,
   "rawQuestion": "Observer — news portal subscribers",
   "lesson": "core-design-patterns",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0826",
@@ -10167,7 +10222,8 @@
   "difficulty": 2,
   "rawQuestion": "Strategy — discount engines in an online store",
   "lesson": "core-design-patterns",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0827",
@@ -10179,7 +10235,8 @@
   "difficulty": 1,
   "rawQuestion": "Factory — media file parsers in a player",
   "lesson": "core-design-patterns",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0828",
@@ -10191,7 +10248,8 @@
   "difficulty": 2,
   "rawQuestion": "Singleton — configuration manager in a cloud service",
   "lesson": "core-design-patterns",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0829",
@@ -10203,7 +10261,8 @@
   "difficulty": 1,
   "rawQuestion": "Factory — food ordering app",
   "lesson": "core-design-patterns",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0830",
@@ -10215,7 +10274,8 @@
   "difficulty": 1,
   "rawQuestion": "Decorator — online character skins",
   "lesson": "core-design-patterns",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0831",
@@ -10227,7 +10287,8 @@
   "difficulty": 1,
   "rawQuestion": "Observer — weather app alerts",
   "lesson": "core-design-patterns",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0832",
@@ -10239,7 +10300,8 @@
   "difficulty": 2,
   "rawQuestion": "Command — music player remote",
   "lesson": "core-design-patterns",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0833",
@@ -10251,7 +10313,8 @@
   "difficulty": 1,
   "rawQuestion": "Strategy — shipping methods",
   "lesson": "core-design-patterns",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0834",
@@ -10263,7 +10326,8 @@
   "difficulty": 2,
   "rawQuestion": "Abstract Factory — gadget store",
   "lesson": "core-design-patterns",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0835",
@@ -10275,7 +10339,8 @@
   "difficulty": 1,
   "rawQuestion": "Factory — notifications in chat app",
   "lesson": "core-design-patterns",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0836",
@@ -10287,7 +10352,8 @@
   "difficulty": 3,
   "rawQuestion": "Command — job scheduler",
   "lesson": "core-design-patterns",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0837",
@@ -10299,7 +10365,8 @@
   "difficulty": 1,
   "rawQuestion": "Builder — SaaS subscription plans",
   "lesson": "core-design-patterns",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0838",
@@ -10311,7 +10378,8 @@
   "difficulty": 2,
   "rawQuestion": "Factory Method — online education bookings",
   "lesson": "core-design-patterns",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0839",
@@ -10323,7 +10391,8 @@
   "difficulty": 2,
   "rawQuestion": "Decorator — ride-sharing features",
   "lesson": "core-design-patterns",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0840",
@@ -10335,7 +10404,8 @@
   "difficulty": 1,
   "rawQuestion": "Observer — cryptocurrency price alerts",
   "lesson": "core-design-patterns",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0841",
@@ -10347,7 +10417,8 @@
   "difficulty": 2,
   "rawQuestion": "Command — restaurant ordering system",
   "lesson": "core-design-patterns",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0842",
@@ -10359,7 +10430,8 @@
   "difficulty": 2,
   "rawQuestion": "Strategy — adaptive learning difficulty",
   "lesson": "core-design-patterns",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0843",
@@ -10371,7 +10443,8 @@
   "difficulty": 1,
   "rawQuestion": "Factory — shipment order types in logistics",
   "lesson": "core-design-patterns",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0844",
@@ -10383,7 +10456,8 @@
   "difficulty": 2,
   "rawQuestion": "Builder — video-conferencing plan configurator",
   "lesson": "core-design-patterns",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0845",
@@ -10395,7 +10469,8 @@
   "difficulty": 3,
   "rawQuestion": "Strategy — route selection in maps",
   "lesson": "core-design-patterns",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0846",
@@ -10407,7 +10482,8 @@
   "difficulty": 2,
   "rawQuestion": "Factory Method — document exporters",
   "lesson": "core-design-patterns",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0847",
@@ -10419,7 +10495,8 @@
   "difficulty": 2,
   "rawQuestion": "Strategy — incident alert channels",
   "lesson": "core-design-patterns",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0848",
@@ -10431,7 +10508,8 @@
   "difficulty": 3,
   "rawQuestion": "Factory Method — drone delivery fleet",
   "lesson": "core-design-patterns",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0849",
@@ -10443,7 +10521,8 @@
   "difficulty": 3,
   "rawQuestion": "Factory Method — data ingestion processors",
   "lesson": "core-design-patterns",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0850",
@@ -10455,7 +10534,8 @@
   "difficulty": 2,
   "rawQuestion": "Decorator — email composer add-ons",
   "lesson": "core-design-patterns",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0851",
@@ -10467,7 +10547,8 @@
   "difficulty": 1,
   "rawQuestion": "Strategy — MOBA hero roles",
   "lesson": "core-design-patterns",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0852",
@@ -10479,7 +10560,8 @@
   "difficulty": 2,
   "rawQuestion": "Command — text editor actions with undo",
   "lesson": "core-design-patterns",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0853",
@@ -10503,7 +10585,8 @@
   "difficulty": 2,
   "rawQuestion": "Factory Method — ride-hailing booking",
   "lesson": "core-design-patterns",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0855",
@@ -10515,7 +10598,8 @@
   "difficulty": 3,
   "rawQuestion": "Abstract Factory — cross-platform UI toolkit",
   "lesson": "core-design-patterns",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0856",
@@ -10527,7 +10611,8 @@
   "difficulty": 1,
   "rawQuestion": "Builder — flexible resume construction",
   "lesson": "core-design-patterns",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0857",
@@ -10539,7 +10624,8 @@
   "difficulty": 1,
   "rawQuestion": "Decorator — dynamic pizza toppings",
   "lesson": "core-design-patterns",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0858",
@@ -10551,7 +10637,8 @@
   "difficulty": 2,
   "rawQuestion": "Adapter — unify payment gateways (PayPal, Stripe,",
   "lesson": "core-design-patterns",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0859",
@@ -10576,7 +10663,8 @@
   "difficulty": 2,
   "rawQuestion": "Strategy — pluggable discount logic in travel booking",
   "lesson": "core-design-patterns",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0861",
@@ -10588,7 +10676,8 @@
   "difficulty": 1,
   "rawQuestion": "Observer — stock portfolio subscriptions",
   "lesson": "core-design-patterns",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0862",
@@ -10600,7 +10689,8 @@
   "difficulty": 2,
   "rawQuestion": "Command — drawing actions with undo",
   "lesson": "core-design-patterns",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0863",
@@ -10625,7 +10715,8 @@
   "difficulty": 2,
   "rawQuestion": "Composite — nested dashboard widgets",
   "lesson": "core-design-patterns",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0865",
@@ -10637,7 +10728,8 @@
   "difficulty": 3,
   "rawQuestion": "Bridge — media app controls vs devices",
   "lesson": "core-design-patterns",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0866",
@@ -10649,7 +10741,8 @@
   "difficulty": 3,
   "rawQuestion": "Flyweight — memory-efficient character rendering",
   "lesson": "core-design-patterns",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0867",
@@ -10661,7 +10754,8 @@
   "difficulty": 1,
   "rawQuestion": "Facade — “one-click export” across 5 subsystems",
   "lesson": "core-design-patterns",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0868",
@@ -10673,7 +10767,8 @@
   "difficulty": 3,
   "rawQuestion": "Chain of Responsibility — API security pipeline",
   "lesson": "core-design-patterns",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0869",
@@ -10685,7 +10780,8 @@
   "difficulty": 3,
   "rawQuestion": "Interpreter — mini rule language for discounts/flags",
   "lesson": "core-design-patterns",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0870",
@@ -10709,7 +10805,8 @@
   "difficulty": 2,
   "rawQuestion": "Mediator — coordinating a busy chat room",
   "lesson": "core-design-patterns",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0872",
@@ -10721,7 +10818,8 @@
   "difficulty": 2,
   "rawQuestion": "Memento — safe undo/redo for a diagram editor",
   "lesson": "core-design-patterns",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0873",
@@ -10746,7 +10844,8 @@
   "difficulty": 2,
   "rawQuestion": "Template Method — pluggable import sources under a",
   "lesson": "core-design-patterns",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0875",
@@ -10758,7 +10857,8 @@
   "difficulty": 3,
   "rawQuestion": "Visitor — extensible cart operations (GST, discounts,",
   "lesson": "core-design-patterns",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0876",
@@ -10845,7 +10945,8 @@
   "difficulty": 3,
   "rawQuestion": "Template Method vs Strategy in Spring — fixed",
   "lesson": "core-design-patterns",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0883",
@@ -10905,7 +11006,8 @@
   "difficulty": 3,
   "rawQuestion": "Publisher–Subscriber — audit events to many",
   "lesson": "core-design-patterns",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0888",
@@ -10929,7 +11031,8 @@
   "difficulty": 3,
   "rawQuestion": "Flyweight Pitfalls — keep extrinsic state out of",
   "lesson": "core-design-patterns",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0890",
@@ -10941,7 +11044,8 @@
   "difficulty": 3,
   "rawQuestion": "Plugin architecture — drop-in pricing/risk rules via",
   "lesson": "core-design-patterns",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0891",
@@ -13094,7 +13198,8 @@
   "difficulty": 3,
   "rawQuestion": "What is a polyglot persistence strategy, and how do Java",
   "lesson": "core-design-patterns",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-1070",
@@ -13394,7 +13499,8 @@
   "difficulty": 3,
   "rawQuestion": "What is the Sidecar pattern, and how can Java applications use",
   "lesson": "core-design-patterns",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-1095",
@@ -14533,7 +14639,8 @@
   "difficulty": 2,
   "rawQuestion": "Cloud-Native Testing Strategy for Java Applications",
   "lesson": "core-design-patterns",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-1189",
@@ -14569,7 +14676,8 @@
   "difficulty": 3,
   "rawQuestion": "Cloud-Native Logging Strategy for Java Microservices",
   "lesson": "core-design-patterns",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-1192",
@@ -15705,7 +15813,8 @@
   "difficulty": 2,
   "rawQuestion": "What is the difference between BeanFactory and",
   "lesson": "core-design-patterns",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-1283",
@@ -16310,7 +16419,8 @@
   "difficulty": 2,
   "rawQuestion": "What is SmartInitializingSingleton in Spring and when do you use",
   "lesson": "core-design-patterns",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-1330",
@@ -16663,7 +16773,8 @@
   "difficulty": 3,
   "rawQuestion": "Distributed Security Patterns in Microservices",
   "lesson": "core-design-patterns",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-1359",
@@ -20070,7 +20181,8 @@
   "difficulty": 2,
   "rawQuestion": "What is the role of SessionFactory in Hibernate?",
   "lesson": "core-design-patterns",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-1625",
@@ -20160,7 +20272,8 @@
   "difficulty": 2,
   "rawQuestion": "What is the difference between Session and SessionFactory in",
   "lesson": "core-design-patterns",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-1632",
@@ -20364,7 +20477,8 @@
   "difficulty": 2,
   "rawQuestion": "What is the role of SessionFactory in Hibernate?",
   "lesson": "core-design-patterns",
-  "dupOf": "src-1624"
+  "dupOf": "src-1624",
+  "covered": true
  },
  {
   "id": "src-1648",
@@ -20504,7 +20618,8 @@
   "difficulty": 3,
   "rawQuestion": "What is the difference between SessionFactory and",
   "lesson": "core-design-patterns",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-1659",
@@ -20904,7 +21019,8 @@
   "difficulty": 3,
   "rawQuestion": "What is the difference between SessionFactory and",
   "lesson": "core-design-patterns",
-  "dupOf": "src-1658"
+  "dupOf": "src-1658",
+  "covered": true
  },
  {
   "id": "src-1690",
@@ -21150,7 +21266,8 @@
   "difficulty": 3,
   "rawQuestion": "What is the difference between SessionFactory and",
   "lesson": "core-design-patterns",
-  "dupOf": "src-1658"
+  "dupOf": "src-1658",
+  "covered": true
  },
  {
   "id": "src-1709",
@@ -21783,7 +21900,8 @@
   "difficulty": 2,
   "rawQuestion": "Building Beans via FactoryBean",
   "lesson": "core-design-patterns",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-1759",
@@ -22175,7 +22293,8 @@
   "difficulty": 2,
   "rawQuestion": "Customizing RestTemplate via RestTemplateBuilder",
   "lesson": "core-design-patterns",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-1790",
@@ -23846,7 +23965,8 @@
   "difficulty": 1,
   "rawQuestion": "Zero Downtime Deployments (ECS Strategy)",
   "lesson": "core-design-patterns",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-1925",
@@ -24424,7 +24544,8 @@
   "difficulty": 3,
   "rawQuestion": "Factory devices, Shared operational state with static",
   "lesson": "core-design-patterns",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-1973",
@@ -25605,7 +25726,8 @@
   "difficulty": 3,
   "rawQuestion": "What is the Singleton Pattern, and how do you implement it?",
   "lesson": "core-design-patterns",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2071",
@@ -25629,7 +25751,8 @@
   "difficulty": 3,
   "rawQuestion": "What are SOLID Principles in OOP? Explain briefly.",
   "lesson": "core-design-patterns",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2073",
@@ -25801,7 +25924,8 @@
   "difficulty": 1,
   "rawQuestion": "Difference between String, StringBuilder, and StringBuffer",
   "lesson": "core-design-patterns",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2087",
@@ -26235,7 +26359,8 @@
   "difficulty": 2,
   "rawQuestion": "What is the purpose of ThreadFactory in Java, and how can it be",
   "lesson": "core-design-patterns",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2123",
@@ -32653,7 +32778,8 @@
   "difficulty": 3,
   "rawQuestion": "Counting pattern occurrences in a large file",
   "lesson": "core-design-patterns",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2653",
@@ -33087,7 +33213,8 @@
   "difficulty": 1,
   "rawQuestion": "StringBuilder and StringBuffer",
   "lesson": "core-design-patterns",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2689",
@@ -33123,7 +33250,8 @@
   "difficulty": 1,
   "rawQuestion": "Explain StringBuilder with an example in Java",
   "lesson": "core-design-patterns",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2692",
@@ -33351,7 +33479,8 @@
   "difficulty": 3,
   "rawQuestion": "How does the Pattern.compile() method optimize regular",
   "lesson": "core-design-patterns",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2711",
@@ -33387,7 +33516,8 @@
   "difficulty": 3,
   "rawQuestion": "How does Java’s Pattern.MULTILINE mode affect regular",
   "lesson": "core-design-patterns",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2714",
@@ -33495,7 +33625,8 @@
   "difficulty": 1,
   "rawQuestion": "Explain the differences between StringBuffer and StringBuilder",
   "lesson": "core-design-patterns",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2723",
@@ -33531,7 +33662,8 @@
   "difficulty": 3,
   "rawQuestion": "What is the significance of Pattern.DOTALL in regular",
   "lesson": "core-design-patterns",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2726",
@@ -33603,7 +33735,8 @@
   "difficulty": 2,
   "rawQuestion": "How do you use Pattern.CASE_INSENSITIVE in Java regex?",
   "lesson": "core-design-patterns",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2732",
@@ -33615,7 +33748,8 @@
   "difficulty": 3,
   "rawQuestion": "What is the difference between String.split() and Pattern.split()?",
   "lesson": "core-design-patterns",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2733",
@@ -36113,7 +36247,8 @@
   "difficulty": 2,
   "rawQuestion": "How does the FileVisitor interface simplify directory traversal in Java",
   "lesson": "core-design-patterns",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2937",
@@ -36619,7 +36754,8 @@
   "difficulty": 3,
   "rawQuestion": "What are safe patterns for processing very large files?",
   "lesson": "core-design-patterns",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2979",
@@ -36668,7 +36804,8 @@
   "difficulty": 3,
   "rawQuestion": "What are safe patterns for temporary files, and why is deleteOnExit()",
   "lesson": "core-design-patterns",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2983",
@@ -37824,7 +37961,8 @@
   "difficulty": 1,
   "rawQuestion": "what is difference between stringBuffer and stringBuilder?",
   "lesson": "core-design-patterns",
-  "dupOf": "src-2688"
+  "dupOf": "src-2688",
+  "covered": true
  },
  {
   "id": "src-3081",

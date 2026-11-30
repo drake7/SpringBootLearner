@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Design patterns in Java and Spring · SpringBootJavaInterviewPrep</title>
+<meta name="description" content="Design patterns in Java and Spring explained with real framework examples: singleton beans, strategy with injected maps, template method and callbacks, proxies, observer with transactional events, decorator, factory and builder.">
+<link rel="canonical" href="https://springbootjavainterviewprep.vercel.app/l/core-design-patterns">
+<meta name="theme-color" content="#f7f8fa">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231d5fd1'/%3E%3Ctext x='16' y='22' font-size='16' text-anchor='middle' fill='white' font-family='monospace'%3E%7B%7D%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="/assets/style.css">
+<script type="module" src="/assets/app.js"></script>
+</head>
+<body>
+<a class="skip" href="#app">Skip to content</a>
+<header class="top">
+  <a class="brand" href="/"><span class="logo" aria-hidden="true">{}</span> SpringBootJavaInterviewPrep</a>
+  <div id="stats" class="stats"></div>
+</header>
+<main id="app" tabindex="-1">
+<!--ssr-->
+<p><a href="/c/java-core">1. Java core</a></p>
+<h1>Design patterns in Java and Spring</h1>
+<h2>Say it first</h2>
+<blockquote>In Spring I mostly use patterns through the framework. Beans are singletons, so I keep them stateless. Strategies are beans behind one interface, injected as a Map or List, so new behavior is a new class instead of another if/else. JdbcTemplate and TransactionTemplate are template methods that take my callback. @Transactional, @Cacheable and @Async are proxies, which is why self-invocation skips them. Application events give me the observer pattern, and @TransactionalEventListener makes sure side effects like emails only happen after commit. When I add behavior around a client, like metrics or retries, I write a decorator that implements the same interface.</blockquote>
+<h2>Code</h2>
+<h3>Strategy vs switch</h3><pre><code>Money fee(Payment p) {
+    return switch (p.type()) {
+        case &quot;CARD&quot; -&gt; p.amount().times(0.029);
+        case &quot;BANK&quot; -&gt; Money.of(0.30);
+        default -&gt; Money.ZERO;            // a new type silently costs nothing
+    };
+}
+// ...and similar switches in refund(), settle(), label()</code></pre><pre><code>interface PaymentMethod {
+    Money fee(Money amount);
+    Refund refund(Payment p);
+    String label();
+}
+
+@Component(&quot;card&quot;) class CardPayment implements PaymentMethod { ... }
+@Component(&quot;bank&quot;) class BankTransfer implements PaymentMethod { ... }
+// a new method must implement every operation, or it does not compile</code></pre>
+<h3>Singleton in plain Java</h3><pre><code>class Registry {
+    private static Registry instance;           // not volatile
+    static Registry get() {
+        if (instance == null) {
+            synchronized (Registry.class) {
+                if (instance == null) instance = new Registry();
+            }
+        }
+        return instance;   // another thread may see a half-built object
+    }
+}</code></pre><pre><code>enum Registry {
+    INSTANCE;
+    void register(String key) { ... }
+}
+
+class Config {
+    private Config() { }
+    private static class Holder { static final Config I = new Config(); }
+    static Config get() { return Holder.I; }   // lazy, thread-safe class init
+}</code></pre>
+<h3>Patterns in the JDK and Spring</h3><pre><code>Factory method   List.of(), Optional.of(), Executors.newFixedThreadPool(), @Bean methods
+Builder          StringBuilder, HttpRequest.newBuilder(), UriComponentsBuilder, RestClient.builder()
+Singleton        Runtime.getRuntime(), enum constants, Spring beans (container-scoped)
+Adapter          Arrays.asList(), InputStreamReader, HandlerAdapter in Spring MVC
+Decorator        BufferedInputStream, Collections.unmodifiableList()
+Proxy            java.lang.reflect.Proxy, Spring AOP (@Transactional, @Cacheable, @Async)
+Template method  AbstractList, JdbcTemplate, TransactionTemplate
+Strategy         Comparator, RejectedExecutionHandler, Spring&#39;s PlatformTransactionManager
+Observer         ApplicationEventPublisher + @EventListener, java.util.concurrent.Flow
+Chain of resp.   Servlet filters, Spring Security filter chain, HandlerInterceptor
+Front controller DispatcherServlet</code></pre>
+<h2>Things candidates get wrong</h2>
+<ol><li><p><strong>Myth:</strong> A Spring singleton is the same as the GoF singleton.</p><p><strong>Correction:</strong> GoF singleton means one instance per class loader, enforced by the class. A Spring singleton is one instance per container and bean definition; you can still create others with new.</p></li><li><p><strong>Myth:</strong> Using more patterns makes code better.</p><p><strong>Correction:</strong> A pattern adds indirection. Use one when the variation it handles is real, such as several payment methods, not for a single implementation that may never change.</p></li><li><p><strong>Myth:</strong> Proxy and decorator are different because of their structure.</p><p><strong>Correction:</strong> Structurally they are the same: same interface, wraps a target. The difference is intent and who creates them: frameworks generate proxies to control access or add infrastructure; you write decorators to add behavior.</p></li><li><p><strong>Myth:</strong> Events make work asynchronous.</p><p><strong>Correction:</strong> Spring application events are synchronous by default and run in the publisher&#39;s thread and transaction. Add @Async or a task executor for asynchronous listeners.</p></li><li><p><strong>Myth:</strong> Double-checked locking is broken in Java.</p><p><strong>Correction:</strong> It works if the field is volatile (since Java 5). Without volatile, another thread can see a partly constructed object. An enum or holder class is simpler.</p></li></ol>
+<h2>Follow-up questions</h2>
+<details><summary>Which patterns does Spring MVC use for a request?</summary><p>Front controller (DispatcherServlet), strategy (HandlerMapping, HandlerAdapter, ViewResolver implementations), chain of responsibility (filters and interceptors), and adapter (HandlerAdapter adapting different handler types).</p></details>
+<details><summary>How do you make a prototype bean inside a singleton?</summary><p>Inject an ObjectProvider&lt;T&gt; (or use a lookup method) and call getObject() each time you need a new instance. Injecting the prototype directly gives you one instance for the singleton&#39;s whole life.</p></details>
+<details><summary>When would you use the builder pattern instead of a record?</summary><p>When an object has many optional parts or needs to be assembled step by step. A record with a canonical constructor is better for small, always-complete value objects; you can add a static factory or a builder for convenience.</p></details>
+<details><summary>How is the strategy pattern different from the state pattern?</summary><p>Both swap behavior behind an interface. In strategy the client picks the behavior; in state the object changes its own behavior when its internal state changes, for example an order moving from NEW to PAID to SHIPPED.</p></details>
+<details><summary>What is the outbox pattern and why use it with events?</summary><p>Write the event to an outbox table in the same transaction as the business data, then publish it from there. It guarantees the event is sent if and only if the data committed, even if the app crashes between commit and publish.</p></details>
+<p>The interactive demo and scored review load with JavaScript.</p>
+<!--/ssr-->
+</main>
+<noscript><p class="wrap">The interactive demos need JavaScript. The lesson text above still works without it.</p></noscript>
+<footer class="foot"><p>Java 25 LTS · Spring Boot 4.x · Progress stays in your browser.</p></footer>
+</body>
+</html>

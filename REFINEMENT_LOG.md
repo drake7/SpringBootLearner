@@ -103,3 +103,6 @@
 
 ## 2026-11-30 — Data: Locking
 - Added the Locking review lesson: @Version conflicts, retries, SELECT FOR UPDATE, deadlocks, SKIP LOCKED queues, plus 3 incident reviews. Data chapter complete.
+
+## 2026-11-30 — Design patterns
+- Added the design patterns lesson: Spring's own uses of singleton, strategy, template, proxy, observer and decorator, plus three code-review cases.
