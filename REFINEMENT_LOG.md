@@ -253,3 +253,6 @@
 
 ## 2026-11-30 — @Transactional not rolling back
 - Added the rollback incident: checked exceptions, rollbackOn ALL_EXCEPTIONS, self-invocation, swallowed errors, rollback-only, after-commit events.
+
+## 2026-11-30 — Connection pool exhausted
+- Added the pool exhausted incident: remote calls in transactions, open-in-view, pool budget, leak detection, Hikari alerts.

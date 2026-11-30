@@ -20,6 +20,11 @@ const ROUTES = ['/', '/progress', ...CHAPTERS.map((c) => `/c/${c.id}`),
 
 // Per-lesson flow checks: open a scenario tab, jump to the end, expect the computed outcome.
 const DEMO_CHECKS = {
+  'inc-pool-exhausted': [
+    { scenario: 'incident', outcome: 'Whole API down from one slow dependency' },
+    { scenario: 'split', outcome: 'Connections held for milliseconds' },
+    { scenario: 'bigpool', outcome: 'Database refuses new connections' },
+  ],
   'inc-tx-not-rolling-back': [
     { scenario: 'checked', outcome: 'Debit kept, credit missing' },
     { scenario: 'selfcall', outcome: 'Each save committed alone' },
