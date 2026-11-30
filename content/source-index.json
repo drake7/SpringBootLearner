@@ -2497,7 +2497,8 @@
   "difficulty": 3,
   "rawQuestion": "Method result caching using custom annotations",
   "lesson": "mp-caching",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0208",
@@ -5073,7 +5074,8 @@
   "difficulty": 3,
   "rawQuestion": "How do you test caching in Java applications?",
   "lesson": "mp-caching",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0414",
@@ -5727,7 +5729,8 @@
   "difficulty": 2,
   "rawQuestion": "Test cache behavior to ensure data fetched once",
   "lesson": "mp-caching",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0468",
@@ -5837,7 +5840,8 @@
   "difficulty": 1,
   "rawQuestion": "Testing caching behavior for user session data",
   "lesson": "mp-caching",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0477",
@@ -6455,7 +6459,8 @@
   "difficulty": 3,
   "rawQuestion": "How does @Cacheable work in Spring, and when would you",
   "lesson": "mp-caching",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0528",
@@ -6754,7 +6759,8 @@
   "difficulty": 3,
   "rawQuestion": "What is the difference between first-level cache and second-",
   "lesson": "mp-caching",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0552",
@@ -6896,7 +6902,8 @@
   "difficulty": 3,
   "rawQuestion": "What are different caching strategies in Hibernate?",
   "lesson": "mp-caching",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0563",
@@ -10588,7 +10595,8 @@
   "difficulty": 3,
   "rawQuestion": "Singleton — thread-safe cache manager in an e-",
   "lesson": "mp-caching",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0854",
@@ -13193,7 +13201,8 @@
   "difficulty": 2,
   "rawQuestion": "How can Java applications implement caching in cloud",
   "lesson": "mp-caching",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-1068",
@@ -14610,7 +14619,8 @@
   "difficulty": 3,
   "rawQuestion": "Cloud-Native Caching for Java Applications",
   "lesson": "mp-caching",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-1184",
@@ -15102,7 +15112,8 @@
   "difficulty": 1,
   "rawQuestion": "How does Hibernate handle caching, and what are the levels of",
   "lesson": "mp-caching",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-1223",
@@ -17279,7 +17290,8 @@
   "difficulty": 2,
   "rawQuestion": "What are the different types of caching in Hibernate, and how do",
   "lesson": "mp-caching",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-1396",
@@ -17394,7 +17406,8 @@
   "difficulty": 2,
   "rawQuestion": "How does Hibernate manage caching in detail, and what",
   "lesson": "mp-caching",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-1405",
@@ -17561,7 +17574,8 @@
   "difficulty": 2,
   "rawQuestion": "What are the different Second-Level Cache providers supported",
   "lesson": "mp-caching",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-1418",
@@ -17599,7 +17613,8 @@
   "difficulty": 3,
   "rawQuestion": "How does Hibernate Query Cache work, and how is it different",
   "lesson": "mp-caching",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-1421",
@@ -17676,7 +17691,8 @@
   "difficulty": 3,
   "rawQuestion": "What are Hibernate’s second-level cache providers, and how do",
   "lesson": "mp-caching",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-1427",
@@ -17727,7 +17743,8 @@
   "difficulty": 3,
   "rawQuestion": "What is Query Caching in Hibernate, and how does it work?",
   "lesson": "mp-caching",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-1431",
@@ -17869,7 +17886,8 @@
   "difficulty": 3,
   "rawQuestion": "What are some Hibernate Caching Best Practices?",
   "lesson": "mp-caching",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-1442",
@@ -17972,7 +17990,8 @@
   "difficulty": 3,
   "rawQuestion": "What is Query Caching in Hibernate, and how does it work?",
   "lesson": "mp-caching",
-  "dupOf": "src-1430"
+  "dupOf": "src-1430",
+  "covered": true
  },
  {
   "id": "src-1450",
@@ -18152,7 +18171,8 @@
   "difficulty": 3,
   "rawQuestion": "What are Hibernate Second-Level Cache providers, and how do",
   "lesson": "mp-caching",
-  "dupOf": "src-1426"
+  "dupOf": "src-1426",
+  "covered": true
  },
  {
   "id": "src-1464",
@@ -18177,7 +18197,8 @@
   "difficulty": 2,
   "rawQuestion": "What is the difference between Hibernate Query Cache and",
   "lesson": "mp-caching",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-1466",
@@ -18293,7 +18314,8 @@
   "difficulty": 3,
   "rawQuestion": "What Second-Level Cache Providers can be used in Hibernate,",
   "lesson": "mp-caching",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-1475",
@@ -18499,7 +18521,8 @@
   "difficulty": 3,
   "rawQuestion": "What are different Caching Strategies in Hibernate’s Second-Level",
   "lesson": "mp-caching",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-1491",
@@ -19016,7 +19039,8 @@
   "difficulty": 3,
   "rawQuestion": "How do you use caching effectively in Hibernate?",
   "lesson": "mp-caching",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-1531",
@@ -19067,7 +19091,8 @@
   "difficulty": 3,
   "rawQuestion": "What are caching concurrency strategies in Hibernate second-",
   "lesson": "mp-caching",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-1535",
@@ -19299,7 +19324,8 @@
   "difficulty": 3,
   "rawQuestion": "What are different caching concurrency strategies in Hibernate’s",
   "lesson": "mp-caching",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-1553",
@@ -19388,7 +19414,8 @@
   "difficulty": 2,
   "rawQuestion": "What is the Hibernate Query Cache, and how does it work?",
   "lesson": "mp-caching",
-  "dupOf": "src-1420"
+  "dupOf": "src-1420",
+  "covered": true
  },
  {
   "id": "src-1560",
@@ -19478,7 +19505,8 @@
   "difficulty": 2,
   "rawQuestion": "What are the differences between Hibernate’s first-level cache,",
   "lesson": "mp-caching",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-1567",
@@ -19581,7 +19609,8 @@
   "difficulty": 3,
   "rawQuestion": "What are caching concurrency strategies in Hibernate?",
   "lesson": "mp-caching",
-  "dupOf": "src-1534"
+  "dupOf": "src-1534",
+  "covered": true
  },
  {
   "id": "src-1575",
@@ -19760,7 +19789,8 @@
   "difficulty": 3,
   "rawQuestion": "How does Hibernate integrate with Redis for caching?",
   "lesson": "mp-caching",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-1589",
@@ -19785,7 +19815,8 @@
   "difficulty": 3,
   "rawQuestion": "What is query plan cache in Hibernate, and how does it work?",
   "lesson": "mp-caching",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-1591",
@@ -19964,7 +19995,8 @@
   "difficulty": 3,
   "rawQuestion": "What are Hibernate cache concurrency strategies, and when",
   "lesson": "mp-caching",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-1605",
@@ -20366,7 +20398,8 @@
   "difficulty": 2,
   "rawQuestion": "What is the difference between first-level and second-level cache",
   "lesson": "mp-caching",
-  "dupOf": "src-0551"
+  "dupOf": "src-0551",
+  "covered": true
  },
  {
   "id": "src-1636",
@@ -20378,7 +20411,8 @@
   "difficulty": 2,
   "rawQuestion": "What is Hibernate’s Query Cache, and how is it different from",
   "lesson": "mp-caching",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-1637",
@@ -22006,7 +22040,8 @@
   "difficulty": 2,
   "rawQuestion": "Spring Cache Abstraction (Core)",
   "lesson": "mp-caching",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-1764",
@@ -22285,7 +22320,8 @@
   "difficulty": 2,
   "rawQuestion": "Static Resources Caching",
   "lesson": "mp-caching",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-1786",
@@ -22372,7 +22408,8 @@
   "difficulty": 3,
   "rawQuestion": "Spring Session with Redis",
   "lesson": "mp-caching",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-1793",
@@ -22801,7 +22838,8 @@
   "difficulty": 3,
   "rawQuestion": "Distributed Caching with Redis",
   "lesson": "mp-caching",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-1828",
@@ -23146,7 +23184,8 @@
   "difficulty": 2,
   "rawQuestion": "First-Level Cache & Identity (same entity instance",
   "lesson": "mp-caching",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-1855",
@@ -23158,7 +23197,8 @@
   "difficulty": 2,
   "rawQuestion": "Second-Level Cache Regions (reference data vs.",
   "lesson": "mp-caching",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-1856",
@@ -23170,7 +23210,8 @@
   "difficulty": 2,
   "rawQuestion": "Query Cache (cache expensive report result sets,",
   "lesson": "mp-caching",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-1857",
@@ -23498,7 +23539,8 @@
   "difficulty": 3,
   "rawQuestion": "Two-Level Caching in Hibernate (speed up repeated",
   "lesson": "mp-caching",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-1883",
@@ -26743,7 +26785,8 @@
   "difficulty": 3,
   "rawQuestion": "When should you prefer a ForkJoinPool over a CachedThreadPool?",
   "lesson": "mp-caching",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2150",
@@ -30285,7 +30328,8 @@
   "difficulty": 2,
   "rawQuestion": "Caching HTTP responses with validators",
   "lesson": "mp-caching",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2443",
@@ -31668,7 +31712,8 @@
   "difficulty": 2,
   "rawQuestion": "Memory-friendly cache where keys shouldn’t prevent",
   "lesson": "mp-caching",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2555",
@@ -31992,7 +32037,8 @@
   "difficulty": 3,
   "rawQuestion": "LRU cache for a web application",
   "lesson": "mp-caching",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2582",
@@ -32221,7 +32267,8 @@
   "difficulty": 2,
   "rawQuestion": "Cache system with insertion order preserved",
   "lesson": "mp-caching",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2601",
@@ -32524,7 +32571,8 @@
   "difficulty": 3,
   "rawQuestion": "Memory-sensitive cache that won’t prevent GC",
   "lesson": "mp-caching",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2626",
@@ -37388,7 +37436,8 @@
   "difficulty": 3,
   "rawQuestion": "In-memory cache that periodically persists to disk and",
   "lesson": "mp-caching",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-3025",

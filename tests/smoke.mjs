@@ -20,6 +20,11 @@ const ROUTES = ['/', '/progress', ...CHAPTERS.map((c) => `/c/${c.id}`),
 
 // Per-lesson flow checks: open a scenario tab, jump to the end, expect the computed outcome.
 const DEMO_CHECKS = {
+  'mp-caching': [
+    { scenario: 'self', outcome: 'Cache never used' },
+    { scenario: 'stale', outcome: '3 pods show the old price' },
+    { scenario: 'unbounded', outcome: 'Heap fills up, OutOfMemoryError' },
+  ],
   'mp-kafka-delivery': [
     { scenario: 'defaults', outcome: 'Record skipped after 10 quick attempts' },
     { scenario: 'dualwrite', outcome: 'Order saved, event never sent' },

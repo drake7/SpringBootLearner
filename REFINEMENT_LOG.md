@@ -118,3 +118,6 @@
 
 ## 2026-11-30 — Kafka delivery
 - Added the Kafka delivery lesson: default error handling, DLT, retry topics, dual write vs outbox, exactly-once, plus three review cases.
+
+## 2026-11-30 — Caching
+- Added the caching lesson: @Cacheable proxies, self-invocation, stampedes and sync, stale local caches, the simple fallback, Redis, plus a 5-question quiz.

@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Caching · SpringBootJavaInterviewPrep</title>
+<meta name="description" content="Caching in Spring Boot: @Cacheable, @CachePut and @CacheEvict, cache keys, the self-invocation trap, cache stampedes and sync = true, Caffeine sizes and TTLs, stale local caches across pods, the simple fallback provider, and shared Redis caches.">
+<link rel="canonical" href="https://springbootjavainterviewprep.vercel.app/l/mp-caching">
+<meta name="theme-color" content="#f7f8fa">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231d5fd1'/%3E%3Ctext x='16' y='22' font-size='16' text-anchor='middle' fill='white' font-family='monospace'%3E%7B%7D%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="/assets/style.css">
+<script type="module" src="/assets/app.js"></script>
+</head>
+<body>
+<a class="skip" href="#app">Skip to content</a>
+<header class="top">
+  <a class="brand" href="/"><span class="logo" aria-hidden="true">{}</span> SpringBootJavaInterviewPrep</a>
+  <div id="stats" class="stats"></div>
+</header>
+<main id="app" tabindex="-1">
+<!--ssr-->
+<p><a href="/c/microservices">12. Microservices and production</a></p>
+<h1>Caching</h1>
+<h2>Say it first</h2>
+<blockquote>Spring&#39;s cache abstraction is a proxy: @Cacheable checks the cache and only runs the method on a miss, @CacheEvict removes entries, and the provider behind it is chosen by the CacheManager. Like @Transactional, it does not work for calls inside the same class. I always set a size limit and a TTL, because Boot&#39;s fallback is a plain map that grows forever. With local caches like Caffeine each pod has its own copy, so I only cache data that may be stale for the TTL, or use a shared cache like Redis. For hot entries I use sync = true or refresh ahead to avoid stampedes, and I treat the cache as an optimization: the service must still work, more slowly, if the cache is empty.</blockquote>
+<h2>Code</h2>
+<h3>Keys</h3><pre><code>@Cacheable(&quot;prices&quot;)
+public Price price(String sku, RequestContext ctx) { ... }
+// the key includes ctx (new object per request): every call is a miss</code></pre><pre><code>@Cacheable(cacheNames = &quot;prices&quot;, key = &quot;#sku&quot;)
+public Price price(String sku, RequestContext ctx) { ... }</code></pre>
+<h3>Bounded cache</h3><pre><code>@EnableCaching    // and no cache library on the classpath
+// ConcurrentHashMap: no limit, no expiry</code></pre><pre><code>@Bean
+CacheManager cacheManager() {
+    var cm = new CaffeineCacheManager(&quot;products&quot;, &quot;prices&quot;);
+    cm.setCaffeine(Caffeine.newBuilder()
+        .maximumSize(10_000)
+        .expireAfterWrite(Duration.ofMinutes(10))
+        .recordStats());            // hit rate as a metric
+    return cm;
+}</code></pre>
+<h3>Choosing</h3><pre><code>Local (Caffeine)     nanoseconds, no network, one copy per pod
+                     good for: reference data, config, data that may be stale for the TTL
+
+Shared (Redis)       about a millisecond, one copy for all pods
+                     good for: data that changes and must look the same everywhere
+
+Both                 small local cache, short TTL, in front of Redis
+
+Always               size limit, TTL, metrics on hit rate,
+                     and the service still works when the cache is empty</code></pre>
+<h2>Things candidates get wrong</h2>
+<ol><li><p><strong>Myth:</strong> @Cacheable works on any method call.</p><p><strong>Correction:</strong> Only calls that go through the Spring proxy. A call from another method in the same class is not cached.</p></li><li><p><strong>Myth:</strong> Spring Boot gives me a production-ready cache by default.</p><p><strong>Correction:</strong> Without a provider it uses a simple map with no size limit or expiry. Add Caffeine or Redis and configure limits.</p></li><li><p><strong>Myth:</strong> @CacheEvict keeps every pod consistent.</p><p><strong>Correction:</strong> It evicts from the cache this pod talks to. With local caches, other pods keep their copies until they expire.</p></li><li><p><strong>Myth:</strong> A higher TTL is always better.</p><p><strong>Correction:</strong> It raises the hit rate and the staleness. Choose the TTL from how stale the data may be, not from performance alone.</p></li><li><p><strong>Myth:</strong> sync = true prevents every stampede.</p><p><strong>Correction:</strong> It makes callers of one cache instance wait for a single load. Each pod with its own cache still loads once, and it only works if the provider supports it.</p></li></ol>
+<h2>Follow-up questions</h2>
+<details><summary>What is the difference between @Cacheable and @CachePut?</summary><p>@Cacheable skips the method on a hit. @CachePut always runs the method and puts the result in the cache, which is useful for updates that return the new value.</p></details>
+<details><summary>How do you decide what to cache?</summary><p>Data that is read far more than it changes, expensive to produce, and acceptable to serve slightly stale. Measure the hit rate after: a cache with a low hit rate only adds memory use and staleness.</p></details>
+<details><summary>How do you cache null or missing results?</summary><p>By default a null result can be stored, which protects the database from repeated lookups of missing ids. Use unless = &quot;#result == null&quot; if you would rather not, or cache a dedicated &quot;not found&quot; marker with a short TTL.</p></details>
+<details><summary>Should the service work without its cache?</summary><p>Yes. After a restart or a Redis outage the cache is empty, and the database must survive the load, perhaps slowly. If it cannot, the cache has become a critical dependency and needs to be treated like one.</p></details>
+<details><summary>What is the difference between expireAfterWrite and refreshAfterWrite in Caffeine?</summary><p>expireAfterWrite removes the entry, so the next caller waits for a reload. refreshAfterWrite keeps serving the old value while it reloads in the background, so callers never wait, at the price of slightly older data.</p></details>
+<p>The interactive demo and scored review load with JavaScript.</p>
+<!--/ssr-->
+</main>
+<noscript><p class="wrap">The interactive demos need JavaScript. The lesson text above still works without it.</p></noscript>
+<footer class="foot"><p>Java 25 LTS · Spring Boot 4.x · Progress stays in your browser.</p></footer>
+</body>
+</html>

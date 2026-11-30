@@ -247,7 +247,7 @@
  "mp-caching": {
   "total": 49,
   "unique": 44,
-  "covered": 0
+  "covered": 44
  },
  "mp-circuit-breaker": {
   "total": 8,
