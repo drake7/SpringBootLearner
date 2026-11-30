@@ -133,3 +133,6 @@
 
 ## 2026-11-30 — Thread lifecycle
 - Added the thread lifecycle lesson: six states, run vs start, BLOCKED vs WAITING, wait/notify, interrupts, daemon threads, plus a quiz. Snippets checked on a JDK.
+
+## 2026-11-30 — Locks
+- Added the locks lesson: lost updates, synchronized, wrong lock object, unlock in finally, tryLock, read-write upgrade deadlock, plus three review cases.

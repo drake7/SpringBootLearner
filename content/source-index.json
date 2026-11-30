@@ -791,7 +791,8 @@
   "difficulty": 1,
   "rawQuestion": "Ternary operator – Shorthand for if-else: condition ? value1 : value2.",
   "lesson": "cc-locks",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0067",
@@ -2288,7 +2289,8 @@
   "difficulty": 3,
   "rawQuestion": "Performance monitoring with annotations",
   "lesson": "cc-locks",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0191",
@@ -2400,7 +2402,8 @@
   "difficulty": 3,
   "rawQuestion": "Enforcing preconditions using custom annotations",
   "lesson": "cc-locks",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0200",
@@ -5753,7 +5756,8 @@
   "difficulty": 2,
   "rawQuestion": "Thread safety of shared counter update",
   "lesson": "cc-locks",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0469",
@@ -10944,7 +10948,8 @@
   "difficulty": 2,
   "rawQuestion": "Read–Write Lock — hot catalog: many reads, few",
   "lesson": "cc-locks",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0879",
@@ -11181,7 +11186,8 @@
   "difficulty": 2,
   "rawQuestion": "Logging, Monitoring & Compliance",
   "lesson": "cc-locks",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0898",
@@ -12174,7 +12180,8 @@
   "difficulty": 3,
   "rawQuestion": "How do you implement monitoring and auditing in Java",
   "lesson": "cc-locks",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0980",
@@ -12487,7 +12494,8 @@
   "difficulty": 2,
   "rawQuestion": "Temporary Account Lock on Repeated Failures",
   "lesson": "cc-locks",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-1006",
@@ -12911,7 +12919,8 @@
   "difficulty": 2,
   "rawQuestion": "Monitoring and Logging",
   "lesson": "cc-locks",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-1041",
@@ -13206,7 +13215,8 @@
   "difficulty": 2,
   "rawQuestion": "How do Java applications integrate with cloud monitoring",
   "lesson": "cc-locks",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-1064",
@@ -13505,7 +13515,8 @@
   "difficulty": 2,
   "rawQuestion": "How do Java applications expose metrics for monitoring in the",
   "lesson": "cc-locks",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-1088",
@@ -13886,7 +13897,8 @@
   "difficulty": 3,
   "rawQuestion": "How can Java applications support SLA monitoring in cloud",
   "lesson": "cc-locks",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-1118",
@@ -13910,7 +13922,8 @@
   "difficulty": 3,
   "rawQuestion": "How can Java applications avoid vendor lock-in in cloud",
   "lesson": "cc-locks",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-1120",
@@ -14012,7 +14025,8 @@
   "difficulty": 3,
   "rawQuestion": "How can Java applications implement SLO-based monitoring in",
   "lesson": "cc-locks",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-1128",
@@ -15704,7 +15718,8 @@
   "difficulty": 3,
   "rawQuestion": "How does Spring Boot support metrics and monitoring?",
   "lesson": "cc-locks",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-1260",
@@ -16200,7 +16215,8 @@
   "difficulty": 2,
   "rawQuestion": "What are Conditional Annotations in Spring Boot?",
   "lesson": "cc-locks",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-1299",
@@ -16652,7 +16668,8 @@
   "difficulty": 2,
   "rawQuestion": "What are Conditional Beans in Spring Boot?",
   "lesson": "cc-locks",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-1334",
@@ -16844,7 +16861,8 @@
   "difficulty": 2,
   "rawQuestion": "Metrics & Monitoring with Micrometer",
   "lesson": "cc-locks",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-1349",
@@ -17512,7 +17530,8 @@
   "difficulty": 3,
   "rawQuestion": "How can you monitor Hibernate performance using Statistics API?",
   "lesson": "cc-locks",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-1402",
@@ -17563,7 +17582,8 @@
   "difficulty": 2,
   "rawQuestion": "What concurrency and locking strategies does Hibernate support?",
   "lesson": "cc-locks",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-1406",
@@ -22095,7 +22115,8 @@
   "difficulty": 2,
   "rawQuestion": "Conditional Bean Creation (No Spring Boot)",
   "lesson": "cc-locks",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-1757",
@@ -24180,7 +24201,8 @@
   "difficulty": 1,
   "rawQuestion": "Monitoring (Basic → Advanced)",
   "lesson": "cc-locks",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-1921",
@@ -25944,7 +25966,8 @@
   "difficulty": 2,
   "rawQuestion": "Explain the synchronized keyword and why it is used",
   "lesson": "cc-locks",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2066",
@@ -26228,7 +26251,8 @@
   "difficulty": 1,
   "rawQuestion": "Synchronization and Locks",
   "lesson": "cc-locks",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2089",
@@ -26378,7 +26402,8 @@
   "difficulty": 2,
   "rawQuestion": "What is the difference between sleep() and wait() methods in Java?",
   "lesson": "cc-locks",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2101",
@@ -26414,7 +26439,8 @@
   "difficulty": 2,
   "rawQuestion": "What is a race condition in Java, and how can it be avoided?",
   "lesson": "cc-locks",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2104",
@@ -26426,7 +26452,8 @@
   "difficulty": 3,
   "rawQuestion": "What is the purpose of ReentrantLock in Java?",
   "lesson": "cc-locks",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2105",
@@ -26462,7 +26489,8 @@
   "difficulty": 3,
   "rawQuestion": "What is the difference between notify() and notifyAll() in Java?",
   "lesson": "cc-locks",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2108",
@@ -26498,7 +26526,8 @@
   "difficulty": 3,
   "rawQuestion": "What is the purpose of ReentrantReadWriteLock in Java?",
   "lesson": "cc-locks",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2111",
@@ -26768,7 +26797,8 @@
   "difficulty": 3,
   "rawQuestion": "What is reentrant synchronization? How does it work with",
   "lesson": "cc-locks",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2133",
@@ -26780,7 +26810,8 @@
   "difficulty": 2,
   "rawQuestion": "Explain the difference between synchronized blocks and",
   "lesson": "cc-locks",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2134",
@@ -26792,7 +26823,8 @@
   "difficulty": 3,
   "rawQuestion": "What are biased locking and lightweight locking in JVM?",
   "lesson": "cc-locks",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2135",
@@ -26804,7 +26836,8 @@
   "difficulty": 3,
   "rawQuestion": "How does ReentrantReadWriteLock improve performance in read-",
   "lesson": "cc-locks",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2136",
@@ -26853,7 +26886,8 @@
   "difficulty": 3,
   "rawQuestion": "What is fairness in locks, and how do you implement it?",
   "lesson": "cc-locks",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2140",
@@ -26865,7 +26899,8 @@
   "difficulty": 3,
   "rawQuestion": "What’s the difference between notify() and signal() in Condition",
   "lesson": "cc-locks",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2141",
@@ -26877,7 +26912,8 @@
   "difficulty": 3,
   "rawQuestion": "How does LockSupport.park()/unpark() work internally, and when",
   "lesson": "cc-locks",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2142",
@@ -27097,7 +27133,8 @@
   "difficulty": 2,
   "rawQuestion": "Synchronization for shared resource",
   "lesson": "cc-locks",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2160",
@@ -27518,7 +27555,8 @@
   "difficulty": 3,
   "rawQuestion": "Threads grab different locks and end up waiting forever",
   "lesson": "cc-locks",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2193",
@@ -27604,7 +27642,8 @@
   "difficulty": 2,
   "rawQuestion": "Prevent inconsistent balance with synchronization",
   "lesson": "cc-locks",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2200",
@@ -28668,7 +28707,8 @@
   "difficulty": 1,
   "rawQuestion": "Detecting overspeeding in a traffic monitoring system",
   "lesson": "cc-locks",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2287",
@@ -28933,7 +28973,8 @@
   "difficulty": 2,
   "rawQuestion": "Locking bank accounts after multiple failed login",
   "lesson": "cc-locks",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2309",
@@ -29943,7 +29984,8 @@
   "difficulty": 2,
   "rawQuestion": "Monitor multiple URLs and log their HTTP status",
   "lesson": "cc-locks",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2392",
@@ -30233,7 +30275,8 @@
   "difficulty": 3,
   "rawQuestion": "Fetch only if the news changed (conditional GET)",
   "lesson": "cc-locks",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2416",
@@ -30305,7 +30348,8 @@
   "difficulty": 2,
   "rawQuestion": "Download only if the document changed (conditional",
   "lesson": "cc-locks",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2422",
@@ -31086,7 +31130,8 @@
   "difficulty": 3,
   "rawQuestion": "How can you synchronize a List or Set in Java?",
   "lesson": "cc-locks",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2486",
@@ -35354,7 +35399,8 @@
   "difficulty": 2,
   "rawQuestion": "Thread-safe random numbers in an online gaming app",
   "lesson": "cc-locks",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2834",
@@ -35390,7 +35436,8 @@
   "difficulty": 3,
   "rawQuestion": "Ensuring thread-safe account updates in a trading",
   "lesson": "cc-locks",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2837",
@@ -35549,7 +35596,8 @@
   "difficulty": 3,
   "rawQuestion": "Thread safety in an e-commerce order pipeline",
   "lesson": "cc-locks",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2850",
@@ -35847,7 +35895,8 @@
   "difficulty": 3,
   "rawQuestion": "Thread-safe random numbers in an online gaming app",
   "lesson": "cc-locks",
-  "dupOf": "src-2833"
+  "dupOf": "src-2833",
+  "covered": true
  },
  {
   "id": "src-2874",
@@ -35883,7 +35932,8 @@
   "difficulty": 3,
   "rawQuestion": "Ensuring thread-safe account updates in a trading",
   "lesson": "cc-locks",
-  "dupOf": "src-2836"
+  "dupOf": "src-2836",
+  "covered": true
  },
  {
   "id": "src-2877",
@@ -36042,7 +36092,8 @@
   "difficulty": 3,
   "rawQuestion": "Thread safety in an e-commerce order pipeline",
   "lesson": "cc-locks",
-  "dupOf": "src-2849"
+  "dupOf": "src-2849",
+  "covered": true
  },
  {
   "id": "src-2890",
@@ -36494,7 +36545,8 @@
   "difficulty": 3,
   "rawQuestion": "How does Java NIO handle file locking, and what are its practical",
   "lesson": "cc-locks",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2927",
@@ -36690,7 +36742,8 @@
   "difficulty": 2,
   "rawQuestion": "How can WatchService be used in Java NIO for directory monitoring?",
   "lesson": "cc-locks",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2943",
@@ -37604,7 +37657,8 @@
   "difficulty": 3,
   "rawQuestion": "Thread-safe logging to a single shared file",
   "lesson": "cc-locks",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-3018",
@@ -38547,7 +38601,8 @@
   "difficulty": 1,
   "rawQuestion": "What is the wait() and notify() method?",
   "lesson": "cc-locks",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-3098",

@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>synchronized vs ReentrantLock · SpringBootJavaInterviewPrep</title>
+<meta name="description" content="Java locks explained: race conditions and lost updates, synchronized and intrinsic locks, ReentrantLock with tryLock, lockInterruptibly and fairness, unlock in finally, ReadWriteLock and why upgrades deadlock, StampedLock, and atomics.">
+<link rel="canonical" href="https://springbootjavainterviewprep.vercel.app/l/cc-locks">
+<meta name="theme-color" content="#f7f8fa">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231d5fd1'/%3E%3Ctext x='16' y='22' font-size='16' text-anchor='middle' fill='white' font-family='monospace'%3E%7B%7D%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="/assets/style.css">
+<script type="module" src="/assets/app.js"></script>
+</head>
+<body>
+<a class="skip" href="#app">Skip to content</a>
+<header class="top">
+  <a class="brand" href="/"><span class="logo" aria-hidden="true">{}</span> SpringBootJavaInterviewPrep</a>
+  <div id="stats" class="stats"></div>
+</header>
+<main id="app" tabindex="-1">
+<!--ssr-->
+<p><a href="/c/concurrency">3. Concurrency</a></p>
+<h1>synchronized vs ReentrantLock</h1>
+<h2>Say it first</h2>
+<blockquote>A race happens when threads interleave a read-modify-write, like count++, or a check-then-act, and updates get lost. A lock makes that sequence run by one thread at a time and publishes its writes to the next thread that takes the same lock. synchronized is simple and is released automatically; ReentrantLock adds tryLock with timeouts, interruptible waits, fairness and conditions, but must be unlocked in finally. The lock has to guard the data, so every access uses the same lock object. Read-write locks help when reads dominate, but you cannot upgrade a read lock to a write lock. For single counters or references I use atomics instead of locks.</blockquote>
+<h2>Code</h2>
+<h3>Check-then-act</h3><pre><code>if (!map.containsKey(key)) {        // another thread can insert here
+    map.put(key, load(key));
+}</code></pre><pre><code>map.computeIfAbsent(key, this::load);     // ConcurrentHashMap: atomic per key</code></pre>
+<h3>Lock idiom</h3><pre><code>lock.lock();
+update();          // throws: lock is never released
+lock.unlock();</code></pre><pre><code>lock.lock();
+try {
+    update();
+} finally {
+    lock.unlock();
+}</code></pre>
+<h3>Choosing</h3><pre><code>One variable, simple update     AtomicInteger / AtomicLong / AtomicReference
+High-contention counter         LongAdder
+Short critical section          synchronized
+Need timeout / interrupt        ReentrantLock.tryLock / lockInterruptibly
+Many readers, few writers       ReentrantReadWriteLock (no upgrade)
+Read-mostly, very hot path      StampedLock optimistic read (not reentrant)
+Per-key updates in a map        ConcurrentHashMap.compute / merge</code></pre>
+<h2>Things candidates get wrong</h2>
+<ol><li><p><strong>Myth:</strong> count++ on a volatile field is thread safe.</p><p><strong>Correction:</strong> volatile makes each read and write visible, but read-add-write is still three steps. Use an atomic class or a lock.</p></li><li><p><strong>Myth:</strong> Putting synchronized on the method protects the data.</p><p><strong>Correction:</strong> Only if every access to that data uses the same lock. Instance methods lock this; different instances do not exclude each other.</p></li><li><p><strong>Myth:</strong> ReentrantLock is always faster than synchronized.</p><p><strong>Correction:</strong> Modern JVMs make synchronized cheap. Choose ReentrantLock for its features, not for speed.</p></li><li><p><strong>Myth:</strong> A read lock can be upgraded to a write lock.</p><p><strong>Correction:</strong> ReentrantReadWriteLock does not support it; trying blocks forever. Release the read lock first.</p></li><li><p><strong>Myth:</strong> Using a thread-safe collection makes my code thread safe.</p><p><strong>Correction:</strong> Each call is safe, but sequences of calls, such as containsKey then put, are not atomic.</p></li></ol>
+<h2>Follow-up questions</h2>
+<details><summary>What does a lock guarantee besides mutual exclusion?</summary><p>Visibility. Unlocking a lock happens-before every later locking of the same lock, so writes made inside are seen by the next thread that acquires it.</p></details>
+<details><summary>When would you use a fair lock?</summary><p>When starvation is a real problem, for example a writer that never gets in. Fairness lowers throughput, so it is not the default.</p></details>
+<details><summary>What is a Condition?</summary><p>A wait set attached to a Lock, like wait and notify for a monitor, but a lock can have several, such as notFull and notEmpty in a bounded buffer.</p></details>
+<details><summary>How do you lock across several JVMs?</summary><p>Java locks only work inside one JVM. Across instances you use the database (row locks, optimistic versions, advisory locks) or a coordination service, and keep fencing in mind when a lock holder pauses.</p></details>
+<details><summary>Do locks work with virtual threads?</summary><p>Yes. java.util.concurrent locks have always let a waiting virtual thread unmount. Since JDK 24, synchronized no longer pins a virtual thread to its carrier in most cases either.</p></details>
+<p>The interactive demo and scored review load with JavaScript.</p>
+<!--/ssr-->
+</main>
+<noscript><p class="wrap">The interactive demos need JavaScript. The lesson text above still works without it.</p></noscript>
+<footer class="foot"><p>Java 25 LTS · Spring Boot 4.x · Progress stays in your browser.</p></footer>
+</body>
+</html>

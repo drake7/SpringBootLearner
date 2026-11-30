@@ -20,6 +20,11 @@ const ROUTES = ['/', '/progress', ...CHAPTERS.map((c) => `/c/${c.id}`),
 
 // Per-lesson flow checks: open a scenario tab, jump to the end, expect the computed outcome.
 const DEMO_CHECKS = {
+  'cc-locks': [
+    { scenario: 'race', outcome: 'Total below 2,000,000' },
+    { scenario: 'finally', outcome: 'Lock never released' },
+    { scenario: 'upgrade', outcome: 'Thread waits for itself forever' },
+  ],
   'cc-thread-lifecycle': [
     { scenario: 'run', outcome: 'Ran on the caller, no new thread' },
     { scenario: 'blocked', outcome: 'T2 BLOCKED on the monitor' },

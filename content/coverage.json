@@ -37,7 +37,7 @@
  "cc-locks": {
   "total": 55,
   "unique": 52,
-  "covered": 0
+  "covered": 52
  },
  "cc-sync-utilities": {
   "total": 21,
