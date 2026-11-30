@@ -9,7 +9,8 @@
   "difficulty": 1,
   "rawQuestion": "Signup form validation",
   "lesson": "web-validation",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0002",
@@ -69,7 +70,8 @@
   "difficulty": 1,
   "rawQuestion": "Customer Feedback Validation",
   "lesson": "web-validation",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0007",
@@ -286,7 +288,8 @@
   "difficulty": 2,
   "rawQuestion": "Email Validation in Signup Form",
   "lesson": "web-validation",
-  "dupOf": "src-0001"
+  "dupOf": "src-0001",
+  "covered": true
  },
  {
   "id": "src-0025",
@@ -647,7 +650,8 @@
   "difficulty": 1,
   "rawQuestion": "Validate Phone Number Length & Digits",
   "lesson": "web-validation",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0055",
@@ -719,7 +723,8 @@
   "difficulty": 1,
   "rawQuestion": "Validate PIN (Exactly 4 or 6 Digits)",
   "lesson": "web-validation",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0061",
@@ -1850,7 +1855,8 @@
   "difficulty": 3,
   "rawQuestion": "How can annotations be used to enforce security constraints",
   "lesson": "web-validation",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0154",
@@ -2445,7 +2451,8 @@
   "difficulty": 2,
   "rawQuestion": "Building a custom validation framework using",
   "lesson": "web-validation",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0203",
@@ -2568,7 +2575,8 @@
   "difficulty": 2,
   "rawQuestion": "Defining a validation annotation with parameters (max",
   "lesson": "web-validation",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0213",
@@ -5487,7 +5495,8 @@
   "difficulty": 1,
   "rawQuestion": "Sorting algorithm validation",
   "lesson": "web-validation",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0446",
@@ -5535,7 +5544,8 @@
   "difficulty": 1,
   "rawQuestion": "Email validation",
   "lesson": "web-validation",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0450",
@@ -5619,7 +5629,8 @@
   "difficulty": 3,
   "rawQuestion": "Random code generation length validation",
   "lesson": "web-validation",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0457",
@@ -7121,7 +7132,8 @@
   "difficulty": 3,
   "rawQuestion": "How do you validate request data in Spring Boot REST APIs?",
   "lesson": "web-validation",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0577",
@@ -7511,7 +7523,8 @@
   "difficulty": 1,
   "rawQuestion": "Servlet vs Filter—validating and logging every request",
   "lesson": "web-validation",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0608",
@@ -7547,7 +7560,8 @@
   "difficulty": 1,
   "rawQuestion": "Client + server validation for a contact form in a job",
   "lesson": "web-validation",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0611",
@@ -7684,7 +7698,8 @@
   "difficulty": 1,
   "rawQuestion": "Handling form submissions with validation in Spring",
   "lesson": "web-validation",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0622",
@@ -7732,7 +7747,8 @@
   "difficulty": 1,
   "rawQuestion": "Client-side + server-side validation for a job",
   "lesson": "web-validation",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0626",
@@ -12017,7 +12033,8 @@
   "difficulty": 1,
   "rawQuestion": "What are best practices for input validation in Java",
   "lesson": "web-validation",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0963",
@@ -12819,7 +12836,8 @@
   "difficulty": 2,
   "rawQuestion": "Validating Digital Signatures with PKI",
   "lesson": "web-validation",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-1029",
@@ -15908,7 +15926,8 @@
   "difficulty": 3,
   "rawQuestion": "How do you perform input validation in Spring Boot?",
   "lesson": "web-validation",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-1271",
@@ -18313,7 +18332,8 @@
   "difficulty": 1,
   "rawQuestion": "What is Hibernate Validator, and how is it used for Bean",
   "lesson": "web-validation",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-1458",
@@ -18896,7 +18916,8 @@
   "difficulty": 2,
   "rawQuestion": "What is Hibernate Validation, and how does it integrate with JPA?",
   "lesson": "web-validation",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-1503",
@@ -19570,7 +19591,8 @@
   "difficulty": 2,
   "rawQuestion": "How does Hibernate handle schema generation and validation?",
   "lesson": "web-validation",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-1555",
@@ -20165,7 +20187,8 @@
   "difficulty": 2,
   "rawQuestion": "How does Hibernate handle schema validation and auto-",
   "lesson": "web-validation",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-1601",
@@ -21783,7 +21806,8 @@
   "difficulty": 2,
   "rawQuestion": "Validating Request Data in Spring Boot",
   "lesson": "web-validation",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-1726",
@@ -21933,7 +21957,8 @@
   "difficulty": 2,
   "rawQuestion": "Implementing Custom Validation",
   "lesson": "web-validation",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-1738",
@@ -21945,7 +21970,8 @@
   "difficulty": 2,
   "rawQuestion": "Validating Nested Objects",
   "lesson": "web-validation",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-1739",
@@ -22866,7 +22892,8 @@
   "difficulty": 2,
   "rawQuestion": "Binding & Validating @ConfigurationProperties List",
   "lesson": "web-validation",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-1811",
@@ -23555,7 +23582,8 @@
   "difficulty": 2,
   "rawQuestion": "Validation Integration (enforce @NotNull, @Email",
   "lesson": "web-validation",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-1865",
@@ -23692,7 +23720,8 @@
   "difficulty": 2,
   "rawQuestion": "Unique Constraints & Concurrency (prevent",
   "lesson": "web-validation",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-1876",
@@ -25198,7 +25227,8 @@
   "difficulty": 2,
   "rawQuestion": "Use of this() constructor chaining to centralize validation",
   "lesson": "web-validation",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-1997",
@@ -28778,7 +28808,8 @@
   "difficulty": 1,
   "rawQuestion": "Validating student scores in a grading portal",
   "lesson": "web-validation",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2283",
@@ -28802,7 +28833,8 @@
   "difficulty": 1,
   "rawQuestion": "Validating temperatures in a weather monitoring",
   "lesson": "web-validation",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2285",
@@ -30365,7 +30397,8 @@
   "difficulty": 1,
   "rawQuestion": "Enforcing HTTPS with certificate validation",
   "lesson": "web-validation",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2413",
@@ -33100,7 +33133,8 @@
   "difficulty": 2,
   "rawQuestion": "Validating email addresses with regex",
   "lesson": "web-validation",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2635",
@@ -33208,7 +33242,8 @@
   "difficulty": 2,
   "rawQuestion": "Validating product SKU format",
   "lesson": "web-validation",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2644",
@@ -33304,7 +33339,8 @@
   "difficulty": 3,
   "rawQuestion": "Validating multiple date formats with regex",
   "lesson": "web-validation",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2652",
@@ -33341,7 +33377,8 @@
   "difficulty": 2,
   "rawQuestion": "Validating product SKUs of format XXX-YYYY-ZZZZ",
   "lesson": "web-validation",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2655",
@@ -33353,7 +33390,8 @@
   "difficulty": 3,
   "rawQuestion": "Extracting and validating email addresses from large",
   "lesson": "web-validation",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2656",
@@ -33401,7 +33439,8 @@
   "difficulty": 2,
   "rawQuestion": "Validating a URL string with regex",
   "lesson": "web-validation",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2660",
@@ -33437,7 +33476,8 @@
   "difficulty": 3,
   "rawQuestion": "Validating international phone numbers",
   "lesson": "web-validation",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2663",
@@ -33632,7 +33672,8 @@
   "difficulty": 2,
   "rawQuestion": "Validating currency amounts like $123.45",
   "lesson": "web-validation",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2679",
@@ -33669,7 +33710,8 @@
   "difficulty": 3,
   "rawQuestion": "Password strength validation with regex (uppercase,",
   "lesson": "web-validation",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2682",
@@ -33681,7 +33723,8 @@
   "difficulty": 3,
   "rawQuestion": "Extracting and strictly validating dates in multiple",
   "lesson": "web-validation",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2683",
@@ -34044,7 +34087,8 @@
   "difficulty": 3,
   "rawQuestion": "How can you use a regular expression to validate an IP address",
   "lesson": "web-validation",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2713",
@@ -35719,7 +35763,8 @@
   "difficulty": 3,
   "rawQuestion": "Validating deserialization of sensitive financial",
   "lesson": "web-validation",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2848",
@@ -35795,7 +35840,8 @@
   "difficulty": 3,
   "rawQuestion": "Validating nested JSON payloads in user registration",
   "lesson": "web-validation",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2854",
@@ -36217,7 +36263,8 @@
   "difficulty": 3,
   "rawQuestion": "Validating deserialization of sensitive financial",
   "lesson": "web-validation",
-  "dupOf": "src-2847"
+  "dupOf": "src-2847",
+  "covered": true
  },
  {
   "id": "src-2888",
@@ -36293,7 +36340,8 @@
   "difficulty": 3,
   "rawQuestion": "Validating nested JSON payloads in user registration",
   "lesson": "web-validation",
-  "dupOf": "src-2853"
+  "dupOf": "src-2853",
+  "covered": true
  },
  {
   "id": "src-2894",
@@ -37837,7 +37885,8 @@
   "difficulty": 3,
   "rawQuestion": "Line-by-line CSV validation for very large uploads",
   "lesson": "web-validation",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-3020",

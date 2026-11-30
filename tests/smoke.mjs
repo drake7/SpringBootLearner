@@ -20,6 +20,11 @@ const ROUTES = ['/', '/progress', ...CHAPTERS.map((c) => `/c/${c.id}`),
 
 // Per-lesson flow checks: open a scenario tab, jump to the end, expect the computed outcome.
 const DEMO_CHECKS = {
+  'web-validation': [
+    { scenario: 'missingvalid', outcome: 'Constraints silently ignored' },
+    { scenario: 'nested', outcome: 'Nested lines not checked' },
+    { scenario: 'service', outcome: '500 instead of 400' },
+  ],
   'web-request-flow': [
     { scenario: 'media', outcome: '415 Unsupported Media Type' },
     { scenario: 'posthandle', outcome: 'Header added too late' },

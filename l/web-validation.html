@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Validation · SpringBootJavaInterviewPrep</title>
+<meta name="description" content="Spring Boot validation explained: Jakarta Bean Validation with @Valid on @RequestBody, MethodArgumentNotValidException versus HandlerMethodValidationException, cascading into nested objects, constraints on request parameters, @Validated services and ConstraintViolationException, validation groups and custom cross-field constraints.">
+<link rel="canonical" href="https://springbootjavainterviewprep.vercel.app/l/web-validation">
+<meta name="theme-color" content="#f7f8fa">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231d5fd1'/%3E%3Ctext x='16' y='22' font-size='16' text-anchor='middle' fill='white' font-family='monospace'%3E%7B%7D%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="/assets/style.css">
+<script type="module" src="/assets/app.js"></script>
+</head>
+<body>
+<a class="skip" href="#app">Skip to content</a>
+<header class="top">
+  <a class="brand" href="/"><span class="logo" aria-hidden="true">{}</span> SpringBootJavaInterviewPrep</a>
+  <div id="stats" class="stats"></div>
+</header>
+<main id="app" tabindex="-1">
+<!--ssr-->
+<p><a href="/c/web-rest">8. Web and REST</a></p>
+<h1>Validation</h1>
+<h2>Say it first</h2>
+<blockquote>I validate at the edge with Jakarta Bean Validation. Request bodies are records with constraints like @NotBlank and @Email, and I put @Valid on the @RequestBody parameter, which makes Spring throw MethodArgumentNotValidException before my code runs. Constraints directly on request params or path variables trigger Spring MVC method validation, which throws HandlerMethodValidationException, so my global handler covers both and returns a 400 ProblemDetail listing each field. Nested objects need @Valid to cascade. For business rules that span fields I write a class-level custom constraint. Inside services I use @Validated, and since that throws ConstraintViolationException I map it to 400 so client errors never show up as 500.</blockquote>
+<h2>Code</h2>
+<h3>Body</h3><pre><code>record NewOrder(@NotEmpty List&lt;OrderLine&gt; lines) {}
+
+@PostMapping(&quot;/orders&quot;)
+OrderDto create(@RequestBody NewOrder body) { ... }</code></pre><pre><code>record NewOrder(@NotEmpty List&lt;@Valid OrderLine&gt; lines) {}
+
+@PostMapping(&quot;/orders&quot;)
+OrderDto create(@Valid @RequestBody NewOrder body) { ... }</code></pre>
+<h3>Errors</h3><pre><code>@RestControllerAdvice
+class ValidationAdvice extends ResponseEntityExceptionHandler {
+    // MethodArgumentNotValidException and HandlerMethodValidationException
+    // are already handled by the base class; override to customise the body.
+
+    @ExceptionHandler(ConstraintViolationException.class)
+    ProblemDetail onServiceValidation(ConstraintViolationException e) {
+        ProblemDetail pd = ProblemDetail.forStatus(HttpStatus.BAD_REQUEST);
+        pd.setTitle(&quot;Invalid request&quot;);
+        pd.setProperty(&quot;errors&quot;, e.getConstraintViolations().stream()
+            .map(v -&gt; v.getPropertyPath() + &quot;: &quot; + v.getMessage()).toList());
+        return pd;
+    }
+}</code></pre>
+<h3>Groups</h3><pre><code>interface OnCreate {}
+interface OnUpdate {}
+
+record ProductForm(@Null(groups = OnCreate.class) @NotNull(groups = OnUpdate.class) Long id,
+                   @NotBlank(groups = {OnCreate.class, OnUpdate.class}) String name) {}
+
+@PostMapping  ProductDto create(@Validated(OnCreate.class) @RequestBody ProductForm f) { ... }
+@PutMapping   ProductDto update(@Validated(OnUpdate.class) @RequestBody ProductForm f) { ... }</code></pre>
+<h2>Things candidates get wrong</h2>
+<ol><li><p><strong>Myth:</strong> Constraint annotations on a DTO validate it automatically.</p><p><strong>Correction:</strong> Something must trigger validation: @Valid or @Validated on the parameter, or method validation.</p></li><li><p><strong>Myth:</strong> @Valid on a parent object validates everything inside it.</p><p><strong>Correction:</strong> Nested objects and collection elements are checked only when they are cascaded with @Valid.</p></li><li><p><strong>Myth:</strong> Every validation failure in Spring MVC is MethodArgumentNotValidException.</p><p><strong>Correction:</strong> Constraints on parameters raise HandlerMethodValidationException, and @Validated services raise ConstraintViolationException.</p></li><li><p><strong>Myth:</strong> Validating in the controller is enough for all rules.</p><p><strong>Correction:</strong> Format rules belong at the edge. Rules that need data, like &quot;email not already used&quot;, belong in the service and are checked there.</p></li><li><p><strong>Myth:</strong> @NotNull, @NotEmpty and @NotBlank are interchangeable.</p><p><strong>Correction:</strong> @NotNull allows &quot;&quot;, @NotEmpty rejects &quot;&quot; but allows &quot;  &quot;, and @NotBlank (for text) rejects both.</p></li></ol>
+<h2>Follow-up questions</h2>
+<details><summary>Where should &quot;email already registered&quot; be checked?</summary><p>In the service, against the database, and backed by a unique index. A Bean Validation constraint that queries the database is possible but racy and hard to test.</p></details>
+<details><summary>How do you validate a list sent as the body?</summary><p>@Valid alone does not validate a collection parameter. Add a constraint such as @NotEmpty to the parameter, which turns on method validation, and write List&lt;@Valid Item&gt; so each element is checked.</p></details>
+<details><summary>How do you return field errors in a useful shape?</summary><p>Override handleMethodArgumentNotValid in a ResponseEntityExceptionHandler and add a list of {field, message} entries to the ProblemDetail.</p></details>
+<details><summary>Can you validate configuration properties?</summary><p>Yes. Put @Validated on a @ConfigurationProperties class and constraints on its fields; the application fails to start when a value is invalid.</p></details>
+<details><summary>Why should a class-level @Validated not be added to controllers any more?</summary><p>Since Spring Framework 6.1, Spring MVC has built-in method validation. A class-level @Validated switches the controller to AOP proxy validation instead, which throws ConstraintViolationException rather than the MVC exceptions. The reference docs say to remove it.</p></details>
+<p>The interactive demo and scored review load with JavaScript.</p>
+<!--/ssr-->
+</main>
+<noscript><p class="wrap">The interactive demos need JavaScript. The lesson text above still works without it.</p></noscript>
+<footer class="foot"><p>Java 25 LTS · Spring Boot 4.x · Progress stays in your browser.</p></footer>
+</body>
+</html>

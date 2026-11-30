@@ -377,7 +377,7 @@
  "web-validation": {
   "total": 49,
   "unique": 46,
-  "covered": 0
+  "covered": 46
  },
  "web-webflux": {
   "total": 23,

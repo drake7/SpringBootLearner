@@ -157,3 +157,6 @@
 
 ## 2026-11-30 — Web request flow
 - Added the Spring MVC request flow review lesson: DispatcherServlet path, filters vs interceptors, postHandle timing, exception resolvers, trailing slash removal in Spring 7.
+
+## 2026-11-30 — Validation
+- Added the validation lesson: @Valid bodies, the two MVC validation exceptions, cascading, parameter constraints, @Validated services, groups and cross-field rules.
