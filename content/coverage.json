@@ -72,7 +72,7 @@
  "col-hashmap": {
   "total": 6,
   "unique": 6,
-  "covered": 0
+  "covered": 6
  },
  "col-iterators": {
   "total": 9,

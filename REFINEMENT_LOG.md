@@ -199,3 +199,6 @@
 
 ## 2026-11-30 — I/O, NIO and serialization
 - Added the I/O review lesson: buffering, charsets, large files, atomic moves, serialVersionUID, unsafe deserialization. Java core chapter complete.
+
+## 2026-11-30 — HashMap internals
+- Added the HashMap internals lesson: hashing and index, collisions, resize, tree bins, presizing, concurrency, plus predict and quiz.

@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HashMap internals · SpringBootJavaInterviewPrep</title>
+<meta name="description" content="HashMap internals explained: hashing and bit spreading, bucket index with a power-of-two table, collisions, load factor and resizing, treeified bins, presizing with HashMap.newHashMap, null keys, and why HashMap is not thread safe.">
+<link rel="canonical" href="https://springbootjavainterviewprep.vercel.app/l/col-hashmap">
+<meta name="theme-color" content="#f7f8fa">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231d5fd1'/%3E%3Ctext x='16' y='22' font-size='16' text-anchor='middle' fill='white' font-family='monospace'%3E%7B%7D%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="/assets/style.css">
+<script type="module" src="/assets/app.js"></script>
+</head>
+<body>
+<a class="skip" href="#app">Skip to content</a>
+<header class="top">
+  <a class="brand" href="/"><span class="logo" aria-hidden="true">{}</span> SpringBootJavaInterviewPrep</a>
+  <div id="stats" class="stats"></div>
+</header>
+<main id="app" tabindex="-1">
+<!--ssr-->
+<p><a href="/c/collections">2. Collections internals</a></p>
+<h1>HashMap internals</h1>
+<h2>Say it first</h2>
+<blockquote>HashMap is an array of buckets whose length is a power of two. On put it takes the key&#39;s hashCode, XORs the high bits into the low bits, and masks with length minus one to get the bucket. Colliding keys form a list in the bucket, and lookups compare the cached hash and then equals. When the size passes capacity times the load factor, 0.75 by default, the table doubles, and each node either stays at its index or moves up by the old length depending on one hash bit. If a bucket reaches 8 nodes and the table has at least 64 buckets, it becomes a red-black tree, so worst-case lookups are O(log n). The constructor argument is a capacity, not an entry count, so I use HashMap.newHashMap for known sizes. HashMap allows one null key, keys must be immutable with consistent equals and hashCode, and it is not thread safe, so shared maps are ConcurrentHashMap.</blockquote>
+<h2>Code</h2>
+<h3>Atomic updates</h3><pre><code>Integer c = counts.get(word);
+if (c == null) counts.put(word, 1);
+else counts.put(word, c + 1);</code></pre><pre><code>counts.merge(word, 1, Integer::sum);
+
+// group into lists
+byCustomer.computeIfAbsent(order.customerId(), k -&gt; new ArrayList&lt;&gt;()).add(order);</code></pre>
+<h3>Choosing a map</h3><pre><code>HashMap              fastest general map, no order, one null key
+LinkedHashMap        insertion (or access) order; base for LRU caches
+TreeMap              sorted keys, O(log n), navigation (floor, ceiling)
+EnumMap              enum keys, array based, very compact
+ConcurrentHashMap    thread safe, no null keys or values
+Map.of / copyOf      unmodifiable, no nulls, duplicate keys rejected</code></pre>
+<h3>LRU cache</h3><pre><code>class Lru&lt;K, V&gt; extends LinkedHashMap&lt;K, V&gt; {
+    private final int max;
+    Lru(int max) { super(16, 0.75f, true); this.max = max; }   // true = access order
+    @Override protected boolean removeEldestEntry(Map.Entry&lt;K, V&gt; e) { return size() &gt; max; }
+}</code></pre>
+<h2>Things candidates get wrong</h2>
+<ol><li><p><strong>Myth:</strong> HashMap lookups are always O(1).</p><p><strong>Correction:</strong> On average, with a good hash. Many collisions make a bin a list (O(n)) or a tree (O(log n)).</p></li><li><p><strong>Myth:</strong> new HashMap&lt;&gt;(1000) holds 1,000 entries without resizing.</p><p><strong>Correction:</strong> The argument is a bucket capacity; with load factor 0.75 it resizes after 768 entries. Use HashMap.newHashMap(1000).</p></li><li><p><strong>Myth:</strong> HashMap keeps insertion order.</p><p><strong>Correction:</strong> Iteration order depends on hashes and capacity, and may change after a resize. Use LinkedHashMap for order.</p></li><li><p><strong>Myth:</strong> Map.of behaves like HashMap.</p><p><strong>Correction:</strong> It is unmodifiable, rejects null keys and values, and throws on duplicate keys.</p></li><li><p><strong>Myth:</strong> Synchronising only the writes makes HashMap safe to share.</p><p><strong>Correction:</strong> Unsynchronised readers can still see a table mid-resize. Use ConcurrentHashMap.</p></li></ol>
+<h2>Follow-up questions</h2>
+<details><summary>Why is the table length a power of two?</summary><p>So the bucket index is a cheap bit mask, hash &amp; (n - 1), and so a resize moves each node by one bit decision. The hash spreading compensates for using only low bits.</p></details>
+<details><summary>Where does the null key go?</summary><p>Its hash is treated as 0, so it lives in bucket 0. Only one null key can exist.</p></details>
+<details><summary>Why does a bin turn back into a list?</summary><p>Tree nodes use about twice the memory. When a split during resize leaves a tree bin with 6 or fewer nodes, it reverts to a list.</p></details>
+<details><summary>How does HashSet relate to HashMap?</summary><p>HashSet is backed by a HashMap whose keys are the set elements and whose values are a shared dummy object.</p></details>
+<details><summary>What changed in Java 8 HashMap?</summary><p>Tree bins for long chains, and resize splitting that preserves node order, replacing the old approach that could form loops under concurrent misuse.</p></details>
+<p>The interactive demo and scored review load with JavaScript.</p>
+<!--/ssr-->
+</main>
+<noscript><p class="wrap">The interactive demos need JavaScript. The lesson text above still works without it.</p></noscript>
+<footer class="foot"><p>Java 25 LTS · Spring Boot 4.x · Progress stays in your browser.</p></footer>
+</body>
+</html>

@@ -20,6 +20,11 @@ const ROUTES = ['/', '/progress', ...CHAPTERS.map((c) => `/c/${c.id}`),
 
 // Per-lesson flow checks: open a scenario tab, jump to the end, expect the computed outcome.
 const DEMO_CHECKS = {
+  'col-hashmap': [
+    { scenario: 'collision', outcome: 'Both keys kept, lookup walks the bin' },
+    { scenario: 'treeify', outcome: 'Tree bin limits the damage' },
+    { scenario: 'presize', outcome: 'Constructor takes buckets, not entries' },
+  ],
   'core-io-serialization': [
     { scenario: 'charset', outcome: 'Mojibake from the wrong charset' },
     { scenario: 'large', outcome: 'OutOfMemoryError on a big file' },

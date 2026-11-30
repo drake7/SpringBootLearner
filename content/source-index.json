@@ -27752,7 +27752,8 @@
   "difficulty": 3,
   "rawQuestion": "Exclusive DB update without collisions",
   "lesson": "col-hashmap",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2163",
@@ -31639,7 +31640,8 @@
   "difficulty": 2,
   "rawQuestion": "Map Implementations",
   "lesson": "col-hashmap",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2464",
@@ -31896,7 +31898,8 @@
   "difficulty": 3,
   "rawQuestion": "What is a WeakHashMap, and how does it handle garbage",
   "lesson": "col-hashmap",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2485",
@@ -32058,7 +32061,8 @@
   "difficulty": 1,
   "rawQuestion": "What is a TreeSet, and how does it differ from HashSet?",
   "lesson": "col-hashmap",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2498",
@@ -32607,7 +32611,8 @@
   "difficulty": 2,
   "rawQuestion": "Why are equals() and hashCode() important for HashMap and",
   "lesson": "col-hashmap",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2541",
@@ -39577,7 +39582,8 @@
   "difficulty": 1,
   "rawQuestion": "Difference between HashSet and TreeSet?",
   "lesson": "col-hashmap",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-3092",
