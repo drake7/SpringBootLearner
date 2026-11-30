@@ -1,0 +1,12 @@
+{
+  "name": "springbootjavainterviewprep",
+  "private": true,
+  "type": "module",
+  "description": "Static, no-build interview prep site. These scripts are dev tools only; the site itself needs no install.",
+  "scripts": {
+    "prerender": "node scripts/prerender.mjs",
+    "test": "node tests/tx-model.mjs && node tests/smoke.mjs",
+    "smoke": "node tests/smoke.mjs",
+    "serve": "npx --yes http-server -p 8080 -c-1 ."
+  }
+}

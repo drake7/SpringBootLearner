@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://springbootjavainterviewprep.vercel.app/sitemap.xml

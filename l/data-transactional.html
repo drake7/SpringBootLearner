@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>@Transactional deep dive · SpringBootJavaInterviewPrep</title>
+<meta name="description" content="@Transactional explained with a live proxy demo: self-invocation, REQUIRED vs REQUIRES_NEW vs NESTED, rollback rules for checked exceptions, and UnexpectedRollbackException.">
+<link rel="canonical" href="https://springbootjavainterviewprep.vercel.app/l/data-transactional">
+<meta name="theme-color" content="#f7f8fa">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231d5fd1'/%3E%3Ctext x='16' y='22' font-size='16' text-anchor='middle' fill='white' font-family='monospace'%3E%7B%7D%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="/assets/style.css">
+<script type="module" src="/assets/app.js"></script>
+</head>
+<body>
+<a class="skip" href="#app">Skip to content</a>
+<header class="top">
+  <a class="brand" href="/"><span class="logo" aria-hidden="true">{}</span> SpringBootJavaInterviewPrep</a>
+  <div id="stats" class="stats"></div>
+</header>
+<main id="app" tabindex="-1">
+<!--ssr-->
+<p><a href="/c/data">9. Data</a></p>
+<h1>@Transactional deep dive</h1>
+<h2>Say it first</h2>
+<blockquote>@Transactional is applied by a proxy. The proxy starts or joins a transaction before the call and commits or rolls back after it. So it only applies when the call goes through the proxy: a this.method() call inside the same class skips it. By default it rolls back only for unchecked exceptions and Errors, so a checked exception commits.</blockquote>
+<h2>Code</h2>
+<h3>Self-invocation</h3><pre><code>@Service
+public class OrderService {
+  private final OrderRepository orders;
+  private final PaymentClient payments;
+
+  public void process(OrderRequest req) {
+    validate(req);
+    placeOrder(req);              // this.placeOrder(): skips the proxy
+  }
+
+  @Transactional
+  public void placeOrder(OrderRequest req) {
+    orders.save(new Order(req));  // repository commits on its own
+    payments.charge(req);         // throws, but nothing rolls back
+  }
+}</code></pre><pre><code>@Service
+public class OrderService {
+  private final OrderWriter writer;   // separate bean, so its proxy is used
+
+  public void process(OrderRequest req) {
+    validate(req);
+    writer.placeOrder(req);
+  }
+}
+
+@Service
+class OrderWriter {
+  @Transactional
+  public void placeOrder(OrderRequest req) {
+    orders.save(new Order(req));
+    payments.charge(req);         // throws, so the order rolls back
+  }
+}
+
+// Alternative: programmatic, with no proxy involved
+txTemplate.executeWithoutResult(status -&gt; {
+  orders.save(new Order(req));
+  payments.charge(req);
+});</code></pre>
+<h3>Rollback rules</h3><pre><code>@Transactional                         // rolls back on RuntimeException and Error
+public void pay(Order o) throws PaymentDeclinedException {
+  repo.save(o);
+  gateway.charge(o);                   // throws a checked exception, so this COMMITS
+}
+
+@Transactional(rollbackFor = Exception.class)
+public void payStrict(Order o) throws PaymentDeclinedException { ... }
+
+// Spring Framework 6.2+: change the default for the whole application
+@Configuration
+@EnableTransactionManagement(rollbackOn = RollbackOn.ALL_EXCEPTIONS)
+class TxConfig { }</code></pre>
+<h3>REQUIRES_NEW vs NESTED</h3><pre><code>@Service
+class AuditService {
+  // A separate physical transaction on a SECOND connection.
+  // It commits even if the caller later rolls back.
+  @Transactional(propagation = Propagation.REQUIRES_NEW)
+  public void record(long orderId) { auditRepo.save(new AuditEntry(orderId)); }
+}
+
+@Service
+class LineItemService {
+  // A savepoint inside the caller&#39;s transaction, on the same connection.
+  // A failure here undoes only this part, and it rolls back with the caller.
+  // Needs savepoint support: works with DataSourceTransactionManager. On
+  // JpaTransactionManager it is off by default (Spring Framework 7).
+  @Transactional(propagation = Propagation.NESTED)
+  public void addLine(long orderId, Line l) { jdbc.update(&quot;insert ...&quot;, orderId, l.sku()); }
+}</code></pre>
+<h3>See it in the logs</h3><pre><code># application.yml: show what the proxy and transaction manager decide
+logging:
+  level:
+    org.springframework.transaction.interceptor: TRACE   # &quot;Getting transaction for [...]&quot;
+    org.springframework.orm.jpa.JpaTransactionManager: DEBUG
+    # DEBUG lines to look for:
+    #   Creating new transaction with name [...]
+    #   Participating in existing transaction
+    #   Suspending current transaction, creating new transaction
+    #   Setting JPA transaction on EntityManager [...] rollback-only</code></pre>
+<h2>Things candidates get wrong</h2>
+<ol><li><p><strong>Myth:</strong> Putting @Transactional on a method is enough.</p><p><strong>Correction:</strong> Only calls that go through the Spring proxy are intercepted. A this.method() call inside the bean skips it. Private methods are never intercepted. Since Spring Framework 6.0, class-based (CGLIB) proxies also cover protected and package-private methods, while interface-based JDK proxies only see interface methods.</p></li><li><p><strong>Myth:</strong> Any exception thrown out of the method rolls the transaction back.</p><p><strong>Correction:</strong> By default only RuntimeException and Error trigger a rollback. A checked exception commits whatever was written and still reaches the caller. Use rollbackFor, or RollbackOn.ALL_EXCEPTIONS (Spring Framework 6.2+) to change the default everywhere.</p></li><li><p><strong>Myth:</strong> If I catch the inner method&#39;s exception, the outer transaction is fine.</p><p><strong>Correction:</strong> With REQUIRED, the inner proxy has already marked the shared transaction rollback-only before your catch runs. When the outer method returns normally, the commit turns into a rollback and the caller gets UnexpectedRollbackException.</p></li><li><p><strong>Myth:</strong> REQUIRES_NEW is a harmless way to make something commit independently.</p><p><strong>Correction:</strong> It suspends the outer transaction but keeps its connection, then takes a second one. With N concurrent requests and a pool of N connections, every request can end up waiting for its second connection: a pool deadlock. The inner transaction also can&#39;t see the outer one&#39;s uncommitted rows.</p></li><li><p><strong>Myth:</strong> NESTED is the same as REQUIRES_NEW.</p><p><strong>Correction:</strong> NESTED is one physical transaction with a savepoint. A failure rolls back to the savepoint, and everything still rolls back if the outer transaction does. It needs JDBC savepoints. JpaTransactionManager disables it by default as of Spring Framework 7, because a savepoint can&#39;t undo the EntityManager&#39;s in-memory state.</p></li></ol>
+<h2>Follow-up questions</h2>
+<details><summary>How do you prove a transaction is actually active?</summary><p>Call TransactionSynchronizationManager.isActualTransactionActive() in the method, or turn on DEBUG for the transaction manager and look for &quot;Creating new transaction&quot; vs &quot;Participating in existing transaction&quot;. In a test, assert that a write is rolled back after a forced exception.</p></details>
+<details><summary>Where should @Transactional go: controller, service or repository?</summary><p>On the service method that represents one business use case, because that is the unit that must succeed or fail together. Spring Data repository methods are already transactional (reads are readOnly), so annotating the repository adds nothing. Keep controllers free of transactions so the connection isn&#39;t held while serializing the response.</p></details>
+<details><summary>What does readOnly = true actually do?</summary><p>It&#39;s a hint, not a lock. Hibernate skips dirty checking and sets the session flush mode to MANUAL, and the JDBC connection may be marked read-only, which some drivers use to route to a replica. It doesn&#39;t stop a native UPDATE on every database, so don&#39;t rely on it for safety.</p></details>
+<details><summary>What happens with @Async or a new thread inside a transactional method?</summary><p>Transactions are bound to the current thread (via ThreadLocal). Work on another thread runs outside the caller&#39;s transaction, can&#39;t see its uncommitted rows, and isn&#39;t rolled back with it. Hand off only after commit, for example with @TransactionalEventListener(phase = AFTER_COMMIT).</p></details>
+<details><summary>Is it OK to call a payment API or publish to Kafka inside the transaction?</summary><p>It&#39;s risky. The DB connection and row locks are held for the whole remote call, and a rollback can&#39;t undo the remote side effect. Use the outbox pattern (write an event row in the same transaction and publish it afterwards), or publish after commit and make the consumer idempotent.</p></details>
+<details><summary>Does the isolation attribute always apply?</summary><p>Only when that call starts a new physical transaction. A method that joins an existing transaction inherits the outer isolation level. It only fails loudly if you enable validateExistingTransaction on the transaction manager.</p></details>
+<p>The interactive demo and scored review load with JavaScript.</p>
+<!--/ssr-->
+</main>
+<noscript><p class="wrap">The interactive demos need JavaScript. The lesson text above still works without it.</p></noscript>
+<footer class="foot"><p>Java 25 LTS · Spring Boot 4.x · Progress stays in your browser.</p></footer>
+</body>
+</html>

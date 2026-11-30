@@ -1,0 +1,179 @@
+// Router and page shell. History-API routes; prerendered HTML exists for each route
+// so a cold load gets real content, then this script re-renders it interactively.
+import { CHAPTERS, SITE, XP, GLOBAL_BADGES, findLesson, findChapter, allLessons } from './lessons.js';
+import { h, clear } from './lib/dom.js';
+import { rng } from './lib/prng.js';
+import { getProgress, onProgress, recordResult, awardBadge, resetProgress } from './lib/store.js';
+
+const main = document.getElementById('app');
+let cleanup = null;
+
+// ---------- header stats ----------
+function renderStats(p = getProgress()) {
+  const el = document.getElementById('stats');
+  if (!el) return;
+  const s = p.streak?.count || 0;
+  el.replaceChildren(
+    h('a', { href: '/progress', class: 'stat', 'aria-label': `${p.xp} XP, ${s}-day streak, ${Object.keys(p.badges).length} badges. Open progress.` },
+      h('span', null, '⚡ ', h('strong', null, p.xp), ' XP'),
+      h('span', null, '🔥 ', h('strong', null, s), s === 1 ? ' day' : ' days')));
+}
+onProgress(renderStats);
+
+// ---------- helpers ----------
+const lessonPct = (id) => {
+  const L = getProgress().lessons[id];
+  return L?.done ? Math.round((L.best.assessment || 0) * 100) : null;
+};
+function chapterStats(c) {
+  const ready = c.lessons.filter((l) => l.ready);
+  const done = ready.filter((l) => getProgress().lessons[l.id]?.done).length;
+  return { ready: ready.length, total: c.lessons.length, done };
+}
+function bar(value, max, label) {
+  return h('div', { class: 'bar', role: 'progressbar', 'aria-valuemin': '0', 'aria-valuemax': String(max), 'aria-valuenow': String(value), 'aria-label': label },
+    h('span', { style: `width:${max ? (100 * value) / max : 0}%` }));
+}
+function setTitle(t, desc) {
+  document.title = t ? `${t} · ${SITE.name}` : `${SITE.name}: Java & Spring Boot interview prep`;
+  const m = document.querySelector('meta[name="description"]');
+  if (m && desc) m.setAttribute('content', desc);
+}
+
+// ---------- pages ----------
+function home() {
+  setTitle(null);
+  return h('div', { class: 'home' },
+    h('section', { class: 'hero' },
+      h('h1', { tabindex: '-1' }, 'Interview-grade Java and Spring, learned by breaking things'),
+      h('p', null, SITE.tagline, ' Every lesson has a live demo, the trap interviewers set, and a scored check.'),
+      h('p', { class: 'chips' }, h('span', { class: 'chip ver' }, SITE.baseline)),
+      h('p', null, h('a', { class: 'btn primary', href: '/l/data-transactional' }, 'Start with @Transactional →'))),
+    h('h2', null, 'Chapters'),
+    h('ol', { class: 'grid' }, CHAPTERS.map((c) => {
+      const s = chapterStats(c);
+      return h('li', { class: 'card' },
+        h('a', { href: `/c/${c.id}`, class: 'card-link' }, h('span', { class: 'num' }, c.n), ' ', c.title),
+        h('p', null, c.blurb),
+        bar(s.done, s.total, `${c.title}: ${s.done} of ${s.total} lessons done`),
+        h('p', { class: 'meta' }, `${s.done}/${s.total} done · ${s.ready} live`));
+    })));
+}
+
+function chapter(id) {
+  const c = findChapter(id);
+  if (!c) return notFound();
+  setTitle(`${c.n}. ${c.title}`, c.blurb);
+  const s = chapterStats(c);
+  return h('div', { class: 'chapter' },
+    h('p', { class: 'crumb' }, h('a', { href: '/' }, 'All chapters')),
+    h('h1', { tabindex: '-1' }, `${c.n}. ${c.title}`),
+    h('p', null, c.blurb),
+    bar(s.done, s.total, `${s.done} of ${s.total} lessons done`),
+    h('ol', { class: 'lessons' }, c.lessons.map((l) => {
+      const pct = lessonPct(l.id);
+      return h('li', { class: `lrow${l.ready ? '' : ' soon'}` },
+        l.ready ? h('a', { href: `/l/${l.id}` }, l.title) : h('span', null, l.title),
+        h('span', { class: 'meta' },
+          l.kind === 'review' ? 'Review' : 'Quiz',
+          l.predict ? ' · Predict' : '',
+          l.ready ? (pct == null ? ' · Not started' : ` · ✓ Done ${pct}%`) : ' · Coming soon'));
+    })));
+}
+
+async function lesson(id, signal) {
+  const meta = findLesson(id);
+  if (!meta) return notFound();
+  if (!meta.ready) {
+    setTitle(meta.title);
+    return h('div', null, h('p', { class: 'crumb' }, h('a', { href: `/c/${meta.chapter.id}` }, meta.chapter.title)),
+      h('h1', { tabindex: '-1' }, meta.title), h('p', null, 'This lesson is being built. Check back soon.'));
+  }
+  const mod = await import(`./topics/${id}.js`);
+  if (signal.aborted) return null;
+  setTitle(meta.title, mod.lesson.description);
+  const root = h('div');
+  const ctx = {
+    lesson: meta,
+    rng: (salt = '') => rng(`${id}:${salt}`),
+    recordPredict: (r) => recordResult(id, 'predict', { ...r, xp: XP.predict }),
+    complete(r) {
+      const res = recordResult(id, 'assessment', { ...r, xp: XP.assessment });
+      const badges = [];
+      if (awardBadge('first-lesson')) badges.push('First Commit');
+      if (meta.badge && res.pct >= 0.8 && awardBadge(meta.badge.id)) badges.push(meta.badge.name);
+      const st = res.progress.streak.count;
+      if (st >= 3 && awardBadge('streak-3')) badges.push('Warm Cache');
+      if (st >= 7 && awardBadge('streak-7')) badges.push('Hot Path');
+      return { ...res, badges };
+    },
+  };
+  cleanup = mod.mount(root, ctx);
+  return root;
+}
+
+function progressPage() {
+  setTitle('Your progress');
+  const p = getProgress();
+  const badges = [...GLOBAL_BADGES, ...allLessons().filter((l) => l.badge).map((l) => l.badge)];
+  return h('div', { class: 'progress' },
+    h('h1', { tabindex: '-1' }, 'Your progress'),
+    h('p', null, `⚡ ${p.xp} XP · 🔥 ${p.streak?.count || 0}-day streak`),
+    h('h2', null, 'Badges'),
+    h('ul', { class: 'badges' }, badges.map((b) => h('li', { class: p.badges[b.id] ? 'got' : 'locked' },
+      h('strong', null, p.badges[b.id] ? '🏅 ' : '🔒 ', b.name), h('span', null, p.badges[b.id] ? ` Earned ${p.badges[b.id]}` : ` ${b.rule}`)))),
+    h('h2', null, 'Chapters'),
+    h('ul', { class: 'plist' }, CHAPTERS.map((c) => { const s = chapterStats(c); return h('li', null, `${c.n}. ${c.title}: ${s.done}/${s.total}`, bar(s.done, s.total, `${c.title} progress`)); })),
+    h('p', null, h('button', { class: 'btn', type: 'button', onclick: (e) => {
+      if (e.currentTarget.dataset.armed) { resetProgress(); navigate('/progress', { replace: true }); }
+      else { e.currentTarget.dataset.armed = '1'; e.currentTarget.textContent = 'Click again to confirm reset'; }
+    } }, 'Reset progress')),
+    h('p', { class: 'note' }, 'Progress is stored only in this browser.'));
+}
+
+function notFound() {
+  setTitle('Not found');
+  return h('div', null, h('h1', { tabindex: '-1' }, 'Page not found'), h('p', null, h('a', { href: '/' }, 'Back to all chapters')));
+}
+
+// ---------- router ----------
+let current = null;
+async function render(path, { focus = true } = {}) {
+  if (cleanup) { try { cleanup(); } catch (e) { console.error(e); } cleanup = null; }
+  if (current) current.abort();
+  const ac = new AbortController(); current = ac;
+  const clean = path.replace(/\/+$/, '') || '/';
+  let m, view;
+  if (clean === '/') view = home();
+  else if ((m = clean.match(/^\/c\/([\w-]+)$/))) view = chapter(m[1]);
+  else if ((m = clean.match(/^\/l\/([\w-]+)$/))) view = await lesson(m[1], ac.signal);
+  else if (clean === '/progress') view = progressPage();
+  else view = notFound();
+  if (ac.signal.aborted || !view) return;
+  clear(main).append(view);
+  main.dataset.route = clean;
+  document.documentElement.dataset.ready = 'true';
+  if (focus) {
+    const hash = location.hash && document.getElementById(location.hash.slice(1));
+    if (hash) hash.scrollIntoView(); else { window.scrollTo(0, 0); main.querySelector('h1')?.focus({ preventScroll: true }); }
+  }
+}
+
+export function navigate(to, { replace = false } = {}) {
+  if (replace) history.replaceState(null, '', to); else history.pushState(null, '', to);
+  render(new URL(to, location.origin).pathname);
+}
+
+document.addEventListener('click', (e) => {
+  const a = e.target.closest('a[href]');
+  if (!a || e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || a.target) return;
+  const url = new URL(a.href, location.href);
+  if (url.origin !== location.origin) return;
+  if (url.pathname === location.pathname && url.hash) return; // in-page anchor
+  e.preventDefault();
+  navigate(url.pathname + url.hash);
+});
+window.addEventListener('popstate', () => render(location.pathname, { focus: false }));
+
+renderStats();
+render(location.pathname, { focus: false });

@@ -1,314 +1,387 @@
 {
  "_system-design": {
   "total": 295,
-  "unique": 273
- },
- "_unmapped": {
-  "total": 4,
-  "unique": 4
+  "unique": 273,
+  "covered": 0
  },
  "boot-actuator": {
   "total": 5,
-  "unique": 5
+  "unique": 5,
+  "covered": 0
  },
  "boot-auto-config": {
   "total": 15,
-  "unique": 12
+  "unique": 12,
+  "covered": 0
  },
  "boot-config-profiles": {
   "total": 25,
-  "unique": 25
+  "unique": 25,
+  "covered": 0
  },
  "boot-starters-startup": {
   "total": 24,
-  "unique": 23
+  "unique": 23,
+  "covered": 0
  },
  "cc-completablefuture": {
   "total": 30,
-  "unique": 30
+  "unique": 30,
+  "covered": 0
  },
  "cc-deadlock": {
   "total": 11,
-  "unique": 10
+  "unique": 10,
+  "covered": 0
  },
  "cc-locks": {
   "total": 55,
-  "unique": 52
+  "unique": 52,
+  "covered": 0
  },
  "cc-sync-utilities": {
   "total": 21,
-  "unique": 21
+  "unique": 21,
+  "covered": 0
  },
  "cc-thread-lifecycle": {
   "total": 61,
-  "unique": 60
+  "unique": 60,
+  "covered": 0
  },
  "cc-thread-pools": {
   "total": 18,
-  "unique": 18
+  "unique": 18,
+  "covered": 0
  },
  "cc-virtual-threads": {
   "total": 1,
-  "unique": 1
+  "unique": 1,
+  "covered": 0
  },
  "cc-volatile-jmm": {
   "total": 21,
-  "unique": 20
+  "unique": 20,
+  "covered": 0
  },
  "col-concurrenthashmap": {
   "total": 9,
-  "unique": 9
+  "unique": 9,
+  "covered": 0
  },
  "col-hashmap": {
   "total": 6,
-  "unique": 6
+  "unique": 6,
+  "covered": 0
  },
  "col-iterators": {
   "total": 9,
-  "unique": 9
+  "unique": 9,
+  "covered": 0
  },
  "col-list-costs": {
   "total": 94,
-  "unique": 94
+  "unique": 94,
+  "covered": 0
  },
  "col-treemap-comparator": {
   "total": 37,
-  "unique": 36
+  "unique": 36,
+  "covered": 0
  },
  "core-design-patterns": {
   "total": 138,
-  "unique": 129
+  "unique": 129,
+  "covered": 0
  },
  "core-equals-hashcode": {
   "total": 12,
-  "unique": 11
+  "unique": 11,
+  "covered": 0
  },
  "core-exceptions": {
-  "total": 96,
-  "unique": 93
+  "total": 97,
+  "unique": 94,
+  "covered": 0
  },
  "core-generics": {
   "total": 6,
-  "unique": 6
+  "unique": 6,
+  "covered": 0
  },
  "core-immutability": {
   "total": 22,
-  "unique": 18
+  "unique": 18,
+  "covered": 0
  },
  "core-io-serialization": {
   "total": 116,
-  "unique": 114
+  "unique": 114,
+  "covered": 0
  },
  "core-oop": {
-  "total": 251,
-  "unique": 241
+  "total": 253,
+  "unique": 243,
+  "covered": 0
  },
  "core-pass-by-value": {
   "total": 2,
-  "unique": 2
+  "unique": 2,
+  "covered": 0
  },
  "core-reflection": {
   "total": 110,
-  "unique": 102
+  "unique": 102,
+  "covered": 0
  },
  "core-strings": {
   "total": 97,
-  "unique": 96
+  "unique": 96,
+  "covered": 0
  },
  "data-hikari": {
   "total": 9,
-  "unique": 7
+  "unique": 7,
+  "covered": 0
  },
  "data-isolation": {
   "total": 3,
-  "unique": 3
+  "unique": 3,
+  "covered": 0
  },
  "data-jdbc": {
-  "total": 112,
-  "unique": 108
+  "total": 122,
+  "unique": 117,
+  "covered": 0
  },
  "data-jpa-mapping": {
   "total": 39,
-  "unique": 35
+  "unique": 35,
+  "covered": 0
  },
  "data-locking": {
   "total": 10,
-  "unique": 9
+  "unique": 9,
+  "covered": 0
  },
  "data-n-plus-one": {
   "total": 31,
-  "unique": 28
+  "unique": 28,
+  "covered": 0
  },
  "data-persistence-context": {
   "total": 235,
-  "unique": 150
+  "unique": 150,
+  "covered": 0
  },
  "data-spring-data": {
   "total": 37,
-  "unique": 31
+  "unique": 31,
+  "covered": 0
  },
  "data-transactional": {
-  "total": 30,
-  "unique": 28
+  "total": 14,
+  "unique": 13,
+  "covered": 14
  },
  "jvm-classloading": {
   "total": 24,
-  "unique": 23
+  "unique": 23,
+  "covered": 0
  },
  "jvm-dumps": {
   "total": 1,
-  "unique": 1
+  "unique": 1,
+  "covered": 0
  },
  "jvm-g1-zgc": {
   "total": 7,
-  "unique": 4
+  "unique": 4,
+  "covered": 0
  },
  "jvm-gc": {
   "total": 9,
-  "unique": 8
+  "unique": 8,
+  "covered": 0
  },
  "jvm-leaks": {
   "total": 4,
-  "unique": 4
+  "unique": 4,
+  "covered": 0
  },
  "jvm-memory": {
   "total": 48,
-  "unique": 40
+  "unique": 40,
+  "covered": 0
  },
  "mj-collectors": {
   "total": 16,
-  "unique": 16
+  "unique": 16,
+  "covered": 0
  },
  "mj-lambdas": {
   "total": 23,
-  "unique": 22
+  "unique": 22,
+  "covered": 0
  },
  "mj-optional": {
   "total": 17,
-  "unique": 16
+  "unique": 16,
+  "covered": 0
  },
  "mj-pattern-matching": {
   "total": 27,
-  "unique": 24
+  "unique": 24,
+  "covered": 0
  },
  "mj-records-sealed": {
   "total": 20,
-  "unique": 16
+  "unique": 16,
+  "covered": 0
  },
  "mj-streams": {
-  "total": 108,
-  "unique": 107
+  "total": 111,
+  "unique": 110,
+  "covered": 0
  },
  "mp-caching": {
   "total": 49,
-  "unique": 44
+  "unique": 44,
+  "covered": 0
  },
  "mp-circuit-breaker": {
   "total": 8,
-  "unique": 8
+  "unique": 8,
+  "covered": 0
  },
  "mp-graceful-shutdown": {
   "total": 11,
-  "unique": 11
+  "unique": 11,
+  "covered": 0
  },
  "mp-kafka": {
   "total": 31,
-  "unique": 28
+  "unique": 28,
+  "covered": 0
  },
  "mp-kafka-delivery": {
-  "total": 5,
-  "unique": 5
+  "total": 6,
+  "unique": 6,
+  "covered": 0
  },
  "mp-observability": {
   "total": 33,
-  "unique": 33
+  "unique": 33,
+  "covered": 0
  },
  "mp-platform": {
   "total": 150,
-  "unique": 142
+  "unique": 142,
+  "covered": 0
  },
  "mp-timeouts-retries": {
   "total": 32,
-  "unique": 31
+  "unique": 31,
+  "covered": 0
  },
  "sec-authn-authz": {
   "total": 181,
-  "unique": 170
+  "unique": 170,
+  "covered": 0
  },
  "sec-csrf-cors": {
   "total": 17,
-  "unique": 16
+  "unique": 16,
+  "covered": 0
  },
  "sec-filter-chain": {
   "total": 10,
-  "unique": 9
+  "unique": 9,
+  "covered": 0
  },
  "sec-jwt-oauth2": {
   "total": 25,
-  "unique": 24
+  "unique": 24,
+  "covered": 0
  },
  "sec-method-security": {
   "total": 3,
-  "unique": 2
+  "unique": 2,
+  "covered": 0
  },
  "spring-aop": {
   "total": 9,
-  "unique": 9
+  "unique": 9,
+  "covered": 0
  },
  "spring-circular": {
   "total": 5,
-  "unique": 4
+  "unique": 4,
+  "covered": 0
  },
  "spring-ioc-di": {
   "total": 59,
-  "unique": 52
+  "unique": 52,
+  "covered": 0
  },
  "spring-lifecycle": {
   "total": 18,
-  "unique": 14
+  "unique": 14,
+  "covered": 0
  },
  "spring-proxies": {
   "total": 23,
-  "unique": 22
+  "unique": 22,
+  "covered": 0
  },
  "spring-scopes": {
   "total": 13,
-  "unique": 11
+  "unique": 11,
+  "covered": 0
  },
  "test-mockito": {
   "total": 17,
-  "unique": 17
+  "unique": 17,
+  "covered": 0
  },
  "test-slices": {
   "total": 75,
-  "unique": 75
+  "unique": 75,
+  "covered": 0
  },
  "test-testcontainers": {
   "total": 7,
-  "unique": 7
+  "unique": 7,
+  "covered": 0
  },
  "web-api-design": {
   "total": 100,
-  "unique": 94
+  "unique": 94,
+  "covered": 0
  },
  "web-exception-handling": {
   "total": 12,
-  "unique": 12
+  "unique": 12,
+  "covered": 0
  },
  "web-idempotency": {
   "total": 2,
-  "unique": 2
+  "unique": 2,
+  "covered": 0
  },
  "web-request-flow": {
-  "total": 81,
-  "unique": 81
+  "total": 82,
+  "unique": 82,
+  "covered": 0
  },
  "web-validation": {
   "total": 49,
-  "unique": 46
+  "unique": 46,
+  "covered": 0
  },
  "web-webflux": {
   "total": 23,
-  "unique": 22
+  "unique": 22,
+  "covered": 0
  }
 }
