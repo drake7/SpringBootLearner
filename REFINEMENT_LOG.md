@@ -202,3 +202,6 @@
 
 ## 2026-11-30 — HashMap internals
 - Added the HashMap internals lesson: hashing and index, collisions, resize, tree bins, presizing, concurrency, plus predict and quiz.
+
+## 2026-11-30 — ConcurrentHashMap
+- Added the ConcurrentHashMap lesson: CAS and bin locks, atomic compute methods, slow loaders, nulls, weak iteration, counters.

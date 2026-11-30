@@ -67,7 +67,7 @@
  "col-concurrenthashmap": {
   "total": 9,
   "unique": 9,
-  "covered": 0
+  "covered": 9
  },
  "col-hashmap": {
   "total": 6,

@@ -1176,7 +1176,8 @@
   "difficulty": 1,
   "rawQuestion": "Explain the difference between HashMap and Hashtable in Java.",
   "lesson": "col-concurrenthashmap",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0093",
@@ -1188,7 +1189,8 @@
   "difficulty": 2,
   "rawQuestion": "What is the ConcurrentHashMap, and how does it improve",
   "lesson": "col-concurrenthashmap",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0094",
@@ -27131,7 +27133,8 @@
   "difficulty": 3,
   "rawQuestion": "How does ConcurrentHashMap work, and how is it different from",
   "lesson": "col-concurrenthashmap",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2115",
@@ -27247,7 +27250,8 @@
   "difficulty": 3,
   "rawQuestion": "Explain the purpose and use of CopyOnWriteArrayList.",
   "lesson": "col-concurrenthashmap",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2124",
@@ -27493,7 +27497,8 @@
   "difficulty": 3,
   "rawQuestion": "Explain the difference between ConcurrentHashMap,",
   "lesson": "col-concurrenthashmap",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2143",
@@ -31874,7 +31879,8 @@
   "difficulty": 3,
   "rawQuestion": "How does Java’s ConcurrentHashMap differ from HashMap in",
   "lesson": "col-concurrenthashmap",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2483",
@@ -31974,7 +31980,8 @@
   "difficulty": 3,
   "rawQuestion": "How does Java’s CopyOnWriteArrayList work, and when would",
   "lesson": "col-concurrenthashmap",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2491",
@@ -32485,7 +32492,8 @@
   "difficulty": 3,
   "rawQuestion": "What is ConcurrentSkipListMap in Java, and when would you",
   "lesson": "col-concurrenthashmap",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2531",
@@ -32497,7 +32505,8 @@
   "difficulty": 3,
   "rawQuestion": "What is CopyOnWriteArraySet, and how does it work?",
   "lesson": "col-concurrenthashmap",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2532",

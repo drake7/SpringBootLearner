@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ConcurrentHashMap · SpringBootJavaInterviewPrep</title>
+<meta name="description" content="ConcurrentHashMap internals explained: CAS and per-bin locking since Java 8, lock-free reads, atomic computeIfAbsent and merge, why check-then-act races, slow mapping functions, no null keys or values, weakly consistent iterators, and LongAdder counters.">
+<link rel="canonical" href="https://springbootjavainterviewprep.vercel.app/l/col-concurrenthashmap">
+<meta name="theme-color" content="#f7f8fa">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231d5fd1'/%3E%3Ctext x='16' y='22' font-size='16' text-anchor='middle' fill='white' font-family='monospace'%3E%7B%7D%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="/assets/style.css">
+<script type="module" src="/assets/app.js"></script>
+</head>
+<body>
+<a class="skip" href="#app">Skip to content</a>
+<header class="top">
+  <a class="brand" href="/"><span class="logo" aria-hidden="true">{}</span> SpringBootJavaInterviewPrep</a>
+  <div id="stats" class="stats"></div>
+</header>
+<main id="app" tabindex="-1">
+<!--ssr-->
+<p><a href="/c/collections">2. Collections internals</a></p>
+<h1>ConcurrentHashMap</h1>
+<h2>Say it first</h2>
+<blockquote>ConcurrentHashMap is a hash table designed for concurrent access. Since Java 8 it has no segments: inserting into an empty bin is a CAS, updating a non-empty bin locks just that bin&#39;s first node, and reads never lock, so throughput scales with threads. Each method is atomic, but a get followed by a put is not, so I use computeIfAbsent, compute and merge for read-modify-write. The mapping function runs while the bin is held, so it must be short and must not touch the map; for slow loads I store CompletableFutures or use a cache library. It rejects null keys and values so that get returning null unambiguously means absent. Iterators are weakly consistent and size is an estimate under concurrent writes. For hot counters I store LongAdder values.</blockquote>
+<h2>Code</h2>
+<h3>Atomic updates</h3><pre><code>if (!locks.containsKey(orderId)) {
+    locks.put(orderId, new ReentrantLock());
+}
+locks.get(orderId).lock();</code></pre><pre><code>locks.computeIfAbsent(orderId, k -&gt; new ReentrantLock()).lock();
+
+stock.compute(sku, (k, qty) -&gt; qty == null ? -1 : qty - 1);
+stock.merge(sku, 10, Integer::sum);</code></pre>
+<h3>Bulk operations</h3><pre><code>// parallelism threshold: run in parallel when the map has more than 10,000 entries
+long big = prices.reduceValuesToLong(10_000, p -&gt; p.amount() &gt; 1000 ? 1 : 0, 0L, Long::sum);
+
+prices.forEach(10_000, (sku, p) -&gt; index(sku, p));
+
+Set&lt;String&gt; keys = ConcurrentHashMap.newKeySet();   // a concurrent Set</code></pre>
+<h3>Choosing</h3><pre><code>ConcurrentHashMap          high concurrency, atomic compute/merge, no nulls
+Collections.synchronizedMap  one lock for everything; iterate inside synchronized(map)
+Hashtable                  legacy, same idea as synchronizedMap
+ConcurrentSkipListMap      concurrent and sorted (navigable)
+Caffeine (library)         caching with size limits, expiry, async loading</code></pre>
+<h2>Things candidates get wrong</h2>
+<ol><li><p><strong>Myth:</strong> ConcurrentHashMap makes any code that uses it thread safe.</p><p><strong>Correction:</strong> Each call is atomic, but sequences of calls are not. Use compute, merge and computeIfAbsent.</p></li><li><p><strong>Myth:</strong> It still locks segments like in Java 7.</p><p><strong>Correction:</strong> Since Java 8 it uses CAS for empty bins and locks individual bins.</p></li><li><p><strong>Myth:</strong> size() is exact.</p><p><strong>Correction:</strong> Under concurrent updates it is an estimate; it is exact only when the map is quiescent.</p></li><li><p><strong>Myth:</strong> computeIfAbsent is a good place for slow remote calls.</p><p><strong>Correction:</strong> The bin stays held while it runs, blocking other writers in that bin. Keep it short.</p></li><li><p><strong>Myth:</strong> You can store null to mean &quot;no value&quot;.</p><p><strong>Correction:</strong> Null keys and values throw NullPointerException. Use a sentinel or Optional.</p></li></ol>
+<h2>Follow-up questions</h2>
+<details><summary>Why is Collections.synchronizedMap slower under load?</summary><p>Every call, including reads, takes the same lock, so threads queue. ConcurrentHashMap lets readers proceed without locks and writers lock only one bin.</p></details>
+<details><summary>How is size() computed?</summary><p>With a base counter plus an array of counter cells updated with CAS, like LongAdder, and summed on demand. That avoids a single hot counter.</p></details>
+<details><summary>What happens during a resize?</summary><p>A new table is allocated and bins are moved in chunks. Threads that try to write to a moved bin help with the transfer; readers are redirected to the new table.</p></details>
+<details><summary>Can computeIfAbsent call itself recursively?</summary><p>It must not modify the same map inside the function. Doing so can throw IllegalStateException (&quot;Recursive update&quot;) or block.</p></details>
+<details><summary>When would you use a ConcurrentSkipListMap?</summary><p>When you need a concurrent map with sorted keys and range queries, at O(log n) cost per operation.</p></details>
+<p>The interactive demo and scored review load with JavaScript.</p>
+<!--/ssr-->
+</main>
+<noscript><p class="wrap">The interactive demos need JavaScript. The lesson text above still works without it.</p></noscript>
+<footer class="foot"><p>Java 25 LTS · Spring Boot 4.x · Progress stays in your browser.</p></footer>
+</body>
+</html>
