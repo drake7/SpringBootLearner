@@ -203,7 +203,7 @@ legend { font-weight: 600; margin-bottom: .5rem; padding: 0; }
 .fl-diagram.horiz .fl-ns { overflow-wrap: anywhere; }
 .fl-diagram.horiz .fl-nodes { display: grid; grid-template-columns: repeat(var(--fl-cols, 5), minmax(0, 1fr)); column-gap: 38px; row-gap: 60px; align-items: stretch; }
 .fl-diagram.horiz .fl-node { margin: 0; padding: .45rem .55rem; }
-.fl-diagram.horiz .fl-nl { font-size: .78rem; overflow-wrap: normal; word-break: normal; }
+.fl-diagram.horiz .fl-nl { font-size: .78rem; overflow-wrap: anywhere; }
 .fl-diagram.horiz .fl-node.side { text-align: center; background: #f6f8fc; }
 .fl-diagram.horiz .fl-node.side.active { background: var(--mid-bg); }
 .fl-diagram.horiz .fl-tag { position: static; display: block; }

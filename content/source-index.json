@@ -1738,7 +1738,8 @@
   "difficulty": 3,
   "rawQuestion": "How can custom annotations be used to implement Aspect-",
   "lesson": "spring-aop",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0146",
@@ -2629,7 +2630,8 @@
   "difficulty": 3,
   "rawQuestion": "Implementing a logger aspect using overridden-",
   "lesson": "spring-aop",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0220",
@@ -6381,7 +6383,8 @@
   "difficulty": 1,
   "rawQuestion": "How does @RestControllerAdvice work in Spring?",
   "lesson": "spring-aop",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0532",
@@ -14840,7 +14843,8 @@
   "difficulty": 1,
   "rawQuestion": "What is Spring AOP, and how does it handle cross-cutting",
   "lesson": "spring-aop",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-1235",
@@ -20736,7 +20740,8 @@
   "difficulty": 2,
   "rawQuestion": "Logging with Spring AOP",
   "lesson": "spring-aop",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-1722",
@@ -21141,7 +21146,8 @@
   "difficulty": 2,
   "rawQuestion": "Wrapping Beans with Cross-Cutting Logic",
   "lesson": "spring-aop",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-1755",
@@ -21316,7 +21322,8 @@
   "difficulty": 2,
   "rawQuestion": "Self-Invocation Breaking AOP",
   "lesson": "spring-aop",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-1769",
@@ -21328,7 +21335,8 @@
   "difficulty": 2,
   "rawQuestion": "AOP Introductions (Add Interface at Runtime)",
   "lesson": "spring-aop",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-1770",
@@ -21340,7 +21348,8 @@
   "difficulty": 2,
   "rawQuestion": "Ordering Multiple Aspects",
   "lesson": "spring-aop",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-1771",

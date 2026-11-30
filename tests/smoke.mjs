@@ -20,6 +20,11 @@ const ROUTES = ['/', '/progress', ...CHAPTERS.map((c) => `/c/${c.id}`),
 
 // Per-lesson flow checks: open a scenario tab, jump to the end, expect the computed outcome.
 const DEMO_CHECKS = {
+  'spring-aop': [
+    { scenario: 'ok', outcome: 'OrderId returned' },
+    { scenario: 'noreturn', outcome: 'AopInvocationException' },
+    { scenario: 'order', outcome: 'AccessDeniedException; logging never ran' },
+  ],
   'spring-proxies': [
     { scenario: 'jdk', outcome: 'Call intercepted (JDK proxy)' },
     { scenario: 'final', outcome: 'NullPointerException in a final method' },

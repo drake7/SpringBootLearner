@@ -312,7 +312,7 @@
  "spring-aop": {
   "total": 9,
   "unique": 9,
-  "covered": 0
+  "covered": 9
  },
  "spring-circular": {
   "total": 5,

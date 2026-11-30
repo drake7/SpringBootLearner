@@ -45,3 +45,7 @@
 
 ## 2026-11-30 — Spring core: Proxies, JDK vs CGLIB
 - New lesson spring-proxies. It has Basics, 5 call-path flows (JDK proxy, CGLIB proxy, final method on the proxy, injecting by class with JDK proxies, final class), 3 code tabs, 3 predict items and a 5-question quiz. Covers 22/22 source items. Flow labels can now break after "$$".
+
+## 2026-11-30 — Spring core: AOP (chapter complete)
+- New lesson spring-aop. It has Basics, 5 advice-chain flows (success, exception, @Around without return, two aspects with @Order, self-invocation), 3 code tabs, 3 predict items and a 5-question quiz. Covers 9/9 source items.
+- In horizontal flows, long mono labels can now break anywhere, as a last resort after the dot and "$$" break points.

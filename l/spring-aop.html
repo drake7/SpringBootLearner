@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AOP · SpringBootJavaInterviewPrep</title>
+<meta name="description" content="Spring AOP explained: aspects, pointcuts and the five kinds of advice, the order they run in on success and failure, @Order between aspects, @Around pitfalls and self-invocation.">
+<link rel="canonical" href="https://springbootjavainterviewprep.vercel.app/l/spring-aop">
+<meta name="theme-color" content="#f7f8fa">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231d5fd1'/%3E%3Ctext x='16' y='22' font-size='16' text-anchor='middle' fill='white' font-family='monospace'%3E%7B%7D%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="/assets/style.css">
+<script type="module" src="/assets/app.js"></script>
+</head>
+<body>
+<a class="skip" href="#app">Skip to content</a>
+<header class="top">
+  <a class="brand" href="/"><span class="logo" aria-hidden="true">{}</span> SpringBootJavaInterviewPrep</a>
+  <div id="stats" class="stats"></div>
+</header>
+<main id="app" tabindex="-1">
+<!--ssr-->
+<p><a href="/c/spring-core">6. Spring core</a></p>
+<h1>AOP</h1>
+<h2>Say it first</h2>
+<blockquote>AOP lets me apply a cross-cutting concern, like logging or security, to many methods from one aspect. A pointcut selects the methods, and advice says when to run: before, after returning, after throwing, after (like finally), or around. Spring AOP works through proxies, so it only advises public calls into beans from outside, and self-calls skip it. @Around must call proceed() and return its value, and @Order decides which aspect wraps which.</blockquote>
+<h2>Code</h2>
+<h3>@Around return</h3><pre><code>@Around(&quot;services()&quot;)
+void time(ProceedingJoinPoint pjp)
+    throws Throwable {
+  pjp.proceed();  // value dropped
+}</code></pre><pre><code>@Around(&quot;services()&quot;)
+Object time(ProceedingJoinPoint pjp)
+    throws Throwable {
+  return pjp.proceed();
+}</code></pre>
+<h3>Annotation pointcut</h3><pre><code>@Target(ElementType.METHOD)
+@Retention(RetentionPolicy.RUNTIME)
+@interface Audited { String action(); }
+
+@Aspect @Component
+class AuditAspect {
+  // Binds the annotation, so the advice can read it.
+  @AfterReturning(&quot;@annotation(audited)&quot;)
+  void record(JoinPoint jp, Audited audited) {
+    audit.write(audited.action(), jp.getArgs());
+  }
+}
+
+@Service
+class RefundService {
+  @Audited(action = &quot;refund&quot;)
+  public void refund(OrderId id) { /* ... */ }
+}</code></pre>
+<h3>Pointcut designators</h3><pre><code>// Any public method in the service package or below
+execution(public * com.shop.service..*(..))
+
+// Any method of classes in that package (no subpackages)
+within(com.shop.service.*)
+
+// Methods annotated with @Timed
+@annotation(com.shop.Timed)
+
+// Methods of classes annotated with @Service
+@within(org.springframework.stereotype.Service)
+
+// Spring-only: beans by name
+bean(*Repository)
+
+// Combine with &amp;&amp; || !
+execution(* com.shop..*(..)) &amp;&amp; !bean(healthIndicator)</code></pre>
+<h2>Things candidates get wrong</h2>
+<ol><li><p><strong>Myth:</strong> Spring AOP can advise any method call.</p><p><strong>Correction:</strong> Only calls that go through a Spring proxy: method executions on beans, called from outside the bean. Private methods, self-calls, static methods and objects you create with new are never advised. Full AspectJ weaving is needed for those.</p></li><li><p><strong>Myth:</strong> @After runs only when the method succeeds.</p><p><strong>Correction:</strong> @After always runs, like a finally block. Use @AfterReturning for success only, and @AfterThrowing for failures only.</p></li><li><p><strong>Myth:</strong> @AfterThrowing can swallow the exception.</p><p><strong>Correction:</strong> It can observe the exception, or throw a different one, but it cannot stop the exception from propagating. Only @Around, by catching it around proceed(), can turn a failure into a normal return.</p></li><li><p><strong>Myth:</strong> @Around without proceed() still runs the method.</p><p><strong>Correction:</strong> The method runs only if the advice calls proceed(). Forgetting it skips the method entirely, and forgetting to return its value gives the caller null (or AopInvocationException for a primitive return type).</p></li><li><p><strong>Myth:</strong> Aspects run in the order Spring finds them.</p><p><strong>Correction:</strong> Without @Order the order between aspects is undefined. With @Order, the lowest value has the highest precedence: it runs first on the way in and last on the way out.</p></li></ol>
+<h2>Follow-up questions</h2>
+<details><summary>What is the difference between Spring AOP and AspectJ?</summary><p>Spring AOP is proxy-based, runs at runtime, and only advises method executions on Spring beans. AspectJ is a full AOP language that weaves bytecode at compile time or load time, so it can advise field access, constructors, static methods and self-calls, with no proxy overhead. Spring uses AspectJ&#39;s annotations and pointcut language, but not its weaver, unless you configure load-time weaving.</p></details>
+<details><summary>Which Spring features are built on AOP?</summary><p>@Transactional, @Cacheable and the other cache annotations, @Async, @Retryable, method security (@PreAuthorize), and @Validated method validation. They all add an advisor to the bean&#39;s proxy, which is why they share the self-invocation limitation.</p></details>
+<details><summary>How does @Around differ from @Before plus @AfterReturning?</summary><p>@Around wraps the call. It decides whether and when to call proceed(), can change the arguments, replace the return value, retry, or catch exceptions. @Before and @After* only observe. Use the weakest advice that does the job, since @Around is easy to get wrong.</p></details>
+<details><summary>How do you test an aspect?</summary><p>Start a small Spring context with the aspect and a test bean (for example @SpringBootTest(classes = {...}) or an ApplicationContextRunner), call the bean through the context, and assert the side effect. Testing the advice method alone misses the pointcut, which is where most bugs are.</p></details>
+<details><summary>Does AOP add much overhead?</summary><p>Each advised call goes through the proxy and the interceptor chain, which costs a little: noticeable only for very hot, tiny methods. The bigger cost is accidental: a broad pointcut like execution(* *(..)) advises far more beans than intended. Keep pointcuts narrow, ideally annotation-based.</p></details>
+<p>The interactive demo and scored review load with JavaScript.</p>
+<!--/ssr-->
+</main>
+<noscript><p class="wrap">The interactive demos need JavaScript. The lesson text above still works without it.</p></noscript>
+<footer class="foot"><p>Java 25 LTS · Spring Boot 4.x · Progress stays in your browser.</p></footer>
+</body>
+</html>
