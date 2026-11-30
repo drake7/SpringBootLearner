@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Reliable file transfer · SpringBootJavaInterviewPrep</title>
+<meta name="description" content="Reliable SFTP file transfer in Spring Boot with Spring Integration: half-written files, marker files, temporary names, checksums, duplicate files and idempotent imports, archiving after processing, and retrying broken downloads.">
+<link rel="canonical" href="https://springbootjavainterviewprep.vercel.app/l/sftp-reliability">
+<meta name="theme-color" content="#f7f8fa">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231d5fd1'/%3E%3Ctext x='16' y='22' font-size='16' text-anchor='middle' fill='white' font-family='monospace'%3E%7B%7D%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="/assets/style.css">
+<script type="module" src="/assets/app.js"></script>
+</head>
+<body>
+<a class="skip" href="#app">Skip to content</a>
+<header class="top">
+  <a class="brand" href="/"><span class="logo" aria-hidden="true">{}</span> SpringBootJavaInterviewPrep</a>
+  <div id="stats" class="stats"></div>
+</header>
+<main id="app" tabindex="-1">
+<!--ssr-->
+<p><a href="/c/batch-files">13. Batch and file transfer</a></p>
+<h1>Reliable file transfer</h1>
+<h2>Say it first</h2>
+<blockquote>For reliable transfer I make sure we never read a file that is still being written, by agreeing a completion signal: the sender writes under a temporary name and renames, or publishes a marker file, and on our side I use a marker filter. I verify what arrived with a checksum or a trailer row count before importing. I assume files can arrive twice, so besides the accept-once filter, which only prevents re-downloads, I keep an import ledger keyed by a file id or content hash in the same transaction as the import. After a successful import I move the remote file to an archive folder, and failures to an error folder, never deleting before commit. Broken downloads are harmless because files land under a temporary local name and the next poll retries.</blockquote>
+<h2>Code</h2>
+<h3>Sending files</h3><pre><code>Sftp.outboundAdapter(sftp, FileExistsMode.REPLACE)
+    .remoteDirectory(&quot;/inbox&quot;)
+    .useTemporaryFileName(false)       // partner may read half a file</code></pre><pre><code>Sftp.outboundAdapter(sftp, FileExistsMode.FAIL)
+    .remoteDirectory(&quot;/inbox&quot;)
+    .useTemporaryFileName(true)        // default: name.writing, then rename
+    .fileNameGenerator(m -&gt; &quot;payout-&quot; + m.getHeaders().get(&quot;batchId&quot;) + &quot;.csv&quot;)</code></pre>
+<h3>Receiving checklist</h3><pre><code>1. Completion signal agreed (rename or marker file)
+2. Pattern + marker + persistent accept-once filters
+3. Size / checksum / trailer verified before import
+4. Import and ledger insert in one transaction
+5. Remote mv to /archive after commit, /error on failure
+6. Alert on files older than the expected window</code></pre>
+<h2>Things candidates get wrong</h2>
+<ol><li><p><strong>Myth:</strong> If a file shows up in the listing, it is complete.</p><p><strong>Correction:</strong> Listings show files as soon as they exist. You need a completion signal.</p></li><li><p><strong>Myth:</strong> The accept-once filter prevents duplicate imports.</p><p><strong>Correction:</strong> It prevents downloading the same name and modified time twice. A resend with a new time passes, so dedupe in the import.</p></li><li><p><strong>Myth:</strong> SFTP guarantees the content is intact.</p><p><strong>Correction:</strong> SSH protects each packet in transit, but files can still be truncated, written partly, or produced wrongly. Check size or checksum end to end.</p></li><li><p><strong>Myth:</strong> Delete remote files as soon as they are downloaded.</p><p><strong>Correction:</strong> If the import then fails, the file is gone. Move after commit.</p></li></ol>
+<h2>Follow-up questions</h2>
+<details><summary>What if the partner cannot create marker files or rename?</summary><p>Use a minimum age: only accept files whose modified time is older than a few minutes and whose size is stable across two polls.</p></details>
+<details><summary>How do you send a file to several partners reliably?</summary><p>Record one transfer row per partner, upload with temporary names, and retry each failed transfer independently until it succeeds.</p></details>
+<details><summary>How do you notice a file that never arrived?</summary><p>Keep an expected-file schedule and alert when the window passes without one, rather than waiting for someone to ask.</p></details>
+<details><summary>Where should the import ledger live?</summary><p>In the same database as the imported data, so the ledger row and the data commit together.</p></details>
+<p>The interactive demo and scored review load with JavaScript.</p>
+<!--/ssr-->
+</main>
+<noscript><p class="wrap">The interactive demos need JavaScript. The lesson text above still works without it.</p></noscript>
+<footer class="foot"><p>Java 25 LTS · Spring Boot 4.x · Progress stays in your browser.</p></footer>
+</body>
+</html>

@@ -226,3 +226,6 @@
 
 ## 2026-11-30 — SFTP with Spring Integration
 - Added the SFTP lesson: session factories, inbound polling and filters, metadata stores, uploads with temp names, gateways, streaming.
+
+## 2026-11-30 — Reliable file transfer
+- Added the reliable transfer review lesson: completion signals, marker files, checksums, duplicate files, archiving, retries. Prefix ft, because sr is the screen-reader CSS class.
