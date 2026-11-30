@@ -6711,7 +6711,8 @@
   "difficulty": 3,
   "rawQuestion": "What is the difference between FetchType.EAGER and",
   "lesson": "data-n-plus-one",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0550",
@@ -6723,7 +6724,8 @@
   "difficulty": 3,
   "rawQuestion": "What is the N+1 query problem in Hibernate, and how do you",
   "lesson": "data-n-plus-one",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0551",
@@ -6824,7 +6826,8 @@
   "difficulty": 3,
   "rawQuestion": "What are entity graphs in JPA, and why are they useful?",
   "lesson": "data-n-plus-one",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0559",
@@ -9646,7 +9649,8 @@
   "difficulty": 2,
   "rawQuestion": "What is Lazy Initialization in Singleton? How is it implemented?",
   "lesson": "data-n-plus-one",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0785",
@@ -14844,7 +14848,8 @@
   "difficulty": 2,
   "rawQuestion": "What is Lazy Loading in Hibernate, and when should it be used?",
   "lesson": "data-n-plus-one",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-1215",
@@ -14856,7 +14861,8 @@
   "difficulty": 1,
   "rawQuestion": "What is Eager Loading in Hibernate, and how does it differ from Lazy",
   "lesson": "data-n-plus-one",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-1216",
@@ -14920,7 +14926,8 @@
   "difficulty": 2,
   "rawQuestion": "What is the N+1 Select problem in Hibernate, and how can it be",
   "lesson": "data-n-plus-one",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-1221",
@@ -14982,7 +14989,8 @@
   "difficulty": 1,
   "rawQuestion": "What is the purpose of Entity Graphs in JPA?",
   "lesson": "data-n-plus-one",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-1226",
@@ -15085,7 +15093,8 @@
   "difficulty": 2,
   "rawQuestion": "What is @EntityGraph in JPA, and how is it used?",
   "lesson": "data-n-plus-one",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-1234",
@@ -17121,7 +17130,8 @@
   "difficulty": 2,
   "rawQuestion": "What is batch fetching in Hibernate, and how does it help?",
   "lesson": "data-n-plus-one",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-1397",
@@ -17159,7 +17169,8 @@
   "difficulty": 2,
   "rawQuestion": "How does JOIN FETCH solve the N+1 problem compared to normal",
   "lesson": "data-n-plus-one",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-1400",
@@ -17401,7 +17412,8 @@
   "difficulty": 2,
   "rawQuestion": "What are Batch Fetching strategies in Hibernate?",
   "lesson": "data-n-plus-one",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-1419",
@@ -17515,7 +17527,8 @@
   "difficulty": 2,
   "rawQuestion": "What are Fetch Joins in Hibernate, and how do they improve",
   "lesson": "data-n-plus-one",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-1428",
@@ -17591,7 +17604,8 @@
   "difficulty": 2,
   "rawQuestion": "What is Batch Fetching in Hibernate, and how does it improve",
   "lesson": "data-n-plus-one",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-1434",
@@ -17706,7 +17720,8 @@
   "difficulty": 2,
   "rawQuestion": "What is Batch Fetching in Hibernate, and how does it improve",
   "lesson": "data-n-plus-one",
-  "dupOf": "src-1433"
+  "dupOf": "src-1433",
+  "covered": true
  },
  {
   "id": "src-1443",
@@ -17731,7 +17746,8 @@
   "difficulty": 2,
   "rawQuestion": "What are Fetch Joins in Hibernate, and why are they useful?",
   "lesson": "data-n-plus-one",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-1445",
@@ -17985,7 +18001,8 @@
   "difficulty": 2,
   "rawQuestion": "What is the difference between Batch Fetching and Fetch Joins in",
   "lesson": "data-n-plus-one",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-1465",
@@ -18280,7 +18297,8 @@
   "difficulty": 2,
   "rawQuestion": "What is the difference between Batch Fetching and JOIN FETCH in",
   "lesson": "data-n-plus-one",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-1488",
@@ -18847,7 +18865,8 @@
   "difficulty": 3,
   "rawQuestion": "What is the role of Fetch Profiles, Entity Graphs, and DTO",
   "lesson": "data-n-plus-one",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-1532",
@@ -19037,7 +19056,8 @@
   "difficulty": 3,
   "rawQuestion": "What are the differences between Fetch Joins, Subselects, and",
   "lesson": "data-n-plus-one",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-1547",
@@ -19331,7 +19351,8 @@
   "difficulty": 3,
   "rawQuestion": "What is the difference between lazy loading proxies and bytecode",
   "lesson": "data-n-plus-one",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-1570",
@@ -19343,7 +19364,8 @@
   "difficulty": 3,
   "rawQuestion": "How do you prevent the N+1 query problem in Hibernate?",
   "lesson": "data-n-plus-one",
-  "dupOf": "src-0550"
+  "dupOf": "src-0550",
+  "covered": true
  },
  {
   "id": "src-1571",
@@ -19674,7 +19696,8 @@
   "difficulty": 2,
   "rawQuestion": "How do you prevent LazyInitializationException in Hibernate?",
   "lesson": "data-n-plus-one",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-1597",
@@ -19787,7 +19810,8 @@
   "difficulty": 3,
   "rawQuestion": "How can you prevent LazyInitializationException in Hibernate?",
   "lesson": "data-n-plus-one",
-  "dupOf": "src-1596"
+  "dupOf": "src-1596",
+  "covered": true
  },
  {
   "id": "src-1606",
@@ -20058,7 +20082,8 @@
   "difficulty": 3,
   "rawQuestion": "What is lazy loading in Hibernate, and how does it work internally?",
   "lesson": "data-n-plus-one",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-1627",
@@ -20657,7 +20682,8 @@
   "difficulty": 2,
   "rawQuestion": "How does Hibernate handle entity proxies with lazy loading?",
   "lesson": "data-n-plus-one",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-1674",
@@ -21313,7 +21339,8 @@
   "difficulty": 2,
   "rawQuestion": "Handling LazyInitializationException in Hibernate",
   "lesson": "data-n-plus-one",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-1725",
@@ -22871,7 +22898,8 @@
   "difficulty": 2,
   "rawQuestion": "N+1 Queries (Orders → Lines listing explodes into",
   "lesson": "data-n-plus-one",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-1850",
@@ -22883,7 +22911,8 @@
   "difficulty": 2,
   "rawQuestion": "Pagination Pitfalls with Fetch Join (short pages /",
   "lesson": "data-n-plus-one",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-1851",
@@ -22921,7 +22950,8 @@
   "difficulty": 2,
   "rawQuestion": "Entity Graphs vs Fetch Joins (switch fetch plan per",
   "lesson": "data-n-plus-one",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-1854",
@@ -23220,7 +23250,8 @@
   "difficulty": 2,
   "rawQuestion": "Lazy Initialization Exception Fixes (access lazy",
   "lesson": "data-n-plus-one",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-1878",

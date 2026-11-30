@@ -167,7 +167,7 @@
  "data-n-plus-one": {
   "total": 31,
   "unique": 28,
-  "covered": 0
+  "covered": 28
  },
  "data-persistence-context": {
   "total": 235,

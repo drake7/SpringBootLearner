@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lazy vs eager, N+1, LazyInitializationException · SpringBootJavaInterviewPrep</title>
+<meta name="description" content="The N+1 query problem in JPA explained: lazy and eager loading, LazyInitializationException, join fetch, entity graphs, batch fetching, DTO projections, paging with collection fetches, and MultipleBagFetchException.">
+<link rel="canonical" href="https://springbootjavainterviewprep.vercel.app/l/data-n-plus-one">
+<meta name="theme-color" content="#f7f8fa">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231d5fd1'/%3E%3Ctext x='16' y='22' font-size='16' text-anchor='middle' fill='white' font-family='monospace'%3E%7B%7D%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="/assets/style.css">
+<script type="module" src="/assets/app.js"></script>
+</head>
+<body>
+<a class="skip" href="#app">Skip to content</a>
+<header class="top">
+  <a class="brand" href="/"><span class="logo" aria-hidden="true">{}</span> SpringBootJavaInterviewPrep</a>
+  <div id="stats" class="stats"></div>
+</header>
+<main id="app" tabindex="-1">
+<!--ssr-->
+<p><a href="/c/data">9. Data</a></p>
+<h1>Lazy vs eager, N+1, LazyInitializationException</h1>
+<h2>Say it first</h2>
+<blockquote>N+1 means one query for a list and one more per row for a lazy association, usually from a loop or from JSON serialization. I keep associations LAZY and fetch per use case: join fetch or an entity graph for to-one associations, batch fetching for collections and paging, and DTO projections for read-only screens. I never join fetch a collection together with paging, because Hibernate then pages in memory, and I never fetch two bags at once. I catch regressions by asserting statement counts in tests rather than trusting the code to look efficient.</blockquote>
+<h2>Code</h2>
+<h3>Serialization</h3><pre><code>@GetMapping(&quot;/orders&quot;)
+List&lt;Order&gt; orders() {
+    return orderRepo.findAll();   // Jackson touches customer and items per order
+}</code></pre><pre><code>@GetMapping(&quot;/orders&quot;)
+List&lt;OrderRow&gt; orders() {
+    return orderRepo.rows(Status.OPEN);   // one query, plain records
+}</code></pre>
+<h3>Fixing LazyInitializationException</h3><pre><code>@OneToMany(mappedBy = &quot;order&quot;, fetch = FetchType.EAGER)
+private List&lt;Item&gt; items;
+// every Order query now loads items too, often one query per order</code></pre><pre><code>@EntityGraph(attributePaths = &quot;items&quot;)
+Optional&lt;Order&gt; findWithItemsById(long id);
+
+@Transactional(readOnly = true)
+public OrderDetails details(long id) {
+    return toDetails(orders.findWithItemsById(id).orElseThrow());
+}</code></pre>
+<h3>Guard against regressions</h3><pre><code>@DataJpaTest
+class OrderQueriesTest {
+    @Autowired EntityManagerFactory emf;
+    @Autowired OrderRepository orders;
+
+    @Test
+    void listPageRunsOneQuery() {
+        Statistics stats = emf.unwrap(SessionFactory.class).getStatistics();
+        stats.setStatisticsEnabled(true);
+        stats.clear();
+
+        orders.rows(Status.OPEN);
+
+        assertThat(stats.getPrepareStatementCount()).isEqualTo(1);
+    }
+}</code></pre>
+<h2>Things candidates get wrong</h2>
+<ol><li><p><strong>Myth:</strong> FetchType.EAGER fixes N+1.</p><p><strong>Correction:</strong> EAGER loads the association every time the entity is loaded, and for queries it usually does so with extra SELECTs per row. It turns a local problem into a global one.</p></li><li><p><strong>Myth:</strong> N+1 only happens in loops I wrote.</p><p><strong>Correction:</strong> Serializers, toString, equals and mapping libraries also walk associations. Returning entities from a controller is a common hidden loop.</p></li><li><p><strong>Myth:</strong> join fetch works fine with paging.</p><p><strong>Correction:</strong> With a collection fetch, Hibernate cannot apply LIMIT in SQL and pages in memory after loading every row. Page over ids, then fetch.</p></li><li><p><strong>Myth:</strong> Changing List to Set fixes MultipleBagFetchException properly.</p><p><strong>Correction:</strong> It removes the exception but keeps the cartesian product: N × M rows per parent. Fetch collections in separate queries instead.</p></li><li><p><strong>Myth:</strong> Open-in-view solves lazy loading.</p><p><strong>Correction:</strong> It only keeps the session open longer, so lazy loads happen during rendering, outside your transaction, still one query at a time.</p></li></ol>
+<h2>Follow-up questions</h2>
+<details><summary>How do you detect N+1 in a running system?</summary><p>Look for many similar queries per request in the SQL log or APM traces, enable Hibernate statistics, and add tests that assert the statement count for important endpoints.</p></details>
+<details><summary>join fetch, entity graph or batch fetching: how do you choose?</summary><p>join fetch or an entity graph for to-one associations and single-entity detail views. Batch fetching as a global safety net, and for collections and paged lists. DTO projections for read-only lists.</p></details>
+<details><summary>Why does join fetch sometimes return duplicate parents?</summary><p>A to-many join returns one row per child. Hibernate 6 and later de-duplicate entity results automatically, but SQL row counts, and therefore paging, are still per child.</p></details>
+<details><summary>Is the second-level cache a fix for N+1?</summary><p>It can make the extra lookups cheap for rarely changing reference data, but it does not remove the extra calls and adds invalidation problems. Fix the fetch plan first.</p></details>
+<details><summary>What is the difference between a fetch graph and a load graph?</summary><p>With a fetch graph, attributes in the graph are loaded eagerly and all others are treated as lazy. With a load graph, attributes in the graph are eager and others keep their mapped fetch type.</p></details>
+<p>The interactive demo and scored review load with JavaScript.</p>
+<!--/ssr-->
+</main>
+<noscript><p class="wrap">The interactive demos need JavaScript. The lesson text above still works without it.</p></noscript>
+<footer class="foot"><p>Java 25 LTS · Spring Boot 4.x · Progress stays in your browser.</p></footer>
+</body>
+</html>
