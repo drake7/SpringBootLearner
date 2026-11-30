@@ -152,7 +152,7 @@
  "data-jdbc": {
   "total": 122,
   "unique": 117,
-  "covered": 0
+  "covered": 117
  },
  "data-jpa-mapping": {
   "total": 39,

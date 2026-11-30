@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>JDBC fundamentals · SpringBootJavaInterviewPrep</title>
+<meta name="description" content="JDBC fundamentals explained: DataSource and connection pools, PreparedStatement and SQL injection, ResultSet, closing resources, transactions with auto-commit, batching, and Spring&#39;s JdbcTemplate and JdbcClient.">
+<link rel="canonical" href="https://springbootjavainterviewprep.vercel.app/l/data-jdbc">
+<meta name="theme-color" content="#f7f8fa">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231d5fd1'/%3E%3Ctext x='16' y='22' font-size='16' text-anchor='middle' fill='white' font-family='monospace'%3E%7B%7D%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="/assets/style.css">
+<script type="module" src="/assets/app.js"></script>
+</head>
+<body>
+<a class="skip" href="#app">Skip to content</a>
+<header class="top">
+  <a class="brand" href="/"><span class="logo" aria-hidden="true">{}</span> SpringBootJavaInterviewPrep</a>
+  <div id="stats" class="stats"></div>
+</header>
+<main id="app" tabindex="-1">
+<!--ssr-->
+<p><a href="/c/data">9. Data</a></p>
+<h1>JDBC fundamentals</h1>
+<h2>Say it first</h2>
+<blockquote>JDBC is the low-level API under every Java data tool. I get connections from a pooled DataSource and always return them with try-with-resources, use PreparedStatement with placeholders so input can never change the SQL, and read rows through a ResultSet cursor. Connections auto-commit each statement by default, so work that must be atomic runs with auto-commit off and an explicit commit or rollback. For bulk writes I batch. In Spring I use JdbcClient or JdbcTemplate, which handle resources, join @Transactional transactions, and translate SQLException into DataAccessException.</blockquote>
+<h2>Code</h2>
+<h3>Plain JDBC vs JdbcClient</h3><pre><code>List&lt;Customer&gt; inCity(String city) throws SQLException {
+    List&lt;Customer&gt; out = new ArrayList&lt;&gt;();
+    try (Connection con = ds.getConnection();
+         PreparedStatement ps = con.prepareStatement(
+             &quot;select id, name, city from customer where city = ?&quot;)) {
+        ps.setString(1, city);
+        try (ResultSet rs = ps.executeQuery()) {
+            while (rs.next()) {
+                out.add(new Customer(rs.getLong(1), rs.getString(2), rs.getString(3)));
+            }
+        }
+    }
+    return out;
+}</code></pre><pre><code>List&lt;Customer&gt; inCity(String city) {
+    return jdbc.sql(&quot;select id, name, city from customer where city = ?&quot;)
+               .param(city)
+               .query(Customer.class)     // maps columns to record components
+               .list();
+}</code></pre>
+<h3>Dynamic sorting safely</h3><pre><code>String sql = &quot;select * from orders order by &quot; + sortParam;
+// sortParam = &quot;id; drop table orders&quot; -&gt; injection</code></pre><pre><code>private static final Map&lt;String, String&gt; SORT = Map.of(
+    &quot;date&quot;, &quot;created_at&quot;, &quot;total&quot;, &quot;total_cents&quot;);
+
+String column = SORT.getOrDefault(sortParam, &quot;created_at&quot;);
+String sql = &quot;select * from orders order by &quot; + column;</code></pre>
+<h3>Batch and errors in Spring</h3><pre><code>// Batch insert, one round trip per batch
+jdbcTemplate.batchUpdate(
+    &quot;insert into price(sku, cents) values (?, ?)&quot;,
+    prices.stream().map(p -&gt; new Object[] { p.sku(), p.cents() }).toList());
+
+// Exceptions are translated and unchecked
+try {
+    jdbc.sql(&quot;insert into customer(email) values (?)&quot;).param(email).update();
+} catch (DuplicateKeyException e) {
+    throw new EmailTakenException(email);
+}</code></pre>
+<h2>Things candidates get wrong</h2>
+<ol><li><p><strong>Myth:</strong> Closing a pooled connection closes the physical database connection.</p><p><strong>Correction:</strong> close() returns it to the pool. Not calling close() is what causes trouble: the connection is leaked and the pool runs dry.</p></li><li><p><strong>Myth:</strong> PreparedStatement is only about performance.</p><p><strong>Correction:</strong> Its main benefit is safety: parameters are sent separately from the SQL, so input cannot change the query. Statement reuse and server-side plan caching are a bonus.</p></li><li><p><strong>Myth:</strong> Escaping quotes in user input is enough to stop SQL injection.</p><p><strong>Correction:</strong> Escaping rules differ per database and encoding, and are easy to get wrong. Bind parameters, and use an allow-list for identifiers that cannot be parameters.</p></li><li><p><strong>Myth:</strong> Each JDBC statement is part of a transaction until you commit.</p><p><strong>Correction:</strong> Connections start in auto-commit mode, so each statement commits immediately. Turn it off, or use @Transactional, for work that must be atomic.</p></li><li><p><strong>Myth:</strong> JdbcTemplate swallows SQL errors.</p><p><strong>Correction:</strong> It rethrows them as unchecked DataAccessException subclasses, such as DuplicateKeyException or DataIntegrityViolationException, which are easier to handle by meaning.</p></li></ol>
+<h2>Follow-up questions</h2>
+<details><summary>DriverManager or DataSource?</summary><p>DataSource. It can be pooled, configured outside the code, and swapped in tests. DriverManager opens a new physical connection every time, which is slow and unbounded.</p></details>
+<details><summary>What is the fetch size, and when does it matter?</summary><p>How many rows the driver fetches from the server per round trip while you iterate. For large exports, a sensible fetch size streams rows instead of loading everything into memory. Some drivers, like PostgreSQL&#39;s, only stream when auto-commit is off.</p></details>
+<details><summary>How does JdbcTemplate take part in @Transactional?</summary><p>It gets its connection through DataSourceUtils, which returns the connection already bound to the current Spring transaction. So all queries in one @Transactional method share one connection and commit together.</p></details>
+<details><summary>What is a Savepoint?</summary><p>A marker inside a transaction you can roll back to without undoing everything. Spring uses savepoints for Propagation.NESTED.</p></details>
+<details><summary>How do you read a huge result without running out of memory?</summary><p>Stream it: set a fetch size, process rows as you go with a RowCallbackHandler or JdbcClient&#39;s stream() inside try-with-resources, and keep the transaction open while reading.</p></details>
+<p>The interactive demo and scored review load with JavaScript.</p>
+<!--/ssr-->
+</main>
+<noscript><p class="wrap">The interactive demos need JavaScript. The lesson text above still works without it.</p></noscript>
+<footer class="foot"><p>Java 25 LTS · Spring Boot 4.x · Progress stays in your browser.</p></footer>
+</body>
+</html>

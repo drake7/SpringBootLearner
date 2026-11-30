@@ -79,3 +79,6 @@
 
 ## 2026-11-30 — Spring Boot: Actuator
 - Added the Actuator lesson: exposure, health details, DOWN to 503, database in liveness, masked env values, management port. Spring Boot chapter complete; fact labels no longer break mid-word.
+
+## 2026-11-30 — Data: JDBC
+- Added the JDBC lesson: query lifecycle, SQL injection, leaked connections, auto-commit transfer, batching, empty queryForObject. JdbcClient API checked against the Spring Framework 7.1 Javadoc.

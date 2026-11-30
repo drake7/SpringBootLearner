@@ -852,7 +852,8 @@
   "difficulty": 1,
   "rawQuestion": "Explain Java’s break statement and where it is typically used.",
   "lesson": "data-jdbc",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0072",
@@ -864,7 +865,8 @@
   "difficulty": 1,
   "rawQuestion": "What is the continue statement in Java, and how is it different from",
   "lesson": "data-jdbc",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0073",
@@ -2757,7 +2759,8 @@
   "difficulty": 1,
   "rawQuestion": "JDBC Basics",
   "lesson": "data-jdbc",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0230",
@@ -2769,7 +2772,8 @@
   "difficulty": 1,
   "rawQuestion": "Statements & PreparedStatements",
   "lesson": "data-jdbc",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0231",
@@ -2818,7 +2822,8 @@
   "difficulty": 1,
   "rawQuestion": "What are CRUD operations in JDBC?",
   "lesson": "data-jdbc",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0235",
@@ -2830,7 +2835,8 @@
   "difficulty": 1,
   "rawQuestion": "What is the ResultSet interface in JDBC?",
   "lesson": "data-jdbc",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0236",
@@ -2842,7 +2848,8 @@
   "difficulty": 1,
   "rawQuestion": "How does PreparedStatement differ from Statement in JDBC?",
   "lesson": "data-jdbc",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0237",
@@ -2854,7 +2861,8 @@
   "difficulty": 2,
   "rawQuestion": "How do you handle errors in JDBC?",
   "lesson": "data-jdbc",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0238",
@@ -2866,7 +2874,8 @@
   "difficulty": 2,
   "rawQuestion": "What are the best practices for using JDBC?",
   "lesson": "data-jdbc",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0239",
@@ -2878,7 +2887,8 @@
   "difficulty": 1,
   "rawQuestion": "What is the purpose of the Connection interface in JDBC?",
   "lesson": "data-jdbc",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0240",
@@ -2890,7 +2900,8 @@
   "difficulty": 1,
   "rawQuestion": "What is the difference between executeQuery, executeUpdate,",
   "lesson": "data-jdbc",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0241",
@@ -2902,7 +2913,8 @@
   "difficulty": 1,
   "rawQuestion": "How can you retrieve data from a ResultSet object?",
   "lesson": "data-jdbc",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0242",
@@ -2914,7 +2926,8 @@
   "difficulty": 1,
   "rawQuestion": "What is the purpose of using PreparedStatement over",
   "lesson": "data-jdbc",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0243",
@@ -2926,7 +2939,8 @@
   "difficulty": 2,
   "rawQuestion": "How do you handle transactions in JDBC?",
   "lesson": "data-jdbc",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0244",
@@ -2962,7 +2976,8 @@
   "difficulty": 2,
   "rawQuestion": "What is the purpose of setAutoCommit(false) in JDBC?",
   "lesson": "data-jdbc",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0247",
@@ -2974,7 +2989,8 @@
   "difficulty": 1,
   "rawQuestion": "What is the use of the close() method in JDBC?",
   "lesson": "data-jdbc",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0248",
@@ -2986,7 +3002,8 @@
   "difficulty": 1,
   "rawQuestion": "How do you handle SQL exceptions in JDBC?",
   "lesson": "data-jdbc",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0249",
@@ -2998,7 +3015,8 @@
   "difficulty": 2,
   "rawQuestion": "How does JDBC handle large data types like BLOBs and",
   "lesson": "data-jdbc",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0250",
@@ -3010,7 +3028,8 @@
   "difficulty": 2,
   "rawQuestion": "What are the different types of ResultSet and how do they",
   "lesson": "data-jdbc",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0251",
@@ -3022,7 +3041,8 @@
   "difficulty": 2,
   "rawQuestion": "What is batch processing in JDBC, and how do you use it?",
   "lesson": "data-jdbc",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0252",
@@ -3046,7 +3066,8 @@
   "difficulty": 1,
   "rawQuestion": "What is the Statement.execute() method used for?",
   "lesson": "data-jdbc",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0254",
@@ -3082,7 +3103,8 @@
   "difficulty": 3,
   "rawQuestion": "How do you manage database connections with a DataSource",
   "lesson": "data-jdbc",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0257",
@@ -3094,7 +3116,8 @@
   "difficulty": 3,
   "rawQuestion": "What are the advantages and disadvantages of using JDBC",
   "lesson": "data-jdbc",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0258",
@@ -3106,7 +3129,8 @@
   "difficulty": 2,
   "rawQuestion": "How does JDBC support stored procedures, and what is the",
   "lesson": "data-jdbc",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0259",
@@ -3118,7 +3142,8 @@
   "difficulty": 2,
   "rawQuestion": "How does the Statement interface handle SQL injection, and",
   "lesson": "data-jdbc",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0260",
@@ -3142,7 +3167,8 @@
   "difficulty": 3,
   "rawQuestion": "What is the difference between CONCUR_READ_ONLY and",
   "lesson": "data-jdbc",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0262",
@@ -3166,7 +3192,8 @@
   "difficulty": 3,
   "rawQuestion": "How does JDBC handle stored procedure input and output",
   "lesson": "data-jdbc",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0264",
@@ -3214,7 +3241,8 @@
   "difficulty": 3,
   "rawQuestion": "What is the difference between DriverManager and DataSource",
   "lesson": "data-jdbc",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0268",
@@ -3226,7 +3254,8 @@
   "difficulty": 2,
   "rawQuestion": "How does JDBC handle the use of multiple queries in a single",
   "lesson": "data-jdbc",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0269",
@@ -3238,7 +3267,8 @@
   "difficulty": 3,
   "rawQuestion": "What is a Savepoint in JDBC and how do you use it?",
   "lesson": "data-jdbc",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0270",
@@ -3262,7 +3292,8 @@
   "difficulty": 3,
   "rawQuestion": "What is a RowSet in JDBC and how is it different from",
   "lesson": "data-jdbc",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0272",
@@ -3274,7 +3305,8 @@
   "difficulty": 3,
   "rawQuestion": "What are the differences between DriverManager and",
   "lesson": "data-jdbc",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0273",
@@ -3563,7 +3595,8 @@
   "difficulty": 2,
   "rawQuestion": "Fetch books in a price band that are currently available",
   "lesson": "data-jdbc",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0297",
@@ -3575,7 +3608,8 @@
   "difficulty": 3,
   "rawQuestion": "Find room bookings that overlap a requested time",
   "lesson": "data-jdbc",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0298",
@@ -3587,7 +3621,8 @@
   "difficulty": 1,
   "rawQuestion": "Show recent bookings for a customer in the past 7 days",
   "lesson": "data-jdbc",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0299",
@@ -3624,7 +3659,8 @@
   "difficulty": 2,
   "rawQuestion": "Prevent duplicate enrollments in a course",
   "lesson": "data-jdbc",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0302",
@@ -3636,7 +3672,8 @@
   "difficulty": 1,
   "rawQuestion": "Calculate average restaurant rating",
   "lesson": "data-jdbc",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0303",
@@ -3648,7 +3685,8 @@
   "difficulty": 2,
   "rawQuestion": "Prevent duplicate seat bookings",
   "lesson": "data-jdbc",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0304",
@@ -3660,7 +3698,8 @@
   "difficulty": 1,
   "rawQuestion": "Fetch failed payments of a customer",
   "lesson": "data-jdbc",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0305",
@@ -3684,7 +3723,8 @@
   "difficulty": 3,
   "rawQuestion": "Atomic wallet fund transfer with transactions",
   "lesson": "data-jdbc",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0307",
@@ -3708,7 +3748,8 @@
   "difficulty": 2,
   "rawQuestion": "Update inventory stock after book purchase",
   "lesson": "data-jdbc",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0309",
@@ -3720,7 +3761,8 @@
   "difficulty": 1,
   "rawQuestion": "Update tenant’s contact details",
   "lesson": "data-jdbc",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0310",
@@ -3732,7 +3774,8 @@
   "difficulty": 1,
   "rawQuestion": "Check event ticket availability",
   "lesson": "data-jdbc",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0311",
@@ -3756,7 +3799,8 @@
   "difficulty": 2,
   "rawQuestion": "Insert a candidate’s job application",
   "lesson": "data-jdbc",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0313",
@@ -3780,7 +3824,8 @@
   "difficulty": 1,
   "rawQuestion": "Retrieve a user’s reading history",
   "lesson": "data-jdbc",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0315",
@@ -3792,7 +3837,8 @@
   "difficulty": 1,
   "rawQuestion": "Retrieve a user’s flight bookings",
   "lesson": "data-jdbc",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0316",
@@ -3804,7 +3850,8 @@
   "difficulty": 2,
   "rawQuestion": "Fetch reservations for a user within a date range",
   "lesson": "data-jdbc",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0317",
@@ -3816,7 +3863,8 @@
   "difficulty": 1,
   "rawQuestion": "Calculate total expenses in the last 30 days",
   "lesson": "data-jdbc",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0318",
@@ -3828,7 +3876,8 @@
   "difficulty": 2,
   "rawQuestion": "Update ticket count after booking",
   "lesson": "data-jdbc",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0319",
@@ -3840,7 +3889,8 @@
   "difficulty": 1,
   "rawQuestion": "Retrieve low-stock products for restocking",
   "lesson": "data-jdbc",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0320",
@@ -3852,7 +3902,8 @@
   "difficulty": 1,
   "rawQuestion": "Check if a user’s subscription is active",
   "lesson": "data-jdbc",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0321",
@@ -3864,7 +3915,8 @@
   "difficulty": 1,
   "rawQuestion": "Retrieve available books in a library",
   "lesson": "data-jdbc",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0322",
@@ -3876,7 +3928,8 @@
   "difficulty": 1,
   "rawQuestion": "Update order status to \"Pending\"",
   "lesson": "data-jdbc",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0323",
@@ -3888,7 +3941,8 @@
   "difficulty": 2,
   "rawQuestion": "Update loyalty points after a purchase",
   "lesson": "data-jdbc",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0324",
@@ -3900,7 +3954,8 @@
   "difficulty": 1,
   "rawQuestion": "Insert new product feedback",
   "lesson": "data-jdbc",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0325",
@@ -3912,7 +3967,8 @@
   "difficulty": 1,
   "rawQuestion": "Fetch overdue tasks for a user",
   "lesson": "data-jdbc",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0326",
@@ -3924,7 +3980,8 @@
   "difficulty": 3,
   "rawQuestion": "Migrate staff data from source DB to target DB",
   "lesson": "data-jdbc",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0327",
@@ -3936,7 +3993,8 @@
   "difficulty": 2,
   "rawQuestion": "Fetch a user’s invoices from the previous calendar",
   "lesson": "data-jdbc",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0328",
@@ -3961,7 +4019,8 @@
   "difficulty": 1,
   "rawQuestion": "Fetch all unread notifications for a user",
   "lesson": "data-jdbc",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0330",
@@ -3973,7 +4032,8 @@
   "difficulty": 1,
   "rawQuestion": "Calculate average product rating",
   "lesson": "data-jdbc",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0331",
@@ -3985,7 +4045,8 @@
   "difficulty": 1,
   "rawQuestion": "Retrieve active subscribers for a plan",
   "lesson": "data-jdbc",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0332",
@@ -3997,7 +4058,8 @@
   "difficulty": 1,
   "rawQuestion": "Retrieve all out-of-stock products",
   "lesson": "data-jdbc",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0333",
@@ -4009,7 +4071,8 @@
   "difficulty": 1,
   "rawQuestion": "Retrieve tasks for a user ordered by priority",
   "lesson": "data-jdbc",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0334",
@@ -4021,7 +4084,8 @@
   "difficulty": 1,
   "rawQuestion": "Retrieve movies of a specific genre released in the",
   "lesson": "data-jdbc",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0335",
@@ -4033,7 +4097,8 @@
   "difficulty": 2,
   "rawQuestion": "Update loyalty points for a customer after a purchase",
   "lesson": "data-jdbc",
-  "dupOf": "src-0323"
+  "dupOf": "src-0323",
+  "covered": true
  },
  {
   "id": "src-0336",
@@ -4069,7 +4134,8 @@
   "difficulty": 3,
   "rawQuestion": "Batch update multiple students’ GPA efficiently",
   "lesson": "data-jdbc",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0339",
@@ -4093,7 +4159,8 @@
   "difficulty": 3,
   "rawQuestion": "Scrollable and updatable ResultSet for library records",
   "lesson": "data-jdbc",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0341",
@@ -4105,7 +4172,8 @@
   "difficulty": 1,
   "rawQuestion": "Prevent SQL injection in flight search",
   "lesson": "data-jdbc",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0342",
@@ -4117,7 +4185,8 @@
   "difficulty": 3,
   "rawQuestion": "Using Savepoint for partial rollback in payment",
   "lesson": "data-jdbc",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0343",
@@ -4129,7 +4198,8 @@
   "difficulty": 2,
   "rawQuestion": "Calling a stored procedure with OUT parameter",
   "lesson": "data-jdbc",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0344",
@@ -4141,7 +4211,8 @@
   "difficulty": 3,
   "rawQuestion": "Batch-insert shipment tracking updates from CSV",
   "lesson": "data-jdbc",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0345",
@@ -4153,7 +4224,8 @@
   "difficulty": 3,
   "rawQuestion": "All-or-nothing fund transfers (transactional batch)",
   "lesson": "data-jdbc",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0346",
@@ -4165,7 +4237,8 @@
   "difficulty": 2,
   "rawQuestion": "Call a stored procedure to get employee details",
   "lesson": "data-jdbc",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0347",
@@ -4177,7 +4250,8 @@
   "difficulty": 2,
   "rawQuestion": "Scrollable ResultSet for browsing books",
   "lesson": "data-jdbc",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0348",
@@ -4189,7 +4263,8 @@
   "difficulty": 1,
   "rawQuestion": "Preventing SQL injection in legacy query building",
   "lesson": "data-jdbc",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0349",
@@ -4201,7 +4276,8 @@
   "difficulty": 3,
   "rawQuestion": "Bulk price updates from CSV (batched + transactional)",
   "lesson": "data-jdbc",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0350",
@@ -4213,7 +4289,8 @@
   "difficulty": 3,
   "rawQuestion": "Scrollable + updatable ResultSet for interactive editing",
   "lesson": "data-jdbc",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0351",
@@ -4225,7 +4302,8 @@
   "difficulty": 3,
   "rawQuestion": "Generate schema documentation using",
   "lesson": "data-jdbc",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0352",
@@ -4237,7 +4315,8 @@
   "difficulty": 2,
   "rawQuestion": "Call stored procedure with IN and OUT parameters",
   "lesson": "data-jdbc",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0353",
@@ -4249,7 +4328,8 @@
   "difficulty": 3,
   "rawQuestion": "Partial rollback with JDBC savepoints",
   "lesson": "data-jdbc",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0354",
@@ -4261,7 +4341,8 @@
   "difficulty": 3,
   "rawQuestion": "Efficient connection management with a JDBC pool",
   "lesson": "data-jdbc",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0355",
@@ -4273,7 +4354,8 @@
   "difficulty": 3,
   "rawQuestion": "Store and retrieve high-resolution images (BLOB) with",
   "lesson": "data-jdbc",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0356",
@@ -4310,7 +4392,8 @@
   "difficulty": 3,
   "rawQuestion": "Fast bulk inserts with PreparedStatement batching",
   "lesson": "data-jdbc",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0359",
@@ -4322,7 +4405,8 @@
   "difficulty": 1,
   "rawQuestion": "Prevent SQL Injection in JDBC",
   "lesson": "data-jdbc",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0360",
@@ -4359,7 +4443,8 @@
   "difficulty": 3,
   "rawQuestion": "Efficient Batch Inserts for Shipments",
   "lesson": "data-jdbc",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0363",
@@ -4383,7 +4468,8 @@
   "difficulty": 2,
   "rawQuestion": "Dynamically read any query’s columns and values",
   "lesson": "data-jdbc",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0365",
@@ -4395,7 +4481,8 @@
   "difficulty": 2,
   "rawQuestion": "Call a stored procedure with IN/OUT parameters",
   "lesson": "data-jdbc",
-  "dupOf": "src-0352"
+  "dupOf": "src-0352",
+  "covered": true
  },
  {
   "id": "src-0366",
@@ -4407,7 +4494,8 @@
   "difficulty": 1,
   "rawQuestion": "Secure product search against SQL injection",
   "lesson": "data-jdbc",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0367",
@@ -4755,7 +4843,8 @@
   "difficulty": 3,
   "rawQuestion": "How do you test database interactions in Java?",
   "lesson": "data-jdbc",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0396",
@@ -11411,7 +11500,8 @@
   "difficulty": 3,
   "rawQuestion": "What are different strategies to prevent SQL Injection in Java",
   "lesson": "data-jdbc",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0940",
@@ -11603,7 +11693,8 @@
   "difficulty": 1,
   "rawQuestion": "What are advanced strategies to prevent SQL Injection in Java",
   "lesson": "data-jdbc",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0956",
@@ -12925,7 +13016,8 @@
   "difficulty": 3,
   "rawQuestion": "How do Java applications implement database sharding in the",
   "lesson": "data-jdbc",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-1066",
@@ -13345,7 +13437,8 @@
   "difficulty": 3,
   "rawQuestion": "How can Java applications implement multi-region database",
   "lesson": "data-jdbc",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-1101",
@@ -14131,7 +14224,8 @@
   "difficulty": 3,
   "rawQuestion": "Kubernetes + Distributed Database for Java Services",
   "lesson": "data-jdbc",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-1166",
@@ -14143,7 +14237,8 @@
   "difficulty": 3,
   "rawQuestion": "Scaling with a Distributed Cloud Database from Java",
   "lesson": "data-jdbc",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-1167",
@@ -21846,7 +21941,8 @@
   "difficulty": 2,
   "rawQuestion": "Flyway Database Migrations",
   "lesson": "data-jdbc",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-1798",
@@ -22467,7 +22563,8 @@
   "difficulty": 3,
   "rawQuestion": "Batch Inserts & JDBC Batching (import 100k rows",
   "lesson": "data-jdbc",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-1849",
@@ -22624,7 +22721,8 @@
   "difficulty": 2,
   "rawQuestion": "Stored Procedures (compute loyalty tier via DB proc)",
   "lesson": "data-jdbc",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-1862",
@@ -22636,7 +22734,8 @@
   "difficulty": 2,
   "rawQuestion": "Native Queries & Mapping (complex vendor SQL →",
   "lesson": "data-jdbc",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-1863",
@@ -22648,7 +22747,8 @@
   "difficulty": 2,
   "rawQuestion": "Native Queries & Mapping (complex vendor SQL →",
   "lesson": "data-jdbc",
-  "dupOf": "src-1862"
+  "dupOf": "src-1862",
+  "covered": true
  },
  {
   "id": "src-1864",
@@ -22721,7 +22821,8 @@
   "difficulty": 3,
   "rawQuestion": "Multi-Tenancy (DATABASE / SCHEMA /",
   "lesson": "data-jdbc",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-1870",
@@ -23955,7 +24056,8 @@
   "difficulty": 2,
   "rawQuestion": "School database, Static counter tracks total students",
   "lesson": "data-jdbc",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-1972",
@@ -27187,7 +27289,8 @@
   "difficulty": 2,
   "rawQuestion": "What is a try-with-resources statement in Java?",
   "lesson": "data-jdbc",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2240",
@@ -27440,7 +27543,8 @@
   "difficulty": 2,
   "rawQuestion": "Can we have a try-finally statement without a catch block? What",
   "lesson": "data-jdbc",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2261",
@@ -32415,7 +32519,8 @@
   "difficulty": 2,
   "rawQuestion": "Building a large SQL query dynamically using",
   "lesson": "data-jdbc",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2672",
@@ -37572,7 +37677,8 @@
   "difficulty": 1,
   "rawQuestion": "What are the main components of JDBC?",
   "lesson": "data-jdbc",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-3099",
@@ -37584,7 +37690,8 @@
   "difficulty": 1,
   "rawQuestion": "Explain JDBC Architecture.",
   "lesson": "data-jdbc",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-3100",
@@ -37596,7 +37703,8 @@
   "difficulty": 1,
   "rawQuestion": "What are JDBC Drivers?",
   "lesson": "data-jdbc",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-3101",
@@ -37608,7 +37716,8 @@
   "difficulty": 1,
   "rawQuestion": "What is PreparedStatement in JDBC?",
   "lesson": "data-jdbc",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-3102",
@@ -37632,7 +37741,8 @@
   "difficulty": 1,
   "rawQuestion": "What is the difference between Statement, PreparedStatement, and",
   "lesson": "data-jdbc",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-3104",
@@ -37644,7 +37754,8 @@
   "difficulty": 1,
   "rawQuestion": "How do you load a JDBC Driver?",
   "lesson": "data-jdbc",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-3105",
@@ -37656,7 +37767,8 @@
   "difficulty": 1,
   "rawQuestion": "What is the use of DriverManager?",
   "lesson": "data-jdbc",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-3106",
@@ -37668,7 +37780,8 @@
   "difficulty": 1,
   "rawQuestion": "How do you establish a connection in JDBC?",
   "lesson": "data-jdbc",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-3107",
@@ -37680,7 +37793,8 @@
   "difficulty": 1,
   "rawQuestion": "What is a ResultSet in JDBC?",
   "lesson": "data-jdbc",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-3108",
@@ -37692,7 +37806,8 @@
   "difficulty": 1,
   "rawQuestion": "Explain different types of ResultSet.",
   "lesson": "data-jdbc",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-3109",
@@ -37704,7 +37819,8 @@
   "difficulty": 1,
   "rawQuestion": "How do you handle transactions in JDBC?",
   "lesson": "data-jdbc",
-  "dupOf": "src-0243"
+  "dupOf": "src-0243",
+  "covered": true
  },
  {
   "id": "src-3110",
@@ -37716,7 +37832,8 @@
   "difficulty": 1,
   "rawQuestion": "What is batch processing in JDBC?",
   "lesson": "data-jdbc",
-  "dupOf": "src-0251"
+  "dupOf": "src-0251",
+  "covered": true
  },
  {
   "id": "src-3111",
@@ -37728,7 +37845,8 @@
   "difficulty": 1,
   "rawQuestion": "What are Savepoints in JDBC?",
   "lesson": "data-jdbc",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-3112",
@@ -37752,7 +37870,8 @@
   "difficulty": 1,
   "rawQuestion": "How to call a stored procedure using JDBC?",
   "lesson": "data-jdbc",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-3114",
@@ -37764,7 +37883,8 @@
   "difficulty": 1,
   "rawQuestion": "How can you retrieve auto-generated keys after inserting a record?",
   "lesson": "data-jdbc",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-3115",
@@ -37776,7 +37896,8 @@
   "difficulty": 1,
   "rawQuestion": "How do you close JDBC resources properly?",
   "lesson": "data-jdbc",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-3116",
@@ -37788,7 +37909,8 @@
   "difficulty": 1,
   "rawQuestion": "What is RowSet in JDBC?",
   "lesson": "data-jdbc",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-3117",

@@ -20,6 +20,11 @@ const ROUTES = ['/', '/progress', ...CHAPTERS.map((c) => `/c/${c.id}`),
 
 // Per-lesson flow checks: open a scenario tab, jump to the end, expect the computed outcome.
 const DEMO_CHECKS = {
+  'data-jdbc': [
+    { scenario: 'prepared', outcome: '2 rows' },
+    { scenario: 'leak', outcome: 'Pool exhausted' },
+    { scenario: 'autocommit', outcome: 'Debit kept, credit missing' },
+  ],
   'boot-actuator': [
     { scenario: 'exposure', outcome: '404 Not Found' },
     { scenario: 'down', outcome: '503 Service Unavailable' },
