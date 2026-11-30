@@ -49,3 +49,6 @@
 ## 2026-11-30 — Spring core: AOP (chapter complete)
 - New lesson spring-aop. It has Basics, 5 advice-chain flows (success, exception, @Around without return, two aspects with @Order, self-invocation), 3 code tabs, 3 predict items and a 5-question quiz. Covers 9/9 source items.
 - In horizontal flows, long mono labels can now break anywhere, as a last resort after the dot and "$$" break points.
+
+## 2026-11-30 — Modern Java: Lambdas
+- New lesson mj-lambdas. It has Basics, 4 flows (non-capturing, capturing, changing a captured local, method ref on null), 4 code tabs (lambda vs anonymous class, method reference kinds, default-method conflicts, checked exceptions) and a 6-question quiz. Covers 22/22 source items. The chapter is renamed 'Modern Java (8 → 25)'.

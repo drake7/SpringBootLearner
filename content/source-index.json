@@ -7671,7 +7671,8 @@
   "difficulty": 1,
   "rawQuestion": "Functional Interfaces",
   "lesson": "mj-lambdas",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0639",
@@ -7683,7 +7684,8 @@
   "difficulty": 1,
   "rawQuestion": "Lambdas and Method References",
   "lesson": "mj-lambdas",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0640",
@@ -7731,7 +7733,8 @@
   "difficulty": 1,
   "rawQuestion": "What are Default Methods in Interfaces, and why were they",
   "lesson": "mj-lambdas",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0644",
@@ -7803,7 +7806,8 @@
   "difficulty": 1,
   "rawQuestion": "What are some common types of Functional Interfaces in Java?",
   "lesson": "mj-lambdas",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0650",
@@ -7863,7 +7867,8 @@
   "difficulty": 1,
   "rawQuestion": "What is a Supplier functional interface, and where is it used?",
   "lesson": "mj-lambdas",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0655",
@@ -7875,7 +7880,8 @@
   "difficulty": 1,
   "rawQuestion": "Explain the use of Predicate functional interface in Java.",
   "lesson": "mj-lambdas",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0656",
@@ -7887,7 +7893,8 @@
   "difficulty": 1,
   "rawQuestion": "What is a Consumer functional interface, and how is it used?",
   "lesson": "mj-lambdas",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0657",
@@ -7899,7 +7906,8 @@
   "difficulty": 1,
   "rawQuestion": "How does the Function functional interface work in Java?",
   "lesson": "mj-lambdas",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0658",
@@ -8175,7 +8183,8 @@
   "difficulty": 2,
   "rawQuestion": "What are some caveats of Default Methods in interfaces?",
   "lesson": "mj-lambdas",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0681",
@@ -8211,7 +8220,8 @@
   "difficulty": 2,
   "rawQuestion": "Do lambdas and method references have performance",
   "lesson": "mj-lambdas",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0684",
@@ -8283,7 +8293,8 @@
   "difficulty": 2,
   "rawQuestion": "How are conflicts between default methods in interfaces",
   "lesson": "mj-lambdas",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0690",
@@ -10540,7 +10551,8 @@
   "difficulty": 3,
   "rawQuestion": "Producer–Consumer (BlockingQueue) — back-",
   "lesson": "mj-lambdas",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0877",
@@ -13698,7 +13710,8 @@
   "difficulty": 3,
   "rawQuestion": "Serverless Java with AWS Lambda",
   "lesson": "mj-lambdas",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-1140",
@@ -13938,7 +13951,8 @@
   "difficulty": 3,
   "rawQuestion": "Cloud-Native Design on AWS (API Gateway, Lambda,",
   "lesson": "mj-lambdas",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-1160",
@@ -24784,7 +24798,8 @@
   "difficulty": 2,
   "rawQuestion": "What happens if two interfaces have default methods with the",
   "lesson": "mj-lambdas",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2056",
@@ -25121,7 +25136,8 @@
   "difficulty": 2,
   "rawQuestion": "What is a Lambda Expression in Java, and when is it used?",
   "lesson": "mj-lambdas",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2084",
@@ -25133,7 +25149,8 @@
   "difficulty": 2,
   "rawQuestion": "What are Functional Interfaces in Java? Give examples.",
   "lesson": "mj-lambdas",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2085",
@@ -26419,7 +26436,8 @@
   "difficulty": 3,
   "rawQuestion": "Producer hands off data; consumer waits until it’s ready",
   "lesson": "mj-lambdas",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2192",
@@ -26527,7 +26545,8 @@
   "difficulty": 3,
   "rawQuestion": "Consumer sometimes waits forever despite data being",
   "lesson": "mj-lambdas",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2201",
@@ -27223,7 +27242,8 @@
   "difficulty": 2,
   "rawQuestion": "How do you handle exceptions in lambda expressions in Java?",
   "lesson": "mj-lambdas",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2259",
@@ -29722,7 +29742,8 @@
   "difficulty": 1,
   "rawQuestion": "Streams and Lambdas",
   "lesson": "mj-lambdas",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2467",
@@ -29854,7 +29875,8 @@
   "difficulty": 2,
   "rawQuestion": "What is a Lambda expression, and how is it used in the",
   "lesson": "mj-lambdas",
-  "dupOf": "src-2083"
+  "dupOf": "src-2083",
+  "covered": true
  },
  {
   "id": "src-2478",
@@ -31618,7 +31640,8 @@
   "difficulty": 3,
   "rawQuestion": "Lock-free multi-producer/multi-consumer event bus",
   "lesson": "mj-lambdas",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2625",

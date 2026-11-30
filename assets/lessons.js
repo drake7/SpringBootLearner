@@ -291,7 +291,7 @@ export const CHAPTERS = [
   {
     id: "modern-java",
     n: 5,
-    title: "Modern Java (8 → 21)",
+    title: "Modern Java (8 → 25)",
     blurb: "Lambdas and streams through records, sealed types and patterns.",
     lessons: [
       {
@@ -300,7 +300,7 @@ export const CHAPTERS = [
         kind: "quiz",
         predict: true,
         tier: "free",
-        ready: false
+        ready: true
       },
       {
         id: "mj-streams",

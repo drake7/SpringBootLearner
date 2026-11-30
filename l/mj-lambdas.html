@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lambdas and functional interfaces · SpringBootJavaInterviewPrep</title>
+<meta name="description" content="Java lambdas and functional interfaces: what a lambda compiles to, capturing and effectively final, method reference kinds, the java.util.function types, default methods and their conflicts.">
+<link rel="canonical" href="https://springbootjavainterviewprep.vercel.app/l/mj-lambdas">
+<meta name="theme-color" content="#f7f8fa">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231d5fd1'/%3E%3Ctext x='16' y='22' font-size='16' text-anchor='middle' fill='white' font-family='monospace'%3E%7B%7D%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="/assets/style.css">
+<script type="module" src="/assets/app.js"></script>
+</head>
+<body>
+<a class="skip" href="#app">Skip to content</a>
+<header class="top">
+  <a class="brand" href="/"><span class="logo" aria-hidden="true">{}</span> SpringBootJavaInterviewPrep</a>
+  <div id="stats" class="stats"></div>
+</header>
+<main id="app" tabindex="-1">
+<!--ssr-->
+<p><a href="/c/modern-java">5. Modern Java (8 → 25)</a></p>
+<h1>Lambdas and functional interfaces</h1>
+<h2>Say it first</h2>
+<blockquote>A lambda is an implementation of a functional interface, which is an interface with one abstract method. javac puts the body into a private method and emits an invokedynamic call, and on first use LambdaMetafactory builds a class for it, so it is not an anonymous inner class. A lambda can only capture effectively final locals, because it captures their values. Inside a lambda, this means the enclosing object, and a non-capturing lambda is typically reused rather than allocated each time.</blockquote>
+<h2>Code</h2>
+<h3>Lambda vs anonymous class</h3><pre><code>class Report {
+  String name = &quot;report&quot;;
+
+  Runnable task() {
+    return new Runnable() {
+      String name = &quot;inner&quot;;
+      public void run() {
+        // &quot;inner&quot;: this is the
+        // anonymous object
+        System.out.println(this.name);
+      }
+    };
+  }
+}</code></pre><pre><code>class Report {
+  String name = &quot;report&quot;;
+
+  Runnable task() {
+    // &quot;report&quot;: this is the
+    // enclosing Report
+    return () -&gt;
+        System.out.println(this.name);
+  }
+}</code></pre>
+<h3>Four method reference kinds</h3><pre><code>// 1. Static method
+Function&lt;String, Integer&gt; parse = Integer::parseInt;
+
+// 2. Instance method of a particular object (bound)
+PrintStream out = System.out;
+Consumer&lt;String&gt; print = out::println;
+
+// 3. Instance method of an arbitrary object (unbound):
+//    the first parameter becomes the receiver
+Function&lt;String, Integer&gt; len = String::length;
+BiPredicate&lt;String, String&gt; eq = String::equalsIgnoreCase;
+
+// 4. Constructor
+Supplier&lt;List&lt;String&gt;&gt; make = ArrayList::new;
+Function&lt;Integer, int[]&gt; arr = int[]::new;</code></pre>
+<h3>Default method conflicts</h3><pre><code>interface Camera { default String start() { return &quot;camera&quot;; } }
+interface Phone  { default String start() { return &quot;phone&quot;; } }
+
+// Two defaults with the same signature: compile error
+// unless the class overrides the method.
+class SmartPhone implements Camera, Phone {
+  @Override
+  public String start() {
+    return Phone.super.start() + &quot;+&quot; + Camera.super.start();
+  }
+}
+// Rules: a class method always wins over a default;
+// a more specific interface wins over its parent.</code></pre>
+<h3>Checked exceptions</h3><pre><code>// Function.apply cannot throw IOException, so this fails:
+// paths.stream().map(p -&gt; Files.readString(p))
+
+@FunctionalInterface
+interface IOFunction&lt;T, R&gt; { R apply(T t) throws IOException; }
+
+static &lt;T, R&gt; Function&lt;T, R&gt; unchecked(IOFunction&lt;T, R&gt; f) {
+  return t -&gt; {
+    try { return f.apply(t); }
+    catch (IOException e) { throw new UncheckedIOException(e); }
+  };
+}
+
+List&lt;String&gt; texts = paths.stream()
+    .map(unchecked(Files::readString))
+    .toList();</code></pre>
+<h2>Things candidates get wrong</h2>
+<ol><li><p><strong>Myth:</strong> A lambda is just compiled to an anonymous inner class.</p><p><strong>Correction:</strong> javac generates a private method and an invokedynamic call. There is no Outer$1.class file. At runtime LambdaMetafactory creates a hidden class on first use, which is cheaper and lets non-capturing lambdas be reused.</p></li><li><p><strong>Myth:</strong> A lambda can change a local variable if you are careful.</p><p><strong>Correction:</strong> It only gets a copy of the value, so the variable must be effectively final. To accumulate, compute a result (count, sum, collect) or use a field or an AtomicInteger, keeping thread safety in mind.</p></li><li><p><strong>Myth:</strong> this inside a lambda refers to the lambda.</p><p><strong>Correction:</strong> A lambda does not introduce a new scope. this, and any name you use, means the same as in the enclosing method.</p></li><li><p><strong>Myth:</strong> list::size and () -&gt; list.size() are always the same.</p><p><strong>Correction:</strong> A bound method reference evaluates its receiver immediately, so a null list throws when the reference is created. The lambda reads list each time it runs, and so fails later, or sees a changed field.</p></li><li><p><strong>Myth:</strong> An interface with two abstract methods can be a lambda target if one has a default.</p><p><strong>Correction:</strong> Only abstract methods count, and there must be exactly one. Default and static methods do not count, and neither do public methods of Object such as equals, which is why Comparator is still functional.</p></li></ol>
+<h2>Follow-up questions</h2>
+<details><summary>Do lambdas have a performance cost compared to plain loops?</summary><p>The first evaluation of each lambda pays a one-time bootstrap cost. After that, calls go through an interface method that the JIT usually inlines, so the steady-state cost is close to a direct call. Capturing lambdas allocate a small object per evaluation, which escape analysis often removes. Boxing in Function&lt;Integer, Integer&gt; is usually a bigger cost than the lambda itself; use IntUnaryOperator and friends.</p></details>
+<details><summary>How do you handle checked exceptions inside a lambda?</summary><p>The standard interfaces do not declare checked exceptions. Either handle the exception inside the lambda, wrap it in an unchecked exception (UncheckedIOException for I/O), or define your own functional interface that throws it plus a small adapter. Do not swallow it silently.</p></details>
+<details><summary>Why were default methods added?</summary><p>So that interfaces like Collection and Iterable could gain stream(), forEach() and removeIf() in Java 8 without breaking every existing implementation. They are for evolving APIs, not for multiple inheritance of state: interfaces still have no instance fields.</p></details>
+<details><summary>What happens if a class inherits two default methods with the same signature?</summary><p>It is a compile error unless the class overrides the method. Inside the override it can call a specific one with Phone.super.start(). If one interface extends the other, the more specific one wins, and a method from a superclass always beats an interface default.</p></details>
+<details><summary>What is the difference between Function.andThen and compose?</summary><p>f.andThen(g) applies f first and then g: g(f(x)). f.compose(g) applies g first: f(g(x)). With f = x -&gt; x + 1 and g = x -&gt; x * 2, f.andThen(g).apply(3) is 8 and f.compose(g).apply(3) is 7.</p></details>
+<details><summary>Can a lambda be serialized?</summary><p>Only if its target type is Serializable, for example with a cast to (Runnable &amp; Serializable). It is fragile: the serialized form depends on the synthetic method name, which changes when the code changes. Avoid serializing lambdas.</p></details>
+<p>The interactive demo and scored review load with JavaScript.</p>
+<!--/ssr-->
+</main>
+<noscript><p class="wrap">The interactive demos need JavaScript. The lesson text above still works without it.</p></noscript>
+<footer class="foot"><p>Java 25 LTS · Spring Boot 4.x · Progress stays in your browser.</p></footer>
+</body>
+</html>

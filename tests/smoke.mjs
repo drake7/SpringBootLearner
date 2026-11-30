@@ -20,6 +20,11 @@ const ROUTES = ['/', '/progress', ...CHAPTERS.map((c) => `/c/${c.id}`),
 
 // Per-lesson flow checks: open a scenario tab, jump to the end, expect the computed outcome.
 const DEMO_CHECKS = {
+  'mj-lambdas': [
+    { scenario: 'plain', outcome: 'One instance, reused' },
+    { scenario: 'mutate', outcome: 'Compile error' },
+    { scenario: 'mref', outcome: 'NullPointerException at creation' },
+  ],
   'spring-aop': [
     { scenario: 'ok', outcome: 'OrderId returned' },
     { scenario: 'noreturn', outcome: 'AopInvocationException' },
