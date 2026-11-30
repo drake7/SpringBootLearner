@@ -7939,7 +7939,8 @@
   "difficulty": 3,
   "rawQuestion": "How can you use Collectors.groupingBy() with custom",
   "lesson": "mj-collectors",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0660",
@@ -7976,7 +7977,8 @@
   "difficulty": 3,
   "rawQuestion": "How can we use Collectors.mapping() to transform values while",
   "lesson": "mj-collectors",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0663",
@@ -8001,7 +8003,8 @@
   "difficulty": 3,
   "rawQuestion": "How can Collectors.toMap() handle duplicate keys?",
   "lesson": "mj-collectors",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0665",
@@ -8013,7 +8016,8 @@
   "difficulty": 3,
   "rawQuestion": "How can you use Collectors.teeing() to collect stream elements",
   "lesson": "mj-collectors",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0666",
@@ -8037,7 +8041,8 @@
   "difficulty": 1,
   "rawQuestion": "What are Collectors.joining() methods, and how do they differ?",
   "lesson": "mj-collectors",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0668",
@@ -8075,7 +8080,8 @@
   "difficulty": 3,
   "rawQuestion": "How does Collectors.reducing() work, and how is it different",
   "lesson": "mj-collectors",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0671",
@@ -8113,7 +8119,8 @@
   "difficulty": 3,
   "rawQuestion": "How can Collectors.collectingAndThen() be used to apply an",
   "lesson": "mj-collectors",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0674",
@@ -8524,7 +8531,8 @@
   "difficulty": 1,
   "rawQuestion": "Warehouse – total shipment weight per city",
   "lesson": "mj-collectors",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0706",
@@ -8752,7 +8760,8 @@
   "difficulty": 2,
   "rawQuestion": "Grocery app – heaviest product per category",
   "lesson": "mj-collectors",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0724",
@@ -9111,7 +9120,8 @@
   "difficulty": 3,
   "rawQuestion": "Mapping with duplicates – toMap merge function +",
   "lesson": "mj-collectors",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0753",
@@ -9136,7 +9146,8 @@
   "difficulty": 3,
   "rawQuestion": "High-volume counting – groupingByConcurrent with",
   "lesson": "mj-collectors",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0755",
@@ -9173,7 +9184,8 @@
   "difficulty": 3,
   "rawQuestion": "Catalog – top N items per category (keep top 3 per",
   "lesson": "mj-collectors",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0758",
@@ -30171,7 +30183,8 @@
   "difficulty": 2,
   "rawQuestion": "How does the Collectors class work in Java Streams, and what",
   "lesson": "mj-collectors",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2496",
@@ -30259,7 +30272,8 @@
   "difficulty": 2,
   "rawQuestion": "How does the groupingBy() collector work in Java Streams?",
   "lesson": "mj-collectors",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2503",
@@ -30803,7 +30817,8 @@
   "difficulty": 2,
   "rawQuestion": "What is Collectors.summarizingInt and averagingDouble?",
   "lesson": "mj-collectors",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2547",
@@ -30815,7 +30830,8 @@
   "difficulty": 3,
   "rawQuestion": "What is a common pitfall when using Collectors.toMap()?",
   "lesson": "mj-collectors",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2548",

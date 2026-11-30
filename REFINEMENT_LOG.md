@@ -55,3 +55,6 @@
 
 ## 2026-11-30 — Modern Java: Streams
 - New lesson mj-streams. It has Basics, 5 element-by-element flows (lazy short-circuit, no terminal op, sorted() barrier, reuse, parallel side effects), 4 code tabs (incl. gatherers), 4 predict items run on a real JDK, and a 5-question quiz. Covers 110/110 source items.
+
+## 2026-11-30 — Modern Java: Collectors
+- Added the Collectors lesson: groupingBy, toMap duplicates and merge, null values, parallel combiner. Intro text now wraps long code on phones.

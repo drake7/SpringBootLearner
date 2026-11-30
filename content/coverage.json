@@ -217,7 +217,7 @@
  "mj-collectors": {
   "total": 16,
   "unique": 16,
-  "covered": 0
+  "covered": 16
  },
  "mj-lambdas": {
   "total": 23,

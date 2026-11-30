@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Collectors · SpringBootJavaInterviewPrep</title>
+<meta name="description" content="Java Collectors explained: how a Collector works, groupingBy with downstream collectors, partitioningBy, toMap duplicate keys and null values, teeing, and collecting in parallel.">
+<link rel="canonical" href="https://springbootjavainterviewprep.vercel.app/l/mj-collectors">
+<meta name="theme-color" content="#f7f8fa">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231d5fd1'/%3E%3Ctext x='16' y='22' font-size='16' text-anchor='middle' fill='white' font-family='monospace'%3E%7B%7D%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="/assets/style.css">
+<script type="module" src="/assets/app.js"></script>
+</head>
+<body>
+<a class="skip" href="#app">Skip to content</a>
+<header class="top">
+  <a class="brand" href="/"><span class="logo" aria-hidden="true">{}</span> SpringBootJavaInterviewPrep</a>
+  <div id="stats" class="stats"></div>
+</header>
+<main id="app" tabindex="-1">
+<!--ssr-->
+<p><a href="/c/modern-java">5. Modern Java (8 → 25)</a></p>
+<h1>Collectors</h1>
+<h2>Say it first</h2>
+<blockquote>A collector is a recipe for a mutable reduction: a supplier creates a container, an accumulator adds each element, a combiner merges containers from parallel chunks, and a finisher shapes the result. groupingBy builds a map of key to a downstream result, partitioningBy always has true and false keys, and toMap throws on duplicate keys unless I pass a merge function, and on null values. For parallel streams, collect is safe because every chunk has its own container.</blockquote>
+<h2>Code</h2>
+<h3>Downstream collectors</h3><pre><code>// Customer -&gt; sorted list of order amounts, keys sorted too
+TreeMap&lt;String, List&lt;Integer&gt;&gt; amounts = orders.stream()
+    .collect(Collectors.groupingBy(
+        Order::customer,
+        TreeMap::new,
+        Collectors.mapping(Order::cents, Collectors.toList())));
+// {ana=[10, 25], bo=[7]}
+
+// Paid vs unpaid totals
+Map&lt;Boolean, Integer&gt; byPaid = orders.stream()
+    .collect(Collectors.partitioningBy(
+        Order::paid, Collectors.summingInt(Order::cents)));
+// {false=7, true=35}
+
+// Highest order per customer
+Map&lt;String, Optional&lt;Order&gt;&gt; top = orders.stream()
+    .collect(Collectors.groupingBy(Order::customer,
+        Collectors.maxBy(Comparator.comparingInt(Order::cents))));</code></pre>
+<h3>teeing (Java 12+)</h3><pre><code>// Total and count in one pass
+record Stats(int total, long count) { }
+
+Stats s = orders.stream()
+    .collect(Collectors.teeing(
+        Collectors.summingInt(Order::cents),
+        Collectors.counting(),
+        Stats::new));
+// Stats[total=42, count=3]</code></pre>
+<h3>Write your own</h3><pre><code>// Collect into an IntSummaryStatistics-like record,
+// using Collector.of(supplier, accumulator, combiner, finisher)
+Collector&lt;Order, int[], Integer&gt; maxCents = Collector.of(
+    () -&gt; new int[] { Integer.MIN_VALUE },          // supplier
+    (box, o) -&gt; box[0] = Math.max(box[0], o.cents()), // accumulator
+    (a, b) -&gt; { a[0] = Math.max(a[0], b[0]); return a; }, // combiner
+    box -&gt; box[0]);                                  // finisher
+
+int max = orders.stream().collect(maxCents);         // 25</code></pre>
+<h2>Things candidates get wrong</h2>
+<ol><li><p><strong>Myth:</strong> toMap overwrites the value when a key repeats.</p><p><strong>Correction:</strong> Without a merge function it throws IllegalStateException: Duplicate key. Pass a merge function such as (a, b) -&gt; b to keep the last value, or Integer::sum to add them.</p></li><li><p><strong>Myth:</strong> groupingBy returns a sorted map.</p><p><strong>Correction:</strong> It returns a HashMap by default, so the order of keys is not guaranteed. Pass a map factory such as TreeMap::new or LinkedHashMap::new when order matters.</p></li><li><p><strong>Myth:</strong> partitioningBy and groupingBy with a boolean key are the same.</p><p><strong>Correction:</strong> partitioningBy always contains both true and false keys. groupingBy only contains keys that actually occur, so an empty group is simply missing.</p></li><li><p><strong>Myth:</strong> collect(Collectors.toList()) returns an unmodifiable list, like toList().</p><p><strong>Correction:</strong> Collectors.toList() makes no guarantee, and in practice returns a mutable ArrayList. Stream.toList() and Collectors.toUnmodifiableList() return unmodifiable lists.</p></li><li><p><strong>Myth:</strong> toMap is fine with null values because HashMap allows them.</p><p><strong>Correction:</strong> toMap rejects null values with a NullPointerException even though HashMap would accept them. Filter them out first, or wrap the values in Optional.</p></li></ol>
+<h2>Follow-up questions</h2>
+<details><summary>What is the difference between reduce and collect?</summary><p>reduce is for immutable reduction: it combines values into a new value each time, like a sum. collect is mutable reduction: it adds elements into a container, which is much cheaper for building lists, maps or strings. Building a list with reduce would copy it on every step.</p></details>
+<details><summary>When would you use groupingByConcurrent?</summary><p>With a large parallel stream where merging many partial HashMaps is the bottleneck and you do not need encounter order. It fills one shared ConcurrentHashMap instead. For sequential streams it brings no benefit.</p></details>
+<details><summary>How do you count words by frequency and get the top 3?</summary><p>Collect with groupingBy(Function.identity(), counting()), then stream the entry set, sort by Map.Entry.comparingByValue().reversed(), and limit(3). For very large inputs a bounded PriorityQueue avoids sorting everything.</p></details>
+<details><summary>What are collector characteristics?</summary><p>Flags a collector declares: CONCURRENT (one container may be shared by threads), UNORDERED (encounter order does not matter) and IDENTITY_FINISH (the finisher is the identity, so it can be skipped). The stream uses them to choose a faster strategy.</p></details>
+<details><summary>How do you keep the last value on duplicate keys and preserve order?</summary><p>toMap(keyFn, valueFn, (first, second) -&gt; second, LinkedHashMap::new). The merge function decides which value wins, and the map factory keeps the insertion order of the first occurrence of each key.</p></details>
+<p>The interactive demo and scored review load with JavaScript.</p>
+<!--/ssr-->
+</main>
+<noscript><p class="wrap">The interactive demos need JavaScript. The lesson text above still works without it.</p></noscript>
+<footer class="foot"><p>Java 25 LTS · Spring Boot 4.x · Progress stays in your browser.</p></footer>
+</body>
+</html>

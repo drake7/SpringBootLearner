@@ -20,6 +20,11 @@ const ROUTES = ['/', '/progress', ...CHAPTERS.map((c) => `/c/${c.id}`),
 
 // Per-lesson flow checks: open a scenario tab, jump to the end, expect the computed outcome.
 const DEMO_CHECKS = {
+  'mj-collectors': [
+    { scenario: 'group', outcome: '{ana=2, bo=1}' },
+    { scenario: 'dup', outcome: 'IllegalStateException: Duplicate key ana' },
+    { scenario: 'null', outcome: 'NullPointerException' },
+  ],
   'mj-streams': [
     { scenario: 'lazy', outcome: 'Optional[20] after reading 2 elements' },
     { scenario: 'noterm', outcome: 'Nothing printed' },
