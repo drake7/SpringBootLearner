@@ -172,3 +172,6 @@
 
 ## 2026-11-30 — WebFlux vs MVC
 - Added the WebFlux vs MVC lesson: event loops, blocking, boundedElastic, subscribe semantics, backpressure, and choosing MVC with virtual threads. Web and REST chapter complete.
+
+## 2026-11-30 — equals and hashCode
+- Added the equals/hashCode lesson: HashMap buckets, equals without hashCode, mutable keys, records with arrays, JPA entity ids, symmetry, plus predict and quiz.

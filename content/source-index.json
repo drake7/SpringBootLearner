@@ -1264,7 +1264,8 @@
   "difficulty": 1,
   "rawQuestion": "What is the difference between == and equals() in Java?",
   "lesson": "core-equals-hashcode",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0105",
@@ -13969,7 +13970,8 @@
   "difficulty": 3,
   "rawQuestion": "How can Java applications use identity federation in cloud",
   "lesson": "core-equals-hashcode",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-1115",
@@ -23673,7 +23675,8 @@
   "difficulty": 2,
   "rawQuestion": "equals/hashCode Pitfalls (entities in Set behave",
   "lesson": "core-equals-hashcode",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-1867",
@@ -25470,7 +25473,8 @@
   "difficulty": 2,
   "rawQuestion": "Shopping system, overriding equals() and hashCode() for",
   "lesson": "core-equals-hashcode",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2011",
@@ -26331,7 +26335,8 @@
   "difficulty": 1,
   "rawQuestion": "Difference between == and equals() in Java",
   "lesson": "core-equals-hashcode",
-  "dupOf": "src-0104"
+  "dupOf": "src-0104",
+  "covered": true
  },
  {
   "id": "src-2082",
@@ -26343,7 +26348,8 @@
   "difficulty": 2,
   "rawQuestion": "What is the hashCode and equals contract?",
   "lesson": "core-equals-hashcode",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2083",
@@ -31796,7 +31802,8 @@
   "difficulty": 3,
   "rawQuestion": "How does Stream.reduce() work with and without an identity",
   "lesson": "core-equals-hashcode",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2517",
@@ -33661,7 +33668,8 @@
   "difficulty": 1,
   "rawQuestion": "Why \"Hello\" == \"Hello\" might return true but new",
   "lesson": "core-equals-hashcode",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2669",
@@ -33982,7 +33990,8 @@
   "difficulty": 1,
   "rawQuestion": "How does equals() method differ from == in the context of strings",
   "lesson": "core-equals-hashcode",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2695",
@@ -34078,7 +34087,8 @@
   "difficulty": 1,
   "rawQuestion": "What is the equalsIgnoreCase() method, and when would you",
   "lesson": "core-equals-hashcode",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2703",
@@ -34483,7 +34493,8 @@
   "difficulty": 2,
   "rawQuestion": "How does String.regionMatches() differ from equals()?",
   "lesson": "core-equals-hashcode",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2736",
@@ -38673,7 +38684,8 @@
   "difficulty": 1,
   "rawQuestion": "What is the difference between == and .equals() when comparing Strings",
   "lesson": "core-equals-hashcode",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-3076",

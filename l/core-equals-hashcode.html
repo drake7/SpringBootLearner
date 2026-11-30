@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>equals/hashCode contract · SpringBootJavaInterviewPrep</title>
+<meta name="description" content="The Java equals and hashCode contract explained: how HashMap uses hashCode and equals, what goes wrong when only equals is overridden, mutable keys, records and arrays, JPA entities with generated ids, and symmetry broken by inheritance.">
+<link rel="canonical" href="https://springbootjavainterviewprep.vercel.app/l/core-equals-hashcode">
+<meta name="theme-color" content="#f7f8fa">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231d5fd1'/%3E%3Ctext x='16' y='22' font-size='16' text-anchor='middle' fill='white' font-family='monospace'%3E%7B%7D%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="/assets/style.css">
+<script type="module" src="/assets/app.js"></script>
+</head>
+<body>
+<a class="skip" href="#app">Skip to content</a>
+<header class="top">
+  <a class="brand" href="/"><span class="logo" aria-hidden="true">{}</span> SpringBootJavaInterviewPrep</a>
+  <div id="stats" class="stats"></div>
+</header>
+<main id="app" tabindex="-1">
+<!--ssr-->
+<p><a href="/c/java-core">1. Java core</a></p>
+<h1>equals/hashCode contract</h1>
+<h2>Say it first</h2>
+<blockquote>equals defines logical equality and hashCode must agree with it: equal objects must have equal hash codes, while unequal ones may collide. Hash collections rely on that, using hashCode to find the bucket and equals to confirm the key, so overriding equals without hashCode gives duplicates in a HashSet and failed lookups. equals must be reflexive, symmetric, transitive and consistent, which is hard to keep with inheritance, so I prefer final value classes, composition or records, which generate both methods from their components; I watch for array components, which compare by reference. Keys must be immutable, because a key whose hash changes is lost inside the map. For JPA entities I compare by id when it is set and keep hashCode constant, so the entity does not vanish from a set after it is persisted.</blockquote>
+<h2>Code</h2>
+<h3>Value class</h3><pre><code>class Email {
+    private String value;                         // mutable too
+    public boolean equals(Object o) {
+        return o instanceof Email e &amp;&amp; value.equalsIgnoreCase(e.value);
+    }
+}</code></pre><pre><code>record Email(String value) {
+    Email {
+        value = value.strip().toLowerCase(Locale.ROOT);   // equals and hashCode agree on the normalised value
+    }
+}</code></pre>
+<h3>Hand-written</h3><pre><code>@Override
+public boolean equals(Object o) {
+    if (this == o) return true;
+    if (!(o instanceof Order other)) return false;      // final class, so instanceof is safe
+    return number.equals(other.number) &amp;&amp; Objects.equals(customerId, other.customerId);
+}
+
+@Override
+public int hashCode() {
+    return Objects.hash(number, customerId);            // same fields as equals
+}</code></pre>
+<h3>Checklist</h3><pre><code>Same fields in equals and hashCode
+Class final (or a record), or equals uses getClass()
+Fields used are immutable while the object is in a map or set
+Arrays: Arrays.equals / Arrays.hashCode, or use a List
+BigDecimal: equals compares scale (2.0 != 2.00); normalise or use compareTo
+JPA entities: id-based equals when id != null, constant hashCode</code></pre>
+<h2>Things candidates get wrong</h2>
+<ol><li><p><strong>Myth:</strong> Equal hash codes mean the objects are equal.</p><p><strong>Correction:</strong> Different objects can share a hash code. Only the reverse is required: equal objects share a hash code.</p></li><li><p><strong>Myth:</strong> Overriding equals is enough for HashSet.</p><p><strong>Correction:</strong> Without hashCode, equal objects get different identity hashes and end up stored twice.</p></li><li><p><strong>Myth:</strong> Records always give correct value equality.</p><p><strong>Correction:</strong> They compare components with their own equals, so array components compare by reference.</p></li><li><p><strong>Myth:</strong> Including the generated id in an entity&#39;s hashCode is fine.</p><p><strong>Correction:</strong> The id changes on persist, so the hash changes while the entity may be in a set.</p></li><li><p><strong>Myth:</strong> new BigDecimal(&quot;2.0&quot;).equals(new BigDecimal(&quot;2.00&quot;)) is true.</p><p><strong>Correction:</strong> It is false because equals compares scale. compareTo returns 0 for them.</p></li></ol>
+<h2>Follow-up questions</h2>
+<details><summary>What happens if hashCode always returns 1?</summary><p>It is legal and correct, but every key lands in one bucket. HashMap then degrades from about O(1) to a tree of colliding keys, O(log n) at best if keys are Comparable.</p></details>
+<details><summary>Why use instanceof versus getClass() in equals?</summary><p>instanceof allows subclasses to be equal to the parent, which breaks symmetry if subclasses add fields. getClass() keeps strict types. With final classes or records the question does not arise.</p></details>
+<details><summary>Is String a good map key?</summary><p>Yes. It is immutable, has a well-distributed hashCode, and caches the hash after the first call.</p></details>
+<details><summary>What does consistent mean in the contract?</summary><p>Repeated calls return the same result as long as the fields used do not change. equals must not depend on time, randomness or external state.</p></details>
+<details><summary>How do you test equals and hashCode?</summary><p>Check equal pairs, unequal pairs, null, symmetry and hash equality for equal pairs; libraries such as EqualsVerifier automate the contract checks.</p></details>
+<p>The interactive demo and scored review load with JavaScript.</p>
+<!--/ssr-->
+</main>
+<noscript><p class="wrap">The interactive demos need JavaScript. The lesson text above still works without it.</p></noscript>
+<footer class="foot"><p>Java 25 LTS · Spring Boot 4.x · Progress stays in your browser.</p></footer>
+</body>
+</html>

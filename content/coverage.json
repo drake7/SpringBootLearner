@@ -97,7 +97,7 @@
  "core-equals-hashcode": {
   "total": 12,
   "unique": 11,
-  "covered": 0
+  "covered": 11
  },
  "core-exceptions": {
   "total": 97,

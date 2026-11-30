@@ -20,6 +20,11 @@ const ROUTES = ['/', '/progress', ...CHAPTERS.map((c) => `/c/${c.id}`),
 
 // Per-lesson flow checks: open a scenario tab, jump to the end, expect the computed outcome.
 const DEMO_CHECKS = {
+  'core-equals-hashcode': [
+    { scenario: 'nohashcode', outcome: 'Duplicates in a HashSet' },
+    { scenario: 'mutable', outcome: 'Entry lost in the map' },
+    { scenario: 'entity', outcome: 'Entity vanishes from a Set after save' },
+  ],
   'web-webflux': [
     { scenario: 'blocking', outcome: 'Event loop blocked' },
     { scenario: 'nosubscribe', outcome: 'Nothing happens until subscribe' },
