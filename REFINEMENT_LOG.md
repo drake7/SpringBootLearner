@@ -271,3 +271,6 @@
 
 ## 2026-11-30 — OutOfMemoryError types
 - Added the OutOfMemoryError lesson: heap, metaspace, native threads, direct buffers, OOMKilled pods, heap dumps on OOM.
+
+## 2026-11-30 — Finding memory leaks
+- Added the memory leaks lesson: rising floor after GC, static caches, ThreadLocals, listeners, bounded caches, GC root paths.

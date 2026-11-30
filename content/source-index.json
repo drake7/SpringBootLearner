@@ -1229,7 +1229,8 @@
   "difficulty": 3,
   "rawQuestion": "What is a soft reference in Java, and when would you use it?",
   "lesson": "jvm-leaks",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0096",
@@ -4634,7 +4635,8 @@
   "difficulty": 2,
   "rawQuestion": "Close JDBC resources reliably (no leaks, even on",
   "lesson": "jvm-leaks",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0358",
@@ -29581,7 +29583,8 @@
   "difficulty": 1,
   "rawQuestion": "What is the difference between final, finally, and finalize() in",
   "lesson": "jvm-leaks",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2278",
@@ -39671,7 +39674,8 @@
   "difficulty": 1,
   "rawQuestion": "What is finalize method? How do you override it?",
   "lesson": "jvm-leaks",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-3062",

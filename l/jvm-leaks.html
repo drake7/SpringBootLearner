@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Memory leaks · SpringBootJavaInterviewPrep</title>
+<meta name="description" content="Java memory leaks in Spring Boot services: reading heap-after-GC graphs, static collections, unbounded caches, ThreadLocal in thread pools, unregistered listeners, bounded caches with Caffeine, and finding leaks with heap dumps, histograms and dominator trees.">
+<link rel="canonical" href="https://springbootjavainterviewprep.vercel.app/l/jvm-leaks">
+<meta name="theme-color" content="#f7f8fa">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231d5fd1'/%3E%3Ctext x='16' y='22' font-size='16' text-anchor='middle' fill='white' font-family='monospace'%3E%7B%7D%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="/assets/style.css">
+<script type="module" src="/assets/app.js"></script>
+</head>
+<body>
+<a class="skip" href="#app">Skip to content</a>
+<header class="top">
+  <a class="brand" href="/"><span class="logo" aria-hidden="true">{}</span> SpringBootJavaInterviewPrep</a>
+  <div id="stats" class="stats"></div>
+</header>
+<main id="app" tabindex="-1">
+<!--ssr-->
+<p><a href="/c/jvm">4. JVM and memory</a></p>
+<h1>Memory leaks</h1>
+<h2>Say it first</h2>
+<blockquote>A Java leak is an object that is still reachable but no longer needed. I spot it from the live set: heap used after GC should be flat, and if the floor keeps rising, something is holding references. The usual suspects are static maps used as caches, caches without size or expiry, ThreadLocals in pooled threads that are never removed, which in a payments app can also leak one customer&#39;s context into another request, and listeners or callbacks registered on singletons and never unregistered. To find it I take two heap dumps some time apart, compare class histograms to see what grows, then follow the dominator tree and the path to the GC root to the exact field. The fix is to bound or remove the reference, for example a Caffeine cache with maximumSize and expiry, not to raise the heap.</blockquote>
+<h2>Code</h2>
+<h3>Caching with Spring</h3><pre><code>spring:
+  cache:
+    type: simple        # ConcurrentHashMap, no eviction</code></pre><pre><code>spring:
+  cache:
+    type: caffeine
+    caffeine:
+      spec: maximumSize=10000,expireAfterWrite=30s</code></pre>
+<h3>Leak checklist</h3><pre><code>1. Confirm: heap used after GC rising over hours/days (not just usage)
+2. Quick look: jcmd &lt;pid&gt; GC.class_histogram twice, compare top classes
+3. Deep look: heap dump -&gt; dominator tree -&gt; path to GC roots
+4. Usual roots: static fields, singletons&#39; collections, pooled threads&#39; ThreadLocals
+5. Fix the reference; add a metric (cache size, map size) to prove it stays flat</code></pre>
+<h2>Things candidates get wrong</h2>
+<ol><li><p><strong>Myth:</strong> Java cannot leak memory because of GC.</p><p><strong>Correction:</strong> GC frees unreachable objects only. Reachable but unneeded objects leak.</p></li><li><p><strong>Myth:</strong> High heap usage means a leak.</p><p><strong>Correction:</strong> Look at usage after GC. A high but flat live set may just be a big cache.</p></li><li><p><strong>Myth:</strong> WeakHashMap is a cache.</p><p><strong>Correction:</strong> Its keys are weak, not its values, and entries vanish unpredictably. Use a real cache with eviction.</p></li><li><p><strong>Myth:</strong> Restarting nightly is a fix.</p><p><strong>Correction:</strong> It hides the leak until traffic grows and the restart interval is not enough.</p></li></ol>
+<h2>Follow-up questions</h2>
+<details><summary>How do you take a heap dump safely in production?</summary><p>It pauses the JVM and writes a file as large as the live heap. Take it from one instance out of the load balancer, to a volume with space, and treat it as sensitive data.</p></details>
+<details><summary>Can class loaders leak?</summary><p>Yes. Anything that keeps a reference to a class keeps its loader and all its classes, which shows up as Metaspace growth on redeploys or with generated classes.</p></details>
+<details><summary>Are virtual threads and ThreadLocals a problem?</summary><p>Virtual threads are not pooled, so values do not linger between tasks, but millions of threads each holding large ThreadLocals use a lot of memory. Scoped values are the newer alternative.</p></details>
+<details><summary>Which metrics help?</summary><p>jvm.memory.used by pool, jvm.gc.live.data.size, GC pause and frequency, plus your own cache size gauges.</p></details>
+<p>The interactive demo and scored review load with JavaScript.</p>
+<!--/ssr-->
+</main>
+<noscript><p class="wrap">The interactive demos need JavaScript. The lesson text above still works without it.</p></noscript>
+<footer class="foot"><p>Java 25 LTS · Spring Boot 4.x · Progress stays in your browser.</p></footer>
+</body>
+</html>

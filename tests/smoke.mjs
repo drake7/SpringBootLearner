@@ -20,6 +20,11 @@ const ROUTES = ['/', '/progress', ...CHAPTERS.map((c) => `/c/${c.id}`),
 
 // Per-lesson flow checks: open a scenario tab, jump to the end, expect the computed outcome.
 const DEMO_CHECKS = {
+  'jvm-leaks': [
+    { scenario: 'floor', outcome: 'Floor rises after every GC' },
+    { scenario: 'threadlocal', outcome: 'Stale data kept on pooled threads' },
+    { scenario: 'bounded', outcome: 'Cache stays bounded' },
+  ],
   'jvm-oom': [
     { scenario: 'heap', outcome: 'Heap exhausted by one request' },
     { scenario: 'container', outcome: 'Pod killed, no Java error' },

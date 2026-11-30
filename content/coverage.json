@@ -207,7 +207,7 @@
  "jvm-leaks": {
   "total": 4,
   "unique": 4,
-  "covered": 0
+  "covered": 4
  },
  "jvm-memory": {
   "total": 48,
