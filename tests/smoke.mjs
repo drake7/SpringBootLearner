@@ -20,6 +20,11 @@ const ROUTES = ['/', '/progress', ...CHAPTERS.map((c) => `/c/${c.id}`),
 
 // Per-lesson flow checks: open a scenario tab, jump to the end, expect the computed outcome.
 const DEMO_CHECKS = {
+  'cc-completablefuture': [
+    { scenario: 'commonpool', outcome: 'Common pool blocked by I/O' },
+    { scenario: 'errors', outcome: 'Fallback value used' },
+    { scenario: 'lost', outcome: 'Failure never noticed' },
+  ],
   'cc-thread-pools': [
     { scenario: 'rules', outcome: '19th task rejected' },
     { scenario: 'maxnever', outcome: 'Never more than 8 threads' },

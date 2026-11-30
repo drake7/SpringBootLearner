@@ -27,7 +27,7 @@
  "cc-completablefuture": {
   "total": 30,
   "unique": 30,
-  "covered": 0
+  "covered": 30
  },
  "cc-deadlock": {
   "total": 11,

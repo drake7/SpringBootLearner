@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CompletableFuture · SpringBootJavaInterviewPrep</title>
+<meta name="description" content="CompletableFuture explained: supplyAsync and executors, thenApply versus thenCompose, running calls in parallel with allOf, exception handling with exceptionally and handle, completeOnTimeout and orTimeout, the common pool trap, and lost failures.">
+<link rel="canonical" href="https://springbootjavainterviewprep.vercel.app/l/cc-completablefuture">
+<meta name="theme-color" content="#f7f8fa">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231d5fd1'/%3E%3Ctext x='16' y='22' font-size='16' text-anchor='middle' fill='white' font-family='monospace'%3E%7B%7D%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="/assets/style.css">
+<script type="module" src="/assets/app.js"></script>
+</head>
+<body>
+<a class="skip" href="#app">Skip to content</a>
+<header class="top">
+  <a class="brand" href="/"><span class="logo" aria-hidden="true">{}</span> SpringBootJavaInterviewPrep</a>
+  <div id="stats" class="stats"></div>
+</header>
+<main id="app" tabindex="-1">
+<!--ssr-->
+<p><a href="/c/concurrency">3. Concurrency</a></p>
+<h1>CompletableFuture</h1>
+<h2>Say it first</h2>
+<blockquote>CompletableFuture lets me start work asynchronously and describe what happens next without blocking. I use thenApply to transform a result and thenCompose when the next step is itself asynchronous, thenCombine or allOf to run independent calls in parallel so the total time is the slowest call, and exceptionally or handle to recover from failures, which otherwise skip the rest of the chain. Without an executor, async methods use the common ForkJoinPool, which is small and shared, so blocking I/O always gets its own executor, often virtual threads. I bound waits with orTimeout or completeOnTimeout, remembering that this does not cancel the underlying call, and I never leave a chain without something that logs failures.</blockquote>
+<h2>Code</h2>
+<h3>Executors</h3><pre><code>CompletableFuture.supplyAsync(() -&gt; jdbc.query(sql));     // blocks a common pool worker</code></pre><pre><code>CompletableFuture.supplyAsync(() -&gt; jdbc.query(sql), dbExecutor);</code></pre>
+<h3>Parallel calls</h3><pre><code>String a = CompletableFuture.supplyAsync(this::callA, io).join();   // waits
+String b = CompletableFuture.supplyAsync(this::callB, io).join();   // then starts B</code></pre><pre><code>var a = CompletableFuture.supplyAsync(this::callA, io);
+var b = CompletableFuture.supplyAsync(this::callB, io);
+Result r = a.thenCombine(b, Result::new).join();</code></pre>
+<h3>Cheat sheet</h3><pre><code>T → U                        thenApply
+T → CompletableFuture&lt;U&gt;     thenCompose
+T, U → V (two futures)       thenCombine
+T → nothing                  thenAccept
+wait for many                allOf (then join each), anyOf
+failure → value              exceptionally
+(value, error) → value       handle
+side effect on either        whenComplete
+bound the wait               orTimeout / completeOnTimeout
+*Async variants              run the stage on an executor instead of the completing thread</code></pre>
+<h2>Things candidates get wrong</h2>
+<ol><li><p><strong>Myth:</strong> supplyAsync without an executor creates a new thread.</p><p><strong>Correction:</strong> It uses ForkJoinPool.commonPool(), a small pool shared by the whole JVM.</p></li><li><p><strong>Myth:</strong> orTimeout cancels the slow work.</p><p><strong>Correction:</strong> It only completes the future exceptionally. The underlying call keeps running unless it has its own timeout.</p></li><li><p><strong>Myth:</strong> allOf returns all the results.</p><p><strong>Correction:</strong> It returns CompletableFuture&lt;Void&gt;. Read each result from the original futures after it completes.</p></li><li><p><strong>Myth:</strong> Exceptions in async stages are logged automatically.</p><p><strong>Correction:</strong> They are stored in the future. If no stage handles them and nobody joins, they disappear.</p></li><li><p><strong>Myth:</strong> thenApply runs on the executor given to supplyAsync.</p><p><strong>Correction:</strong> Non-async stages run on whichever thread completes the previous stage, or on the caller if it is already complete. Use the *Async variants with an executor to control it.</p></li></ol>
+<h2>Follow-up questions</h2>
+<details><summary>What is the difference between join() and get()?</summary><p>Both block for the result. get() throws checked ExecutionException and InterruptedException; join() throws unchecked CompletionException. Both carry the original exception as the cause.</p></details>
+<details><summary>How does cancel() behave?</summary><p>cancel completes the future with a CancellationException; it does not interrupt the thread doing the work. Dependent stages see the cancellation as a failure.</p></details>
+<details><summary>CompletableFuture or virtual threads?</summary><p>With virtual threads, plain blocking code in parallel tasks is often simpler to read and debug. CompletableFuture is still useful for composing results, timeouts and fallbacks, and is the type many APIs return.</p></details>
+<details><summary>What is StructuredTaskScope?</summary><p>A preview API (still preview in Java 25) for running subtasks as a unit: if one fails, the others are cancelled, and the scope waits for all before returning. It aims to make concurrent code as easy to reason about as sequential code.</p></details>
+<details><summary>How do you keep trace and security context in async stages?</summary><p>Pass a context-aware executor, for example Spring&#39;s with a TaskDecorator, or wrap tasks with context propagation, so MDC and tracing data move to the thread that runs each stage.</p></details>
+<p>The interactive demo and scored review load with JavaScript.</p>
+<!--/ssr-->
+</main>
+<noscript><p class="wrap">The interactive demos need JavaScript. The lesson text above still works without it.</p></noscript>
+<footer class="foot"><p>Java 25 LTS · Spring Boot 4.x · Progress stays in your browser.</p></footer>
+</body>
+</html>

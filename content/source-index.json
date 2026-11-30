@@ -4798,7 +4798,8 @@
   "difficulty": 3,
   "rawQuestion": "How do you handle asynchronous testing in Java?",
   "lesson": "cc-completablefuture",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0390",
@@ -5778,7 +5779,8 @@
   "difficulty": 3,
   "rawQuestion": "Testing asynchronous method returning",
   "lesson": "cc-completablefuture",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0470",
@@ -5950,7 +5952,8 @@
   "difficulty": 3,
   "rawQuestion": "Testing asynchronous methods returning",
   "lesson": "cc-completablefuture",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0484",
@@ -7256,7 +7259,8 @@
   "difficulty": 3,
   "rawQuestion": "How do you implement asynchronous REST APIs in Spring",
   "lesson": "cc-completablefuture",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0589",
@@ -10972,7 +10976,8 @@
   "difficulty": 3,
   "rawQuestion": "CompletableFuture Composition — fan-out to 3",
   "lesson": "cc-completablefuture",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0880",
@@ -11234,7 +11239,8 @@
   "difficulty": 2,
   "rawQuestion": "Security Testing & Future Trends",
   "lesson": "cc-completablefuture",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0901",
@@ -12324,7 +12330,8 @@
   "difficulty": 3,
   "rawQuestion": "What are future trends in Java application security?",
   "lesson": "cc-completablefuture",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0991",
@@ -15657,7 +15664,8 @@
   "difficulty": 2,
   "rawQuestion": "How does Spring Boot support scheduling and asynchronous",
   "lesson": "cc-completablefuture",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-1254",
@@ -15744,7 +15752,8 @@
   "difficulty": 3,
   "rawQuestion": "How does Spring Boot handle asynchronous processing?",
   "lesson": "cc-completablefuture",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-1261",
@@ -21964,7 +21973,8 @@
   "difficulty": 2,
   "rawQuestion": "Configuring Asynchronous Methods in Spring Boot",
   "lesson": "cc-completablefuture",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-1744",
@@ -22167,7 +22177,8 @@
   "difficulty": 2,
   "rawQuestion": "Application Events with Async Listeners",
   "lesson": "cc-completablefuture",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-1760",
@@ -22678,7 +22689,8 @@
   "difficulty": 2,
   "rawQuestion": "Customize TaskExecutor for @Async",
   "lesson": "cc-completablefuture",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-1800",
@@ -26382,7 +26394,8 @@
   "difficulty": 3,
   "rawQuestion": "What are Completable Futures in Java 8, and how are they used?",
   "lesson": "cc-completablefuture",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2098",
@@ -26639,7 +26652,8 @@
   "difficulty": 3,
   "rawQuestion": "What is CompletableFuture, and how does it improve",
   "lesson": "cc-completablefuture",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2118",
@@ -26663,7 +26677,8 @@
   "difficulty": 3,
   "rawQuestion": "How do Future and FutureTask differ, and when would you use",
   "lesson": "cc-completablefuture",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2120",
@@ -27088,7 +27103,8 @@
   "difficulty": 3,
   "rawQuestion": "How does CompletableFuture.thenCompose() differ from",
   "lesson": "cc-completablefuture",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2153",
@@ -27100,7 +27116,8 @@
   "difficulty": 2,
   "rawQuestion": "What’s the difference between CompletableFuture.allOf() and",
   "lesson": "cc-completablefuture",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2154",
@@ -27112,7 +27129,8 @@
   "difficulty": 3,
   "rawQuestion": "How would you implement a timeout with CompletableFuture?",
   "lesson": "cc-completablefuture",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2155",
@@ -27137,7 +27155,8 @@
   "difficulty": 3,
   "rawQuestion": "How do you handle exception propagation in CompletableFuture",
   "lesson": "cc-completablefuture",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2157",
@@ -27187,7 +27206,8 @@
   "difficulty": 2,
   "rawQuestion": "Aggregate multiple API calls asynchronously",
   "lesson": "cc-completablefuture",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2161",
@@ -27263,7 +27283,8 @@
   "difficulty": 3,
   "rawQuestion": "Dependent asynchronous tasks",
   "lesson": "cc-completablefuture",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2167",
@@ -27314,7 +27335,8 @@
   "difficulty": 3,
   "rawQuestion": "Chain dependent async steps without blocking",
   "lesson": "cc-completablefuture",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2171",
@@ -27773,7 +27795,8 @@
   "difficulty": 3,
   "rawQuestion": "Timebox and cancel an async pipeline",
   "lesson": "cc-completablefuture",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2207",
@@ -27938,7 +27961,8 @@
   "difficulty": 3,
   "rawQuestion": "Task dependencies with CompletableFuture",
   "lesson": "cc-completablefuture",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2220",
@@ -28001,7 +28025,8 @@
   "difficulty": 3,
   "rawQuestion": "Robust async pipeline with fallbacks (CompletableFuture)",
   "lesson": "cc-completablefuture",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2225",
@@ -29703,7 +29728,8 @@
   "difficulty": 3,
   "rawQuestion": "How do you implement asynchronous HTTP requests in Java?",
   "lesson": "cc-completablefuture",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2365",
@@ -30565,7 +30591,8 @@
   "difficulty": 3,
   "rawQuestion": "Running multiple HTTP requests asynchronously",
   "lesson": "cc-completablefuture",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2436",
@@ -30688,7 +30715,8 @@
   "difficulty": 3,
   "rawQuestion": "Async HTTP calls with Java 11 HttpClient",
   "lesson": "cc-completablefuture",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2446",
@@ -36739,7 +36767,8 @@
   "difficulty": 3,
   "rawQuestion": "What is AsynchronousFileChannel in Java NIO, and how does it",
   "lesson": "cc-completablefuture",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2938",
@@ -36888,7 +36917,8 @@
   "difficulty": 2,
   "rawQuestion": "What is the difference between synchronous and asynchronous I/O in",
   "lesson": "cc-completablefuture",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2950",

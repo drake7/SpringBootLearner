@@ -145,3 +145,6 @@
 
 ## 2026-11-30 — Thread pools
 - Added the thread pools lesson: core-queue-max-reject order, unbounded queues, ignored max size, CallerRunsPolicy, exceptions hidden by submit, shutdown, plus three review cases. Pool rules checked on a JDK; Boot executor defaults checked in Boot source.
+
+## 2026-11-30 — CompletableFuture
+- Added the CompletableFuture lesson: thenApply vs thenCompose, allOf, the common pool trap, failures, timeouts, lost errors, plus predict and quiz. Snippets checked on a JDK.
