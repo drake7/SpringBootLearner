@@ -20,6 +20,11 @@ const ROUTES = ['/', '/progress', ...CHAPTERS.map((c) => `/c/${c.id}`),
 
 // Per-lesson flow checks: open a scenario tab, jump to the end, expect the computed outcome.
 const DEMO_CHECKS = {
+  'test-testcontainers': [
+    { scenario: 'serviceconn', outcome: 'Tests run against real PostgreSQL' },
+    { scenario: 'stopped', outcome: 'Cached context points at a stopped container' },
+    { scenario: 'skipped', outcome: 'Integration tests silently skipped' },
+  ],
   'inc-kafka-lag': [
     { scenario: 'rebalance', outcome: 'Rebalance loop, lag climbs' },
     { scenario: 'scale', outcome: 'Extra consumers sit idle' },

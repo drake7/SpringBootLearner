@@ -352,7 +352,7 @@
  "test-testcontainers": {
   "total": 7,
   "unique": 7,
-  "covered": 0
+  "covered": 7
  },
  "web-api-design": {
   "total": 100,

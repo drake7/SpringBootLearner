@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Testcontainers · SpringBootJavaInterviewPrep</title>
+<meta name="description" content="Testcontainers with Spring Boot 4: real PostgreSQL and Kafka in tests with @ServiceConnection, static vs per-test containers, containers as Spring beans and the context cache, testing Kafka listeners with Awaitility, running the app locally with containers, and CI pitfalls.">
+<link rel="canonical" href="https://springbootjavainterviewprep.vercel.app/l/test-testcontainers">
+<meta name="theme-color" content="#f7f8fa">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231d5fd1'/%3E%3Ctext x='16' y='22' font-size='16' text-anchor='middle' fill='white' font-family='monospace'%3E%7B%7D%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="/assets/style.css">
+<script type="module" src="/assets/app.js"></script>
+</head>
+<body>
+<a class="skip" href="#app">Skip to content</a>
+<header class="top">
+  <a class="brand" href="/"><span class="logo" aria-hidden="true">{}</span> SpringBootJavaInterviewPrep</a>
+  <div id="stats" class="stats"></div>
+</header>
+<main id="app" tabindex="-1">
+<!--ssr-->
+<p><a href="/c/testing">11. Testing</a></p>
+<h1>Testcontainers</h1>
+<h2>Say it first</h2>
+<blockquote>For anything that touches the database or broker I use Testcontainers with the same image versions as production, because H2 or embedded brokers hide real behaviour like locking, JSON types and rebalances. With @ServiceConnection, Spring Boot builds the connection details from the container, so tests have no hard-coded URLs. I share one container per service across the suite, preferably as @Bean methods in a @TestConfiguration, because the JUnit extension stops static containers after each class while Spring may keep the context cached, which causes connection-refused failures. Tests isolate their own data instead of restarting containers. For asynchronous flows like Kafka listeners I assert with Awaitility. The same configuration powers a TestApplication main for local development. In CI, a missing Docker must fail the build rather than skip the tests.</blockquote>
+<h2>Code</h2>
+<h3>Connection properties</h3><pre><code>@DynamicPropertySource
+static void props(DynamicPropertyRegistry r) {
+    r.add(&quot;spring.datasource.url&quot;, postgres::getJdbcUrl);
+    r.add(&quot;spring.datasource.username&quot;, postgres::getUsername);
+    r.add(&quot;spring.datasource.password&quot;, postgres::getPassword);
+}</code></pre><pre><code>@Bean
+@ServiceConnection
+PostgreSQLContainer postgres() {
+    return new PostgreSQLContainer(&quot;postgres:17-alpine&quot;);
+}</code></pre>
+<h3>Suite layout</h3><pre><code>src/test/java
+  ContainersConfig.java        @TestConfiguration: postgres, kafka, redis beans
+  TestPaymentApplication.java  local dev launcher using ContainersConfig
+  ...IT.java                   @SpringBootTest @Import(ContainersConfig.class)
+Rules: pinned image tags, one container per service per run,
+       unique test data or cleanup, Awaitility for async, fail if no Docker</code></pre>
+<h2>Things candidates get wrong</h2>
+<ol><li><p><strong>Myth:</strong> H2 is close enough to PostgreSQL for tests.</p><p><strong>Correction:</strong> Dialects, types and locking differ. Test on the engine you run.</p></li><li><p><strong>Myth:</strong> Each test needs a fresh container to be isolated.</p><p><strong>Correction:</strong> Share containers and isolate data; restarting is slow and breaks context caching.</p></li><li><p><strong>Myth:</strong> Thread.sleep is fine for async tests.</p><p><strong>Correction:</strong> It is slow and flaky. Await a condition with a timeout.</p></li><li><p><strong>Myth:</strong> Skipping tests without Docker is harmless.</p><p><strong>Correction:</strong> In CI it means nothing was tested. Make it fail.</p></li></ol>
+<h2>Follow-up questions</h2>
+<details><summary>@ServiceConnection or @DynamicPropertySource?</summary><p>@ServiceConnection for supported services; @DynamicPropertySource when you need custom properties, such as an application-specific URL.</p></details>
+<details><summary>How do you speed up local runs?</summary><p>Share containers across the run, keep contexts identical, and optionally enable Testcontainers reuse locally (never in CI).</p></details>
+<details><summary>How do you test a third-party HTTP API?</summary><p>With a stub server such as WireMock (also available as a container), not the real provider.</p></details>
+<details><summary>What about Flyway migrations?</summary><p>Let them run against the container on startup; a broken migration then fails the test suite before production.</p></details>
+<p>The interactive demo and scored review load with JavaScript.</p>
+<!--/ssr-->
+</main>
+<noscript><p class="wrap">The interactive demos need JavaScript. The lesson text above still works without it.</p></noscript>
+<footer class="foot"><p>Java 25 LTS · Spring Boot 4.x · Progress stays in your browser.</p></footer>
+</body>
+</html>

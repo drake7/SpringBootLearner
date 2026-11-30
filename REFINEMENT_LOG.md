@@ -259,3 +259,6 @@
 
 ## 2026-11-30 — Kafka consumer lag growing
 - Added the Kafka lag incident: poll interval loops, partitions vs consumers, poison records and DLT, hot keys, lag alerts.
+
+## 2026-11-30 — Testcontainers
+- Added the Testcontainers lesson: @ServiceConnection, shared containers, container beans and the context cache, Kafka listener tests, local dev, CI pitfalls.

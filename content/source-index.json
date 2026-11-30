@@ -6967,7 +6967,8 @@
   "difficulty": 3,
   "rawQuestion": "How do you implement OAuth2 authentication in Spring Boot?",
   "lesson": "test-testcontainers",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0544",
@@ -11759,7 +11760,8 @@
   "difficulty": 2,
   "rawQuestion": "How can Java applications implement OAuth2 for securing",
   "lesson": "test-testcontainers",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0913",
@@ -12044,7 +12046,8 @@
   "difficulty": 1,
   "rawQuestion": "What are the different OAuth2 flows, and when would you use",
   "lesson": "test-testcontainers",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0935",
@@ -17473,7 +17476,8 @@
   "difficulty": 2,
   "rawQuestion": "OAuth2 and OpenID Connect in Spring Security",
   "lesson": "test-testcontainers",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-1353",
@@ -23269,7 +23273,8 @@
   "difficulty": 2,
   "rawQuestion": "@DataJpaTest with H2 for Repository Tests",
   "lesson": "test-testcontainers",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-1799",
@@ -23476,7 +23481,8 @@
   "difficulty": 3,
   "rawQuestion": "OAuth2 Login with Google/GitHub",
   "lesson": "test-testcontainers",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-1815",
@@ -24215,7 +24221,8 @@
   "difficulty": 2,
   "rawQuestion": "Testing Repositories Fast & Realistic (H2 +",
   "lesson": "test-testcontainers",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-1872",
