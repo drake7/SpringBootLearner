@@ -58,3 +58,6 @@
 
 ## 2026-11-30 — Modern Java: Collectors
 - Added the Collectors lesson: groupingBy, toMap duplicates and merge, null values, parallel combiner. Intro text now wraps long code on phones.
+
+## 2026-11-30 — Modern Java: Optional
+- Added the Optional lesson: safe map chains, orElse vs orElseGet, of(null), get() on empty, map vs flatMap, Optional.stream(). Predicts checked on a JDK; links verified.

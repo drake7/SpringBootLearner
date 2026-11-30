@@ -1186,7 +1186,8 @@
   "difficulty": 1,
   "rawQuestion": "What is java.util.Optional and how does it help in avoiding",
   "lesson": "mj-optional",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0100",
@@ -7542,7 +7543,8 @@
   "difficulty": 2,
   "rawQuestion": "Customer search API with JAX-RS (dynamic, optional",
   "lesson": "mj-optional",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0628",
@@ -7713,7 +7715,8 @@
   "difficulty": 1,
   "rawQuestion": "Optional and Default Methods",
   "lesson": "mj-optional",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0642",
@@ -7725,7 +7728,8 @@
   "difficulty": 1,
   "rawQuestion": "What is the Optional class, and why is it used?",
   "lesson": "mj-optional",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0643",
@@ -7837,7 +7841,8 @@
   "difficulty": 1,
   "rawQuestion": "How does the Optional.orElse method work?",
   "lesson": "mj-optional",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0652",
@@ -7927,7 +7932,8 @@
   "difficulty": 2,
   "rawQuestion": "How can we use Optional with streams to filter and process",
   "lesson": "mj-optional",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0659",
@@ -8029,7 +8035,8 @@
   "difficulty": 2,
   "rawQuestion": "How do you use Optional.ifPresentOrElse() for conditional",
   "lesson": "mj-optional",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0667",
@@ -8184,7 +8191,8 @@
   "difficulty": 2,
   "rawQuestion": "What are some pitfalls of using Optional incorrectly?",
   "lesson": "mj-optional",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0679",
@@ -8222,7 +8230,8 @@
   "difficulty": 2,
   "rawQuestion": "What is Optional.stream() and when is it useful?",
   "lesson": "mj-optional",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0682",
@@ -8312,7 +8321,8 @@
   "difficulty": 2,
   "rawQuestion": "How can Optional be integrated inside Stream pipelines?",
   "lesson": "mj-optional",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0689",
@@ -8835,7 +8845,8 @@
   "difficulty": 1,
   "rawQuestion": "User service – using Optional to avoid null checks",
   "lesson": "mj-optional",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0730",
@@ -8948,7 +8959,8 @@
   "difficulty": 2,
   "rawQuestion": "Order → Customer → Address → City with Optional",
   "lesson": "mj-optional",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0739",
@@ -8972,7 +8984,8 @@
   "difficulty": 2,
   "rawQuestion": "Order → Customer → Address → City with Optional",
   "lesson": "mj-optional",
-  "dupOf": "src-0738"
+  "dupOf": "src-0738",
+  "covered": true
  },
  {
   "id": "src-0741",
@@ -9172,7 +9185,8 @@
   "difficulty": 3,
   "rawQuestion": "CSV parsing — Optional + flatMap to drop bad rows",
   "lesson": "mj-optional",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0757",
@@ -30323,7 +30337,8 @@
   "difficulty": 2,
   "rawQuestion": "What is the difference between Optional.of(),",
   "lesson": "mj-optional",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2507",
@@ -30409,7 +30424,8 @@
   "difficulty": 1,
   "rawQuestion": "What is Optional in Java, and why is it useful?",
   "lesson": "mj-optional",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2514",
@@ -30421,7 +30437,8 @@
   "difficulty": 1,
   "rawQuestion": "What is the difference between Optional.ifPresent() and",
   "lesson": "mj-optional",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2515",

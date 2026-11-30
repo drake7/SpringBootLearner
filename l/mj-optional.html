@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Optional · SpringBootJavaInterviewPrep</title>
+<meta name="description" content="Java Optional explained: of vs ofNullable, map and flatMap chains, orElse vs orElseGet, orElseThrow, Optional.stream(), and where Optional should and should not be used.">
+<link rel="canonical" href="https://springbootjavainterviewprep.vercel.app/l/mj-optional">
+<meta name="theme-color" content="#f7f8fa">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231d5fd1'/%3E%3Ctext x='16' y='22' font-size='16' text-anchor='middle' fill='white' font-family='monospace'%3E%7B%7D%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="/assets/style.css">
+<script type="module" src="/assets/app.js"></script>
+</head>
+<body>
+<a class="skip" href="#app">Skip to content</a>
+<header class="top">
+  <a class="brand" href="/"><span class="logo" aria-hidden="true">{}</span> SpringBootJavaInterviewPrep</a>
+  <div id="stats" class="stats"></div>
+</header>
+<main id="app" tabindex="-1">
+<!--ssr-->
+<p><a href="/c/modern-java">5. Modern Java (8 → 25)</a></p>
+<h1>Optional</h1>
+<h2>Say it first</h2>
+<blockquote>Optional is a return type that makes &quot;no result&quot; explicit, so the caller has to handle it instead of forgetting a null check. I create it with ofNullable when null is possible, chain map, flatMap and filter, which skip everything once it is empty, and finish with orElse for cheap defaults, orElseGet when the default is expensive, or orElseThrow to fail with a meaningful exception. I do not use it for fields, parameters or collections, and I never call get() without knowing a value is there.</blockquote>
+<h2>Code</h2>
+<h3>Unwrapping</h3><pre><code>Optional&lt;User&gt; user = repo.findById(id);
+if (user.isPresent()) {
+    return user.get().email();
+} else {
+    throw new UserNotFoundException(id);
+}</code></pre><pre><code>return repo.findById(id)
+    .map(User::email)
+    .orElseThrow(() -&gt; new UserNotFoundException(id));</code></pre>
+<h3>Where to use it</h3><pre><code>class Customer {
+    private Optional&lt;String&gt; phone;          // not Serializable, may itself be null
+}
+
+void notify(Optional&lt;String&gt; phone) { }      // callers now pass null, empty or a value</code></pre><pre><code>class Customer {
+    private String phone;                    // may be null inside the class
+
+    Optional&lt;String&gt; phone() {
+        return Optional.ofNullable(phone);
+    }
+}
+
+void notify(String phone) { }               // overload, or check for null</code></pre>
+<h3>Java 9+ helpers</h3><pre><code>// or: fall back to another source that also returns Optional
+Optional&lt;Price&gt; price = cache.find(sku)
+    .or(() -&gt; db.find(sku));
+
+// ifPresentOrElse: act on both cases
+price.ifPresentOrElse(
+    p -&gt; view.show(p),
+    () -&gt; view.showUnavailable());
+
+// stream: drop empties inside a pipeline
+List&lt;Price&gt; found = skus.stream()
+    .map(cache::find)
+    .flatMap(Optional::stream)
+    .toList();
+
+// isEmpty (Java 11)
+if (price.isEmpty()) metrics.miss();
+
+// Primitive version, no boxing
+OptionalInt longest = words.stream().mapToInt(String::length).max();</code></pre>
+<h2>Things candidates get wrong</h2>
+<ol><li><p><strong>Myth:</strong> Optional removes NullPointerException from the code base.</p><p><strong>Correction:</strong> It only documents and handles absence where it is used. Optional.of(null) throws NPE, and an Optional variable can itself be null if someone assigns null to it. Never return null from a method declared to return Optional.</p></li><li><p><strong>Myth:</strong> orElse and orElseGet are the same.</p><p><strong>Correction:</strong> orElse(x) evaluates x before the call, every time. orElseGet(supplier) only runs the supplier when the Optional is empty. Use orElseGet for database calls, object creation or anything with side effects.</p></li><li><p><strong>Myth:</strong> map on Optional fails if the function returns null.</p><p><strong>Correction:</strong> map turns a null result into an empty Optional. That is what makes a chain of getters safe.</p></li><li><p><strong>Myth:</strong> Optional is a good type for entity fields and method parameters.</p><p><strong>Correction:</strong> It was designed as a return type. It is not Serializable, JPA does not map it as a column, and an Optional parameter gives callers three choices (null, empty, value) instead of two.</p></li><li><p><strong>Myth:</strong> Wrapping a collection in Optional is a clean way to say &quot;maybe no results&quot;.</p><p><strong>Correction:</strong> Return an empty collection instead. Optional&lt;List&lt;T&gt;&gt; forces two checks for the same idea.</p></li></ol>
+<h2>Follow-up questions</h2>
+<details><summary>Why is Optional not Serializable?</summary><p>It was designed only as a return type, not as a stored value. Keeping it non-serializable discourages using it in fields of DTOs and entities. Store the nullable value and expose an Optional from the getter.</p></details>
+<details><summary>What does Spring Data return from findById, and how do you turn that into a 404?</summary><p>Optional&lt;T&gt;. In the service, call orElseThrow(() -&gt; new NotFoundException(id)) and map that exception to 404 in a @ControllerAdvice or with @ResponseStatus.</p></details>
+<details><summary>How do you return the first non-empty result of several lookups?</summary><p>Chain or(): cache.find(k).or(() -&gt; db.find(k)).or(() -&gt; remote.find(k)). Each supplier only runs when the previous Optional was empty.</p></details>
+<details><summary>Why does IntStream.max() return OptionalInt instead of Optional&lt;Integer&gt;?</summary><p>To avoid boxing. OptionalInt holds a primitive int and has getAsInt(), orElse(int) and similar methods.</p></details>
+<details><summary>Is it fine to compare Optionals with ==?</summary><p>No. Optional is a value-based class: two Optionals with equal content may or may not be the same instance. Use equals, which compares the contained values.</p></details>
+<p>The interactive demo and scored review load with JavaScript.</p>
+<!--/ssr-->
+</main>
+<noscript><p class="wrap">The interactive demos need JavaScript. The lesson text above still works without it.</p></noscript>
+<footer class="foot"><p>Java 25 LTS · Spring Boot 4.x · Progress stays in your browser.</p></footer>
+</body>
+</html>

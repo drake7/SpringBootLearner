@@ -227,7 +227,7 @@
  "mj-optional": {
   "total": 17,
   "unique": 16,
-  "covered": 0
+  "covered": 16
  },
  "mj-pattern-matching": {
   "total": 27,

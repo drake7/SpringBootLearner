@@ -20,6 +20,11 @@ const ROUTES = ['/', '/progress', ...CHAPTERS.map((c) => `/c/${c.id}`),
 
 // Per-lesson flow checks: open a scenario tab, jump to the end, expect the computed outcome.
 const DEMO_CHECKS = {
+  'mj-optional': [
+    { scenario: 'chain', outcome: 'Unknown' },
+    { scenario: 'eager', outcome: 'Database called even though the value was present' },
+    { scenario: 'get', outcome: 'NoSuchElementException: No value present' },
+  ],
   'mj-collectors': [
     { scenario: 'group', outcome: '{ana=2, bo=1}' },
     { scenario: 'dup', outcome: 'IllegalStateException: Duplicate key ana' },
