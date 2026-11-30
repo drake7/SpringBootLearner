@@ -347,7 +347,7 @@
  "test-slices": {
   "total": 75,
   "unique": 75,
-  "covered": 0
+  "covered": 75
  },
  "test-testcontainers": {
   "total": 7,

@@ -2827,7 +2827,8 @@
   "difficulty": 2,
   "rawQuestion": "Dynamically invoking private methods for testing",
   "lesson": "test-slices",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0219",
@@ -4762,7 +4763,8 @@
   "difficulty": 1,
   "rawQuestion": "JUnit and TestNG",
   "lesson": "test-slices",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0368",
@@ -4786,7 +4788,8 @@
   "difficulty": 1,
   "rawQuestion": "Spring Boot Testing",
   "lesson": "test-slices",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0370",
@@ -4798,7 +4801,8 @@
   "difficulty": 2,
   "rawQuestion": "Code Coverage and Tools",
   "lesson": "test-slices",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0371",
@@ -4810,7 +4814,8 @@
   "difficulty": 2,
   "rawQuestion": "What is TestNG, and how is it different from JUnit?",
   "lesson": "test-slices",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0372",
@@ -4822,7 +4827,8 @@
   "difficulty": 2,
   "rawQuestion": "What is the purpose of @DataProvider in TestNG?",
   "lesson": "test-slices",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0373",
@@ -4846,7 +4852,8 @@
   "difficulty": 2,
   "rawQuestion": "What is code coverage, and how is it measured?",
   "lesson": "test-slices",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0375",
@@ -4858,7 +4865,8 @@
   "difficulty": 1,
   "rawQuestion": "What are some best practices for writing unit tests?",
   "lesson": "test-slices",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0376",
@@ -4870,7 +4878,8 @@
   "difficulty": 1,
   "rawQuestion": "What is the difference between white-box and black-box",
   "lesson": "test-slices",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0377",
@@ -4882,7 +4891,8 @@
   "difficulty": 1,
   "rawQuestion": "What is the difference between unit testing and integration",
   "lesson": "test-slices",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0378",
@@ -4907,7 +4917,8 @@
   "difficulty": 2,
   "rawQuestion": "How do you write a parameterized test in JUnit?",
   "lesson": "test-slices",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0380",
@@ -4931,7 +4942,8 @@
   "difficulty": 3,
   "rawQuestion": "What is code smell, and how do you detect it during testing?",
   "lesson": "test-slices",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0382",
@@ -4943,7 +4955,8 @@
   "difficulty": 2,
   "rawQuestion": "How do you perform dependency injection in testing?",
   "lesson": "test-slices",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0383",
@@ -4967,7 +4980,8 @@
   "difficulty": 2,
   "rawQuestion": "What is code coverage, and why is it important?",
   "lesson": "test-slices",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0385",
@@ -4991,7 +5005,8 @@
   "difficulty": 3,
   "rawQuestion": "What is the purpose of test-driven development (TDD)?",
   "lesson": "test-slices",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0387",
@@ -5003,7 +5018,8 @@
   "difficulty": 2,
   "rawQuestion": "How do you test private methods in Java?",
   "lesson": "test-slices",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0388",
@@ -5065,7 +5081,8 @@
   "difficulty": 2,
   "rawQuestion": "What is code refactoring, and how is it related to testing?",
   "lesson": "test-slices",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0393",
@@ -5077,7 +5094,8 @@
   "difficulty": 3,
   "rawQuestion": "How do you achieve 100% branch coverage in testing?",
   "lesson": "test-slices",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0394",
@@ -5089,7 +5107,8 @@
   "difficulty": 3,
   "rawQuestion": "What is behavior-driven development (BDD), and how is it",
   "lesson": "test-slices",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0395",
@@ -5114,7 +5133,8 @@
   "difficulty": 2,
   "rawQuestion": "What is the difference between assertAll and individual",
   "lesson": "test-slices",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0397",
@@ -5126,7 +5146,8 @@
   "difficulty": 3,
   "rawQuestion": "How do you perform load testing for a Java application?",
   "lesson": "test-slices",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0398",
@@ -5138,7 +5159,8 @@
   "difficulty": 3,
   "rawQuestion": "What is mutation testing, and how is it implemented in Java?",
   "lesson": "test-slices",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0399",
@@ -5150,7 +5172,8 @@
   "difficulty": 2,
   "rawQuestion": "How do you test REST APIs in Java?",
   "lesson": "test-slices",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0400",
@@ -5162,7 +5185,8 @@
   "difficulty": 3,
   "rawQuestion": "What is contract testing, and how is it applied in Java?",
   "lesson": "test-slices",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0401",
@@ -5186,7 +5210,8 @@
   "difficulty": 2,
   "rawQuestion": "What is a flaky test, and how do you handle it?",
   "lesson": "test-slices",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0403",
@@ -5224,7 +5249,8 @@
   "difficulty": 2,
   "rawQuestion": "What is the difference between functional and non-functional",
   "lesson": "test-slices",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0406",
@@ -5236,7 +5262,8 @@
   "difficulty": 3,
   "rawQuestion": "How do you test message queues in Java?",
   "lesson": "test-slices",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0407",
@@ -5261,7 +5288,8 @@
   "difficulty": 3,
   "rawQuestion": "How do you test concurrent code in Java?",
   "lesson": "test-slices",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0409",
@@ -5273,7 +5301,8 @@
   "difficulty": 2,
   "rawQuestion": "How do you test file uploads and downloads in Java",
   "lesson": "test-slices",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0410",
@@ -5285,7 +5314,8 @@
   "difficulty": 2,
   "rawQuestion": "How do you test scheduled tasks (cron jobs) in Java?",
   "lesson": "test-slices",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0411",
@@ -5297,7 +5327,8 @@
   "difficulty": 3,
   "rawQuestion": "How do you test front-end and back-end integration in a Java",
   "lesson": "test-slices",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0412",
@@ -5309,7 +5340,8 @@
   "difficulty": 3,
   "rawQuestion": "How do you test external API integrations in Java?",
   "lesson": "test-slices",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0413",
@@ -5373,7 +5405,8 @@
   "difficulty": 3,
   "rawQuestion": "How do you test web sockets in Java applications?",
   "lesson": "test-slices",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0418",
@@ -5385,7 +5418,8 @@
   "difficulty": 3,
   "rawQuestion": "How do you perform API version testing in Java applications?",
   "lesson": "test-slices",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0419",
@@ -5410,7 +5444,8 @@
   "difficulty": 3,
   "rawQuestion": "How do you test GraphQL APIs in Java?",
   "lesson": "test-slices",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0421",
@@ -5461,7 +5496,8 @@
   "difficulty": 3,
   "rawQuestion": "How do you test configuration across multiple environments",
   "lesson": "test-slices",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0425",
@@ -5473,7 +5509,8 @@
   "difficulty": 3,
   "rawQuestion": "How do you perform chaos testing in Java applications?",
   "lesson": "test-slices",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0426",
@@ -5485,7 +5522,8 @@
   "difficulty": 3,
   "rawQuestion": "How do you measure test effectiveness beyond coverage?",
   "lesson": "test-slices",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0427",
@@ -5497,7 +5535,8 @@
   "difficulty": 2,
   "rawQuestion": "How do you perform UI testing in Java?",
   "lesson": "test-slices",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0428",
@@ -5535,7 +5574,8 @@
   "difficulty": 2,
   "rawQuestion": "How do you manage test data in Java tests?",
   "lesson": "test-slices",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0431",
@@ -5560,7 +5600,8 @@
   "difficulty": 3,
   "rawQuestion": "How do you perform fuzz testing for APIs in Java?",
   "lesson": "test-slices",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0433",
@@ -5572,7 +5613,8 @@
   "difficulty": 2,
   "rawQuestion": "How do you test APIs with different locales and time zones?",
   "lesson": "test-slices",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0434",
@@ -5584,7 +5626,8 @@
   "difficulty": 3,
   "rawQuestion": "How do you test APIs for large payloads or file uploads?",
   "lesson": "test-slices",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0435",
@@ -5609,7 +5652,8 @@
   "difficulty": 3,
   "rawQuestion": "How do you ensure tests run in parallel safely?",
   "lesson": "test-slices",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0437",
@@ -5621,7 +5665,8 @@
   "difficulty": 3,
   "rawQuestion": "How do you test SOAP web services in Java?",
   "lesson": "test-slices",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0438",
@@ -5646,7 +5691,8 @@
   "difficulty": 2,
   "rawQuestion": "How do you test APIs with pagination and filtering?",
   "lesson": "test-slices",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0440",
@@ -5658,7 +5704,8 @@
   "difficulty": 3,
   "rawQuestion": "How do you perform stress testing in Java applications?",
   "lesson": "test-slices",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0441",
@@ -5670,7 +5717,8 @@
   "difficulty": 3,
   "rawQuestion": "How do you measure and improve test performance in Java?",
   "lesson": "test-slices",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0442",
@@ -5695,7 +5743,8 @@
   "difficulty": 1,
   "rawQuestion": "Factorial calculation with edge cases",
   "lesson": "test-slices",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0444",
@@ -5733,7 +5782,8 @@
   "difficulty": 1,
   "rawQuestion": "Palindrome checker",
   "lesson": "test-slices",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0447",
@@ -5758,7 +5808,8 @@
   "difficulty": 1,
   "rawQuestion": "Average calculator",
   "lesson": "test-slices",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0449",
@@ -5783,7 +5834,8 @@
   "difficulty": 1,
   "rawQuestion": "Fibonacci Sequence Generator",
   "lesson": "test-slices",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0451",
@@ -5795,7 +5847,8 @@
   "difficulty": 1,
   "rawQuestion": "Quiz Score Calculator",
   "lesson": "test-slices",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0452",
@@ -5833,7 +5886,8 @@
   "difficulty": 3,
   "rawQuestion": "Next-date calculation (leap years & month ends)",
   "lesson": "test-slices",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0455",
@@ -5871,7 +5925,8 @@
   "difficulty": 2,
   "rawQuestion": "Prime number computation in range",
   "lesson": "test-slices",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0458",
@@ -5922,7 +5977,8 @@
   "difficulty": 3,
   "rawQuestion": "Library system — late fee calculation with",
   "lesson": "test-slices",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0462",
@@ -5959,7 +6015,8 @@
   "difficulty": 2,
   "rawQuestion": "Social media app — test followers retrieval (non-",
   "lesson": "test-slices",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0465",
@@ -6048,7 +6105,8 @@
   "difficulty": 3,
   "rawQuestion": "Testing REST API endpoints and JSON with Spring’s",
   "lesson": "test-slices",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0472",
@@ -6099,7 +6157,8 @@
   "difficulty": 3,
   "rawQuestion": "Seasonal discount — parameterized tests across",
   "lesson": "test-slices",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0476",
@@ -6124,7 +6183,8 @@
   "difficulty": 2,
   "rawQuestion": "Verifying exception handling using TestNG",
   "lesson": "test-slices",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0478",
@@ -6148,7 +6208,8 @@
   "difficulty": 3,
   "rawQuestion": "Code coverage with JaCoCo — measuring",
   "lesson": "test-slices",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0480",
@@ -6160,7 +6221,8 @@
   "difficulty": 3,
   "rawQuestion": "Separating unit tests and integration tests in a Java",
   "lesson": "test-slices",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0481",
@@ -6221,7 +6283,8 @@
   "difficulty": 3,
   "rawQuestion": "Data-driven testing in TestNG with @DataProvider",
   "lesson": "test-slices",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0486",
@@ -6233,7 +6296,8 @@
   "difficulty": 2,
   "rawQuestion": "Order-independent tests in JUnit and TestNG",
   "lesson": "test-slices",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0487",
@@ -6257,7 +6321,8 @@
   "difficulty": 2,
   "rawQuestion": "Raising coverage on a legacy codebase (safely,",
   "lesson": "test-slices",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0489",
@@ -6281,7 +6346,8 @@
   "difficulty": 3,
   "rawQuestion": "Measuring test suite effectiveness with code coverage",
   "lesson": "test-slices",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0491",
@@ -6293,7 +6359,8 @@
   "difficulty": 2,
   "rawQuestion": "Optimizing slow unit test execution",
   "lesson": "test-slices",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0492",
@@ -9266,7 +9333,8 @@
   "difficulty": 1,
   "rawQuestion": "Coding contest – filtering by score cutoff",
   "lesson": "test-slices",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0721",
@@ -9824,7 +9892,8 @@
   "difficulty": 2,
   "rawQuestion": "Test seams via indirection",
   "lesson": "test-slices",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0764",
@@ -12709,7 +12778,8 @@
   "difficulty": 3,
   "rawQuestion": "How do you perform penetration testing for Java applications?",
   "lesson": "test-slices",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0986",
@@ -22351,7 +22421,8 @@
   "difficulty": 2,
   "rawQuestion": "Testing a REST API",
   "lesson": "test-slices",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-1728",
@@ -25182,7 +25253,8 @@
   "difficulty": 2,
   "rawQuestion": "Parameterized constructor, Merchandise(title, unit price)",
   "lesson": "test-slices",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-1946",
@@ -31817,7 +31889,8 @@
   "difficulty": 2,
   "rawQuestion": "Simulating many clients for load testing",
   "lesson": "test-slices",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2457",
@@ -33428,7 +33501,8 @@
   "difficulty": 2,
   "rawQuestion": "Tracking stock price updates with earliest and latest",
   "lesson": "test-slices",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2581",
@@ -38511,7 +38585,8 @@
   "difficulty": 2,
   "rawQuestion": "How do you design an I/O abstraction that’s easy to unit test?",
   "lesson": "test-slices",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2977",

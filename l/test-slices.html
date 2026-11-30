@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Unit vs slice vs integration tests · SpringBootJavaInterviewPrep</title>
+<meta name="description" content="Unit vs slice vs integration tests in Spring Boot 4: plain unit tests, @WebMvcTest with MockMvcTester and @MockitoBean, @DataJpaTest and embedded vs real databases, flushing before rollback, @SpringBootTest with RANDOM_PORT, and context caching.">
+<link rel="canonical" href="https://springbootjavainterviewprep.vercel.app/l/test-slices">
+<meta name="theme-color" content="#f7f8fa">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231d5fd1'/%3E%3Ctext x='16' y='22' font-size='16' text-anchor='middle' fill='white' font-family='monospace'%3E%7B%7D%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="/assets/style.css">
+<script type="module" src="/assets/app.js"></script>
+</head>
+<body>
+<a class="skip" href="#app">Skip to content</a>
+<header class="top">
+  <a class="brand" href="/"><span class="logo" aria-hidden="true">{}</span> SpringBootJavaInterviewPrep</a>
+  <div id="stats" class="stats"></div>
+</header>
+<main id="app" tabindex="-1">
+<!--ssr-->
+<p><a href="/c/testing">11. Testing</a></p>
+<h1>Unit vs slice vs integration tests</h1>
+<h2>Say it first</h2>
+<blockquote>I keep most tests as plain unit tests for business rules like fees and limits. For each layer I use a slice: @WebMvcTest with MockMvcTester and @MockitoBean collaborators to check mapping, validation, JSON and error responses; @DataJpaTest against a real PostgreSQL in a Testcontainer, because H2 hides dialect and locking differences, and I flush inside the test so constraints actually run. A few @SpringBootTest end-to-end tests cover the critical flows like a full payment, and with RANDOM_PORT I clean up explicitly because server transactions are not rolled back. I watch context caching: every distinct set of mocks or properties creates a new context, so I standardise test configuration to keep the build fast.</blockquote>
+<h2>Code</h2>
+<h3>Choosing the level</h3><pre><code>@SpringBootTest
+class FeeCalculatorTest {
+    @Autowired FeeCalculator calc;      // 8 s startup for a pure function
+    @Test void capsFee() { ... }
+}</code></pre><pre><code>class FeeCalculatorTest {
+    FeeCalculator calc = new FeeCalculator(new BigDecimal(&quot;0.01&quot;), new BigDecimal(&quot;50&quot;));
+    @Test void capsFee() { ... }        // milliseconds
+}</code></pre>
+<h3>Which test for which bug</h3><pre><code>Bug you want to catch                   Test
+Fee or limit rule wrong                 unit test
+Validation, JSON shape, status codes    @WebMvcTest
+Security rules on endpoints             @WebMvcTest + spring-security-test
+Query, constraint, locking              @DataJpaTest + real DB container
+HTTP client mapping and errors          @RestClientTest
+Whole payment flow wired correctly      @SpringBootTest (a few)</code></pre>
+<h2>Things candidates get wrong</h2>
+<ol><li><p><strong>Myth:</strong> @WebMvcTest loads my services.</p><p><strong>Correction:</strong> It loads web components only; collaborators must be mocked or imported.</p></li><li><p><strong>Myth:</strong> A passing @DataJpaTest proves the SQL works in production.</p><p><strong>Correction:</strong> Not on H2. Use the same database engine in a container.</p></li><li><p><strong>Myth:</strong> @Transactional on any test rolls back everything.</p><p><strong>Correction:</strong> Not writes made by a real server thread in RANDOM_PORT tests.</p></li><li><p><strong>Myth:</strong> @MockBean is still the way to mock beans.</p><p><strong>Correction:</strong> Spring Boot 4 removed it; use @MockitoBean from Spring Framework.</p></li></ol>
+<h2>Follow-up questions</h2>
+<details><summary>How do you test security rules on a controller?</summary><p>@WebMvcTest imports your SecurityFilterChain; use spring-security-test&#39;s with(jwt()) or @WithMockUser and assert 401, 403 and 200.</p></details>
+<details><summary>What is @TestBean?</summary><p>A Spring Framework annotation that replaces a bean with one returned by a static factory method, for hand-written fakes instead of mocks.</p></details>
+<details><summary>Should tests share one database container?</summary><p>Yes, start it once per run (a static or bean-managed container) and isolate data per test, rather than a container per class.</p></details>
+<details><summary>How many end-to-end tests do you keep?</summary><p>A handful for the critical flows. Most coverage comes from unit and slice tests, which are faster and fail more precisely.</p></details>
+<p>The interactive demo and scored review load with JavaScript.</p>
+<!--/ssr-->
+</main>
+<noscript><p class="wrap">The interactive demos need JavaScript. The lesson text above still works without it.</p></noscript>
+<footer class="foot"><p>Java 25 LTS · Spring Boot 4.x · Progress stays in your browser.</p></footer>
+</body>
+</html>

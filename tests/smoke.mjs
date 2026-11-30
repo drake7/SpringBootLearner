@@ -20,6 +20,11 @@ const ROUTES = ['/', '/progress', ...CHAPTERS.map((c) => `/c/${c.id}`),
 
 // Per-lesson flow checks: open a scenario tab, jump to the end, expect the computed outcome.
 const DEMO_CHECKS = {
+  'test-slices': [
+    { scenario: 'webmvc', outcome: 'Only the web layer loaded' },
+    { scenario: 'embedded', outcome: 'Passes on H2, fails on PostgreSQL' },
+    { scenario: 'flush', outcome: 'Constraint never checked' },
+  ],
   'test-testcontainers': [
     { scenario: 'serviceconn', outcome: 'Tests run against real PostgreSQL' },
     { scenario: 'stopped', outcome: 'Cached context points at a stopped container' },

@@ -262,3 +262,6 @@
 
 ## 2026-11-30 — Testcontainers
 - Added the Testcontainers lesson: @ServiceConnection, shared containers, container beans and the context cache, Kafka listener tests, local dev, CI pitfalls.
+
+## 2026-11-30 — Unit vs slice vs integration tests
+- Added the test slices lesson: unit vs slice vs full tests, @WebMvcTest, @MockitoBean, real DB slices, flushing, RANDOM_PORT, context caching.
