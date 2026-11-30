@@ -292,3 +292,6 @@
 
 ## 2026-11-30 — OOM every six hours
 - Added the OOM every six hours incident: rising live set, class histograms, metric tag cardinality, MeterFilter limits.
+
+## 2026-11-30 — API p99 jumped after deploy
+- Added the p99 after deploy incident: tail vs median, slow vs fast traces, N+1 from a mapper, rollback first, warm-up spikes.

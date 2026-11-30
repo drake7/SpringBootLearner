@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>API p99 jumped after deploy · SpringBootJavaInterviewPrep</title>
+<meta name="description" content="Production incident: API p99 latency jumped after a deploy. Reading latency percentiles, comparing slow and fast distributed traces, finding an N+1 query introduced by a mapper change, fixing it with an entity graph and paging, rolling back first, and other causes such as remote calls, GC, cold pods and pool waits.">
+<link rel="canonical" href="https://springbootjavainterviewprep.vercel.app/l/inc-p99-after-deploy">
+<meta name="theme-color" content="#f7f8fa">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231d5fd1'/%3E%3Ctext x='16' y='22' font-size='16' text-anchor='middle' fill='white' font-family='monospace'%3E%7B%7D%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="/assets/style.css">
+<script type="module" src="/assets/app.js"></script>
+</head>
+<body>
+<a class="skip" href="#app">Skip to content</a>
+<header class="top">
+  <a class="brand" href="/"><span class="logo" aria-hidden="true">{}</span> SpringBootJavaInterviewPrep</a>
+  <div id="stats" class="stats"></div>
+</header>
+<main id="app" tabindex="-1">
+<!--ssr-->
+<p><a href="/c/incidents">14. Production incidents (capstone)</a></p>
+<h1>API p99 jumped after deploy</h1>
+<h2>Say it first</h2>
+<blockquote>When p99 jumps after a deploy, I first mitigate: if the release is the only change and reversible, I roll back and keep the evidence. Then I check the shape. If the median is flat and only the tail moved on one endpoint, some requests are doing more work, usually in proportion to their data. I compare traces above p99 with traces at the median for the same endpoint. In this case the slow ones had hundreds of identical SQL spans: a new field in a mapper read a lazy association per row, an N+1 that tests with three rows never showed. The fix was an entity graph plus paging, and a query-count test with realistic data. For next time, a canary with an automatic latency check would have stopped it at a few percent of traffic.</blockquote>
+<h2>Code</h2>
+<h3>Fetching</h3><pre><code>List&lt;Txn&gt; txns = repo.findAllByAccountId(id);           // all rows
+return txns.stream().map(t -&gt; line(t, t.getCard().getLimits())).toList();   // +1 query each</code></pre><pre><code>@EntityGraph(attributePaths = { &quot;card&quot;, &quot;card.limits&quot; })
+Page&lt;Txn&gt; findByAccountId(long accountId, Pageable page);
+
+Page&lt;Txn&gt; txns = repo.findByAccountId(id, PageRequest.of(p, 200, Sort.by(&quot;postedAt&quot;).descending()));</code></pre>
+<h3>Query-count test</h3><pre><code>@Test
+void statementUsesConstantQueries() {
+    seedAccountWithTransactions(500);
+    Statistics stats = sessionFactory.getStatistics();
+    stats.clear();
+    service.statement(ACCOUNT_ID, 0);
+    assertThat(stats.getPrepareStatementCount()).isLessThanOrEqualTo(3);
+}
+// needs spring.jpa.properties.hibernate.generate_statistics=true in the test profile</code></pre>
+<h3>Triage order</h3><pre><code>1. Mitigate     roll back / shift traffic if the release is the only change
+2. Shape        which endpoint? tail only or everything?
+3. Compare      slow traces vs median traces: which span grew or multiplied?
+4. Prove        diff, SQL logs, GC log, pool metrics
+5. Prevent      realistic test data, query-count tests, canary with latency check</code></pre>
+<h2>Things candidates get wrong</h2>
+<ol><li><p><strong>Myth:</strong> Average latency is enough to catch regressions.</p><p><strong>Correction:</strong> A tail regression for 1% of requests barely moves the average. Watch p95 and p99 per endpoint.</p></li><li><p><strong>Myth:</strong> Find the root cause before rolling back.</p><p><strong>Correction:</strong> Restore service first when a rollback is safe; keep traces and logs to diagnose afterwards.</p></li><li><p><strong>Myth:</strong> N+1 only matters for huge tables.</p><p><strong>Correction:</strong> It scales with rows per request, so it hits your biggest customers first.</p></li><li><p><strong>Myth:</strong> Passing tests means no performance regression.</p><p><strong>Correction:</strong> Tests with three rows cannot show N+1. Use realistic data and check query counts.</p></li></ol>
+<h2>Follow-up questions</h2>
+<details><summary>Why not just set FetchType.EAGER?</summary><p>It loads the association everywhere, even where it is not needed, and can still cause extra queries. Choose the fetch plan per use case.</p></details>
+<details><summary>What does hibernate.default_batch_fetch_size do?</summary><p>It loads lazy associations for many parents in one IN query, turning N+1 into roughly N/batch+1. Helpful, but an explicit fetch plan is clearer.</p></details>
+<details><summary>How would a canary have helped?</summary><p>Only a small share of traffic gets the release; an automatic check compares its p99 with the stable version and rolls back if it is worse.</p></details>
+<details><summary>How do you compute p99 across many pods?</summary><p>Aggregate histogram buckets and compute the quantile from them. Averaging each pod&#39;s p99 gives a wrong answer.</p></details>
+<p>The interactive demo and scored review load with JavaScript.</p>
+<!--/ssr-->
+</main>
+<noscript><p class="wrap">The interactive demos need JavaScript. The lesson text above still works without it.</p></noscript>
+<footer class="foot"><p>Java 25 LTS · Spring Boot 4.x · Progress stays in your browser.</p></footer>
+</body>
+</html>

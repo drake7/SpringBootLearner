@@ -20,6 +20,11 @@ const ROUTES = ['/', '/progress', ...CHAPTERS.map((c) => `/c/${c.id}`),
 
 // Per-lesson flow checks: open a scenario tab, jump to the end, expect the computed outcome.
 const DEMO_CHECKS = {
+  'inc-p99-after-deploy': [
+    { scenario: 'timeline', outcome: 'p99 up, median flat' },
+    { scenario: 'compare', outcome: 'Slow traces full of queries' },
+    { scenario: 'fix', outcome: 'One query per page' },
+  ],
   'inc-oom-every-6h': [
     { scenario: 'timeline', outcome: 'OOM every six hours' },
     { scenario: 'cause', outcome: 'A new meter per account id' },
