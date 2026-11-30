@@ -20,6 +20,11 @@ const ROUTES = ['/', '/progress', ...CHAPTERS.map((c) => `/c/${c.id}`),
 
 // Per-lesson flow checks: open a scenario tab, jump to the end, expect the computed outcome.
 const DEMO_CHECKS = {
+  'boot-auto-config': [
+    { scenario: 'default', outcome: 'Embedded H2 DataSource' },
+    { scenario: 'backoff', outcome: 'Your DataSource is used' },
+    { scenario: 'scanned', outcome: 'NoUniqueBeanDefinitionException' },
+  ],
   'mj-pattern-matching': [
     { scenario: 'guard', outcome: 'big 42' },
     { scenario: 'null', outcome: 'NullPointerException' },

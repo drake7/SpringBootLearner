@@ -6429,7 +6429,8 @@
   "difficulty": 3,
   "rawQuestion": "How does Spring Boot auto-configuration work?",
   "lesson": "boot-auto-config",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0535",
@@ -15569,7 +15570,8 @@
   "difficulty": 2,
   "rawQuestion": "How does Spring Boot’s auto-configuration work internally?",
   "lesson": "boot-auto-config",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-1286",
@@ -15594,7 +15596,8 @@
   "difficulty": 2,
   "rawQuestion": "What are @Conditional annotations in Spring, and when are they",
   "lesson": "boot-auto-config",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-1288",
@@ -15606,7 +15609,8 @@
   "difficulty": 3,
   "rawQuestion": "How do Spring Profiles differ from @Conditional, and when should",
   "lesson": "boot-auto-config",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-1289",
@@ -15670,7 +15674,8 @@
   "difficulty": 2,
   "rawQuestion": "What is Auto-Configuration in Spring Boot?",
   "lesson": "boot-auto-config",
-  "dupOf": "src-0534"
+  "dupOf": "src-0534",
+  "covered": true
  },
  {
   "id": "src-1294",
@@ -15682,7 +15687,8 @@
   "difficulty": 1,
   "rawQuestion": "What is @EnableAutoConfiguration in Spring Boot?",
   "lesson": "boot-auto-config",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-1295",
@@ -15694,7 +15700,8 @@
   "difficulty": 2,
   "rawQuestion": "How do you create custom Auto-Configuration in Spring Boot?",
   "lesson": "boot-auto-config",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-1296",
@@ -15780,7 +15787,8 @@
   "difficulty": 2,
   "rawQuestion": "How does Spring Boot Auto-Configuration work internally?",
   "lesson": "boot-auto-config",
-  "dupOf": "src-0534"
+  "dupOf": "src-0534",
+  "covered": true
  },
  {
   "id": "src-1303",
@@ -15792,7 +15800,8 @@
   "difficulty": 3,
   "rawQuestion": "How do you customize or disable auto-configuration?",
   "lesson": "boot-auto-config",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-1304",
@@ -15804,7 +15813,8 @@
   "difficulty": 3,
   "rawQuestion": "How can you write your own custom auto-configuration?",
   "lesson": "boot-auto-config",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-1305",
@@ -15816,7 +15826,8 @@
   "difficulty": 3,
   "rawQuestion": "What is @ConditionalOnClass in Spring Boot?",
   "lesson": "boot-auto-config",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-1306",
@@ -15828,7 +15839,8 @@
   "difficulty": 3,
   "rawQuestion": "What is @ConditionalOnMissingBean in Spring Boot?",
   "lesson": "boot-auto-config",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-1307",
@@ -15840,7 +15852,8 @@
   "difficulty": 1,
   "rawQuestion": "What is @ConditionalOnProperty in Spring Boot?",
   "lesson": "boot-auto-config",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-1308",
@@ -16145,7 +16158,8 @@
   "difficulty": 2,
   "rawQuestion": "What is Auto-Configuration in Spring Boot, and how does it work?",
   "lesson": "boot-auto-config",
-  "dupOf": "src-0534"
+  "dupOf": "src-0534",
+  "covered": true
  },
  {
   "id": "src-1332",
@@ -21483,7 +21497,8 @@
   "difficulty": 2,
   "rawQuestion": "Overriding Auto-Configuration",
   "lesson": "boot-auto-config",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-1773",

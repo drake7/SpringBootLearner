@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Auto-configuration and @Conditional · SpringBootJavaInterviewPrep</title>
+<meta name="description" content="Spring Boot auto-configuration explained: AutoConfiguration.imports, @ConditionalOnClass, @ConditionalOnMissingBean, @ConditionalOnProperty, back-off, exclusions, the conditions report, and writing your own.">
+<link rel="canonical" href="https://springbootjavainterviewprep.vercel.app/l/boot-auto-config">
+<meta name="theme-color" content="#f7f8fa">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231d5fd1'/%3E%3Ctext x='16' y='22' font-size='16' text-anchor='middle' fill='white' font-family='monospace'%3E%7B%7D%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="/assets/style.css">
+<script type="module" src="/assets/app.js"></script>
+</head>
+<body>
+<a class="skip" href="#app">Skip to content</a>
+<header class="top">
+  <a class="brand" href="/"><span class="logo" aria-hidden="true">{}</span> SpringBootJavaInterviewPrep</a>
+  <div id="stats" class="stats"></div>
+</header>
+<main id="app" tabindex="-1">
+<!--ssr-->
+<p><a href="/c/spring-boot">7. Spring Boot</a></p>
+<h1>Auto-configuration and @Conditional</h1>
+<h2>Say it first</h2>
+<blockquote>Auto-configuration is a list of ordinary configuration classes, registered in AutoConfiguration.imports and loaded by @EnableAutoConfiguration after my own configuration. Each one is guarded by conditions: @ConditionalOnClass so it only runs when the library is present, @ConditionalOnMissingBean so it backs off when I define my own bean, and @ConditionalOnProperty for feature switches. When something is configured unexpectedly, I start with --debug and read the conditions evaluation report, and I exclude a class with the exclude attribute or spring.autoconfigure.exclude.</blockquote>
+<h2>Code</h2>
+<h3>Override, keep properties</h3><pre><code>@Bean
+DataSource dataSource() {
+    var ds = new HikariDataSource();
+    ds.setJdbcUrl(&quot;jdbc:postgresql://db/orders&quot;);
+    ds.setMaximumPoolSize(10);
+    return ds;   // spring.datasource.hikari.* is now ignored
+}</code></pre><pre><code>@Bean
+@ConfigurationProperties(&quot;spring.datasource.hikari&quot;)
+HikariDataSource dataSource(DataSourceProperties props) {
+    return props.initializeDataSourceBuilder()
+        .type(HikariDataSource.class)
+        .build();   // url from spring.datasource.*, pool from .hikari.*
+}</code></pre>
+<h3>Conditions on @Bean methods</h3><pre><code>@AutoConfiguration
+public class MetricsAutoConfiguration {
+
+    @Bean
+    @ConditionalOnClass(name = &quot;io.micrometer.core.instrument.MeterRegistry&quot;)
+    MeterBinder auditMetrics(MeterRegistry registry) { ... }
+    // the method signature mentions MeterRegistry: if it is
+    // missing, loading this class can fail anyway
+}</code></pre><pre><code>@AutoConfiguration
+public class MetricsAutoConfiguration {
+
+    @Configuration(proxyBeanMethods = false)
+    @ConditionalOnClass(MeterRegistry.class)
+    static class MicrometerConfig {
+        @Bean
+        MeterBinder auditMetrics(MeterRegistry registry) { ... }
+    }
+}</code></pre>
+<h3>Common conditions</h3><pre><code>@ConditionalOnClass(ObjectMapper.class)            // library present
+@ConditionalOnMissingClass(&quot;com.acme.Legacy&quot;)       // library absent
+@ConditionalOnBean(DataSource.class)                // some bean exists
+@ConditionalOnMissingBean                           // no bean of the @Bean&#39;s type
+@ConditionalOnSingleCandidate(DataSource.class)     // exactly one, or one @Primary
+@ConditionalOnProperty(name = &quot;app.audit.enabled&quot;, havingValue = &quot;true&quot;)
+@ConditionalOnWebApplication(type = Type.SERVLET)   // servlet web app
+@ConditionalOnResource(resources = &quot;classpath:audit.yml&quot;)
+
+// Ordering between auto-configurations
+@AutoConfiguration(after = DataSourceAutoConfiguration.class)
+
+// See what happened at startup
+//   java -jar app.jar --debug
+//   GET /actuator/conditions</code></pre>
+<h2>Things candidates get wrong</h2>
+<ol><li><p><strong>Myth:</strong> Auto-configuration is magic that you cannot control.</p><p><strong>Correction:</strong> It is a list of ordinary @Configuration classes with conditions. You can read them, see why each one matched in the conditions report, override any bean, or exclude a class.</p></li><li><p><strong>Myth:</strong> If I define my own bean, Boot&#39;s properties still configure it.</p><p><strong>Correction:</strong> Once your bean makes the auto-configuration back off, Boot no longer binds spring.datasource.* (or similar) to anything. Bind them yourself with @ConfigurationProperties if you need them.</p></li><li><p><strong>Myth:</strong> spring.factories is where you register auto-configuration.</p><p><strong>Correction:</strong> Since Spring Boot 3.0, auto-configuration classes are listed in META-INF/spring/org.springframework.boot.autoconfigure.AutoConfiguration.imports. spring.factories is still used for other things, but not for this.</p></li><li><p><strong>Myth:</strong> Putting an auto-configuration class where component scanning finds it is harmless.</p><p><strong>Correction:</strong> It is then processed as a normal configuration, in no guaranteed order, so @ConditionalOnMissingBean can run before your beans exist. Auto-configuration should only be loaded through the imports file.</p></li><li><p><strong>Myth:</strong> @ConditionalOnMissingBean checks the whole application.</p><p><strong>Correction:</strong> It only sees bean definitions registered so far. That is why auto-configuration runs after user configuration, and why ordering between auto-configurations uses before and after.</p></li></ol>
+<h2>Follow-up questions</h2>
+<details><summary>How do you find out why a bean was or was not auto-configured?</summary><p>Start the app with --debug (or debug=true) to print the conditions evaluation report, with positive matches, negative matches and exclusions. With Actuator, /actuator/conditions returns the same data as JSON.</p></details>
+<details><summary>How would you build a starter for a company library?</summary><p>Two parts: an autoconfigure module with @AutoConfiguration classes, @ConfigurationProperties and the AutoConfiguration.imports file, and a starter module that only pulls in the library and the autoconfigure module. Every bean gets @ConditionalOnMissingBean so apps can override it.</p></details>
+<details><summary>Why can @ConditionalOnBean give different results depending on order?</summary><p>Both depend on what has been registered when they are evaluated. In auto-configuration, use @AutoConfiguration(after = ...) so the classes that register the beans you check are processed first.</p></details>
+<details><summary>How do you test an auto-configuration?</summary><p>With ApplicationContextRunner: give it your auto-configuration, add user configuration or properties per test, and assert that the context has, or does not have, a bean. It starts fast and needs no full application.</p></details>
+<details><summary>How do you turn off one auto-configuration?</summary><p>With @SpringBootApplication(exclude = X.class), excludeName with the full class name if X is not on the classpath, or the spring.autoconfigure.exclude property, which also works per profile.</p></details>
+<p>The interactive demo and scored review load with JavaScript.</p>
+<!--/ssr-->
+</main>
+<noscript><p class="wrap">The interactive demos need JavaScript. The lesson text above still works without it.</p></noscript>
+<footer class="foot"><p>Java 25 LTS · Spring Boot 4.x · Progress stays in your browser.</p></footer>
+</body>
+</html>

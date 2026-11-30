@@ -12,7 +12,7 @@
  "boot-auto-config": {
   "total": 15,
   "unique": 12,
-  "covered": 0
+  "covered": 12
  },
  "boot-config-profiles": {
   "total": 25,
