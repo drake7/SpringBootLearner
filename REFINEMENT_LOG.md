@@ -247,3 +247,6 @@
 
 ## 2026-11-30 — Security filter chain
 - Added the filter chain lesson: FilterChainProxy, chain order, custom filters registered twice, API-key filter, ignoring vs permitAll, TRACE logs. Security chapter complete.
+
+## 2026-11-30 — Duplicate payments after retry
+- Added the duplicate payments incident: timeouts as unknown outcomes, idempotency keys end to end, reconciliation, safe retries, idempotent consumers.

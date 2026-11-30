@@ -20,6 +20,11 @@ const ROUTES = ['/', '/progress', ...CHAPTERS.map((c) => `/c/${c.id}`),
 
 // Per-lesson flow checks: open a scenario tab, jump to the end, expect the computed outcome.
 const DEMO_CHECKS = {
+  'inc-duplicate-payments': [
+    { scenario: 'timeout', outcome: 'Customer charged twice' },
+    { scenario: 'idemkey', outcome: 'Retry returns the first result' },
+    { scenario: 'library', outcome: 'Library retried a charge' },
+  ],
   'sec-filter-chain': [
     { scenario: 'order', outcome: 'API answered with a login redirect' },
     { scenario: 'twice', outcome: 'Valid webhooks rejected' },
