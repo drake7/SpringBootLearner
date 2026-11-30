@@ -190,3 +190,6 @@
 
 ## 2026-11-30 — Generics and type erasure
 - Added the generics lesson: erasure, raw types, PECS, invariance vs arrays, new T(), type tokens.
+
+## 2026-11-30 — OOP mechanics
+- Added the OOP lesson: overloading vs overriding, field hiding, constructor calls, default method conflicts, composition over inheritance, plus predict and quiz.

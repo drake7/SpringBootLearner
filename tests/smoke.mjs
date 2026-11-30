@@ -20,6 +20,11 @@ const ROUTES = ['/', '/progress', ...CHAPTERS.map((c) => `/c/${c.id}`),
 
 // Per-lesson flow checks: open a scenario tab, jump to the end, expect the computed outcome.
 const DEMO_CHECKS = {
+  'core-oop': [
+    { scenario: 'fields', outcome: 'Field hidden, method overridden' },
+    { scenario: 'constructor', outcome: 'Subclass method sees null field' },
+    { scenario: 'composition', outcome: 'Count doubled by inherited code' },
+  ],
   'core-generics': [
     { scenario: 'raw', outcome: 'ClassCastException far from the bug' },
     { scenario: 'newt', outcome: 'Pass the type in explicitly' },

@@ -22,7 +22,8 @@
   "difficulty": 1,
   "rawQuestion": "Even/Odd Roll Numbers for Seating",
   "lesson": "core-oop",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0003",
@@ -34,7 +35,8 @@
   "difficulty": 1,
   "rawQuestion": "Gym Membership Classification",
   "lesson": "core-oop",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0004",
@@ -46,7 +48,8 @@
   "difficulty": 1,
   "rawQuestion": "Food Ordering Program",
   "lesson": "core-oop",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0005",
@@ -58,7 +61,8 @@
   "difficulty": 1,
   "rawQuestion": "Daily Savings Total",
   "lesson": "core-oop",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0006",
@@ -83,7 +87,8 @@
   "difficulty": 1,
   "rawQuestion": "Restricted Product Batch",
   "lesson": "core-oop",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0008",
@@ -95,7 +100,8 @@
   "difficulty": 1,
   "rawQuestion": "Skipping a Question Under Review",
   "lesson": "core-oop",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0009",
@@ -119,7 +125,8 @@
   "difficulty": 1,
   "rawQuestion": "Temporary Discount Variable",
   "lesson": "core-oop",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0011",
@@ -131,7 +138,8 @@
   "difficulty": 1,
   "rawQuestion": "Number Classification",
   "lesson": "core-oop",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0012",
@@ -143,7 +151,8 @@
   "difficulty": 1,
   "rawQuestion": "Countdown Timer",
   "lesson": "core-oop",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0013",
@@ -168,7 +177,8 @@
   "difficulty": 1,
   "rawQuestion": "Player Name Animation",
   "lesson": "core-oop",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0015",
@@ -180,7 +190,8 @@
   "difficulty": 1,
   "rawQuestion": "Month Selection for Hotel Booking",
   "lesson": "core-oop",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0016",
@@ -216,7 +227,8 @@
   "difficulty": 1,
   "rawQuestion": "Summing Even Numbers for Financial Analysis",
   "lesson": "core-oop",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0019",
@@ -228,7 +240,8 @@
   "difficulty": 1,
   "rawQuestion": "Square of a Number",
   "lesson": "core-oop",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0020",
@@ -240,7 +253,8 @@
   "difficulty": 2,
   "rawQuestion": "Event Countdown Timer",
   "lesson": "core-oop",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0021",
@@ -252,7 +266,8 @@
   "difficulty": 2,
   "rawQuestion": "Order Status Handling in E-commerce",
   "lesson": "core-oop",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0022",
@@ -264,7 +279,8 @@
   "difficulty": 2,
   "rawQuestion": "Reversing a Sentence in a Text Editor",
   "lesson": "core-oop",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0023",
@@ -276,7 +292,8 @@
   "difficulty": 2,
   "rawQuestion": "Highest and Lowest Temperatures",
   "lesson": "core-oop",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0024",
@@ -301,7 +318,8 @@
   "difficulty": 2,
   "rawQuestion": "Exponential Calculation in Calculator App",
   "lesson": "core-oop",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0026",
@@ -338,7 +356,8 @@
   "difficulty": 2,
   "rawQuestion": "Fibonacci Sequence for a Math Learning App",
   "lesson": "core-oop",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0029",
@@ -350,7 +369,8 @@
   "difficulty": 2,
   "rawQuestion": "Palindrome Check for Word Puzzle Game",
   "lesson": "core-oop",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0030",
@@ -386,7 +406,8 @@
   "difficulty": 2,
   "rawQuestion": "Finding GCD of Two Numbers",
   "lesson": "core-oop",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0033",
@@ -411,7 +432,8 @@
   "difficulty": 2,
   "rawQuestion": "Prime Number Check",
   "lesson": "core-oop",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0035",
@@ -435,7 +457,8 @@
   "difficulty": 3,
   "rawQuestion": "Factorial of Large Numbers",
   "lesson": "core-oop",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0037",
@@ -471,7 +494,8 @@
   "difficulty": 3,
   "rawQuestion": "Matrix Exponentiation",
   "lesson": "core-oop",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0040",
@@ -495,7 +519,8 @@
   "difficulty": 2,
   "rawQuestion": "Keep Asking Until the Answer Is Correct (Quiz App)",
   "lesson": "core-oop",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0042",
@@ -507,7 +532,8 @@
   "difficulty": 2,
   "rawQuestion": "Average of Daily Balances (Banking App)",
   "lesson": "core-oop",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0043",
@@ -519,7 +545,8 @@
   "difficulty": 2,
   "rawQuestion": "Longest Book Title (Library System)",
   "lesson": "core-oop",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0044",
@@ -531,7 +558,8 @@
   "difficulty": 1,
   "rawQuestion": "Multiplication Table (Ticket Pricing Rules)",
   "lesson": "core-oop",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0045",
@@ -543,7 +571,8 @@
   "difficulty": 1,
   "rawQuestion": "Count Vowels in a Sentence (Analytics App)",
   "lesson": "core-oop",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0046",
@@ -555,7 +584,8 @@
   "difficulty": 2,
   "rawQuestion": "Second Highest Score (Classroom Grading)",
   "lesson": "core-oop",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0047",
@@ -567,7 +597,8 @@
   "difficulty": 3,
   "rawQuestion": "Anagram Check (Word Puzzle)",
   "lesson": "core-oop",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0048",
@@ -592,7 +623,8 @@
   "difficulty": 2,
   "rawQuestion": "Guess-the-Number Game",
   "lesson": "core-oop",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0050",
@@ -604,7 +636,8 @@
   "difficulty": 1,
   "rawQuestion": "Sum of Digits (Payroll Utility)",
   "lesson": "core-oop",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0051",
@@ -640,7 +673,8 @@
   "difficulty": 2,
   "rawQuestion": "Transpose a Matrix (m×n → n×m)",
   "lesson": "core-oop",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0054",
@@ -665,7 +699,8 @@
   "difficulty": 2,
   "rawQuestion": "Running Average with a While Loop (Sentinel-Driven Input)",
   "lesson": "core-oop",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0056",
@@ -677,7 +712,8 @@
   "difficulty": 2,
   "rawQuestion": "Word Frequency (Count Duplicate Words in a Sentence)",
   "lesson": "core-oop",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0057",
@@ -702,7 +738,8 @@
   "difficulty": 2,
   "rawQuestion": "Sum Primary & Secondary Diagonals of a Square Matrix",
   "lesson": "core-oop",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0059",
@@ -739,7 +776,8 @@
   "difficulty": 1,
   "rawQuestion": "Introduction to Java",
   "lesson": "core-oop",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0062",
@@ -763,7 +801,8 @@
   "difficulty": 1,
   "rawQuestion": "Data Types, Variables, Operators",
   "lesson": "core-oop",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0064",
@@ -788,7 +827,8 @@
   "difficulty": 1,
   "rawQuestion": "Naming Conventions",
   "lesson": "core-oop",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0066",
@@ -839,7 +879,8 @@
   "difficulty": 1,
   "rawQuestion": "What is the purpose of the while loop in Java?",
   "lesson": "core-oop",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0070",
@@ -851,7 +892,8 @@
   "difficulty": 1,
   "rawQuestion": "What is a do-while loop in Java, and how does it differ from a while",
   "lesson": "core-oop",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0071",
@@ -889,7 +931,8 @@
   "difficulty": 1,
   "rawQuestion": "What are Java naming conventions, and why are they important?",
   "lesson": "core-oop",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0074",
@@ -901,7 +944,8 @@
   "difficulty": 1,
   "rawQuestion": "What is type casting in Java, and what are the types of casting?",
   "lesson": "core-oop",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0075",
@@ -913,7 +957,8 @@
   "difficulty": 1,
   "rawQuestion": "What are wrapper classes in Java, and why are they useful?",
   "lesson": "core-oop",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0076",
@@ -976,7 +1021,8 @@
   "difficulty": 1,
   "rawQuestion": "What is the difference between method overloading and method",
   "lesson": "core-oop",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0081",
@@ -988,7 +1034,8 @@
   "difficulty": 1,
   "rawQuestion": "Explain the concept of inheritance and its types in Java.",
   "lesson": "core-oop",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0082",
@@ -1000,7 +1047,8 @@
   "difficulty": 1,
   "rawQuestion": "What is an abstract class in Java, and how does it differ from an",
   "lesson": "core-oop",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0083",
@@ -1200,7 +1248,8 @@
   "difficulty": 3,
   "rawQuestion": "Explain the fork/join framework in Java and when it is useful.",
   "lesson": "core-oop",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0099",
@@ -1225,7 +1274,8 @@
   "difficulty": 1,
   "rawQuestion": "Type Casting in Java.",
   "lesson": "core-oop",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0101",
@@ -1237,7 +1287,8 @@
   "difficulty": 1,
   "rawQuestion": "What are the default values of data types in Java?",
   "lesson": "core-oop",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0102",
@@ -1249,7 +1300,8 @@
   "difficulty": 1,
   "rawQuestion": "What are the different types of variables in Java?",
   "lesson": "core-oop",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0103",
@@ -1261,7 +1313,8 @@
   "difficulty": 1,
   "rawQuestion": "Explain type promotion in Java expressions.",
   "lesson": "core-oop",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0104",
@@ -1286,7 +1339,8 @@
   "difficulty": 1,
   "rawQuestion": "What is the ternary operator in Java?",
   "lesson": "core-oop",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0106",
@@ -1298,7 +1352,8 @@
   "difficulty": 1,
   "rawQuestion": "Compare while, do-while, and for loops.",
   "lesson": "core-oop",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0107",
@@ -1323,7 +1378,8 @@
   "difficulty": 1,
   "rawQuestion": "What is the difference between instance variables and class (static) variables?",
   "lesson": "core-oop",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0109",
@@ -1348,7 +1404,8 @@
   "difficulty": 1,
   "rawQuestion": "What is the difference between break, continue, and return in",
   "lesson": "core-oop",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0111",
@@ -1386,7 +1443,8 @@
   "difficulty": 1,
   "rawQuestion": "Explain the difference between compile-time and runtime errors in",
   "lesson": "core-oop",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0114",
@@ -1482,7 +1540,8 @@
   "difficulty": 2,
   "rawQuestion": "How can you access private fields of a class using Java",
   "lesson": "core-oop",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0122",
@@ -1506,7 +1565,8 @@
   "difficulty": 2,
   "rawQuestion": "What is dynamic method invocation in Java?",
   "lesson": "core-oop",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0124",
@@ -1626,7 +1686,8 @@
   "difficulty": 1,
   "rawQuestion": "How can you invoke a method at runtime using Java",
   "lesson": "core-oop",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0134",
@@ -1650,7 +1711,8 @@
   "difficulty": 3,
   "rawQuestion": "What is the purpose of MethodHandles in Java, and how does it",
   "lesson": "core-oop",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0136",
@@ -2063,7 +2125,8 @@
   "difficulty": 2,
   "rawQuestion": "Can you write a simple example of intercepting method calls",
   "lesson": "core-oop",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0170",
@@ -2160,7 +2223,8 @@
   "difficulty": 2,
   "rawQuestion": "Invoking methods dynamically by their names",
   "lesson": "core-oop",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0178",
@@ -2172,7 +2236,8 @@
   "difficulty": 3,
   "rawQuestion": "Inspecting class components at runtime using",
   "lesson": "core-oop",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0179",
@@ -2221,7 +2286,8 @@
   "difficulty": 1,
   "rawQuestion": "Recognizing and avoiding deprecated methods",
   "lesson": "core-oop",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0183",
@@ -2305,7 +2371,8 @@
   "difficulty": 3,
   "rawQuestion": "Scheduling method execution with a custom",
   "lesson": "core-oop",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0190",
@@ -2330,7 +2397,8 @@
   "difficulty": 3,
   "rawQuestion": "Environment-based method access control via",
   "lesson": "core-oop",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0192",
@@ -2342,7 +2410,8 @@
   "difficulty": 3,
   "rawQuestion": "Tracking how often methods are called using",
   "lesson": "core-oop",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0193",
@@ -2753,7 +2822,8 @@
   "difficulty": 3,
   "rawQuestion": "Detecting and invoking methods annotated with a",
   "lesson": "core-oop",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0226",
@@ -2765,7 +2835,8 @@
   "difficulty": 3,
   "rawQuestion": "Runtime analysis of class method signatures and",
   "lesson": "core-oop",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0227",
@@ -3395,7 +3466,8 @@
   "difficulty": 2,
   "rawQuestion": "What are the differences between source, class, and runtime",
   "lesson": "core-oop",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0276",
@@ -3455,7 +3527,8 @@
   "difficulty": 1,
   "rawQuestion": "How can you get the Class object in Java?",
   "lesson": "core-oop",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0281",
@@ -5619,7 +5692,8 @@
   "difficulty": 2,
   "rawQuestion": "Unique Transaction IDs",
   "lesson": "core-oop",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0454",
@@ -6166,7 +6240,8 @@
   "difficulty": 2,
   "rawQuestion": "What is JAX-RS in Java?",
   "lesson": "core-oop",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0498",
@@ -6229,7 +6304,8 @@
   "difficulty": 1,
   "rawQuestion": "What is JavaScript, and why is it essential for web",
   "lesson": "core-oop",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0503",
@@ -8045,7 +8121,8 @@
   "difficulty": 1,
   "rawQuestion": "How do Static Methods in Interfaces work?",
   "lesson": "core-oop",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0645",
@@ -9092,7 +9169,8 @@
   "difficulty": 3,
   "rawQuestion": "Notification service – reusable interface with default",
   "lesson": "core-oop",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0726",
@@ -9155,7 +9233,8 @@
   "difficulty": 2,
   "rawQuestion": "Parsing product names – using constructor",
   "lesson": "core-oop",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0731",
@@ -9296,7 +9375,8 @@
   "difficulty": 2,
   "rawQuestion": "Construct Product objects from CSV names",
   "lesson": "core-oop",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0742",
@@ -9320,7 +9400,8 @@
   "difficulty": 3,
   "rawQuestion": "Integers – compute min and max in one pass (custom",
   "lesson": "core-oop",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0744",
@@ -9422,7 +9503,8 @@
   "difficulty": 3,
   "rawQuestion": "Org analytics – nested grouping (department → team",
   "lesson": "core-oop",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0752",
@@ -11197,7 +11279,8 @@
   "difficulty": 3,
   "rawQuestion": "Object Pool (non-GoF) — expensive but short-lived",
   "lesson": "core-oop",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0889",
@@ -11235,7 +11318,8 @@
   "difficulty": 1,
   "rawQuestion": "Cryptography in Java",
   "lesson": "core-oop",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0892",
@@ -11563,7 +11647,8 @@
   "difficulty": 3,
   "rawQuestion": "How can Java applications prevent replay attacks?",
   "lesson": "core-oop",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0919",
@@ -11963,7 +12048,8 @@
   "difficulty": 3,
   "rawQuestion": "How do you prevent replay attacks in Java applications?",
   "lesson": "core-oop",
-  "dupOf": "src-0918"
+  "dupOf": "src-0918",
+  "covered": true
  },
  {
   "id": "src-0952",
@@ -11999,7 +12085,8 @@
   "difficulty": 2,
   "rawQuestion": "How do you safely log sensitive data in Java applications?",
   "lesson": "core-oop",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0955",
@@ -12072,7 +12159,8 @@
   "difficulty": 2,
   "rawQuestion": "What is HSTS, and how do you enforce it in Java applications?",
   "lesson": "core-oop",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0961",
@@ -12243,7 +12331,8 @@
   "difficulty": 3,
   "rawQuestion": "How do you prevent Denial of Service (DoS) attacks in Java",
   "lesson": "core-oop",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0975",
@@ -12317,7 +12406,8 @@
   "difficulty": 3,
   "rawQuestion": "How do you detect intrusion attempts in Java applications?",
   "lesson": "core-oop",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0981",
@@ -12413,7 +12503,8 @@
   "difficulty": 3,
   "rawQuestion": "What is DevSecOps, and how do you apply it to Java projects?",
   "lesson": "core-oop",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0989",
@@ -13387,7 +13478,8 @@
   "difficulty": 3,
   "rawQuestion": "What are service meshes, and how do they enhance Java",
   "lesson": "core-oop",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-1067",
@@ -13451,7 +13543,8 @@
   "difficulty": 3,
   "rawQuestion": "How can Java applications manage data consistency in",
   "lesson": "core-oop",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-1072",
@@ -13514,7 +13607,8 @@
   "difficulty": 3,
   "rawQuestion": "How can Java applications implement cost optimization",
   "lesson": "core-oop",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-1077",
@@ -13611,7 +13705,8 @@
   "difficulty": 3,
   "rawQuestion": "What is the Zero Trust model, and how can Java applications",
   "lesson": "core-oop",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-1085",
@@ -13751,7 +13846,8 @@
   "difficulty": 3,
   "rawQuestion": "How can Java applications take advantage of spot or",
   "lesson": "core-oop",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-1096",
@@ -13945,7 +14041,8 @@
   "difficulty": 1,
   "rawQuestion": "How can Java applications optimize object storage usage in the",
   "lesson": "core-oop",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-1111",
@@ -14047,7 +14144,8 @@
   "difficulty": 1,
   "rawQuestion": "How can Java applications comply with data residency",
   "lesson": "core-oop",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-1119",
@@ -14072,7 +14170,8 @@
   "difficulty": 3,
   "rawQuestion": "How can Java applications achieve portability across multiple",
   "lesson": "core-oop",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-1121",
@@ -14188,7 +14287,8 @@
   "difficulty": 3,
   "rawQuestion": "How can Java applications integrate with IoT devices in the",
   "lesson": "core-oop",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-1130",
@@ -14213,7 +14313,8 @@
   "difficulty": 3,
   "rawQuestion": "How can Java applications serve machine learning models in",
   "lesson": "core-oop",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-1132",
@@ -14238,7 +14339,8 @@
   "difficulty": 3,
   "rawQuestion": "How can Java applications handle batch vs real-time ML",
   "lesson": "core-oop",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-1134",
@@ -14276,7 +14378,8 @@
   "difficulty": 3,
   "rawQuestion": "How can Java applications prepare for quantum-safe",
   "lesson": "core-oop",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-1137",
@@ -14806,7 +14909,8 @@
   "difficulty": 3,
   "rawQuestion": "Low-Latency Event Processing in Java",
   "lesson": "core-oop",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-1178",
@@ -23344,7 +23448,8 @@
   "difficulty": 2,
   "rawQuestion": "Enum Mapping (Persist Status safely across",
   "lesson": "core-oop",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-1839",
@@ -23885,7 +23990,8 @@
   "difficulty": 2,
   "rawQuestion": "Mapping Large Objects (LOB) — store PDFs/images",
   "lesson": "core-oop",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-1881",
@@ -24644,7 +24750,8 @@
   "difficulty": 2,
   "rawQuestion": "Staff records creation",
   "lesson": "core-oop",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-1940",
@@ -24656,7 +24763,8 @@
   "difficulty": 2,
   "rawQuestion": "Book representation in a library",
   "lesson": "core-oop",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-1941",
@@ -24668,7 +24776,8 @@
   "difficulty": 3,
   "rawQuestion": "E-commerce product with price and stock",
   "lesson": "core-oop",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-1942",
@@ -24680,7 +24789,8 @@
   "difficulty": 1,
   "rawQuestion": "Restaurants as objects in a food-delivery app",
   "lesson": "core-oop",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-1943",
@@ -24692,7 +24802,8 @@
   "difficulty": 2,
   "rawQuestion": "Ticket objects in a booking system",
   "lesson": "core-oop",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-1944",
@@ -24729,7 +24840,8 @@
   "difficulty": 2,
   "rawQuestion": "Copy constructor, Duplicate Ticket for another passenger",
   "lesson": "core-oop",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-1947",
@@ -24741,7 +24853,8 @@
   "difficulty": 2,
   "rawQuestion": "Constructor chaining, Car (model only, or model+price)",
   "lesson": "core-oop",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-1948",
@@ -24778,7 +24891,8 @@
   "difficulty": 2,
   "rawQuestion": "Multilevel Inheritance - Person → Teacher → Professor",
   "lesson": "core-oop",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-1951",
@@ -24790,7 +24904,8 @@
   "difficulty": 2,
   "rawQuestion": "Hierarchical Inheritance - MedProfessional → Cardiologist,",
   "lesson": "core-oop",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-1952",
@@ -24802,7 +24917,8 @@
   "difficulty": 2,
   "rawQuestion": "Inheritance to extend Employee → Manager (no code",
   "lesson": "core-oop",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-1953",
@@ -24814,7 +24930,8 @@
   "difficulty": 3,
   "rawQuestion": "Multilevel banking - Account → SavingsAccount →",
   "lesson": "core-oop",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-1954",
@@ -24826,7 +24943,8 @@
   "difficulty": 3,
   "rawQuestion": "Multiple behavior via interfaces - SmartPhone as Camera",
   "lesson": "core-oop",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-1955",
@@ -24838,7 +24956,8 @@
   "difficulty": 1,
   "rawQuestion": "MathTool with overloaded add methods",
   "lesson": "core-oop",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-1956",
@@ -24850,7 +24969,8 @@
   "difficulty": 2,
   "rawQuestion": "E-store discounts for single vs multiple products",
   "lesson": "core-oop",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-1957",
@@ -24862,7 +24982,8 @@
   "difficulty": 2,
   "rawQuestion": "Banking transfers via account number vs phone number",
   "lesson": "core-oop",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-1958",
@@ -24874,7 +24995,8 @@
   "difficulty": 2,
   "rawQuestion": "Overloaded sendMessage() - text, image, video in a",
   "lesson": "core-oop",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-1959",
@@ -24898,7 +25020,8 @@
   "difficulty": 2,
   "rawQuestion": "Payroll - Override calculateSalary() for Full-time vs Part-",
   "lesson": "core-oop",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-1961",
@@ -24910,7 +25033,8 @@
   "difficulty": 2,
   "rawQuestion": "University - Override showEnrollmentInfo() for Regular vs",
   "lesson": "core-oop",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-1962",
@@ -24934,7 +25058,8 @@
   "difficulty": 2,
   "rawQuestion": "HR, Override calculateBenefits() for Contract vs",
   "lesson": "core-oop",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-1964",
@@ -24946,7 +25071,8 @@
   "difficulty": 3,
   "rawQuestion": "Tax system - Override computeTax() for Individual,",
   "lesson": "core-oop",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-1965",
@@ -24958,7 +25084,8 @@
   "difficulty": 2,
   "rawQuestion": "Digital Library, applying private, default, protected, public",
   "lesson": "core-oop",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-1966",
@@ -24970,7 +25097,8 @@
   "difficulty": 1,
   "rawQuestion": "Payroll, salary private, name public",
   "lesson": "core-oop",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-1967",
@@ -24982,7 +25110,8 @@
   "difficulty": 2,
   "rawQuestion": "Healthcare SSN private, diagnosis protected, name public",
   "lesson": "core-oop",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-1968",
@@ -24994,7 +25123,8 @@
   "difficulty": 2,
   "rawQuestion": "E-learning platform, quiz solutions private, scores public",
   "lesson": "core-oop",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-1969",
@@ -25006,7 +25136,8 @@
   "difficulty": 3,
   "rawQuestion": "HR system, appraisal details visible only inside HR",
   "lesson": "core-oop",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-1970",
@@ -25018,7 +25149,8 @@
   "difficulty": 2,
   "rawQuestion": "School system, Instance for student details, static for",
   "lesson": "core-oop",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-1971",
@@ -25069,7 +25201,8 @@
   "difficulty": 2,
   "rawQuestion": "Trains, instance train number, static railway zone",
   "lesson": "core-oop",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-1975",
@@ -25081,7 +25214,8 @@
   "difficulty": 3,
   "rawQuestion": "Gaming; static leaderboard for top player across sessions",
   "lesson": "core-oop",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-1976",
@@ -25105,7 +25239,8 @@
   "difficulty": 3,
   "rawQuestion": "Medical system; confidential data with getters only",
   "lesson": "core-oop",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-1978",
@@ -25117,7 +25252,8 @@
   "difficulty": 2,
   "rawQuestion": "Shopping app; hide payment details, expose masked card",
   "lesson": "core-oop",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-1979",
@@ -25129,7 +25265,8 @@
   "difficulty": 3,
   "rawQuestion": "Insurance; premium private, update only after docs",
   "lesson": "core-oop",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-1980",
@@ -25141,7 +25278,8 @@
   "difficulty": 3,
   "rawQuestion": "Banking; ATM PIN hidden; updates only after OTP",
   "lesson": "core-oop",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-1981",
@@ -25153,7 +25291,8 @@
   "difficulty": 3,
   "rawQuestion": "Courses; abstract base enforces pricing contract (Virtual",
   "lesson": "core-oop",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-1982",
@@ -25177,7 +25316,8 @@
   "difficulty": 3,
   "rawQuestion": "Payments; common interface for CreditCard, UPI,",
   "lesson": "core-oop",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-1984",
@@ -25189,7 +25329,8 @@
   "difficulty": 3,
   "rawQuestion": "Ride-hailing; abstract base enforces fare contract",
   "lesson": "core-oop",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-1985",
@@ -25214,7 +25355,8 @@
   "difficulty": 2,
   "rawQuestion": "Calculator; overloaded multiply(int, float, double) =",
   "lesson": "core-oop",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-1987",
@@ -25264,7 +25406,8 @@
   "difficulty": 3,
   "rawQuestion": "Hospital system; Doctor, Nurse, Surgeon override",
   "lesson": "core-oop",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-1991",
@@ -25276,7 +25419,8 @@
   "difficulty": 3,
   "rawQuestion": "E-commerce checkout; runtime polymorphism in",
   "lesson": "core-oop",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-1992",
@@ -25288,7 +25432,8 @@
   "difficulty": 2,
   "rawQuestion": "Student portal; maximum subjects per semester must",
   "lesson": "core-oop",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-1993",
@@ -25300,7 +25445,8 @@
   "difficulty": 2,
   "rawQuestion": "Tax system; GST constant across application (use static",
   "lesson": "core-oop",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-1994",
@@ -25325,7 +25471,8 @@
   "difficulty": 2,
   "rawQuestion": "Use of this, resolve shadowing and enable fluent setters",
   "lesson": "core-oop",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-1996",
@@ -25350,7 +25497,8 @@
   "difficulty": 2,
   "rawQuestion": "Use of super; call parent constructor and reuse behaviour",
   "lesson": "core-oop",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-1998",
@@ -25362,7 +25510,8 @@
   "difficulty": 2,
   "rawQuestion": "Use of super to access hidden members and overridden",
   "lesson": "core-oop",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-1999",
@@ -25374,7 +25523,8 @@
   "difficulty": 2,
   "rawQuestion": "Logistics app, enforce MAX_PARCEL_WEIGHT as a",
   "lesson": "core-oop",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2000",
@@ -25399,7 +25549,8 @@
   "difficulty": 2,
   "rawQuestion": "E-commerce cart, products represented as nested",
   "lesson": "core-oop",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2002",
@@ -25423,7 +25574,8 @@
   "difficulty": 2,
   "rawQuestion": "Banking, Account with inner Transaction to record",
   "lesson": "core-oop",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2004",
@@ -25435,7 +25587,8 @@
   "difficulty": 2,
   "rawQuestion": "University, Department with inner Faculty linked only to",
   "lesson": "core-oop",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2005",
@@ -25447,7 +25600,8 @@
   "difficulty": 2,
   "rawQuestion": "Banking, Loan with inner EMI representing monthly",
   "lesson": "core-oop",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2006",
@@ -25459,7 +25613,8 @@
   "difficulty": 2,
   "rawQuestion": "Shopping, Order with static nested OrderStatus (PLACED,",
   "lesson": "core-oop",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2007",
@@ -25471,7 +25626,8 @@
   "difficulty": 2,
   "rawQuestion": "Payment app, enforcing standardization with a Payment",
   "lesson": "core-oop",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2008",
@@ -25483,7 +25639,8 @@
   "difficulty": 2,
   "rawQuestion": "Sports tournament, extensibility via a GameRules",
   "lesson": "core-oop",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2009",
@@ -25521,7 +25678,8 @@
   "difficulty": 2,
   "rawQuestion": "Aggregation vs Composition, Department↔Teachers",
   "lesson": "core-oop",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2012",
@@ -25559,7 +25717,8 @@
   "difficulty": 1,
   "rawQuestion": "Classes and Objects",
   "lesson": "core-oop",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2015",
@@ -25571,7 +25730,8 @@
   "difficulty": 1,
   "rawQuestion": "Constructors",
   "lesson": "core-oop",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2016",
@@ -25583,7 +25743,8 @@
   "difficulty": 1,
   "rawQuestion": "Inheritance",
   "lesson": "core-oop",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2017",
@@ -25595,7 +25756,8 @@
   "difficulty": 2,
   "rawQuestion": "Method Overloading and Overriding",
   "lesson": "core-oop",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2018",
@@ -25607,7 +25769,8 @@
   "difficulty": 1,
   "rawQuestion": "Access Modifiers",
   "lesson": "core-oop",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2019",
@@ -25619,7 +25782,8 @@
   "difficulty": 1,
   "rawQuestion": "Encapsulation and Abstraction",
   "lesson": "core-oop",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2020",
@@ -25631,7 +25795,8 @@
   "difficulty": 2,
   "rawQuestion": "Polymorphism",
   "lesson": "core-oop",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2021",
@@ -25656,7 +25821,8 @@
   "difficulty": 1,
   "rawQuestion": "What is a Constructor in Java?",
   "lesson": "core-oop",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2023",
@@ -25668,7 +25834,8 @@
   "difficulty": 1,
   "rawQuestion": "What are the different types of constructors in Java?",
   "lesson": "core-oop",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2024",
@@ -25692,7 +25859,8 @@
   "difficulty": 1,
   "rawQuestion": "Can we overload a constructor?",
   "lesson": "core-oop",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2026",
@@ -25704,7 +25872,8 @@
   "difficulty": 2,
   "rawQuestion": "Can constructors be inherited in Java?",
   "lesson": "core-oop",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2027",
@@ -25729,7 +25898,8 @@
   "difficulty": 1,
   "rawQuestion": "What happens if we don’t write a constructor in a class?",
   "lesson": "core-oop",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2029",
@@ -25741,7 +25911,8 @@
   "difficulty": 2,
   "rawQuestion": "Difference between this() and super() in constructors.",
   "lesson": "core-oop",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2030",
@@ -25753,7 +25924,8 @@
   "difficulty": 2,
   "rawQuestion": "What is Constructor Chaining?",
   "lesson": "core-oop",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2031",
@@ -25765,7 +25937,8 @@
   "difficulty": 1,
   "rawQuestion": "What is Inheritance in Java?",
   "lesson": "core-oop",
-  "dupOf": "src-2016"
+  "dupOf": "src-2016",
+  "covered": true
  },
  {
   "id": "src-2032",
@@ -25777,7 +25950,8 @@
   "difficulty": 1,
   "rawQuestion": "Explain Single, Multilevel, and Hierarchical Inheritance with",
   "lesson": "core-oop",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2033",
@@ -25789,7 +25963,8 @@
   "difficulty": 2,
   "rawQuestion": "What is Hybrid Inheritance? Why is it not supported directly in",
   "lesson": "core-oop",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2034",
@@ -25801,7 +25976,8 @@
   "difficulty": 2,
   "rawQuestion": "How does Java handle multiple inheritance?",
   "lesson": "core-oop",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2035",
@@ -25813,7 +25989,8 @@
   "difficulty": 1,
   "rawQuestion": "What does the super keyword do in inheritance?",
   "lesson": "core-oop",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2036",
@@ -25825,7 +26002,8 @@
   "difficulty": 1,
   "rawQuestion": "What is Polymorphism and its types?",
   "lesson": "core-oop",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2037",
@@ -25837,7 +26015,8 @@
   "difficulty": 1,
   "rawQuestion": "What is Compile-Time Polymorphism?",
   "lesson": "core-oop",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2038",
@@ -25849,7 +26028,8 @@
   "difficulty": 2,
   "rawQuestion": "What is Runtime Polymorphism?",
   "lesson": "core-oop",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2039",
@@ -25861,7 +26041,8 @@
   "difficulty": 1,
   "rawQuestion": "What is Method Overloading in Java?",
   "lesson": "core-oop",
-  "dupOf": "src-0080"
+  "dupOf": "src-0080",
+  "covered": true
  },
  {
   "id": "src-2040",
@@ -25873,7 +26054,8 @@
   "difficulty": 2,
   "rawQuestion": "Can we overload the main method in Java?",
   "lesson": "core-oop",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2041",
@@ -25885,7 +26067,8 @@
   "difficulty": 1,
   "rawQuestion": "Difference between Constructor Overloading and Method",
   "lesson": "core-oop",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2042",
@@ -25897,7 +26080,8 @@
   "difficulty": 1,
   "rawQuestion": "What is Method Overriding in Java?",
   "lesson": "core-oop",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2043",
@@ -25909,7 +26093,8 @@
   "difficulty": 2,
   "rawQuestion": "What are the rules of Method Overriding?",
   "lesson": "core-oop",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2044",
@@ -25921,7 +26106,8 @@
   "difficulty": 2,
   "rawQuestion": "Can we override static methods? Why or why not?",
   "lesson": "core-oop",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2045",
@@ -25946,7 +26132,8 @@
   "difficulty": 1,
   "rawQuestion": "What is Encapsulation?",
   "lesson": "core-oop",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2047",
@@ -25958,7 +26145,8 @@
   "difficulty": 1,
   "rawQuestion": "What is Abstraction?",
   "lesson": "core-oop",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2048",
@@ -25970,7 +26158,8 @@
   "difficulty": 2,
   "rawQuestion": "Difference between Abstraction and Encapsulation",
   "lesson": "core-oop",
-  "dupOf": "src-2019"
+  "dupOf": "src-2019",
+  "covered": true
  },
  {
   "id": "src-2049",
@@ -25982,7 +26171,8 @@
   "difficulty": 2,
   "rawQuestion": "Real-world examples where you would prefer Abstraction vs",
   "lesson": "core-oop",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2050",
@@ -25994,7 +26184,8 @@
   "difficulty": 1,
   "rawQuestion": "What is an Abstract Class in Java?",
   "lesson": "core-oop",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2051",
@@ -26006,7 +26197,8 @@
   "difficulty": 2,
   "rawQuestion": "Can an abstract class have a constructor?",
   "lesson": "core-oop",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2052",
@@ -26018,7 +26210,8 @@
   "difficulty": 1,
   "rawQuestion": "What is an Interface in Java?",
   "lesson": "core-oop",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2053",
@@ -26030,7 +26223,8 @@
   "difficulty": 1,
   "rawQuestion": "Can an interface extend another interface?",
   "lesson": "core-oop",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2054",
@@ -26042,7 +26236,8 @@
   "difficulty": 2,
   "rawQuestion": "Can a class implement multiple interfaces? How does Java handle",
   "lesson": "core-oop",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2055",
@@ -26067,7 +26262,8 @@
   "difficulty": 2,
   "rawQuestion": "What is a Marker Interface? Give examples.",
   "lesson": "core-oop",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2057",
@@ -26079,7 +26275,8 @@
   "difficulty": 2,
   "rawQuestion": "Difference between Abstract Classes and Interfaces",
   "lesson": "core-oop",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2058",
@@ -26104,7 +26301,8 @@
   "difficulty": 1,
   "rawQuestion": "What are Access Modifiers in Java?",
   "lesson": "core-oop",
-  "dupOf": "src-2018"
+  "dupOf": "src-2018",
+  "covered": true
  },
  {
   "id": "src-2060",
@@ -26129,7 +26327,8 @@
   "difficulty": 1,
   "rawQuestion": "What is the this keyword used for?",
   "lesson": "core-oop",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2062",
@@ -26141,7 +26340,8 @@
   "difficulty": 1,
   "rawQuestion": "What does the super keyword do?",
   "lesson": "core-oop",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2063",
@@ -26153,7 +26353,8 @@
   "difficulty": 1,
   "rawQuestion": "Difference between Static and Instance variables in Java",
   "lesson": "core-oop",
-  "dupOf": "src-0108"
+  "dupOf": "src-0108",
+  "covered": true
  },
  {
   "id": "src-2064",
@@ -26165,7 +26366,8 @@
   "difficulty": 1,
   "rawQuestion": "Difference between Static and Instance Methods in Java",
   "lesson": "core-oop",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2065",
@@ -26203,7 +26405,8 @@
   "difficulty": 2,
   "rawQuestion": "What are Inner and Nested Classes in Java?",
   "lesson": "core-oop",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2068",
@@ -26215,7 +26418,8 @@
   "difficulty": 2,
   "rawQuestion": "Can you create an object of an abstract class or interface? How?",
   "lesson": "core-oop",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2069",
@@ -26227,7 +26431,8 @@
   "difficulty": 2,
   "rawQuestion": "How do Enums in Java relate to OOP principles?",
   "lesson": "core-oop",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2070",
@@ -26252,7 +26457,8 @@
   "difficulty": 3,
   "rawQuestion": "Difference between Inheritance and Composition. Which is",
   "lesson": "core-oop",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2072",
@@ -26290,7 +26496,8 @@
   "difficulty": 1,
   "rawQuestion": "What are Java Packages, and why are they useful?",
   "lesson": "core-oop",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2075",
@@ -26339,7 +26546,8 @@
   "difficulty": 3,
   "rawQuestion": "What is Object Cloning in Java? Explain shallow vs deep copy.",
   "lesson": "core-oop",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2079",
@@ -26856,7 +27064,8 @@
   "difficulty": 3,
   "rawQuestion": "What is the CompletionService interface, and how is it used in Java",
   "lesson": "core-oop",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2119",
@@ -26881,7 +27090,8 @@
   "difficulty": 3,
   "rawQuestion": "How does StampedLock work in Java, and when would you use it?",
   "lesson": "core-oop",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2121",
@@ -27888,7 +28098,8 @@
   "difficulty": 2,
   "rawQuestion": "Class already extends a base type but must run",
   "lesson": "core-oop",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2199",
@@ -28146,7 +28357,8 @@
   "difficulty": 3,
   "rawQuestion": "Coordinating variable participants across phases",
   "lesson": "core-oop",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2219",
@@ -29924,7 +30136,8 @@
   "difficulty": 2,
   "rawQuestion": "How can you make a POST request in Java using",
   "lesson": "core-oop",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2357",
@@ -30079,7 +30292,8 @@
   "difficulty": 3,
   "rawQuestion": "How can you handle server-sent events (SSE) in Java?",
   "lesson": "core-oop",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2369",
@@ -30116,7 +30330,8 @@
   "difficulty": 3,
   "rawQuestion": "What is Multicast in Java, and how is it implemented?",
   "lesson": "core-oop",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2372",
@@ -30164,7 +30379,8 @@
   "difficulty": 3,
   "rawQuestion": "How would you design a scalable chat server in Java?",
   "lesson": "core-oop",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2376",
@@ -30941,7 +31157,8 @@
   "difficulty": 2,
   "rawQuestion": "Broadcasting chat messages on LAN",
   "lesson": "core-oop",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2438",
@@ -30953,7 +31170,8 @@
   "difficulty": 2,
   "rawQuestion": "Multicasting stock updates",
   "lesson": "core-oop",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2439",
@@ -31411,7 +31629,8 @@
   "difficulty": 2,
   "rawQuestion": "What is the purpose of the retainAll() method in Java",
   "lesson": "core-oop",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2476",
@@ -31485,7 +31704,8 @@
   "difficulty": 2,
   "rawQuestion": "What is the purpose of the removeIf() method in Java",
   "lesson": "core-oop",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2482",
@@ -31571,7 +31791,8 @@
   "difficulty": 3,
   "rawQuestion": "How does the computeIfAbsent() method work in Java’s Map",
   "lesson": "core-oop",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2489",
@@ -31848,7 +32069,8 @@
   "difficulty": 1,
   "rawQuestion": "What is the difference between skip() and limit() in Java",
   "lesson": "core-oop",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2511",
@@ -32166,7 +32388,8 @@
   "difficulty": 1,
   "rawQuestion": "How does getOrDefault() work in Java Maps?",
   "lesson": "core-oop",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2536",
@@ -32178,7 +32401,8 @@
   "difficulty": 2,
   "rawQuestion": "How does computeIfPresent() work in Java Maps?",
   "lesson": "core-oop",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2537",
@@ -32215,7 +32439,8 @@
   "difficulty": 2,
   "rawQuestion": "How does replaceAll() work in Java Maps?",
   "lesson": "core-oop",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2540",
@@ -34198,7 +34423,8 @@
   "difficulty": 1,
   "rawQuestion": "What is the concat() method in Java, and how does it differ from",
   "lesson": "core-oop",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2698",
@@ -34287,7 +34513,8 @@
   "difficulty": 1,
   "rawQuestion": "What is the replace() method in Java, and how does it work?",
   "lesson": "core-oop",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2705",
@@ -34675,7 +34902,8 @@
   "difficulty": 2,
   "rawQuestion": "What is the difference between matches() and find() in Java",
   "lesson": "core-oop",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2735",
@@ -34762,7 +34990,8 @@
   "difficulty": 2,
   "rawQuestion": "Java 9+ Features",
   "lesson": "core-oop",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2742",
@@ -35204,7 +35433,8 @@
   "difficulty": 3,
   "rawQuestion": "What are the key design considerations for using Primitive",
   "lesson": "core-oop",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2777",
@@ -35655,7 +35885,8 @@
   "difficulty": 3,
   "rawQuestion": "What challenges arise when using primitive classes with",
   "lesson": "core-oop",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2813",
@@ -35804,7 +36035,8 @@
   "difficulty": 3,
   "rawQuestion": "Reducing object churn in a stock-trading engine",
   "lesson": "core-oop",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2825",
@@ -36309,7 +36541,8 @@
   "difficulty": 3,
   "rawQuestion": "Reducing object churn in a stock-trading engine",
   "lesson": "core-oop",
-  "dupOf": "src-2824"
+  "dupOf": "src-2824",
+  "covered": true
  },
  {
   "id": "src-2865",
@@ -37328,7 +37561,8 @@
   "difficulty": 1,
   "rawQuestion": "How is Scanner used in Java for reading input, and what are its",
   "lesson": "core-oop",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2947",
@@ -37948,7 +38182,8 @@
   "difficulty": 2,
   "rawQuestion": "Parsing CSV rows into domain objects",
   "lesson": "core-oop",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2997",
@@ -38493,7 +38728,8 @@
   "difficulty": 1,
   "rawQuestion": "Can you explain the difference between an int and an Integer in Java?",
   "lesson": "core-oop",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-3043",
@@ -38505,7 +38741,8 @@
   "difficulty": 1,
   "rawQuestion": "What are wrapper classes in Java?",
   "lesson": "core-oop",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-3044",
@@ -38517,7 +38754,8 @@
   "difficulty": 1,
   "rawQuestion": "What does it mean that Java is a statically typed language?",
   "lesson": "core-oop",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-3045",
@@ -38529,7 +38767,8 @@
   "difficulty": 1,
   "rawQuestion": "Is Java a pure object-oriented language? Why or why not?",
   "lesson": "core-oop",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-3046",
@@ -38578,7 +38817,8 @@
   "difficulty": 1,
   "rawQuestion": "Can we overload or override static methods in Java?",
   "lesson": "core-oop",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-3050",
@@ -38590,7 +38830,8 @@
   "difficulty": 1,
   "rawQuestion": "What is the significance of 'this' keyword in Java?",
   "lesson": "core-oop",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-3051",
@@ -38615,7 +38856,8 @@
   "difficulty": 1,
   "rawQuestion": "What are Control Statements &Java? &",
   "lesson": "core-oop",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-3053",
@@ -38627,7 +38869,8 @@
   "difficulty": 1,
   "rawQuestion": "What is Object-Oriented Programming (OOP)?",
   "lesson": "core-oop",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-3054",
@@ -38639,7 +38882,8 @@
   "difficulty": 1,
   "rawQuestion": "What is Object-Oriented Programming in Java?",
   "lesson": "core-oop",
-  "dupOf": "src-3053"
+  "dupOf": "src-3053",
+  "covered": true
  },
  {
   "id": "src-3055",
@@ -38651,7 +38895,8 @@
   "difficulty": 1,
   "rawQuestion": "What is Object in java?",
   "lesson": "core-oop",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-3056",
@@ -38663,7 +38908,8 @@
   "difficulty": 1,
   "rawQuestion": "Explain Inheritance in Java.",
   "lesson": "core-oop",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-3057",
@@ -38675,7 +38921,8 @@
   "difficulty": 1,
   "rawQuestion": "Explain Polymorphism in Java.",
   "lesson": "core-oop",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-3058",
@@ -38687,7 +38934,8 @@
   "difficulty": 1,
   "rawQuestion": "Explain Abstraction in Java.",
   "lesson": "core-oop",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-3059",
@@ -38699,7 +38947,8 @@
   "difficulty": 1,
   "rawQuestion": "Explain Encapsulation in Java",
   "lesson": "core-oop",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-3060",
@@ -38711,7 +38960,8 @@
   "difficulty": 1,
   "rawQuestion": "What is the difference between abstract class and interface.",
   "lesson": "core-oop",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-3061",
@@ -38735,7 +38985,8 @@
   "difficulty": 1,
   "rawQuestion": "What is a constructor?",
   "lesson": "core-oop",
-  "dupOf": "src-2022"
+  "dupOf": "src-2022",
+  "covered": true
  },
  {
   "id": "src-3063",
@@ -39064,7 +39315,8 @@
   "difficulty": 1,
   "rawQuestion": "What is Access Modifiers in Java?",
   "lesson": "core-oop",
-  "dupOf": "src-2018"
+  "dupOf": "src-2018",
+  "covered": true
  },
  {
   "id": "src-3089",
@@ -39859,7 +40111,8 @@
   "difficulty": 1,
   "rawQuestion": "What is the purpose of the pageContext implicit object?",
   "lesson": "core-oop",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-3151",

@@ -122,7 +122,7 @@
  "core-oop": {
   "total": 253,
   "unique": 243,
-  "covered": 0
+  "covered": 243
  },
  "core-pass-by-value": {
   "total": 2,

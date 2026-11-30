@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OOP: overloading, overriding, interfaces · SpringBootJavaInterviewPrep</title>
+<meta name="description" content="Java OOP mechanics for interviews: overloading resolved at compile time versus overriding at run time, field hiding, static methods, calling overridable methods from constructors, default method conflicts, sealed interfaces, and composition over inheritance.">
+<link rel="canonical" href="https://springbootjavainterviewprep.vercel.app/l/core-oop">
+<meta name="theme-color" content="#f7f8fa">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231d5fd1'/%3E%3Ctext x='16' y='22' font-size='16' text-anchor='middle' fill='white' font-family='monospace'%3E%7B%7D%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="/assets/style.css">
+<script type="module" src="/assets/app.js"></script>
+</head>
+<body>
+<a class="skip" href="#app">Skip to content</a>
+<header class="top">
+  <a class="brand" href="/"><span class="logo" aria-hidden="true">{}</span> SpringBootJavaInterviewPrep</a>
+  <div id="stats" class="stats"></div>
+</header>
+<main id="app" tabindex="-1">
+<!--ssr-->
+<p><a href="/c/java-core">1. Java core</a></p>
+<h1>OOP: overloading, overriding, interfaces</h1>
+<h2>Say it first</h2>
+<blockquote>Overloading and overriding are resolved at different times. The compiler picks an overload from the declared types of the arguments, while the JVM picks an override from the actual class of the object, which is dynamic dispatch and the basis of polymorphism. Only instance methods are dispatched this way; fields and static methods are merely hidden by subclasses. Dispatch works even inside constructors, so calling an overridable method from a constructor can run subclass code before its fields are initialised. With default methods, a class beats an interface and a more specific interface beats its parent, and real conflicts must be resolved explicitly with X.super.method(). I prefer composition over inheritance, because subclasses depend on their parent&#39;s internals, as in the classic HashSet counting bug, and I use sealed interfaces with records when I want a closed set of types.</blockquote>
+<h2>Code</h2>
+<h3>Overriding rules</h3><pre><code>class Repo {
+    protected Number find(long id) throws IOException { ... }
+}
+class OrderRepo extends Repo {
+    @Override                                   // compiler checks it really overrides
+    public Integer find(long id) { ... }        // wider access, covariant return, fewer exceptions: OK
+}
+// Not allowed: narrower access, unrelated return type, broader checked exceptions</code></pre>
+<h3>Design</h3><pre><code>class AuditedList&lt;E&gt; extends ArrayList&lt;E&gt; {
+    @Override public boolean add(E e) { audit(e); return super.add(e); }
+    // addAll, add(int, E), ListIterator.add ... bypass or double the audit
+}</code></pre><pre><code>final class AuditedList&lt;E&gt; {
+    private final List&lt;E&gt; items = new ArrayList&lt;&gt;();
+    void add(E e) { audit(e); items.add(e); }
+    List&lt;E&gt; view() { return Collections.unmodifiableList(items); }
+}</code></pre>
+<h3>Abstract class or interface</h3><pre><code>                    Interface                       Abstract class
+State (fields)      constants only                  any
+Constructors        no                              yes
+Multiple            a class can implement many      only one superclass
+Methods             abstract, default, static,      any
+                    private
+Use for             capabilities and contracts      shared base with state
+                    (Comparable, Repository)        (template method)</code></pre>
+<h2>Things candidates get wrong</h2>
+<ol><li><p><strong>Myth:</strong> Overloads are chosen by the runtime type of the argument.</p><p><strong>Correction:</strong> They are chosen at compile time from the declared types. Only the receiver of an overridden method is checked at run time.</p></li><li><p><strong>Myth:</strong> Subclasses can override fields.</p><p><strong>Correction:</strong> A field with the same name hides the parent&#39;s field; access depends on the declared type.</p></li><li><p><strong>Myth:</strong> Static methods are polymorphic.</p><p><strong>Correction:</strong> They are bound at compile time to the declared type. Calling them through an instance is misleading.</p></li><li><p><strong>Myth:</strong> Inheritance is the main way to reuse code.</p><p><strong>Correction:</strong> Composition is usually safer; inheritance couples the subclass to the parent&#39;s implementation.</p></li><li><p><strong>Myth:</strong> Interfaces cannot contain code.</p><p><strong>Correction:</strong> Since Java 8 they can have default and static methods, and since Java 9 private methods.</p></li></ol>
+<h2>Follow-up questions</h2>
+<details><summary>What is the Liskov substitution principle?</summary><p>A subtype must be usable wherever its parent is expected without breaking the caller&#39;s assumptions. A Square that breaks Rectangle&#39;s setWidth contract violates it.</p></details>
+<details><summary>Can you override a private method?</summary><p>No. Private methods are not inherited; a method with the same name in a subclass is a new, unrelated method.</p></details>
+<details><summary>What is covariant return?</summary><p>An override may return a subtype of the parent&#39;s return type, such as Integer instead of Number.</p></details>
+<details><summary>Why mark classes final?</summary><p>To prevent subclassing you did not design for, which protects invariants and lets you change internals safely. Records and enums are implicitly final.</p></details>
+<details><summary>How do sealed types help with pattern matching?</summary><p>The compiler knows every permitted subtype, so a switch over them can be exhaustive without a default, and adding a subtype makes missing cases a compile error.</p></details>
+<p>The interactive demo and scored review load with JavaScript.</p>
+<!--/ssr-->
+</main>
+<noscript><p class="wrap">The interactive demos need JavaScript. The lesson text above still works without it.</p></noscript>
+<footer class="foot"><p>Java 25 LTS · Spring Boot 4.x · Progress stays in your browser.</p></footer>
+</body>
+</html>
