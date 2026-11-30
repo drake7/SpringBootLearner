@@ -5180,7 +5180,8 @@
   "difficulty": 3,
   "rawQuestion": "How do you test reactive applications in Java (Spring",
   "lesson": "web-webflux",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0420",
@@ -7418,7 +7419,8 @@
   "difficulty": 3,
   "rawQuestion": "Spring MVC vs Spring WebFlux for a hyper-concurrent",
   "lesson": "web-webflux",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0598",
@@ -13461,7 +13463,8 @@
   "difficulty": 3,
   "rawQuestion": "What are the benefits of using Java’s reactive programming in",
   "lesson": "web-webflux",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-1075",
@@ -18652,7 +18655,8 @@
   "difficulty": 3,
   "rawQuestion": "What is Hibernate Reactive, and how does it differ from classic",
   "lesson": "web-webflux",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-1479",
@@ -19483,7 +19487,8 @@
   "difficulty": 3,
   "rawQuestion": "How does Hibernate support reactive programming?",
   "lesson": "web-webflux",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-1543",
@@ -20015,7 +20020,8 @@
   "difficulty": 3,
   "rawQuestion": "How does Hibernate support reactive programming?",
   "lesson": "web-webflux",
-  "dupOf": "src-1542"
+  "dupOf": "src-1542",
+  "covered": true
  },
  {
   "id": "src-1584",
@@ -22693,7 +22699,8 @@
   "difficulty": 3,
   "rawQuestion": "Reactive Client with WebClient",
   "lesson": "web-webflux",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-1791",
@@ -22924,7 +22931,8 @@
   "difficulty": 2,
   "rawQuestion": "WebFlux vs MVC Decision",
   "lesson": "web-webflux",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-1809",
@@ -24153,7 +24161,8 @@
   "difficulty": 3,
   "rawQuestion": "Reactive Repositories (R2DBC with PostgreSQL)",
   "lesson": "web-webflux",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-1905",
@@ -24165,7 +24174,8 @@
   "difficulty": 3,
   "rawQuestion": "Reactive MongoDB (store chat messages reactively)",
   "lesson": "web-webflux",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-1906",
@@ -24177,7 +24187,8 @@
   "difficulty": 3,
   "rawQuestion": "Backpressure Handling (fast producer vs slow",
   "lesson": "web-webflux",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-1907",
@@ -24189,7 +24200,8 @@
   "difficulty": 2,
   "rawQuestion": "Testing WebFlux Controllers with WebTestClient (no",
   "lesson": "web-webflux",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-1908",
@@ -24213,7 +24225,8 @@
   "difficulty": 3,
   "rawQuestion": "SSE and WebSockets in WebFlux (push real-time",
   "lesson": "web-webflux",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-1910",
@@ -27905,7 +27918,8 @@
   "difficulty": 3,
   "rawQuestion": "Producer–consumer with backpressure and multiple",
   "lesson": "web-webflux",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2205",
@@ -29900,7 +29914,8 @@
   "difficulty": 3,
   "rawQuestion": "How can you use Java NIO for non-blocking networking?",
   "lesson": "web-webflux",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2366",
@@ -30311,7 +30326,8 @@
   "difficulty": 3,
   "rawQuestion": "High-concurrency stock feed server with non-blocking",
   "lesson": "web-webflux",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2399",
@@ -31023,7 +31039,8 @@
   "difficulty": 2,
   "rawQuestion": "Non-blocking UDP with DatagramChannel",
   "lesson": "web-webflux",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2456",
@@ -33043,7 +33060,8 @@
   "difficulty": 3,
   "rawQuestion": "Producer–consumer pipeline with backpressure",
   "lesson": "web-webflux",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2620",
@@ -37260,7 +37278,8 @@
   "difficulty": 3,
   "rawQuestion": "How do you build a non-blocking TCP server with Selector and",
   "lesson": "web-webflux",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2960",
@@ -37272,7 +37291,8 @@
   "difficulty": 3,
   "rawQuestion": "How do you handle backpressure and partial writes in non-blocking",
   "lesson": "web-webflux",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2961",
@@ -37332,7 +37352,8 @@
   "difficulty": 3,
   "rawQuestion": "How do you do TLS/SSL over non-blocking NIO with SSLEngine?",
   "lesson": "web-webflux",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2966",
@@ -37431,7 +37452,8 @@
   "difficulty": 3,
   "rawQuestion": "What buffer and queueing strategies help with backpressure and GC in",
   "lesson": "web-webflux",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2974",
@@ -37982,7 +38004,8 @@
   "difficulty": 3,
   "rawQuestion": "Non-blocking, concurrent reads of large binary files",
   "lesson": "web-webflux",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-3019",

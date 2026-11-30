@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>WebFlux vs MVC · SpringBootJavaInterviewPrep</title>
+<meta name="description" content="Spring WebFlux versus Spring MVC explained: event loop threads on Netty, Mono and Flux, why blocking calls stall the server, Schedulers.boundedElastic, nothing happens until subscribe, backpressure for streaming, and when to choose MVC with virtual threads instead.">
+<link rel="canonical" href="https://springbootjavainterviewprep.vercel.app/l/web-webflux">
+<meta name="theme-color" content="#f7f8fa">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231d5fd1'/%3E%3Ctext x='16' y='22' font-size='16' text-anchor='middle' fill='white' font-family='monospace'%3E%7B%7D%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="/assets/style.css">
+<script type="module" src="/assets/app.js"></script>
+</head>
+<body>
+<a class="skip" href="#app">Skip to content</a>
+<header class="top">
+  <a class="brand" href="/"><span class="logo" aria-hidden="true">{}</span> SpringBootJavaInterviewPrep</a>
+  <div id="stats" class="stats"></div>
+</header>
+<main id="app" tabindex="-1">
+<!--ssr-->
+<p><a href="/c/web-rest">8. Web and REST</a></p>
+<h1>WebFlux vs MVC</h1>
+<h2>Say it first</h2>
+<blockquote>WebFlux is Spring&#39;s non-blocking stack on Reactor. It runs on a few event loop threads, handlers return Mono or Flux, and nothing runs until the framework subscribes. Its strength is handling many concurrent or long-lived connections, and streaming with backpressure, using a small fixed number of threads. The rule is never to block an event loop thread; unavoidable blocking calls go on Schedulers.boundedElastic, and ideally the whole chain uses reactive clients like WebClient and R2DBC. A classic bug is calling a reactive method and ignoring the Mono, so it never runs. For a typical CRUD service on JPA I choose Spring MVC with virtual threads instead: similar scalability for I/O-bound work, with simpler code and stack traces.</blockquote>
+<h2>Code</h2>
+<h3>Blocking</h3><pre><code>return client.get().uri(&quot;/users/{id}&quot;, id).retrieve().bodyToMono(User.class)
+    .map(u -&gt; enrich(u, jdbc.queryForList(sql, id)));      // blocks the event loop</code></pre><pre><code>Mono&lt;List&lt;Role&gt;&gt; roles = Mono.fromCallable(() -&gt; jdbc.queryForList(sql, Role.class, id))
+                             .subscribeOn(Schedulers.boundedElastic());
+
+return client.get().uri(&quot;/users/{id}&quot;, id).retrieve().bodyToMono(User.class)
+    .zipWith(roles, this::enrich);                            // both run concurrently</code></pre>
+<h3>Subscribe</h3><pre><code>Mono&lt;OrderDto&gt; place(NewOrder cmd) {
+    Order o = Order.from(cmd);
+    events.publish(new OrderPlaced(o.id()));     // returns Mono&lt;Void&gt;, ignored
+    return repo.save(o).map(OrderDto::from);
+}</code></pre><pre><code>Mono&lt;OrderDto&gt; place(NewOrder cmd) {
+    return repo.save(Order.from(cmd))
+               .flatMap(o -&gt; events.publish(new OrderPlaced(o.id())).thenReturn(o))
+               .map(OrderDto::from);
+}</code></pre>
+<h3>Choosing</h3><pre><code>                    Spring MVC (+ virtual threads)     WebFlux
+Server              Tomcat, Jetty                       Netty (or Servlet containers)
+Threads             one per request (cheap if virtual)  few event loop threads
+Data access         JPA, JDBC                           R2DBC, reactive drivers
+Code style          plain, blocking                     Mono / Flux pipelines
+Debugging           normal stack traces                 harder, needs checkpoints
+Strong fit          CRUD, typical REST                  streaming, SSE, gateways, many slow clients</code></pre>
+<h2>Things candidates get wrong</h2>
+<ol><li><p><strong>Myth:</strong> WebFlux makes each request faster.</p><p><strong>Correction:</strong> Each request is no faster. It lets a few threads serve many concurrent requests, which helps throughput under high concurrency.</p></li><li><p><strong>Myth:</strong> Returning Mono from a method that calls JDBC makes it non-blocking.</p><p><strong>Correction:</strong> Wrapping a blocking call in a Mono still blocks whatever thread runs it. Offload it or use a reactive driver.</p></li><li><p><strong>Myth:</strong> Calling a reactive repository method saves the entity.</p><p><strong>Correction:</strong> Nothing happens until subscription. An ignored Mono never runs.</p></li><li><p><strong>Myth:</strong> You cannot use WebClient in a Spring MVC app.</p><p><strong>Correction:</strong> You can, and RestClient is the blocking alternative. Client choice is separate from the server stack.</p></li><li><p><strong>Myth:</strong> Virtual threads make WebFlux obsolete.</p><p><strong>Correction:</strong> They cover most request-response cases. Streaming, backpressure and huge numbers of idle connections still fit WebFlux well.</p></li></ol>
+<h2>Follow-up questions</h2>
+<details><summary>What is the difference between subscribeOn and publishOn?</summary><p>subscribeOn chooses the thread on which the subscription, and so the source, runs, wherever it appears in the chain. publishOn switches the thread for the operators after it.</p></details>
+<details><summary>How do you debug a reactive stack trace?</summary><p>Add checkpoint(&quot;name&quot;) at key points, or enable Reactor&#39;s debug agent (ReactorDebugAgent) so errors show where the operator was assembled.</p></details>
+<details><summary>How do you pass context like a trace id in WebFlux?</summary><p>Not with ThreadLocal, because a request hops threads. Reactor Context carries it, and Micrometer context propagation bridges it to logging and tracing.</p></details>
+<details><summary>What happens with block() inside a WebFlux handler?</summary><p>Reactor throws an IllegalStateException on its non-blocking threads, because block() would stall the event loop.</p></details>
+<details><summary>Can you use JPA with WebFlux?</summary><p>Only by offloading every call to boundedElastic, which keeps most of the costs and few of the benefits. Use R2DBC, or choose Spring MVC.</p></details>
+<p>The interactive demo and scored review load with JavaScript.</p>
+<!--/ssr-->
+</main>
+<noscript><p class="wrap">The interactive demos need JavaScript. The lesson text above still works without it.</p></noscript>
+<footer class="foot"><p>Java 25 LTS · Spring Boot 4.x · Progress stays in your browser.</p></footer>
+</body>
+</html>

@@ -20,6 +20,11 @@ const ROUTES = ['/', '/progress', ...CHAPTERS.map((c) => `/c/${c.id}`),
 
 // Per-lesson flow checks: open a scenario tab, jump to the end, expect the computed outcome.
 const DEMO_CHECKS = {
+  'web-webflux': [
+    { scenario: 'blocking', outcome: 'Event loop blocked' },
+    { scenario: 'nosubscribe', outcome: 'Nothing happens until subscribe' },
+    { scenario: 'choose', outcome: 'Match the stack to the dependencies' },
+  ],
   'web-api-design': [
     { scenario: 'missing', outcome: '400 without a version' },
     { scenario: 'offset', outcome: 'Slow deep pages, shifting results' },

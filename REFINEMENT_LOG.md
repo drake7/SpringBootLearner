@@ -169,3 +169,6 @@
 
 ## 2026-11-30 — Versioning and pagination
 - Added the versioning and pagination lesson: Spring Framework 7 API versioning (resolvers, baseline versions, defaults, deprecation headers) and offset vs keyset pagination.
+
+## 2026-11-30 — WebFlux vs MVC
+- Added the WebFlux vs MVC lesson: event loops, blocking, boundedElastic, subscribe semantics, backpressure, and choosing MVC with virtual threads. Web and REST chapter complete.
