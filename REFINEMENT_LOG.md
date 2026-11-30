@@ -214,3 +214,6 @@
 
 ## 2026-11-30 — TreeMap, Comparable and Comparator
 - Added the TreeMap lesson: navigation, comparator consistency, overflow, mutable keys, composed comparators, BigDecimal. Collections chapter complete.
+
+## 2026-11-30 — Spring Batch basics
+- New chapter Batch and file transfer. Added the jobs, steps and chunks lesson: chunk processing, tasklets, job parameters and instances, Boot launching, filtering.

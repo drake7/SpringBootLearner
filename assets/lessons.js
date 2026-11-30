@@ -735,8 +735,64 @@ export const CHAPTERS = [
     ]
   },
   {
-    id: "incidents",
+    id: "batch-files",
     n: 13,
+    title: "Batch and file transfer",
+    blurb: "Spring Batch jobs that restart cleanly, and SFTP transfers that are reliable and secure.",
+    lessons: [
+      {
+        id: "batch-basics",
+        title: "Jobs, steps and chunks",
+        kind: "quiz",
+        predict: false,
+        tier: "free",
+        ready: true
+      },
+      {
+        id: "batch-restart",
+        title: "Restart, skip and retry",
+        kind: "review",
+        predict: false,
+        tier: "free",
+        ready: false
+      },
+      {
+        id: "batch-scaling",
+        title: "Scaling batch jobs",
+        kind: "quiz",
+        predict: false,
+        tier: "free",
+        ready: false
+      },
+      {
+        id: "sftp-transfer",
+        title: "SFTP with Spring Integration",
+        kind: "quiz",
+        predict: false,
+        tier: "free",
+        ready: false
+      },
+      {
+        id: "sftp-reliability",
+        title: "Reliable file transfer",
+        kind: "review",
+        predict: false,
+        tier: "free",
+        ready: false
+      },
+      {
+        id: "sftp-security",
+        title: "Securing SFTP",
+        kind: "quiz",
+        predict: false,
+        tier: "free",
+        ready: false
+      }
+    ]
+  },
+  {
+    id: "incidents",
+    n: 14,
     title: "Production incidents (capstone)",
     blurb: "Timed production incidents: read the evidence, find the fix.",
     lessons: [

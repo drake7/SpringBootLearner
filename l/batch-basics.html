@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jobs, steps and chunks · SpringBootJavaInterviewPrep</title>
+<meta name="description" content="Spring Batch 6 basics with Spring Boot 4: jobs, steps, chunk-oriented processing, ItemReader, ItemProcessor and ItemWriter, the JobRepository, job instances and parameters, tasklets, failures and restart position, and running jobs at startup.">
+<link rel="canonical" href="https://springbootjavainterviewprep.vercel.app/l/batch-basics">
+<meta name="theme-color" content="#f7f8fa">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231d5fd1'/%3E%3Ctext x='16' y='22' font-size='16' text-anchor='middle' fill='white' font-family='monospace'%3E%7B%7D%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="/assets/style.css">
+<script type="module" src="/assets/app.js"></script>
+</head>
+<body>
+<a class="skip" href="#app">Skip to content</a>
+<header class="top">
+  <a class="brand" href="/"><span class="logo" aria-hidden="true">{}</span> SpringBootJavaInterviewPrep</a>
+  <div id="stats" class="stats"></div>
+</header>
+<main id="app" tabindex="-1">
+<!--ssr-->
+<p><a href="/c/batch-files">13. Batch and file transfer</a></p>
+<h1>Jobs, steps and chunks</h1>
+<h2>Say it first</h2>
+<blockquote>Spring Batch structures a batch process as a Job made of Steps. A chunk-oriented step reads items one at a time, optionally processes each, and writes them in chunks, with one transaction per chunk, so a failure only rolls back the current chunk. A tasklet step runs a single action. The JobRepository records job instances, executions, step counts and each reader&#39;s saved position, which is what makes restart work, so in production I use the JDBC repository. A job instance is the job name plus its identifying parameters; a completed instance cannot run again, so I include something like a business date. In Spring Boot the job runs at startup by default, I set spring.batch.job.name when there are several, and I pass job parameters as key=value, not as --properties. Returning null from a processor filters an item, which is counted separately from skips.</blockquote>
+<h2>Code</h2>
+<h3>Reader and writer</h3><pre><code>@Bean
+@StepScope
+FlatFileItemReader&lt;CustomerLine&gt; csvReader(@Value(&quot;#{jobParameters[&#39;file&#39;]}&quot;) Resource file) {
+    return new FlatFileItemReaderBuilder&lt;CustomerLine&gt;()
+        .name(&quot;customerCsv&quot;)
+        .resource(file)
+        .linesToSkip(1)
+        .delimited().names(&quot;id&quot;, &quot;name&quot;, &quot;email&quot;)
+        .targetType(CustomerLine.class)
+        .build();
+}
+
+@Bean
+JdbcBatchItemWriter&lt;Customer&gt; jdbcWriter(DataSource ds) {
+    return new JdbcBatchItemWriterBuilder&lt;Customer&gt;()
+        .dataSource(ds)
+        .sql(&quot;insert into customer(id, name, email) values (:id, :name, :email)&quot;)
+        .beanMapped()
+        .build();
+}</code></pre>
+<h3>Chunk size</h3><pre><code>.&lt;In, Out&gt;chunk(1)         // a commit per item: slow
+.&lt;In, Out&gt;chunk(100_000)   // huge transactions, long locks, big rollback on failure</code></pre><pre><code>.&lt;In, Out&gt;chunk(500)       // start around 100-1000, measure throughput and lock time</code></pre>
+<h3>Dependencies</h3><pre><code>spring-boot-starter-batch          Spring Batch, resourceless job repository (no restart data)
+spring-boot-starter-batch-jdbc     JDBC job repository and schema support (production)
+
+spring.batch.job.enabled=true      run a job at startup (default)
+spring.batch.job.name=importJob    required when several jobs exist</code></pre>
+<h2>Things candidates get wrong</h2>
+<ol><li><p><strong>Myth:</strong> A batch job runs in one big transaction.</p><p><strong>Correction:</strong> Each chunk is its own transaction, so a failure loses at most one chunk of work.</p></li><li><p><strong>Myth:</strong> You can rerun a completed job with the same parameters.</p><p><strong>Correction:</strong> A completed job instance is final. Change an identifying parameter to start a new instance.</p></li><li><p><strong>Myth:</strong> Restart works with any job repository.</p><p><strong>Correction:</strong> Restart needs persisted state. The resourceless default in Spring Batch 6 keeps nothing between runs.</p></li><li><p><strong>Myth:</strong> Returning null from a processor is an error.</p><p><strong>Correction:</strong> It filters the item out on purpose, and the step counts it as filtered.</p></li><li><p><strong>Myth:</strong> A larger chunk is always faster.</p><p><strong>Correction:</strong> Past a point, larger chunks only lengthen transactions and locks and make rollbacks bigger.</p></li></ol>
+<h2>Follow-up questions</h2>
+<details><summary>What is @StepScope for?</summary><p>It creates the bean when the step starts, so it can use late-bound values like job parameters, and gives each step execution its own instance.</p></details>
+<details><summary>How do you run a batch job on a schedule?</summary><p>From an external scheduler (Kubernetes CronJob, enterprise scheduler) starting the application, or from @Scheduled code calling the JobOperator with a new parameter each time.</p></details>
+<details><summary>How do steps pass data to each other?</summary><p>Through the job ExecutionContext for small values, promoted from a step with an ExecutionContextPromotionListener. Large data goes through files or tables.</p></details>
+<details><summary>How would you decide the next step based on a result?</summary><p>With conditional flow: .on(&quot;FAILED&quot;).to(errorStep).from(step).on(&quot;*&quot;).to(nextStep), or a JobExecutionDecider.</p></details>
+<details><summary>What changed in Spring Batch 6?</summary><p>Among other things: a resourceless job repository by default, JobOperator as the main launch API, Spring Framework 7 retry support, and local chunking for parallel processing.</p></details>
+<p>The interactive demo and scored review load with JavaScript.</p>
+<!--/ssr-->
+</main>
+<noscript><p class="wrap">The interactive demos need JavaScript. The lesson text above still works without it.</p></noscript>
+<footer class="foot"><p>Java 25 LTS · Spring Boot 4.x · Progress stays in your browser.</p></footer>
+</body>
+</html>
