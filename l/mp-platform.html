@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Containers, Kubernetes and the JVM · SpringBootJavaInterviewPrep</title>
+<meta name="description" content="Running Spring Boot on containers and Kubernetes: how the JVM reads container limits, MaxRAMPercentage and heap sizing, OOMKilled and exit code 137, CPU limits and throttling, requests versus limits, layered images with jarmode tools, buildpacks, and faster startup with an AOT cache.">
+<link rel="canonical" href="https://springbootjavainterviewprep.vercel.app/l/mp-platform">
+<meta name="theme-color" content="#f7f8fa">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231d5fd1'/%3E%3Ctext x='16' y='22' font-size='16' text-anchor='middle' fill='white' font-family='monospace'%3E%7B%7D%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="/assets/style.css">
+<script type="module" src="/assets/app.js"></script>
+</head>
+<body>
+<a class="skip" href="#app">Skip to content</a>
+<header class="top">
+  <a class="brand" href="/"><span class="logo" aria-hidden="true">{}</span> SpringBootJavaInterviewPrep</a>
+  <div id="stats" class="stats"></div>
+</header>
+<main id="app" tabindex="-1">
+<!--ssr-->
+<p><a href="/c/microservices">12. Microservices and production</a></p>
+<h1>Containers, Kubernetes and the JVM</h1>
+<h2>Say it first</h2>
+<blockquote>Inside a container, the JVM reads the cgroup limits and by default gives the heap only 25% of the memory limit, so I set MaxRAMPercentage to around 70 and leave the rest for metaspace, threads, buffers and the JIT, because the limit covers the whole process. If the process goes over, the kernel kills it, which shows up as OOMKilled with exit code 137 and no Java error. CPU limits are enforced by throttling, so bursty JVMs can see latency spikes even at low average CPU; I set requests from real usage and keep CPU limits generous or off for latency-sensitive services, and I watch the throttling metrics. For images I use layered jars or buildpacks so deploys only ship changed code, and on Java 25 an AOT cache helps pods start faster when scaling out.</blockquote>
+<h2>Code</h2>
+<h3>Memory</h3><pre><code>resources.limits.memory: 1Gi
+JAVA_TOOL_OPTIONS: &quot;-Xmx1g&quot;
+# heap alone can fill the limit; non-heap memory pushes it over: OOMKilled</code></pre><pre><code>resources:
+  requests: { memory: 1Gi }
+  limits:   { memory: 1Gi }
+JAVA_TOOL_OPTIONS: &quot;-XX:MaxRAMPercentage=70 -XX:+ExitOnOutOfMemoryError&quot;
+# heap about 700 MB, about 300 MB for metaspace, threads, buffers, JIT</code></pre>
+<h3>Image</h3><pre><code>FROM eclipse-temurin:25-jre
+COPY target/app.jar /app.jar
+ENTRYPOINT java -jar /app.jar     # shell form: sh is PID 1</code></pre><pre><code>RUN java -Djarmode=tools -jar app.jar extract --layers --destination extracted
+COPY --from=builder /builder/extracted/dependencies/ ./
+COPY --from=builder /builder/extracted/application/ ./
+ENTRYPOINT [&quot;java&quot;, &quot;-jar&quot;, &quot;app.jar&quot;]
+
+# or, with no Dockerfile at all
+$ ./mvnw spring-boot:build-image</code></pre>
+<h3>Diagnose</h3><pre><code>Symptom                               Likely cause
+OOMKilled, exit 137, no Java error    process over the memory limit (heap + non-heap)
+OutOfMemoryError: Java heap space     heap too small for the work, or a leak
+p99 spikes, low average CPU           CPU throttling: check cfs_throttled_periods
+Slow start, readiness late            class loading and CPU at startup: AOT cache, more CPU
+Pod evicted                           node under memory pressure, pod used more than its request</code></pre>
+<h2>Things candidates get wrong</h2>
+<ol><li><p><strong>Myth:</strong> The JVM uses all the memory the container allows.</p><p><strong>Correction:</strong> By default the maximum heap is only 25% of the limit. Set MaxRAMPercentage.</p></li><li><p><strong>Myth:</strong> If the heap fits in the limit, the container is safe.</p><p><strong>Correction:</strong> The limit covers the whole process. Metaspace, thread stacks, direct buffers and the JIT need memory too.</p></li><li><p><strong>Myth:</strong> OOMKilled means the Java heap ran out.</p><p><strong>Correction:</strong> It means the kernel killed the process for exceeding the container limit. A Java heap error is a different thing, thrown by the JVM.</p></li><li><p><strong>Myth:</strong> Low average CPU means the CPU limit is fine.</p><p><strong>Correction:</strong> Throttling happens within short periods. Bursts can be throttled while the average stays low.</p></li><li><p><strong>Myth:</strong> Older JVMs and newer ones behave the same in containers.</p><p><strong>Correction:</strong> Container awareness arrived in Java 10 and was backported to 8u191. Very old JVMs read the host&#39;s memory and CPUs.</p></li></ol>
+<h2>Follow-up questions</h2>
+<details><summary>Should memory requests equal limits?</summary><p>For JVMs, usually yes. The heap grows toward its maximum and rarely gives memory back, so a request lower than the limit invites eviction when the node is under pressure.</p></details>
+<details><summary>How many CPUs does the JVM think it has?</summary><p>It derives a count from the container&#39;s CPU settings, which sizes GC threads and the common ForkJoinPool. You can override it with -XX:ActiveProcessorCount when the detected value is not what you want.</p></details>
+<details><summary>Why add -XX:+ExitOnOutOfMemoryError?</summary><p>After a heap OutOfMemoryError the JVM may be in a broken state but still running. Exiting lets Kubernetes restart the container cleanly. Add a heap dump on OOM to a volume if you need to investigate.</p></details>
+<details><summary>Buildpacks or a Dockerfile?</summary><p>Buildpacks give a layered, regularly patched image with no Dockerfile to maintain, and set JVM memory options for you. A Dockerfile gives full control. Both can use Spring Boot&#39;s layers.</p></details>
+<details><summary>What about GraalVM native images?</summary><p>They start in milliseconds and use less memory, which suits scale-to-zero and short-lived workloads. The costs are longer builds, reflection configuration, and usually lower peak throughput than a warmed-up JVM.</p></details>
+<p>The interactive demo and scored review load with JavaScript.</p>
+<!--/ssr-->
+</main>
+<noscript><p class="wrap">The interactive demos need JavaScript. The lesson text above still works without it.</p></noscript>
+<footer class="foot"><p>Java 25 LTS · Spring Boot 4.x · Progress stays in your browser.</p></footer>
+</body>
+</html>

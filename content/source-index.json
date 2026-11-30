@@ -4955,7 +4955,8 @@
   "difficulty": 3,
   "rawQuestion": "How do you test microservices in Java?",
   "lesson": "mp-platform",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0404",
@@ -5003,7 +5004,8 @@
   "difficulty": 2,
   "rawQuestion": "How do you integrate testing into a CI/CD pipeline for a Java",
   "lesson": "mp-platform",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0408",
@@ -5199,7 +5201,8 @@
   "difficulty": 3,
   "rawQuestion": "How do you test applications deployed in containers",
   "lesson": "mp-platform",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0424",
@@ -5259,7 +5262,8 @@
   "difficulty": 3,
   "rawQuestion": "What is contract testing with Spring Cloud Contract?",
   "lesson": "mp-platform",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0429",
@@ -5345,7 +5349,8 @@
   "difficulty": 3,
   "rawQuestion": "How do you handle flaky integration tests in CI pipelines?",
   "lesson": "mp-platform",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0436",
@@ -6973,7 +6978,8 @@
   "difficulty": 3,
   "rawQuestion": "How do microservices communicate with each other?",
   "lesson": "mp-platform",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0568",
@@ -6985,7 +6991,8 @@
   "difficulty": 1,
   "rawQuestion": "What is API Gateway, and why is it important in microservices?",
   "lesson": "mp-platform",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0569",
@@ -6997,7 +7004,8 @@
   "difficulty": 1,
   "rawQuestion": "What is Service Discovery in microservices, and how is it",
   "lesson": "mp-platform",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0570",
@@ -7120,7 +7128,8 @@
   "difficulty": 3,
   "rawQuestion": "How do you run a Spring Boot application in Docker?",
   "lesson": "mp-platform",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0580",
@@ -7132,7 +7141,8 @@
   "difficulty": 3,
   "rawQuestion": "How do you scale a Spring Boot application in Kubernetes?",
   "lesson": "mp-platform",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0581",
@@ -7144,7 +7154,8 @@
   "difficulty": 3,
   "rawQuestion": "How does load balancing work in a microservices environment?",
   "lesson": "mp-platform",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0582",
@@ -7267,7 +7278,8 @@
   "difficulty": 3,
   "rawQuestion": "High-throughput notification pipeline for food-delivery",
   "lesson": "mp-platform",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0592",
@@ -7329,7 +7341,8 @@
   "difficulty": 3,
   "rawQuestion": "Scaling a real-time trading backend for high",
   "lesson": "mp-platform",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0597",
@@ -7452,7 +7465,8 @@
   "difficulty": 3,
   "rawQuestion": "Large, concurrent media uploads to cloud storage (S3)",
   "lesson": "mp-platform",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0607",
@@ -11455,7 +11469,8 @@
   "difficulty": 3,
   "rawQuestion": "How can you implement Public Key Infrastructure (PKI) in a",
   "lesson": "mp-platform",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0922",
@@ -11769,7 +11784,8 @@
   "difficulty": 1,
   "rawQuestion": "How can you implement PKI (Public Key Infrastructure) in Java",
   "lesson": "mp-platform",
-  "dupOf": "src-0921"
+  "dupOf": "src-0921",
+  "covered": true
  },
  {
   "id": "src-0948",
@@ -12143,7 +12159,8 @@
   "difficulty": 3,
   "rawQuestion": "How do you ensure artifact integrity before deploying Java",
   "lesson": "mp-platform",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0979",
@@ -12383,7 +12400,8 @@
   "difficulty": 2,
   "rawQuestion": "Admin-Only Operations in a SaaS Dashboard",
   "lesson": "mp-platform",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0999",
@@ -12852,7 +12870,8 @@
   "difficulty": 1,
   "rawQuestion": "Cloud Platforms",
   "lesson": "mp-platform",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-1038",
@@ -12864,7 +12883,8 @@
   "difficulty": 1,
   "rawQuestion": "Serverless Computing",
   "lesson": "mp-platform",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-1039",
@@ -12876,7 +12896,8 @@
   "difficulty": 1,
   "rawQuestion": "Containers & Kubernetes",
   "lesson": "mp-platform",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-1040",
@@ -12912,7 +12933,8 @@
   "difficulty": 2,
   "rawQuestion": "Concurrency via scaling",
   "lesson": "mp-platform",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-1043",
@@ -12924,7 +12946,8 @@
   "difficulty": 1,
   "rawQuestion": "Dev/prod parity",
   "lesson": "mp-platform",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-1044",
@@ -12949,7 +12972,8 @@
   "difficulty": 1,
   "rawQuestion": "Disposable (fast start & shutdown)",
   "lesson": "mp-platform",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-1046",
@@ -12961,7 +12985,8 @@
   "difficulty": 1,
   "rawQuestion": "Admin tasks as one-off processes",
   "lesson": "mp-platform",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-1047",
@@ -12973,7 +12998,8 @@
   "difficulty": 2,
   "rawQuestion": "What is Azure, and how does it support Java developers?",
   "lesson": "mp-platform",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-1048",
@@ -12985,7 +13011,8 @@
   "difficulty": 2,
   "rawQuestion": "How can Java applications benefit from serverless computing in",
   "lesson": "mp-platform",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-1049",
@@ -12997,7 +13024,8 @@
   "difficulty": 1,
   "rawQuestion": "What are cloud-native applications, and why are they",
   "lesson": "mp-platform",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-1050",
@@ -13009,7 +13037,8 @@
   "difficulty": 1,
   "rawQuestion": "What is a microservices architecture, and how can Java",
   "lesson": "mp-platform",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-1051",
@@ -13021,7 +13050,8 @@
   "difficulty": 2,
   "rawQuestion": "How do containers improve the deployment of Java",
   "lesson": "mp-platform",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-1052",
@@ -13045,7 +13075,8 @@
   "difficulty": 1,
   "rawQuestion": "What is the difference between traditional monolithic",
   "lesson": "mp-platform",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-1054",
@@ -13057,7 +13088,8 @@
   "difficulty": 1,
   "rawQuestion": "How does Java handle cloud storage integration?",
   "lesson": "mp-platform",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-1055",
@@ -13069,7 +13101,8 @@
   "difficulty": 1,
   "rawQuestion": "What is the significance of REST APIs in cloud computing, and",
   "lesson": "mp-platform",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-1056",
@@ -13081,7 +13114,8 @@
   "difficulty": 2,
   "rawQuestion": "How can Java applications leverage message queues in cloud",
   "lesson": "mp-platform",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-1057",
@@ -13093,7 +13127,8 @@
   "difficulty": 2,
   "rawQuestion": "How can Java applications achieve scalability in cloud",
   "lesson": "mp-platform",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-1058",
@@ -13117,7 +13152,8 @@
   "difficulty": 2,
   "rawQuestion": "How can Java applications use Kubernetes ConfigMaps and",
   "lesson": "mp-platform",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-1060",
@@ -13142,7 +13178,8 @@
   "difficulty": 1,
   "rawQuestion": "How can Java applications handle failover in cloud",
   "lesson": "mp-platform",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-1062",
@@ -13154,7 +13191,8 @@
   "difficulty": 2,
   "rawQuestion": "What is the significance of multithreading in cloud-based Java",
   "lesson": "mp-platform",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-1063",
@@ -13178,7 +13216,8 @@
   "difficulty": 3,
   "rawQuestion": "What are hybrid cloud solutions, and how can Java applications",
   "lesson": "mp-platform",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-1065",
@@ -13254,7 +13293,8 @@
   "difficulty": 1,
   "rawQuestion": "How do Java applications ensure high availability in cloud",
   "lesson": "mp-platform",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-1071",
@@ -13291,7 +13331,8 @@
   "difficulty": 3,
   "rawQuestion": "How can Java applications use serverless workflows for",
   "lesson": "mp-platform",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-1074",
@@ -13411,7 +13452,8 @@
   "difficulty": 2,
   "rawQuestion": "How can Java applications integrate with API Gateways in cloud",
   "lesson": "mp-platform",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-1084",
@@ -13573,7 +13615,8 @@
   "difficulty": 3,
   "rawQuestion": "How can Java applications optimize container resource usage",
   "lesson": "mp-platform",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-1097",
@@ -13585,7 +13628,8 @@
   "difficulty": 3,
   "rawQuestion": "How can Java applications reduce costs with autoscaling",
   "lesson": "mp-platform",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-1098",
@@ -13635,7 +13679,8 @@
   "difficulty": 2,
   "rawQuestion": "How do Java applications implement service discovery in cloud",
   "lesson": "mp-platform",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-1102",
@@ -13647,7 +13692,8 @@
   "difficulty": 2,
   "rawQuestion": "How can Java applications use load balancing in the cloud?",
   "lesson": "mp-platform",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-1103",
@@ -13711,7 +13757,8 @@
   "difficulty": 3,
   "rawQuestion": "How can Java applications be deployed using Blue-Green",
   "lesson": "mp-platform",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-1108",
@@ -13723,7 +13770,8 @@
   "difficulty": 3,
   "rawQuestion": "How can Java applications implement Canary releases in the",
   "lesson": "mp-platform",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-1109",
@@ -13735,7 +13783,8 @@
   "difficulty": 2,
   "rawQuestion": "How can Java applications integrate with CI/CD pipelines for",
   "lesson": "mp-platform",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-1110",
@@ -13809,7 +13858,8 @@
   "difficulty": 3,
   "rawQuestion": "How can Java applications handle API key rotation in cloud",
   "lesson": "mp-platform",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-1116",
@@ -13821,7 +13871,8 @@
   "difficulty": 3,
   "rawQuestion": "How can Java applications implement audit trails in cloud",
   "lesson": "mp-platform",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-1117",
@@ -13881,7 +13932,8 @@
   "difficulty": 3,
   "rawQuestion": "How can Java applications use cloud-agnostic libraries for",
   "lesson": "mp-platform",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-1122",
@@ -13893,7 +13945,8 @@
   "difficulty": 3,
   "rawQuestion": "How can Java applications adopt progressive delivery in cloud",
   "lesson": "mp-platform",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-1123",
@@ -13905,7 +13958,8 @@
   "difficulty": 3,
   "rawQuestion": "How can Java applications integrate with GitOps in cloud",
   "lesson": "mp-platform",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-1124",
@@ -13917,7 +13971,8 @@
   "difficulty": 3,
   "rawQuestion": "How can Java applications integrate Infrastructure-as-Code",
   "lesson": "mp-platform",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-1125",
@@ -13967,7 +14022,8 @@
   "difficulty": 3,
   "rawQuestion": "How can Java applications be deployed in edge computing",
   "lesson": "mp-platform",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-1129",
@@ -14016,7 +14072,8 @@
   "difficulty": 3,
   "rawQuestion": "How can Java applications integrate with cloud AI services?",
   "lesson": "mp-platform",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-1133",
@@ -14040,7 +14097,8 @@
   "difficulty": 3,
   "rawQuestion": "How can Java applications be optimized for serverless",
   "lesson": "mp-platform",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-1135",
@@ -14052,7 +14110,8 @@
   "difficulty": 3,
   "rawQuestion": "How can Java applications benefit from GraalVM in cloud-native",
   "lesson": "mp-platform",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-1136",
@@ -14076,7 +14135,8 @@
   "difficulty": 2,
   "rawQuestion": "Migrating a Monolithic Java App to AWS",
   "lesson": "mp-platform",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-1138",
@@ -14088,7 +14148,8 @@
   "difficulty": 3,
   "rawQuestion": "Deploying Java Microservices on Kubernetes",
   "lesson": "mp-platform",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-1139",
@@ -14113,7 +14174,8 @@
   "difficulty": 2,
   "rawQuestion": "Persistent Storage on GCP for Java Apps",
   "lesson": "mp-platform",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-1141",
@@ -14125,7 +14187,8 @@
   "difficulty": 3,
   "rawQuestion": "Securing Communication Between Microservices",
   "lesson": "mp-platform",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-1142",
@@ -14137,7 +14200,8 @@
   "difficulty": 3,
   "rawQuestion": "Managing Multi-Tenant Configurations on Azure",
   "lesson": "mp-platform",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-1143",
@@ -14162,7 +14226,8 @@
   "difficulty": 3,
   "rawQuestion": "Multi-Region Deployment in AWS",
   "lesson": "mp-platform",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-1145",
@@ -14174,7 +14239,8 @@
   "difficulty": 1,
   "rawQuestion": "Containerizing a Java Application with Docker",
   "lesson": "mp-platform",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-1146",
@@ -14186,7 +14252,8 @@
   "difficulty": 2,
   "rawQuestion": "Auto-Scaling Java Apps in AWS",
   "lesson": "mp-platform",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-1147",
@@ -14198,7 +14265,8 @@
   "difficulty": 2,
   "rawQuestion": "Choosing Core AWS Services for Java Teams",
   "lesson": "mp-platform",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-1148",
@@ -14210,7 +14278,8 @@
   "difficulty": 2,
   "rawQuestion": "Picking Storage Options on GCP for a Java App",
   "lesson": "mp-platform",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-1149",
@@ -14222,7 +14291,8 @@
   "difficulty": 2,
   "rawQuestion": "Selecting Azure Runtimes for Java Web Apps",
   "lesson": "mp-platform",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-1150",
@@ -14234,7 +14304,8 @@
   "difficulty": 3,
   "rawQuestion": "Dynamic Scaling on Kubernetes for Java Workloads",
   "lesson": "mp-platform",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-1151",
@@ -14298,7 +14369,8 @@
   "difficulty": 3,
   "rawQuestion": "Global Deployment on Google Cloud for Low Latency",
   "lesson": "mp-platform",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-1156",
@@ -14310,7 +14382,8 @@
   "difficulty": 3,
   "rawQuestion": "Serverless Java on Google Cloud Functions",
   "lesson": "mp-platform",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-1157",
@@ -14322,7 +14395,8 @@
   "difficulty": 3,
   "rawQuestion": "Service Discovery for Java Microservices",
   "lesson": "mp-platform",
-  "dupOf": "src-0569"
+  "dupOf": "src-0569",
+  "covered": true
  },
  {
   "id": "src-1158",
@@ -14360,7 +14434,8 @@
   "difficulty": 3,
   "rawQuestion": "Serverless Choices on GCP for HTTP + Background",
   "lesson": "mp-platform",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-1161",
@@ -14372,7 +14447,8 @@
   "difficulty": 2,
   "rawQuestion": "Multi-Container Java App on Kubernetes",
   "lesson": "mp-platform",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-1162",
@@ -14384,7 +14460,8 @@
   "difficulty": 3,
   "rawQuestion": "Autoscaling with ECS and Fargate for Java APIs",
   "lesson": "mp-platform",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-1163",
@@ -14396,7 +14473,8 @@
   "difficulty": 3,
   "rawQuestion": "Java on Azure Functions (HTTP)",
   "lesson": "mp-platform",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-1164",
@@ -14408,7 +14486,8 @@
   "difficulty": 3,
   "rawQuestion": "Long-Running Serverless Orchestration on AWS",
   "lesson": "mp-platform",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-1165",
@@ -14458,7 +14537,8 @@
   "difficulty": 3,
   "rawQuestion": "Designing for Zero-Downtime and Failover in the",
   "lesson": "mp-platform",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-1169",
@@ -14470,7 +14550,8 @@
   "difficulty": 3,
   "rawQuestion": "Real-Time Ingestion and Analysis with Minimal Ops",
   "lesson": "mp-platform",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-1170",
@@ -14482,7 +14563,8 @@
   "difficulty": 2,
   "rawQuestion": "Managing Sensitive Configuration on AWS for Java",
   "lesson": "mp-platform",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-1171",
@@ -14494,7 +14576,8 @@
   "difficulty": 3,
   "rawQuestion": "Processing Mixed Data at Scale (Batch + Streaming)",
   "lesson": "mp-platform",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-1172",
@@ -14506,7 +14589,8 @@
   "difficulty": 3,
   "rawQuestion": "EC2 Autoscaling for a JVM-Based Report Generator",
   "lesson": "mp-platform",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-1173",
@@ -14518,7 +14602,8 @@
   "difficulty": 3,
   "rawQuestion": "Serverless Image Pipeline in Java on AWS",
   "lesson": "mp-platform",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-1174",
@@ -14530,7 +14615,8 @@
   "difficulty": 3,
   "rawQuestion": "Autoscaling Java Pods on GKE Under Burst",
   "lesson": "mp-platform",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-1175",
@@ -14554,7 +14640,8 @@
   "difficulty": 3,
   "rawQuestion": "Hardening Inter-Service Traffic on Kubernetes",
   "lesson": "mp-platform",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-1177",
@@ -14603,7 +14690,8 @@
   "difficulty": 3,
   "rawQuestion": "Cost Optimization for Java Workloads in the Cloud",
   "lesson": "mp-platform",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-1181",
@@ -14615,7 +14703,8 @@
   "difficulty": 3,
   "rawQuestion": "Multi-Cloud Deployment for a Java Application",
   "lesson": "mp-platform",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-1182",
@@ -14627,7 +14716,8 @@
   "difficulty": 3,
   "rawQuestion": "Hybrid Cloud Integration for a Java System",
   "lesson": "mp-platform",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-1183",
@@ -14652,7 +14742,8 @@
   "difficulty": 3,
   "rawQuestion": "Disaster Recovery for a Java Cloud Application (AWS)",
   "lesson": "mp-platform",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-1185",
@@ -14664,7 +14755,8 @@
   "difficulty": 3,
   "rawQuestion": "Securing APIs for a Java Cloud Application",
   "lesson": "mp-platform",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-1186",
@@ -14676,7 +14768,8 @@
   "difficulty": 3,
   "rawQuestion": "CI/CD Across Multiple Environments in the Cloud",
   "lesson": "mp-platform",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-1187",
@@ -14714,7 +14807,8 @@
   "difficulty": 3,
   "rawQuestion": "Handling Cloud Vendor/Region Outages",
   "lesson": "mp-platform",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-1190",
@@ -14726,7 +14820,8 @@
   "difficulty": 3,
   "rawQuestion": "Container Image Optimization for Java Apps",
   "lesson": "mp-platform",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-1191",
@@ -14763,7 +14858,8 @@
   "difficulty": 3,
   "rawQuestion": "Scaling Stateless vs Stateful Java Services",
   "lesson": "mp-platform",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-1194",
@@ -14775,7 +14871,8 @@
   "difficulty": 3,
   "rawQuestion": "Cold Start Issues in Serverless Java Functions",
   "lesson": "mp-platform",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-1195",
@@ -14787,7 +14884,8 @@
   "difficulty": 3,
   "rawQuestion": "Managing Environment Configurations in Multi-Cloud",
   "lesson": "mp-platform",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-1196",
@@ -14812,7 +14910,8 @@
   "difficulty": 2,
   "rawQuestion": "Cloud Migration with Zero Downtime (On-prem →",
   "lesson": "mp-platform",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-1198",
@@ -14824,7 +14923,8 @@
   "difficulty": 2,
   "rawQuestion": "Edge + Cloud Hybrid for Java Sensor Workloads",
   "lesson": "mp-platform",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-1199",
@@ -15424,7 +15524,8 @@
   "difficulty": 2,
   "rawQuestion": "What is Spring Cloud Config Server, and why is it used?",
   "lesson": "mp-platform",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-1246",
@@ -15436,7 +15537,8 @@
   "difficulty": 2,
   "rawQuestion": "What is Eureka in Spring Cloud, and how does service discovery",
   "lesson": "mp-platform",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-1247",
@@ -15448,7 +15550,8 @@
   "difficulty": 3,
   "rawQuestion": "What is Spring Cloud Gateway, and how is it different from Zuul?",
   "lesson": "mp-platform",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-1248",
@@ -15823,7 +15926,8 @@
   "difficulty": 2,
   "rawQuestion": "How do you deploy a Spring Boot app with Docker and Kubernetes?",
   "lesson": "mp-platform",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-1278",
@@ -15861,7 +15965,8 @@
   "difficulty": 2,
   "rawQuestion": "How do you deploy Spring Boot apps to cloud platforms like",
   "lesson": "mp-platform",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-1281",
@@ -16389,7 +16494,8 @@
   "difficulty": 3,
   "rawQuestion": "Real-World Example: Payment Gateway in E-commerce",
   "lesson": "mp-platform",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-1322",
@@ -16619,7 +16725,8 @@
   "difficulty": 2,
   "rawQuestion": "Configuration for Cloud-Native Deployments",
   "lesson": "mp-platform",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-1340",
@@ -16631,7 +16738,8 @@
   "difficulty": 2,
   "rawQuestion": "Service Discovery with Eureka",
   "lesson": "mp-platform",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-1341",
@@ -16643,7 +16751,8 @@
   "difficulty": 2,
   "rawQuestion": "API Gateway with Spring Cloud Gateway",
   "lesson": "mp-platform",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-1342",
@@ -16668,7 +16777,8 @@
   "difficulty": 3,
   "rawQuestion": "Spring Cloud Config (Centralized Configuration)",
   "lesson": "mp-platform",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-1344",
@@ -16706,7 +16816,8 @@
   "difficulty": 2,
   "rawQuestion": "Spring Cloud Gateway – Filters and API Gateway",
   "lesson": "mp-platform",
-  "dupOf": "src-1341"
+  "dupOf": "src-1341",
+  "covered": true
  },
  {
   "id": "src-1347",
@@ -16828,7 +16939,8 @@
   "difficulty": 1,
   "rawQuestion": "Securing APIs at the API Gateway (Spring Cloud Gateway)",
   "lesson": "mp-platform",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-1357",
@@ -17049,7 +17161,8 @@
   "difficulty": 1,
   "rawQuestion": "How do you integrate Spring services with IAM systems (AWS IAM,",
   "lesson": "mp-platform",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-1375",
@@ -22478,7 +22591,8 @@
   "difficulty": 3,
   "rawQuestion": "Feign Client for Microservices",
   "lesson": "mp-platform",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-1796",
@@ -22798,7 +22912,8 @@
   "difficulty": 3,
   "rawQuestion": "Centralized Configuration with Spring Cloud Config",
   "lesson": "mp-platform",
-  "dupOf": "src-1343"
+  "dupOf": "src-1343",
+  "covered": true
  },
  {
   "id": "src-1822",
@@ -22810,7 +22925,8 @@
   "difficulty": 3,
   "rawQuestion": "Service Discovery with Eureka",
   "lesson": "mp-platform",
-  "dupOf": "src-1340"
+  "dupOf": "src-1340",
+  "covered": true
  },
  {
   "id": "src-1823",
@@ -22822,7 +22938,8 @@
   "difficulty": 3,
   "rawQuestion": "API Gateway with Spring Cloud Gateway",
   "lesson": "mp-platform",
-  "dupOf": "src-1341"
+  "dupOf": "src-1341",
+  "covered": true
  },
  {
   "id": "src-1824",
@@ -23027,7 +23144,8 @@
   "difficulty": 2,
   "rawQuestion": "Precision & Scale for Money (Store prices accurately)",
   "lesson": "mp-platform",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-1840",
@@ -23955,7 +24073,8 @@
   "difficulty": 1,
   "rawQuestion": "EC2 Deployment Architecture Overview",
   "lesson": "mp-platform",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-1913",
@@ -23967,7 +24086,8 @@
   "difficulty": 1,
   "rawQuestion": "Creating the EC2 Instance (Step-by-Step)",
   "lesson": "mp-platform",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-1914",
@@ -23979,7 +24099,8 @@
   "difficulty": 1,
   "rawQuestion": "Install Java on EC2",
   "lesson": "mp-platform",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-1915",
@@ -24003,7 +24124,8 @@
   "difficulty": 1,
   "rawQuestion": "Create a Systemd Service for Auto-Restart",
   "lesson": "mp-platform",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-1917",
@@ -24065,7 +24187,8 @@
   "difficulty": 1,
   "rawQuestion": "Hardening Your EC2 for Production",
   "lesson": "mp-platform",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-1922",
@@ -24077,7 +24200,8 @@
   "difficulty": 1,
   "rawQuestion": "Cost Optimization for EC2",
   "lesson": "mp-platform",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-1923",
@@ -24089,7 +24213,8 @@
   "difficulty": 1,
   "rawQuestion": "Troubleshooting Section (20+ Real Issues)",
   "lesson": "mp-platform",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-1924",
@@ -24114,7 +24239,8 @@
   "difficulty": 1,
   "rawQuestion": "High Availability Design (Production-Level)",
   "lesson": "mp-platform",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-1926",
@@ -24126,7 +24252,8 @@
   "difficulty": 1,
   "rawQuestion": "Cost Optimization (Reduce AWS Bill 40–60%)",
   "lesson": "mp-platform",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-1927",
@@ -24138,7 +24265,8 @@
   "difficulty": 1,
   "rawQuestion": "Troubleshooting (30+ Issues)",
   "lesson": "mp-platform",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-1928",
@@ -24150,7 +24278,8 @@
   "difficulty": 1,
   "rawQuestion": "The Big Picture",
   "lesson": "mp-platform",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-1929",
@@ -24162,7 +24291,8 @@
   "difficulty": 1,
   "rawQuestion": "How the Flow Actually Works",
   "lesson": "mp-platform",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-1930",
@@ -24174,7 +24304,8 @@
   "difficulty": 1,
   "rawQuestion": "What Is Inside a Docker Container?",
   "lesson": "mp-platform",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-1931",
@@ -24210,7 +24341,8 @@
   "difficulty": 1,
   "rawQuestion": "Typical Docker Workflow for a Java App",
   "lesson": "mp-platform",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-1934",
@@ -24222,7 +24354,8 @@
   "difficulty": 1,
   "rawQuestion": "Real-World Example in Production",
   "lesson": "mp-platform",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-1935",
@@ -24234,7 +24367,8 @@
   "difficulty": 1,
   "rawQuestion": "Quick Visualization",
   "lesson": "mp-platform",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-1936",
@@ -24246,7 +24380,8 @@
   "difficulty": 1,
   "rawQuestion": "CLEANUP AND OPTIMIZATION TIPS",
   "lesson": "mp-platform",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-1937",
@@ -24258,7 +24393,8 @@
   "difficulty": 1,
   "rawQuestion": "Multi-Stage Build (for smaller, production-ready images)",
   "lesson": "mp-platform",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-1938",
@@ -24270,7 +24406,8 @@
   "difficulty": 1,
   "rawQuestion": "Real-World Analogy",
   "lesson": "mp-platform",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-1939",
@@ -27163,7 +27300,8 @@
   "difficulty": 2,
   "rawQuestion": "Keep the pipeline running when some tasks fail",
   "lesson": "mp-platform",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2178",
@@ -27271,7 +27409,8 @@
   "difficulty": 3,
   "rawQuestion": "Separate pipelines for high/low priority, served in order",
   "lesson": "mp-platform",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2187",
@@ -27550,7 +27689,8 @@
   "difficulty": 3,
   "rawQuestion": "Need both parallel and sequential phases in a pipeline",
   "lesson": "mp-platform",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2210",
@@ -28722,7 +28862,8 @@
   "difficulty": 2,
   "rawQuestion": "Enforcing credit limits in a payment gateway",
   "lesson": "mp-platform",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2307",
@@ -28818,7 +28959,8 @@
   "difficulty": 2,
   "rawQuestion": "Blocking region-restricted content in a streaming app",
   "lesson": "mp-platform",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2315",
@@ -31435,7 +31577,8 @@
   "difficulty": 1,
   "rawQuestion": "What is a Stream pipeline in Java?",
   "lesson": "mp-platform",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2529",
@@ -33872,7 +34015,8 @@
   "difficulty": 3,
   "rawQuestion": "What is the purpose of the regionMatches() method in Java",
   "lesson": "mp-platform",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2730",
@@ -35264,7 +35408,8 @@
   "difficulty": 3,
   "rawQuestion": "Enforcing API boundaries in healthcare microservices",
   "lesson": "mp-platform",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2843",
@@ -35362,7 +35507,8 @@
   "difficulty": 3,
   "rawQuestion": "Faster startup for microservices",
   "lesson": "mp-platform",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2851",
@@ -35755,7 +35901,8 @@
   "difficulty": 3,
   "rawQuestion": "Enforcing API boundaries in healthcare microservices",
   "lesson": "mp-platform",
-  "dupOf": "src-2842"
+  "dupOf": "src-2842",
+  "covered": true
  },
  {
   "id": "src-2883",
@@ -35853,7 +36000,8 @@
   "difficulty": 3,
   "rawQuestion": "Faster startup for microservices",
   "lesson": "mp-platform",
-  "dupOf": "src-2850"
+  "dupOf": "src-2850",
+  "covered": true
  },
  {
   "id": "src-2891",
@@ -36801,7 +36949,8 @@
   "difficulty": 3,
   "rawQuestion": "How do you scale directory watching beyond a few folders",
   "lesson": "mp-platform",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2969",
@@ -37106,7 +37255,8 @@
   "difficulty": 3,
   "rawQuestion": "What’s a clean approach to plugable encoders/decoders (codecs) in an",
   "lesson": "mp-platform",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2994",

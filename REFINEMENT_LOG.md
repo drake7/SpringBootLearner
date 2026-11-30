@@ -127,3 +127,6 @@
 
 ## 2026-11-30 — Graceful shutdown and probes
 - Added the graceful shutdown and health probes lesson: SIGTERM flow, endpoint race and preStop, grace period budget, liveness vs readiness, PID 1, plus a quiz. Facts checked against Kubernetes and Spring Boot doc sources.
+
+## 2026-11-30 — Containers and the JVM
+- Added the containers, Kubernetes and JVM lesson: heap sizing, OOMKilled, CPU throttling, layered images, AOT cache, plus a quiz. Microservices chapter complete.

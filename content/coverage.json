@@ -277,7 +277,7 @@
  "mp-platform": {
   "total": 150,
   "unique": 142,
-  "covered": 0
+  "covered": 142
  },
  "mp-timeouts-retries": {
   "total": 32,

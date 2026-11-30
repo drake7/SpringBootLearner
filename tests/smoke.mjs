@@ -20,6 +20,11 @@ const ROUTES = ['/', '/progress', ...CHAPTERS.map((c) => `/c/${c.id}`),
 
 // Per-lesson flow checks: open a scenario tab, jump to the end, expect the computed outcome.
 const DEMO_CHECKS = {
+  'mp-platform': [
+    { scenario: 'heap', outcome: 'Heap capped at 256 MB of 1 GiB' },
+    { scenario: 'oomkill', outcome: 'OOMKilled, exit code 137' },
+    { scenario: 'layers', outcome: 'Only the 200 KB application layer changes' },
+  ],
   'mp-graceful-shutdown': [
     { scenario: 'race', outcome: 'Errors on every deploy' },
     { scenario: 'prestop', outcome: 'Zero errors during rollout' },
