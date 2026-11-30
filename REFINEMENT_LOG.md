@@ -142,3 +142,6 @@
 
 ## 2026-11-30 — Synchronizers
 - Added the synchronizers lesson: CountDownLatch and the never-opening latch, Semaphore, CyclicBarrier, bounded BlockingQueue backpressure, plus a quiz.
+
+## 2026-11-30 — Thread pools
+- Added the thread pools lesson: core-queue-max-reject order, unbounded queues, ignored max size, CallerRunsPolicy, exceptions hidden by submit, shutdown, plus three review cases. Pool rules checked on a JDK; Boot executor defaults checked in Boot source.

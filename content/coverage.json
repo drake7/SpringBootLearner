@@ -52,7 +52,7 @@
  "cc-thread-pools": {
   "total": 18,
   "unique": 18,
-  "covered": 0
+  "covered": 18
  },
  "cc-virtual-threads": {
   "total": 1,

@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ExecutorService, pool sizing, rejection · SpringBootJavaInterviewPrep</title>
+<meta name="description" content="Java thread pools explained: how ThreadPoolExecutor uses core size, queue and max size, why unbounded queues hide overload, rejection policies like CallerRunsPolicy, exceptions hidden by submit(), shutdown, Spring Boot&#39;s default task executor, and sizing pools.">
+<link rel="canonical" href="https://springbootjavainterviewprep.vercel.app/l/cc-thread-pools">
+<meta name="theme-color" content="#f7f8fa">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231d5fd1'/%3E%3Ctext x='16' y='22' font-size='16' text-anchor='middle' fill='white' font-family='monospace'%3E%7B%7D%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="/assets/style.css">
+<script type="module" src="/assets/app.js"></script>
+</head>
+<body>
+<a class="skip" href="#app">Skip to content</a>
+<header class="top">
+  <a class="brand" href="/"><span class="logo" aria-hidden="true">{}</span> SpringBootJavaInterviewPrep</a>
+  <div id="stats" class="stats"></div>
+</header>
+<main id="app" tabindex="-1">
+<!--ssr-->
+<p><a href="/c/concurrency">3. Concurrency</a></p>
+<h1>ExecutorService, pool sizing, rejection</h1>
+<h2>Say it first</h2>
+<blockquote>A ThreadPoolExecutor fills core threads first, then queues, and only adds threads up to the maximum when the queue is full; after that it rejects. That means with an unbounded queue, like newFixedThreadPool or Spring Boot&#39;s default executor, the max size never matters and overload shows up as a growing queue and eventually memory problems. So I bound queues, pick a rejection policy on purpose, often CallerRunsPolicy for backpressure, and monitor active threads and queue size. I remember that submit hides exceptions in the Future, never block pool tasks on other tasks in the same pool, and shut pools down with shutdown and awaitTermination. For blocking I/O-heavy work, virtual threads plus a semaphore are often simpler than tuning pools.</blockquote>
+<h2>Code</h2>
+<h3>Sizing</h3><pre><code>ExecutorService shared = Executors.newFixedThreadPool(200);
+// CPU work, slow HTTP calls and file I/O all compete for the same threads</code></pre><pre><code>// CPU-bound: about the number of cores
+var cpu = Executors.newFixedThreadPool(Runtime.getRuntime().availableProcessors());
+
+// blocking I/O: virtual threads, limited per dependency
+var io = Executors.newVirtualThreadPerTaskExecutor();
+var partnerLimit = new Semaphore(20);</code></pre>
+<h3>Failures</h3><pre><code>executor.submit(this::syncCatalog);    // exception kept in an ignored Future</code></pre><pre><code>CompletableFuture.runAsync(this::syncCatalog, executor)
+    .exceptionally(e -&gt; { log.error(&quot;catalog sync failed&quot;, e); return null; });</code></pre>
+<h3>Rules</h3><pre><code>new task arrives
+  threads &lt; core            → start a new thread
+  else queue not full       → queue it
+  else threads &lt; max        → start an extra thread
+  else                      → rejection policy
+
+Executors.newFixedThreadPool(n)     core = max = n, unbounded queue
+Executors.newCachedThreadPool()     core 0, no max limit, SynchronousQueue
+Executors.newSingleThreadExecutor() 1 thread, unbounded queue
+Spring Boot default executor        core 8, unbounded queue (virtual threads if enabled)</code></pre>
+<h2>Things candidates get wrong</h2>
+<ol><li><p><strong>Myth:</strong> The pool grows to maximumPoolSize when core threads are busy.</p><p><strong>Correction:</strong> It queues first. Extra threads are created only when the queue is full.</p></li><li><p><strong>Myth:</strong> newFixedThreadPool protects the service from overload.</p><p><strong>Correction:</strong> Its queue is unbounded, so it accepts everything. Overload becomes a growing backlog and memory pressure.</p></li><li><p><strong>Myth:</strong> Exceptions in pool tasks are always logged.</p><p><strong>Correction:</strong> With submit() they are stored in the Future and only appear when get() is called.</p></li><li><p><strong>Myth:</strong> More threads means more throughput.</p><p><strong>Correction:</strong> For CPU work, more threads than cores only adds switching. For I/O, the limit is usually the dependency.</p></li><li><p><strong>Myth:</strong> newCachedThreadPool is safe for bursts.</p><p><strong>Correction:</strong> It creates a new thread whenever none is idle, with no upper limit, so a burst of slow tasks can create thousands of threads.</p></li></ol>
+<h2>Follow-up questions</h2>
+<details><summary>How do you size a pool?</summary><p>For CPU-bound work, about the number of cores. For blocking work, roughly threads = throughput × time per task, bounded by what the dependency can take. Then measure active threads, queue size and latency.</p></details>
+<details><summary>What is thread starvation deadlock?</summary><p>Tasks in a pool submit subtasks to the same pool and block waiting for them. When all threads are blocked waiting, the subtasks sit in the queue forever. Use separate pools or non-blocking composition.</p></details>
+<details><summary>What does @Async use in Spring Boot?</summary><p>The auto-configured AsyncTaskExecutor: a ThreadPoolTaskExecutor with 8 core threads and an unbounded queue, or virtual threads when spring.threads.virtual.enabled is true. Configure it, or give @Async the name of your own executor.</p></details>
+<details><summary>Do virtual threads replace thread pools?</summary><p>For blocking I/O, mostly: create one virtual thread per task and limit access to scarce resources with semaphores or connection pools. CPU-bound work still belongs on a small pool sized to the cores.</p></details>
+<details><summary>How do you pass context like trace ids into pool threads?</summary><p>With a TaskDecorator in Spring, or context-propagation libraries, which copy MDC, security and tracing context from the submitting thread and clear it after the task.</p></details>
+<p>The interactive demo and scored review load with JavaScript.</p>
+<!--/ssr-->
+</main>
+<noscript><p class="wrap">The interactive demos need JavaScript. The lesson text above still works without it.</p></noscript>
+<footer class="foot"><p>Java 25 LTS · Spring Boot 4.x · Progress stays in your browser.</p></footer>
+</body>
+</html>

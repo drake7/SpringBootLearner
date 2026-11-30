@@ -20,6 +20,11 @@ const ROUTES = ['/', '/progress', ...CHAPTERS.map((c) => `/c/${c.id}`),
 
 // Per-lesson flow checks: open a scenario tab, jump to the end, expect the computed outcome.
 const DEMO_CHECKS = {
+  'cc-thread-pools': [
+    { scenario: 'rules', outcome: '19th task rejected' },
+    { scenario: 'maxnever', outcome: 'Never more than 8 threads' },
+    { scenario: 'hidden', outcome: 'Exception never logged' },
+  ],
   'cc-sync-utilities': [
     { scenario: 'hang', outcome: 'await() hangs forever' },
     { scenario: 'semaphore', outcome: 'At most 5 calls at once' },

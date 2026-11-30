@@ -2967,7 +2967,8 @@
   "difficulty": 2,
   "rawQuestion": "What is the CallableStatement interface in JDBC?",
   "lesson": "cc-thread-pools",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0245",
@@ -3198,7 +3199,8 @@
   "difficulty": 3,
   "rawQuestion": "How can you use a CallableStatement to execute stored",
   "lesson": "cc-thread-pools",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0263",
@@ -4145,7 +4147,8 @@
   "difficulty": 2,
   "rawQuestion": "Call a stored procedure using CallableStatement",
   "lesson": "cc-thread-pools",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0338",
@@ -9008,7 +9011,8 @@
   "difficulty": 3,
   "rawQuestion": "Analytics system – running Runnable and Callable",
   "lesson": "cc-thread-pools",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0728",
@@ -10942,7 +10946,8 @@
   "difficulty": 3,
   "rawQuestion": "Thread Pool / Executor tuning — thousands of short",
   "lesson": "cc-thread-pools",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0878",
@@ -13571,7 +13576,8 @@
   "difficulty": 2,
   "rawQuestion": "How can Java applications optimize thread pools in the cloud?",
   "lesson": "cc-thread-pools",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-1092",
@@ -26285,7 +26291,8 @@
   "difficulty": 2,
   "rawQuestion": "Executors and Thread Pools",
   "lesson": "cc-thread-pools",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2091",
@@ -26323,7 +26330,8 @@
   "difficulty": 2,
   "rawQuestion": "Explain the concept of thread pools and the Executors framework.",
   "lesson": "cc-thread-pools",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2094",
@@ -26437,7 +26445,8 @@
   "difficulty": 3,
   "rawQuestion": "What are the types of thread pools in Java’s Executors framework?",
   "lesson": "cc-thread-pools",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2103",
@@ -26514,7 +26523,8 @@
   "difficulty": 3,
   "rawQuestion": "What is ForkJoinPool, and how does it work in Java?",
   "lesson": "cc-thread-pools",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2109",
@@ -26526,7 +26536,8 @@
   "difficulty": 2,
   "rawQuestion": "How does the Callable interface differ from Runnable in Java?",
   "lesson": "cc-thread-pools",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2110",
@@ -26740,7 +26751,8 @@
   "difficulty": 2,
   "rawQuestion": "How does ScheduledExecutorService work, and when is it used?",
   "lesson": "cc-thread-pools",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2127",
@@ -26998,7 +27010,8 @@
   "difficulty": 3,
   "rawQuestion": "How does ThreadPoolExecutor differ from Executors factory",
   "lesson": "cc-thread-pools",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2147",
@@ -27023,7 +27036,8 @@
   "difficulty": 3,
   "rawQuestion": "How does work stealing in ForkJoinPool improve performance?",
   "lesson": "cc-thread-pools",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2149",
@@ -27048,7 +27062,8 @@
   "difficulty": 3,
   "rawQuestion": "What are the pitfalls of blocking I/O inside a ForkJoin task?",
   "lesson": "cc-thread-pools",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2151",
@@ -27872,7 +27887,8 @@
   "difficulty": 3,
   "rawQuestion": "Cancel tasks cleanly in ExecutorService",
   "lesson": "cc-thread-pools",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2216",
@@ -27959,7 +27975,8 @@
   "difficulty": 3,
   "rawQuestion": "Divide-and-conquer over a big array (ForkJoinPool)",
   "lesson": "cc-thread-pools",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2223",
@@ -38708,7 +38725,8 @@
   "difficulty": 1,
   "rawQuestion": "What is CallableStatement in JDBC?",
   "lesson": "cc-thread-pools",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-3103",
