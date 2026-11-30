@@ -20,6 +20,11 @@ const ROUTES = ['/', '/progress', ...CHAPTERS.map((c) => `/c/${c.id}`),
 
 // Per-lesson flow checks: open a scenario tab, jump to the end, expect the computed outcome.
 const DEMO_CHECKS = {
+  'core-pass-by-value': [
+    { scenario: 'reassign', outcome: 'Reassignment invisible to caller' },
+    { scenario: 'swap', outcome: 'Variables cannot be swapped' },
+    { scenario: 'boxed', outcome: 'Boxed value unchanged' },
+  ],
   'core-strings': [
     { scenario: 'newstring', outcome: '== false for equal text' },
     { scenario: 'loop', outcome: 'Quadratic copying' },

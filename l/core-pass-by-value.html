@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pass-by-value · SpringBootJavaInterviewPrep</title>
+<meta name="description" content="Is Java pass-by-value or pass-by-reference? Explained with primitives, references to mutable objects, reassigned parameters, the swap test, immutable Integer and String arguments, and side effects on shared objects in services.">
+<link rel="canonical" href="https://springbootjavainterviewprep.vercel.app/l/core-pass-by-value">
+<meta name="theme-color" content="#f7f8fa">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231d5fd1'/%3E%3Ctext x='16' y='22' font-size='16' text-anchor='middle' fill='white' font-family='monospace'%3E%7B%7D%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="/assets/style.css">
+<script type="module" src="/assets/app.js"></script>
+</head>
+<body>
+<a class="skip" href="#app">Skip to content</a>
+<header class="top">
+  <a class="brand" href="/"><span class="logo" aria-hidden="true">{}</span> SpringBootJavaInterviewPrep</a>
+  <div id="stats" class="stats"></div>
+</header>
+<main id="app" tabindex="-1">
+<!--ssr-->
+<p><a href="/c/java-core">1. Java core</a></p>
+<h1>Pass-by-value</h1>
+<h2>Say it first</h2>
+<blockquote>Java is strictly pass-by-value. For primitives the number is copied; for objects the reference is copied, so the method and the caller point at the same object. That means a method can change the object, for example add to a list, and the caller sees it, but if the method assigns a new object to its parameter, the caller never sees that, which is the proof that it is not pass-by-reference; a swap method on two parameters cannot work. Immutable arguments like String or Integer cannot be changed at all, so i++ on an Integer parameter has no effect outside. In my own code I avoid mutating arguments and return new results instead, because hidden side effects are hard to track.</blockquote>
+<h2>Code</h2>
+<h3>Return, do not mutate</h3><pre><code>void normalise(Customer c) {
+    c.setEmail(c.getEmail().toLowerCase(Locale.ROOT));
+    c.getTags().removeIf(String::isBlank);
+}</code></pre><pre><code>Customer normalised(Customer c) {
+    return new Customer(c.name(),
+                        c.email().toLowerCase(Locale.ROOT),
+                        c.tags().stream().filter(t -&gt; !t.isBlank()).toList());
+}</code></pre>
+<h3>Out values</h3><pre><code>// return a record instead of &quot;out parameters&quot;
+record ParseResult(List&lt;Row&gt; rows, List&lt;String&gt; errors) {}
+
+ParseResult parse(Path file) { ... }
+
+var result = parse(file);
+result.rows();
+result.errors();</code></pre>
+<h3>Lambdas</h3><pre><code>int total = 0;
+orders.forEach(o -&gt; total += o.qty());          // does not compile
+
+int total = orders.stream().mapToInt(Order::qty).sum();   // compute instead
+
+// a lambda captures a copy of the value, so Java forbids changing the original</code></pre>
+<h2>Things candidates get wrong</h2>
+<ol><li><p><strong>Myth:</strong> Java passes objects by reference.</p><p><strong>Correction:</strong> It passes references by value. The object is shared, but the caller&#39;s variable cannot be rebound by the method.</p></li><li><p><strong>Myth:</strong> A method cannot change an object it receives.</p><p><strong>Correction:</strong> It can, if the object is mutable, because both sides hold references to the same object.</p></li><li><p><strong>Myth:</strong> final on a parameter makes the argument immutable.</p><p><strong>Correction:</strong> It only stops the method from reassigning its own parameter. The object can still be changed.</p></li><li><p><strong>Myth:</strong> i++ on an Integer parameter updates the caller&#39;s Integer.</p><p><strong>Correction:</strong> Integer is immutable; i++ creates a new Integer and assigns it to the local parameter.</p></li><li><p><strong>Myth:</strong> Arrays are passed by reference.</p><p><strong>Correction:</strong> Arrays are objects, so the reference is copied. Changing elements is visible; assigning a new array is not.</p></li></ol>
+<h2>Follow-up questions</h2>
+<details><summary>Why do lambdas require captured variables to be effectively final?</summary><p>The lambda gets a copy of the value. If the variable could change afterwards, the copy and the variable would silently differ, so Java forbids it.</p></details>
+<details><summary>How does this relate to defensive copies?</summary><p>Because callers share the objects they pass in, a class that stores a mutable argument should copy it, or the caller can change the class&#39;s state later.</p></details>
+<details><summary>Is a Spring bean passed by reference to the classes that inject it?</summary><p>Every injection point gets a copy of the reference to the same singleton (or its proxy), so all of them share one instance and its state.</p></details>
+<details><summary>Does String s = &quot;a&quot;; change(s) ever change s?</summary><p>No. Strings are immutable, and reassigning the parameter only changes the method&#39;s copy.</p></details>
+<details><summary>What is the cost of passing a large object?</summary><p>Only the reference is copied, a few bytes, no matter how big the object is.</p></details>
+<p>The interactive demo and scored review load with JavaScript.</p>
+<!--/ssr-->
+</main>
+<noscript><p class="wrap">The interactive demos need JavaScript. The lesson text above still works without it.</p></noscript>
+<footer class="foot"><p>Java 25 LTS · Spring Boot 4.x · Progress stays in your browser.</p></footer>
+</body>
+</html>

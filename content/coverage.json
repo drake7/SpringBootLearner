@@ -127,7 +127,7 @@
  "core-pass-by-value": {
   "total": 2,
   "unique": 2,
-  "covered": 0
+  "covered": 2
  },
  "core-reflection": {
   "total": 110,

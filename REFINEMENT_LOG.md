@@ -181,3 +181,6 @@
 
 ## 2026-11-30 — Strings and the string pool
 - Added the strings lesson: pool and interning, == vs equals, constant folding, StringBuilder, compact strings, locale, secrets, plus predict and quiz.
+
+## 2026-11-30 — Pass-by-value
+- Added the pass-by-value lesson: primitives, shared objects, reassigned parameters, the swap test, Integer, side effects, plus predict and quiz.

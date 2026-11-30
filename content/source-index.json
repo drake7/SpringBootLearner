@@ -1308,7 +1308,8 @@
   "difficulty": 1,
   "rawQuestion": "What is the difference between primitive types and reference types",
   "lesson": "core-pass-by-value",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0108",
@@ -1357,7 +1358,8 @@
   "difficulty": 1,
   "rawQuestion": "Explain pass-by-value in Java. Is Java pass-by-value or pass-by-",
   "lesson": "core-pass-by-value",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0112",
