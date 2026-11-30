@@ -24932,7 +24932,8 @@
   "difficulty": 3,
   "rawQuestion": "What is a Sealed Class in Java (Java 17 feature)?",
   "lesson": "mj-records-sealed",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2059",
@@ -26295,7 +26296,8 @@
   "difficulty": 3,
   "rawQuestion": "Limit concurrent access with permits",
   "lesson": "mj-records-sealed",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2172",
@@ -33204,7 +33206,8 @@
   "difficulty": 1,
   "rawQuestion": "What are Records in Java?",
   "lesson": "mj-records-sealed",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2744",
@@ -33216,7 +33219,8 @@
   "difficulty": 2,
   "rawQuestion": "What are Sealed Classes in Java?",
   "lesson": "mj-records-sealed",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2745",
@@ -33324,7 +33328,8 @@
   "difficulty": 2,
   "rawQuestion": "What is the difference between sealed and non-sealed classes",
   "lesson": "mj-records-sealed",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2754",
@@ -33444,7 +33449,8 @@
   "difficulty": 2,
   "rawQuestion": "What are sealed classes, and how do they improve design",
   "lesson": "mj-records-sealed",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2764",
@@ -33541,7 +33547,8 @@
   "difficulty": 2,
   "rawQuestion": "How can sealed classes simplify API design in Java?",
   "lesson": "mj-records-sealed",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2772",
@@ -33831,7 +33838,8 @@
   "difficulty": 1,
   "rawQuestion": "How do records improve serialization and DTO usage in Java",
   "lesson": "mj-records-sealed",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2796",
@@ -33843,7 +33851,8 @@
   "difficulty": 1,
   "rawQuestion": "What are the limitations of records in Java?",
   "lesson": "mj-records-sealed",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2797",
@@ -33855,7 +33864,8 @@
   "difficulty": 2,
   "rawQuestion": "How can sealed classes and pattern matching be used together",
   "lesson": "mj-records-sealed",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2798",
@@ -33867,7 +33877,8 @@
   "difficulty": 1,
   "rawQuestion": "How do sealed classes compare to enums for modeling fixed",
   "lesson": "mj-records-sealed",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2799",
@@ -34131,7 +34142,8 @@
   "difficulty": 2,
   "rawQuestion": "Replacing verbose DTOs with Records",
   "lesson": "mj-records-sealed",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2821",
@@ -34215,7 +34227,8 @@
   "difficulty": 2,
   "rawQuestion": "Restricting inheritance with Sealed Classes in a transit",
   "lesson": "mj-records-sealed",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2828",
@@ -34275,7 +34288,8 @@
   "difficulty": 2,
   "rawQuestion": "Simplifying application settings with Records",
   "lesson": "mj-records-sealed",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2833",
@@ -34516,7 +34530,8 @@
   "difficulty": 2,
   "rawQuestion": "Sealed classes for payroll roles",
   "lesson": "mj-records-sealed",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2853",
@@ -34612,7 +34627,8 @@
   "difficulty": 3,
   "rawQuestion": "Replacing verbose DTOs with Records",
   "lesson": "mj-records-sealed",
-  "dupOf": "src-2820"
+  "dupOf": "src-2820",
+  "covered": true
  },
  {
   "id": "src-2861",
@@ -34696,7 +34712,8 @@
   "difficulty": 3,
   "rawQuestion": "Restricting inheritance with Sealed Classes in a transit",
   "lesson": "mj-records-sealed",
-  "dupOf": "src-2827"
+  "dupOf": "src-2827",
+  "covered": true
  },
  {
   "id": "src-2868",
@@ -34756,7 +34773,8 @@
   "difficulty": 3,
   "rawQuestion": "Simplifying application settings with Records",
   "lesson": "mj-records-sealed",
-  "dupOf": "src-2832"
+  "dupOf": "src-2832",
+  "covered": true
  },
  {
   "id": "src-2873",
@@ -34997,7 +35015,8 @@
   "difficulty": 3,
   "rawQuestion": "Sealed classes for payroll roles",
   "lesson": "mj-records-sealed",
-  "dupOf": "src-2852"
+  "dupOf": "src-2852",
+  "covered": true
  },
  {
   "id": "src-2893",
@@ -35057,7 +35076,8 @@
   "difficulty": 3,
   "rawQuestion": "Comparing Records and primitive classes for",
   "lesson": "mj-records-sealed",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2898",

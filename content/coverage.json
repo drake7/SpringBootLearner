@@ -237,7 +237,7 @@
  "mj-records-sealed": {
   "total": 20,
   "unique": 16,
-  "covered": 0
+  "covered": 16
  },
  "mj-streams": {
   "total": 111,

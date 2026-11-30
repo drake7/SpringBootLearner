@@ -61,3 +61,6 @@
 
 ## 2026-11-30 — Modern Java: Optional
 - Added the Optional lesson: safe map chains, orElse vs orElseGet, of(null), get() on empty, map vs flatMap, Optional.stream(). Predicts checked on a JDK; links verified.
+
+## 2026-11-30 — Modern Java: Records and sealed
+- Added the Records and sealed lesson: generated members, compact constructor, shallow immutability, exhaustive switch, new subtype, unlisted subclass. Compiler messages checked on a JDK.

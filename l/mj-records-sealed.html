@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Records and sealed classes · SpringBootJavaInterviewPrep</title>
+<meta name="description" content="Java records and sealed classes explained: what a record generates, compact constructors, shallow immutability, records as DTOs, sealed hierarchies, permits, and exhaustive switch.">
+<link rel="canonical" href="https://springbootjavainterviewprep.vercel.app/l/mj-records-sealed">
+<meta name="theme-color" content="#f7f8fa">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231d5fd1'/%3E%3Ctext x='16' y='22' font-size='16' text-anchor='middle' fill='white' font-family='monospace'%3E%7B%7D%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="/assets/style.css">
+<script type="module" src="/assets/app.js"></script>
+</head>
+<body>
+<a class="skip" href="#app">Skip to content</a>
+<header class="top">
+  <a class="brand" href="/"><span class="logo" aria-hidden="true">{}</span> SpringBootJavaInterviewPrep</a>
+  <div id="stats" class="stats"></div>
+</header>
+<main id="app" tabindex="-1">
+<!--ssr-->
+<p><a href="/c/modern-java">5. Modern Java (8 → 25)</a></p>
+<h1>Records and sealed classes</h1>
+<h2>Say it first</h2>
+<blockquote>A record is a transparent carrier for data: I declare the components, and the compiler generates final fields, the constructor, accessors, equals, hashCode and toString. I validate in a compact constructor and copy mutable inputs, because records are only shallowly immutable. A sealed type lists its allowed subtypes, so the compiler knows every case. Combined with records and pattern matching, a switch over a sealed type needs no default, and adding a new subtype breaks the build exactly where a case is missing.</blockquote>
+<h2>Code</h2>
+<h3>DTO as a record</h3><pre><code>public class OrderDto {
+    private String id;
+    private long cents;
+
+    public OrderDto() { }
+    public String getId() { return id; }
+    public void setId(String id) { this.id = id; }
+    public long getCents() { return cents; }
+    public void setCents(long cents) { this.cents = cents; }
+    // plus equals, hashCode, toString...
+}</code></pre><pre><code>public record OrderDto(String id, long cents) {
+    public OrderDto {
+        Objects.requireNonNull(id);
+        if (cents &lt; 0) throw new IllegalArgumentException(&quot;cents &lt; 0&quot;);
+    }
+}
+
+@PostMapping(&quot;/orders&quot;)
+OrderDto create(@RequestBody @Valid OrderDto dto) { ... }</code></pre>
+<h3>Sealed instead of a type flag</h3><pre><code>class Payment {
+    PaymentType type;       // CARD or BANK
+    String last4;           // only for CARD
+    String iban;            // only for BANK
+}
+
+switch (p.type) {
+    case CARD -&gt; charge(p.last4);
+    default  -&gt; transfer(p.iban);   // a new type lands here silently
+}</code></pre><pre><code>sealed interface Payment permits Card, Bank { }
+record Card(String last4) implements Payment { }
+record Bank(String iban) implements Payment { }
+
+switch (p) {
+    case Card c -&gt; charge(c.last4());
+    case Bank b -&gt; transfer(b.iban());
+}   // add Wallet and this stops compiling</code></pre>
+<h3>Typed config with records</h3><pre><code>// application.yml
+// payments:
+//   timeout: 2s
+//   retries: 3
+
+@ConfigurationProperties(&quot;payments&quot;)
+public record PaymentsProperties(
+        Duration timeout,
+        @DefaultValue(&quot;3&quot;) int retries) { }
+
+@SpringBootApplication
+@ConfigurationPropertiesScan
+class App { }</code></pre>
+<h2>Things candidates get wrong</h2>
+<ol><li><p><strong>Myth:</strong> Records are fully immutable.</p><p><strong>Correction:</strong> Only the fields are final. A List or array component can still be changed through the reference. Copy with List.copyOf in a compact constructor and return unmodifiable views.</p></li><li><p><strong>Myth:</strong> A record can be a JPA entity.</p><p><strong>Correction:</strong> Entities need a no-arg constructor, mutable state and non-final classes for proxies, and records have none of those. Use records for DTOs, projections and value objects instead.</p></li><li><p><strong>Myth:</strong> Record accessors are getX() and getY().</p><p><strong>Correction:</strong> They are x() and y(), named after the components. Frameworks such as Jackson and Spring know this convention.</p></li><li><p><strong>Myth:</strong> Sealed classes are just enums with fields.</p><p><strong>Correction:</strong> An enum has a fixed set of instances. A sealed type has a fixed set of subtypes, and each can have many instances with different fields.</p></li><li><p><strong>Myth:</strong> Add a default to every switch over a sealed type to be safe.</p><p><strong>Correction:</strong> A default removes the compiler check. Without it, adding a new permitted subtype shows every switch that needs a new case.</p></li></ol>
+<h2>Follow-up questions</h2>
+<details><summary>Can a record extend another class or be extended?</summary><p>No to both. A record already extends java.lang.Record and is implicitly final. It can implement interfaces, which is how records join a sealed hierarchy.</p></details>
+<details><summary>Can you add fields or methods to a record?</summary><p>You can add static fields, static methods, instance methods and extra constructors that delegate to the canonical one. You cannot add instance fields beyond the components.</p></details>
+<details><summary>How do records behave with Java serialization?</summary><p>Records are deserialized through their canonical constructor rather than by setting fields directly, so the validation in a compact constructor also runs on deserialization.</p></details>
+<details><summary>When would you use non-sealed?</summary><p>When one branch of a closed hierarchy should be open for extension, for example a sealed Event with a non-sealed CustomEvent for plugins. Switches then need a case for CustomEvent itself.</p></details>
+<details><summary>Do permitted subclasses have to be in the same package?</summary><p>They must be in the same module. If the code is not in a named module, they must be in the same package. If they are in the same source file, the permits clause can be inferred.</p></details>
+<p>The interactive demo and scored review load with JavaScript.</p>
+<!--/ssr-->
+</main>
+<noscript><p class="wrap">The interactive demos need JavaScript. The lesson text above still works without it.</p></noscript>
+<footer class="foot"><p>Java 25 LTS · Spring Boot 4.x · Progress stays in your browser.</p></footer>
+</body>
+</html>

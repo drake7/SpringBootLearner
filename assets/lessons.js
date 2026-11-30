@@ -330,9 +330,9 @@ export const CHAPTERS = [
         id: "mj-records-sealed",
         title: "Records and sealed classes",
         kind: "quiz",
-        predict: false,
+        predict: true,
         tier: "free",
-        ready: false
+        ready: true
       },
       {
         id: "mj-pattern-matching",

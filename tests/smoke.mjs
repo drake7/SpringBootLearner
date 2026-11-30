@@ -20,6 +20,11 @@ const ROUTES = ['/', '/progress', ...CHAPTERS.map((c) => `/c/${c.id}`),
 
 // Per-lesson flow checks: open a scenario tab, jump to the end, expect the computed outcome.
 const DEMO_CHECKS = {
+  'mj-records-sealed': [
+    { scenario: 'equals', outcome: 'true' },
+    { scenario: 'shallow', outcome: '[ana, bo]' },
+    { scenario: 'newtype', outcome: 'Compile error' },
+  ],
   'mj-optional': [
     { scenario: 'chain', outcome: 'Unknown' },
     { scenario: 'eager', outcome: 'Database called even though the value was present' },
