@@ -2359,7 +2359,8 @@
   "difficulty": 3,
   "rawQuestion": "Adding retry mechanism via annotations",
   "lesson": "mp-timeouts-retries",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0197",
@@ -2371,7 +2372,8 @@
   "difficulty": 3,
   "rawQuestion": "Controlling method call frequency with a rate limiting",
   "lesson": "mp-timeouts-retries",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0198",
@@ -3095,7 +3097,8 @@
   "difficulty": 2,
   "rawQuestion": "How do you manage connection timeouts in JDBC?",
   "lesson": "mp-timeouts-retries",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0256",
@@ -3235,7 +3238,8 @@
   "difficulty": 2,
   "rawQuestion": "How do you manage database connection timeouts in JDBC?",
   "lesson": "mp-timeouts-retries",
-  "dupOf": "src-0255"
+  "dupOf": "src-0255",
+  "covered": true
  },
  {
   "id": "src-0267",
@@ -4802,7 +4806,8 @@
   "difficulty": 1,
   "rawQuestion": "What is the role of @Timeout in JUnit 5?",
   "lesson": "mp-timeouts-retries",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0392",
@@ -5260,7 +5265,8 @@
   "difficulty": 3,
   "rawQuestion": "How do you test retry logic in Java applications?",
   "lesson": "mp-timeouts-retries",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0430",
@@ -5284,7 +5290,8 @@
   "difficulty": 3,
   "rawQuestion": "How do you test scheduled retries and background jobs?",
   "lesson": "mp-timeouts-retries",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0432",
@@ -5609,7 +5616,8 @@
   "difficulty": 3,
   "rawQuestion": "API fetch with retry (up to 3 attempts)",
   "lesson": "mp-timeouts-retries",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0459",
@@ -7154,7 +7162,8 @@
   "difficulty": 3,
   "rawQuestion": "How do you implement rate limiting in a Spring Boot",
   "lesson": "mp-timeouts-retries",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0585",
@@ -10970,7 +10979,8 @@
   "difficulty": 3,
   "rawQuestion": "Bulkhead & Rate Limiter — isolating a noisy tenant",
   "lesson": "mp-timeouts-retries",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0885",
@@ -11995,7 +12005,8 @@
   "difficulty": 2,
   "rawQuestion": "How can you implement rate limiting in Java applications?",
   "lesson": "mp-timeouts-retries",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0970",
@@ -13610,7 +13621,8 @@
   "difficulty": 2,
   "rawQuestion": "How can Java applications implement API rate limiting in cloud",
   "lesson": "mp-timeouts-retries",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-1104",
@@ -13634,7 +13646,8 @@
   "difficulty": 3,
   "rawQuestion": "How do Java applications implement the Bulkhead pattern in",
   "lesson": "mp-timeouts-retries",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-1106",
@@ -13646,7 +13659,8 @@
   "difficulty": 3,
   "rawQuestion": "How can Java applications implement retries with exponential",
   "lesson": "mp-timeouts-retries",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-1107",
@@ -14737,7 +14751,8 @@
   "difficulty": 3,
   "rawQuestion": "Rate Limiting in a Cloud Java API (AWS)",
   "lesson": "mp-timeouts-retries",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-1197",
@@ -15408,7 +15423,8 @@
   "difficulty": 2,
   "rawQuestion": "How can you implement rate limiting in Spring Cloud Gateway?",
   "lesson": "mp-timeouts-retries",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-1250",
@@ -16810,7 +16826,8 @@
   "difficulty": 2,
   "rawQuestion": "Rate Limiting & DDOS Protection",
   "lesson": "mp-timeouts-retries",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-1362",
@@ -19769,7 +19786,8 @@
   "difficulty": 3,
   "rawQuestion": "How do you implement query timeouts in Hibernate?",
   "lesson": "mp-timeouts-retries",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-1593",
@@ -22354,7 +22372,8 @@
   "difficulty": 3,
   "rawQuestion": "Rate Limiting Filter (Bucket4j)",
   "lesson": "mp-timeouts-retries",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-1795",
@@ -22768,7 +22787,8 @@
   "difficulty": 3,
   "rawQuestion": "API Rate Limiting at Gateway",
   "lesson": "mp-timeouts-retries",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-1829",
@@ -23553,7 +23573,8 @@
   "difficulty": 2,
   "rawQuestion": "Skip and Retry Policies (retries for transient errors,",
   "lesson": "mp-timeouts-retries",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-1891",
@@ -26902,7 +26923,8 @@
   "difficulty": 3,
   "rawQuestion": "Retrying flaky API calls with timeout",
   "lesson": "mp-timeouts-retries",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2168",
@@ -27507,7 +27529,8 @@
   "difficulty": 3,
   "rawQuestion": "Throttling API calls with limited concurrency",
   "lesson": "mp-timeouts-retries",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2218",
@@ -28711,7 +28734,8 @@
   "difficulty": 2,
   "rawQuestion": "Retry payments up to 3 times, then notify the user if",
   "lesson": "mp-timeouts-retries",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2318",
@@ -28759,7 +28783,8 @@
   "difficulty": 2,
   "rawQuestion": "Retrying connections to a remote server before failing",
   "lesson": "mp-timeouts-retries",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2322",
@@ -29206,7 +29231,8 @@
   "difficulty": 2,
   "rawQuestion": "How can you configure a timeout for HttpURLConnection?",
   "lesson": "mp-timeouts-retries",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2359",
@@ -29786,7 +29812,8 @@
   "difficulty": 2,
   "rawQuestion": "Configuring timeouts for TCP sockets",
   "lesson": "mp-timeouts-retries",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2407",
@@ -29846,7 +29873,8 @@
   "difficulty": 3,
   "rawQuestion": "Configuring timeouts for a TCP client",
   "lesson": "mp-timeouts-retries",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2412",
@@ -30122,7 +30150,8 @@
   "difficulty": 3,
   "rawQuestion": "Throttling HTTP requests with rate limiting",
   "lesson": "mp-timeouts-retries",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2435",
@@ -30231,7 +30260,8 @@
   "difficulty": 3,
   "rawQuestion": "Setting timeouts for slow API servers",
   "lesson": "mp-timeouts-retries",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2444",
@@ -36767,7 +36797,8 @@
   "difficulty": 3,
   "rawQuestion": "How do you implement I/O timeouts with NIO channels?",
   "lesson": "mp-timeouts-retries",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2980",
@@ -36913,7 +36944,8 @@
   "difficulty": 3,
   "rawQuestion": "How do you throttle I/O producers to avoid overwhelming consumers",
   "lesson": "mp-timeouts-retries",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2992",

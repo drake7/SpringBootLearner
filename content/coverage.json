@@ -282,7 +282,7 @@
  "mp-timeouts-retries": {
   "total": 32,
   "unique": 31,
-  "covered": 0
+  "covered": 31
  },
  "sec-authn-authz": {
   "total": 181,

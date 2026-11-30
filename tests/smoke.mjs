@@ -20,6 +20,11 @@ const ROUTES = ['/', '/progress', ...CHAPTERS.map((c) => `/c/${c.id}`),
 
 // Per-lesson flow checks: open a scenario tab, jump to the end, expect the computed outcome.
 const DEMO_CHECKS = {
+  'mp-timeouts-retries': [
+    { scenario: 'notimeout', outcome: 'All 200 threads stuck waiting' },
+    { scenario: 'storm', outcome: '27 calls for one request' },
+    { scenario: 'idem', outcome: 'Charged once thanks to the idempotency key' },
+  ],
   'core-design-patterns': [
     { scenario: 'singleton', outcome: "Requests see each other's data" },
     { scenario: 'strategy', outcome: 'Card strategy chosen without if/else' },

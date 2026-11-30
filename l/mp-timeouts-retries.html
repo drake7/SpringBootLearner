@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Timeouts, retries, backoff, bulkheads · SpringBootJavaInterviewPrep</title>
+<meta name="description" content="Timeouts, retries, exponential backoff with jitter, idempotency keys and bulkheads for Spring Boot microservices: why missing timeouts exhaust threads, how stacked retries multiply load, and how to retry safely.">
+<link rel="canonical" href="https://springbootjavainterviewprep.vercel.app/l/mp-timeouts-retries">
+<meta name="theme-color" content="#f7f8fa">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231d5fd1'/%3E%3Ctext x='16' y='22' font-size='16' text-anchor='middle' fill='white' font-family='monospace'%3E%7B%7D%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="/assets/style.css">
+<script type="module" src="/assets/app.js"></script>
+</head>
+<body>
+<a class="skip" href="#app">Skip to content</a>
+<header class="top">
+  <a class="brand" href="/"><span class="logo" aria-hidden="true">{}</span> SpringBootJavaInterviewPrep</a>
+  <div id="stats" class="stats"></div>
+</header>
+<main id="app" tabindex="-1">
+<!--ssr-->
+<p><a href="/c/microservices">12. Microservices and production</a></p>
+<h1>Timeouts, retries, backoff, bulkheads</h1>
+<h2>Say it first</h2>
+<blockquote>Every remote call gets a connect and a read timeout, shorter than what its own caller will wait, because a missing timeout lets one hung dependency hold every thread. I retry only temporary failures and only operations that are safe to repeat, using idempotency keys for writes like payments. Retries use exponential backoff with jitter, two or three attempts at most, and happen at one layer of the call chain, since retries at every layer multiply load on the service that is already struggling. And each dependency sits behind a bulkhead, so a slow one can only use a small share of the service.</blockquote>
+<h2>Code</h2>
+<h3>Retry policy</h3><pre><code>for (int i = 0; i &lt; 5; i++) {
+    try {
+        return client.post(order);          // not idempotent
+    } catch (Exception e) {                  // also retries 400 Bad Request
+        Thread.sleep(1000);                  // everyone retries together
+    }
+}</code></pre><pre><code>@Retryable(includes = { ResourceAccessException.class,
+                        HttpServerErrorException.ServiceUnavailable.class },
+           maxRetries = 2, delay = 200, multiplier = 2, maxDelay = 2000, jitter = 100)
+public Stock stockFor(String sku) { ... }      // a read, safe to repeat
+
+// enabled with @EnableResilientMethods on a configuration class</code></pre>
+<h3>Timeout budget</h3><pre><code>gateway   timeout 3 s
+  orders    read timeout 10 s      // still working after the gateway gave up
+    inventory read timeout 30 s</code></pre><pre><code>gateway   timeout 3 s
+  orders    read timeout 2.5 s, 1 retry at most if time is left
+    inventory read timeout 1 s
+
+// Better still: pass the deadline along (for example a header)
+// and skip work when it has already passed</code></pre>
+<h3>Resilience4j</h3><pre><code>resilience4j:
+  retry:
+    instances:
+      inventory:
+        max-attempts: 3                 # includes the first call
+        wait-duration: 200ms
+        enable-exponential-backoff: true
+        exponential-backoff-multiplier: 2
+        enable-randomized-wait: true
+        retry-exceptions:
+          - org.springframework.web.client.ResourceAccessException
+  bulkhead:
+    instances:
+      recommendations:
+        max-concurrent-calls: 20
+        max-wait-duration: 0            # reject immediately when full</code></pre>
+<h2>Things candidates get wrong</h2>
+<ol><li><p><strong>Myth:</strong> HTTP clients have sensible timeouts by default.</p><p><strong>Correction:</strong> Many default to waiting a very long time or forever. Set connect and read timeouts explicitly on every client.</p></li><li><p><strong>Myth:</strong> More retries make the system more reliable.</p><p><strong>Correction:</strong> Retries add load exactly when a service is overloaded. Two or three attempts, at one layer, with backoff and jitter.</p></li><li><p><strong>Myth:</strong> A timeout means the call failed.</p><p><strong>Correction:</strong> It means you do not know. The other side may have done the work, so retrying a write needs idempotency.</p></li><li><p><strong>Myth:</strong> Exponential backoff alone is enough.</p><p><strong>Correction:</strong> Without jitter, clients that failed together retry together. Randomness spreads them out.</p></li><li><p><strong>Myth:</strong> Virtual threads make bulkheads unnecessary.</p><p><strong>Correction:</strong> Threads become cheap, but the dependency&#39;s capacity does not grow. A limit on concurrent calls still protects it, and you.</p></li></ol>
+<h2>Follow-up questions</h2>
+<details><summary>How do you choose a read timeout?</summary><p>From the dependency&#39;s measured latency, for example a little above its p99, and from the caller&#39;s budget: it must leave room for the rest of the request. Then alert on timeouts, since they mean either the dependency is slow or the setting is wrong.</p></details>
+<details><summary>Where in a call chain should retries happen?</summary><p>At one layer, usually the one closest to the failing call, or at the edge. Inner layers fail fast and report the error. Some teams also use a retry budget, such as at most 10% extra calls.</p></details>
+<details><summary>Which HTTP status codes do you retry?</summary><p>Connection errors, timeouts, 503 and 429 (respecting Retry-After), sometimes 502 and 504. Not 4xx in general, because the same request will fail the same way.</p></details>
+<details><summary>How does a provider implement idempotency keys?</summary><p>It stores the key with the result under a unique constraint. A repeat with the same key returns the stored result; a concurrent repeat waits or gets a conflict. Keys expire after a time window.</p></details>
+<details><summary>What is the difference between a semaphore and a thread pool bulkhead?</summary><p>A semaphore bulkhead limits concurrent calls on the caller&#39;s own threads. A thread pool bulkhead runs calls on a separate, bounded pool and queue, so the caller can also stop waiting. Semaphores are simpler and fit virtual threads.</p></details>
+<p>The interactive demo and scored review load with JavaScript.</p>
+<!--/ssr-->
+</main>
+<noscript><p class="wrap">The interactive demos need JavaScript. The lesson text above still works without it.</p></noscript>
+<footer class="foot"><p>Java 25 LTS · Spring Boot 4.x · Progress stays in your browser.</p></footer>
+</body>
+</html>

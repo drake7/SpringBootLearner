@@ -106,3 +106,6 @@
 
 ## 2026-11-30 — Design patterns
 - Added the design patterns lesson: Spring's own uses of singleton, strategy, template, proxy, observer and decorator, plus three code-review cases.
+
+## 2026-11-30 — Timeouts and retries
+- Added the timeouts, retries, backoff and bulkheads lesson with six flows and three review cases.
