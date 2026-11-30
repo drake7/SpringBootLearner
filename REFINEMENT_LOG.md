@@ -13,3 +13,5 @@
 - Shell: History-API router, 83-lesson registry with `tier`/`ready` flags, quiz + predict engine, scored review engine with partial credit, seeded PRNG, tiny highlighter, safe localStorage (XP only on best-score gains, daily streak, badges).
 - Flagship `data-transactional`: computed model of the transaction interceptor (8 controls, 6 presets, live log, DB state, peak connections), 4 code tabs, 5 misconceptions, 6 follow-ups, 3 predict-the-output, 3 scored scenarios.
 - Prerender (16 pages + sitemap + robots), smoke test at 390px (console errors, overflow, labels, focus, demo→predict→review→XP), `tests/tx-model.mjs` (15 Spring-behaviour assertions). Remapped 16 false-positive "transaction" source items to their real lessons.
+
+- Added `scripts/serve.mjs` (`npm run serve`): zero-dependency local preview with the same routing as Vercel.
