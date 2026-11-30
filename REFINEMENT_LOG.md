@@ -115,3 +115,6 @@
 
 ## 2026-11-30 — Kafka consumer groups
 - Added the Kafka consumer groups and offsets lesson with six flows (partitions, idle consumers, keys, replay, poll timeouts, auto.offset.reset) and three review cases.
+
+## 2026-11-30 — Kafka delivery
+- Added the Kafka delivery lesson: default error handling, DLT, retry topics, dual write vs outbox, exactly-once, plus three review cases.

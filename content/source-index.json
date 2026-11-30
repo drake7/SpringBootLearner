@@ -7033,7 +7033,8 @@
   "difficulty": 3,
   "rawQuestion": "What is the Outbox pattern, and why is it important in",
   "lesson": "mp-kafka-delivery",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0574",
@@ -11010,7 +11011,8 @@
   "difficulty": 3,
   "rawQuestion": "Outbox & Saga — Order → Payment → Inventory",
   "lesson": "mp-kafka-delivery",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0887",
@@ -13203,7 +13205,8 @@
   "difficulty": 3,
   "rawQuestion": "How do Java applications handle distributed transactions in",
   "lesson": "mp-kafka-delivery",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-1069",
@@ -23687,7 +23690,8 @@
   "difficulty": 3,
   "rawQuestion": "Error Handling in Kafka Consumers (retry, then dead-",
   "lesson": "mp-kafka-delivery",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-1898",
@@ -23699,7 +23703,8 @@
   "difficulty": 3,
   "rawQuestion": "Exactly-Once Processing (financial transactions",
   "lesson": "mp-kafka-delivery",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-1899",
@@ -23711,7 +23716,8 @@
   "difficulty": 3,
   "rawQuestion": "Kafka Transactions (produce and consume",
   "lesson": "mp-kafka-delivery",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-1900",

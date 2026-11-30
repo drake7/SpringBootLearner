@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kafka delivery: commits, retries, DLT, exactly-once · SpringBootJavaInterviewPrep</title>
+<meta name="description" content="Kafka delivery guarantees with Spring for Apache Kafka: DefaultErrorHandler retries, back off and dead-letter topics, @RetryableTopic non-blocking retries, the dual-write problem and the transactional outbox, idempotent consumers, idempotent producers and exactly-once with Kafka transactions.">
+<link rel="canonical" href="https://springbootjavainterviewprep.vercel.app/l/mp-kafka-delivery">
+<meta name="theme-color" content="#f7f8fa">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231d5fd1'/%3E%3Ctext x='16' y='22' font-size='16' text-anchor='middle' fill='white' font-family='monospace'%3E%7B%7D%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="/assets/style.css">
+<script type="module" src="/assets/app.js"></script>
+</head>
+<body>
+<a class="skip" href="#app">Skip to content</a>
+<header class="top">
+  <a class="brand" href="/"><span class="logo" aria-hidden="true">{}</span> SpringBootJavaInterviewPrep</a>
+  <div id="stats" class="stats"></div>
+</header>
+<main id="app" tabindex="-1">
+<!--ssr-->
+<p><a href="/c/microservices">12. Microservices and production</a></p>
+<h1>Kafka delivery: commits, retries, DLT, exactly-once</h1>
+<h2>Say it first</h2>
+<blockquote>Kafka with Spring is at-least-once by default, so I design for duplicates and failures. For failing records I configure the DefaultErrorHandler with a back off and a dead-letter topic, because by default it retries nine times without waiting and then just logs and skips the record, and I mark errors that will never succeed as not retryable. If blocking a partition is too costly, @RetryableTopic retries through separate topics, giving up ordering for those records. When a service must save data and publish an event, I use a transactional outbox instead of a dual write. Exactly-once with Kafka transactions only covers Kafka-to-Kafka work, so every consumer with side effects deduplicates by event id.</blockquote>
+<h2>Code</h2>
+<h3>Error handler</h3><pre><code>new DefaultErrorHandler(new FixedBackOff(5000, FixedBackOff.UNLIMITED_ATTEMPTS));
+// one bad record blocks its partition until someone notices the lag</code></pre><pre><code>var backOff = new ExponentialBackOff(1000, 2.0);
+backOff.setMaxAttempts(3);
+var handler = new DefaultErrorHandler(
+    new DeadLetterPublishingRecoverer(template), backOff);
+handler.addNotRetryableExceptions(ValidationException.class,
+                                  InvalidPayloadException.class);</code></pre>
+<h3>Dual write</h3><pre><code>orders.save(order);                     // commits
+kafka.send(&quot;orders&quot;, key, event);       // can fail after the commit</code></pre><pre><code>@Transactional
+void place(Order o) {
+    orders.save(o);
+    outbox.save(OutboxEvent.of(&quot;orders&quot;, o.id(), new OrderPlaced(o.id())));
+}
+// a relay or CDC (Debezium) publishes outbox rows to Kafka</code></pre>
+<h3>Guarantees</h3><pre><code>Producer      acks=all + enable.idempotence=true (defaults)
+              -&gt; broker retries never duplicate a record in the log
+
+Consumer      commit after processing (Spring default)
+              -&gt; at-least-once: replays after crashes and rebalances
+
+Kafka -&gt; Kafka  transactions (transaction-id-prefix) + read_committed
+              -&gt; output and offsets commit together: exactly-once
+
+Kafka -&gt; DB, email, HTTP
+              -&gt; not covered: deduplicate by event id</code></pre>
+<h2>Things candidates get wrong</h2>
+<ol><li><p><strong>Myth:</strong> Spring Kafka stops on a failing record until it is fixed.</p><p><strong>Correction:</strong> By default the DefaultErrorHandler tries 10 times quickly, logs the record and moves on. Without a recoverer, the record is effectively dropped.</p></li><li><p><strong>Myth:</strong> Exactly-once means my listener runs once per record.</p><p><strong>Correction:</strong> Kafka transactions make Kafka output and offsets atomic. The listener can still run more than once, and side effects outside Kafka repeat.</p></li><li><p><strong>Myth:</strong> Sending the event after the database commit is safe enough.</p><p><strong>Correction:</strong> A crash or broker outage between the two loses the event. Use an outbox, or CDC on the outbox table.</p></li><li><p><strong>Myth:</strong> Retry topics are always better than blocking retries.</p><p><strong>Correction:</strong> They keep the partition moving but give up ordering for retried records. For events that must be applied in order, blocking retries plus a DLT may be the right choice.</p></li><li><p><strong>Myth:</strong> A dead-letter topic is the end of the story.</p><p><strong>Correction:</strong> Records in the DLT need monitoring, an owner, and a way to replay them once the cause is fixed.</p></li></ol>
+<h2>Follow-up questions</h2>
+<details><summary>What should go straight to the DLT without retries?</summary><p>Errors that will fail the same way every time: bad payloads, deserialization and validation errors, unknown event types. Mark them not retryable. Retry only what can succeed later, such as timeouts and unavailable dependencies.</p></details>
+<details><summary>How do you replay a dead-letter topic?</summary><p>Fix the cause, then run a small consumer, or a tool, that reads the DLT and republishes records to the original topic, relying on idempotent consumers. The DLT headers record where each record came from and why it failed.</p></details>
+<details><summary>Why can auto-created retry and DLT topics cause trouble?</summary><p>Spring&#39;s auto-created retry topics have one partition by default, and the dead-letter recoverer publishes to the same partition number as the original record by default. Create these topics yourself with as many partitions as the source.</p></details>
+<details><summary>How does an idempotent producer avoid duplicates?</summary><p>The broker gives the producer an id and tracks a sequence number per partition. If a retry sends a batch the broker has already written, the broker recognises the sequence and does not write it again.</p></details>
+<details><summary>Outbox with polling or with CDC?</summary><p>Polling is simple and needs only the database, but adds query load and latency. CDC tools such as Debezium read the database&#39;s change log, so publishing is fast and in commit order, at the cost of running more infrastructure.</p></details>
+<p>The interactive demo and scored review load with JavaScript.</p>
+<!--/ssr-->
+</main>
+<noscript><p class="wrap">The interactive demos need JavaScript. The lesson text above still works without it.</p></noscript>
+<footer class="foot"><p>Java 25 LTS · Spring Boot 4.x · Progress stays in your browser.</p></footer>
+</body>
+</html>

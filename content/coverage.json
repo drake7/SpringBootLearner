@@ -267,7 +267,7 @@
  "mp-kafka-delivery": {
   "total": 6,
   "unique": 6,
-  "covered": 0
+  "covered": 6
  },
  "mp-observability": {
   "total": 33,
