@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>JPA mapping and relationships · SpringBootJavaInterviewPrep</title>
+<meta name="description" content="JPA mapping explained: entities and ids, IDENTITY vs SEQUENCE generation, owning and inverse sides, default fetch types, cascade and orphanRemoval, enums, embeddables, inheritance, and equals/hashCode for entities.">
+<link rel="canonical" href="https://springbootjavainterviewprep.vercel.app/l/data-jpa-mapping">
+<meta name="theme-color" content="#f7f8fa">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231d5fd1'/%3E%3Ctext x='16' y='22' font-size='16' text-anchor='middle' fill='white' font-family='monospace'%3E%7B%7D%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="/assets/style.css">
+<script type="module" src="/assets/app.js"></script>
+</head>
+<body>
+<a class="skip" href="#app">Skip to content</a>
+<header class="top">
+  <a class="brand" href="/"><span class="logo" aria-hidden="true">{}</span> SpringBootJavaInterviewPrep</a>
+  <div id="stats" class="stats"></div>
+</header>
+<main id="app" tabindex="-1">
+<!--ssr-->
+<p><a href="/c/data">9. Data</a></p>
+<h1>JPA mapping and relationships</h1>
+<h2>Say it first</h2>
+<blockquote>A JPA mapping tells Hibernate how classes map to tables. In a bidirectional relationship the @ManyToOne side owns the foreign key and the collection side uses mappedBy, so I keep both sides in sync with helper methods. I make associations LAZY, because to-one defaults to EAGER and causes extra queries, and fetch per use case. I prefer pooled SEQUENCE ids over IDENTITY so inserts can be batched, store enums as strings, use cascade and orphanRemoval only for true parent-child aggregates, and write equals and hashCode so they stay stable before and after persist.</blockquote>
+<h2>Code</h2>
+<h3>Many-to-many</h3><pre><code>@ManyToMany
+private List&lt;Tag&gt; tags;
+// no place for &quot;added_at&quot; or &quot;added_by&quot;
+// removing one tag from a List can delete and reinsert all rows</code></pre><pre><code>@Entity
+class ArticleTag {
+    @EmbeddedId ArticleTagId id;
+    @ManyToOne(fetch = LAZY) @MapsId(&quot;articleId&quot;) Article article;
+    @ManyToOne(fetch = LAZY) @MapsId(&quot;tagId&quot;)     Tag tag;
+    Instant addedAt;
+}</code></pre>
+<h3>Cascades</h3><pre><code>@ManyToOne(cascade = CascadeType.ALL)
+private Country country;
+// deleting a customer tries to delete the country,
+// which every other customer still references</code></pre><pre><code>@ManyToOne(fetch = FetchType.LAZY)
+private Country country;                       // no cascade
+
+@OneToMany(mappedBy = &quot;customer&quot;, cascade = CascadeType.ALL, orphanRemoval = true)
+private List&lt;Address&gt; addresses = new ArrayList&lt;&gt;();</code></pre>
+<h3>Value types and inheritance</h3><pre><code>@Embeddable
+record Money(long cents, String currency) { }   // records work as embeddables
+
+@Entity
+class Invoice {
+    @Embedded
+    @AttributeOverride(name = &quot;cents&quot;, column = @Column(name = &quot;total_cents&quot;))
+    private Money total;
+
+    @Convert(converter = YearMonthConverter.class)
+    private YearMonth period;
+}
+
+@Entity
+@Inheritance(strategy = InheritanceType.SINGLE_TABLE)
+@DiscriminatorColumn(name = &quot;kind&quot;)
+abstract class Payment { @Id @GeneratedValue Long id; long cents; }
+
+@Entity @DiscriminatorValue(&quot;CARD&quot;) class CardPayment extends Payment { String last4; }
+@Entity @DiscriminatorValue(&quot;BANK&quot;) class BankPayment extends Payment { String iban; }</code></pre>
+<h2>Things candidates get wrong</h2>
+<ol><li><p><strong>Myth:</strong> Adding a child to the parent&#39;s collection is enough to save the relationship.</p><p><strong>Correction:</strong> Only the owning side, usually the @ManyToOne, is written. Set both sides, ideally through a helper method on the parent.</p></li><li><p><strong>Myth:</strong> All associations are lazy by default.</p><p><strong>Correction:</strong> @ManyToOne and @OneToOne are EAGER by default. Mark them LAZY explicitly.</p></li><li><p><strong>Myth:</strong> IDENTITY is the best id strategy because it is the simplest.</p><p><strong>Correction:</strong> It forces Hibernate to insert immediately to learn the id, which disables JDBC insert batching. A pooled sequence is faster for bulk inserts.</p></li><li><p><strong>Myth:</strong> cascade = REMOVE and orphanRemoval do the same thing.</p><p><strong>Correction:</strong> REMOVE deletes children when the parent is deleted. orphanRemoval also deletes a child that is just removed from the collection.</p></li><li><p><strong>Myth:</strong> Lombok @Data is fine on entities.</p><p><strong>Correction:</strong> Its equals, hashCode and toString touch every field, including lazy associations, which can trigger queries, LazyInitializationException or infinite recursion between parent and child.</p></li></ol>
+<h2>Follow-up questions</h2>
+<details><summary>SINGLE_TABLE, JOINED or TABLE_PER_CLASS?</summary><p>SINGLE_TABLE is fastest (no joins) but subclass columns must be nullable. JOINED is normalized and allows NOT NULL per subclass, at the cost of joins. TABLE_PER_CLASS makes polymorphic queries use UNION, so it is rarely the right choice.</p></details>
+<details><summary>What is the difference between @MappedSuperclass and an entity superclass?</summary><p>@MappedSuperclass only shares mapped fields such as id and audit columns; it has no table and cannot be queried. An entity superclass takes part in an inheritance strategy and polymorphic queries.</p></details>
+<details><summary>How do you map a composite primary key?</summary><p>With an @Embeddable key class used as @EmbeddedId, or with @IdClass. The key class needs equals and hashCode. @MapsId links key parts to @ManyToOne associations.</p></details>
+<details><summary>What is a natural id?</summary><p>A business key such as an ISBN or email that is unique and rarely changes. Hibernate&#39;s @NaturalId lets you load by it efficiently, and it is a good basis for equals and hashCode.</p></details>
+<details><summary>When do you use an AttributeConverter?</summary><p>To store a type JPA does not know, or to store a known type differently: an enum as a stable code, a YearMonth as a string, or a value object as a single column.</p></details>
+<p>The interactive demo and scored review load with JavaScript.</p>
+<!--/ssr-->
+</main>
+<noscript><p class="wrap">The interactive demos need JavaScript. The lesson text above still works without it.</p></noscript>
+<footer class="foot"><p>Java 25 LTS · Spring Boot 4.x · Progress stays in your browser.</p></footer>
+</body>
+</html>

@@ -85,3 +85,6 @@
 
 ## 2026-11-30 — Data: Persistence context
 - Added the Persistence context lesson: first-level cache, dirty checking, detached edits, lazy loading after the transaction, auto flush, bulk flush/clear. Links checked: Jakarta Persistence 3.2, Hibernate 7.0 guide.
+
+## 2026-11-30 — Data: JPA mapping
+- Added the JPA mapping lesson: owning side, IDENTITY vs SEQUENCE, EAGER to-one default, ORDINAL enums, orphanRemoval, entity equals/hashCode.

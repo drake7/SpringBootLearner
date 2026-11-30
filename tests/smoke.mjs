@@ -20,6 +20,11 @@ const ROUTES = ['/', '/progress', ...CHAPTERS.map((c) => `/c/${c.id}`),
 
 // Per-lesson flow checks: open a scenario tab, jump to the end, expect the computed outcome.
 const DEMO_CHECKS = {
+  'data-jpa-mapping': [
+    { scenario: 'owning', outcome: 'order_id saved as null' },
+    { scenario: 'eager', outcome: '101 SELECTs' },
+    { scenario: 'hash', outcome: 'contains() is false' },
+  ],
   'data-persistence-context': [
     { scenario: 'cache', outcome: '1 SELECT' },
     { scenario: 'detached', outcome: 'Change lost' },

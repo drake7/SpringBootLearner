@@ -14743,7 +14743,8 @@
   "difficulty": 1,
   "rawQuestion": "What is the difference between @Entity and @Table annotations in",
   "lesson": "data-jpa-mapping",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-1208",
@@ -14917,7 +14918,8 @@
   "difficulty": 2,
   "rawQuestion": "What is the difference between @Entity and @MappedSuperclass",
   "lesson": "data-jpa-mapping",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-1222",
@@ -14989,7 +14991,8 @@
   "difficulty": 2,
   "rawQuestion": "What is the purpose of @JoinTable in JPA, and when is it used?",
   "lesson": "data-jpa-mapping",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-1228",
@@ -15014,7 +15017,8 @@
   "difficulty": 2,
   "rawQuestion": "What is @Cascade in Hibernate, and how does it differ from",
   "lesson": "data-jpa-mapping",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-1230",
@@ -15026,7 +15030,8 @@
   "difficulty": 2,
   "rawQuestion": "How does Hibernate handle bidirectional relationships, and what",
   "lesson": "data-jpa-mapping",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-1231",
@@ -15101,7 +15106,8 @@
   "difficulty": 2,
   "rawQuestion": "How does Hibernate implement inheritance mapping?",
   "lesson": "data-jpa-mapping",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-1237",
@@ -16905,7 +16911,8 @@
   "difficulty": 2,
   "rawQuestion": "What is the difference between @Entity and @Table in Hibernate?",
   "lesson": "data-jpa-mapping",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-1382",
@@ -16917,7 +16924,8 @@
   "difficulty": 2,
   "rawQuestion": "What is the purpose of @Id and @GeneratedValue in Hibernate?",
   "lesson": "data-jpa-mapping",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-1383",
@@ -16929,7 +16937,8 @@
   "difficulty": 2,
   "rawQuestion": "What is the purpose of @Column in Hibernate?",
   "lesson": "data-jpa-mapping",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-1384",
@@ -16954,7 +16963,8 @@
   "difficulty": 2,
   "rawQuestion": "What is @Enumerated in Hibernate, and when is it used?",
   "lesson": "data-jpa-mapping",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-1386",
@@ -16966,7 +16976,8 @@
   "difficulty": 2,
   "rawQuestion": "What is @Temporal in Hibernate, and when is it used?",
   "lesson": "data-jpa-mapping",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-1387",
@@ -16978,7 +16989,8 @@
   "difficulty": 2,
   "rawQuestion": "What is @Lob in Hibernate, and when is it used?",
   "lesson": "data-jpa-mapping",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-1388",
@@ -16990,7 +17002,8 @@
   "difficulty": 2,
   "rawQuestion": "What are @Embedded and @Embeddable in Hibernate, and how",
   "lesson": "data-jpa-mapping",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-1389",
@@ -17015,7 +17028,8 @@
   "difficulty": 2,
   "rawQuestion": "How do you define composite keys using @IdClass vs",
   "lesson": "data-jpa-mapping",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-1391",
@@ -17027,7 +17041,8 @@
   "difficulty": 3,
   "rawQuestion": "What is the role of @MappedSuperclass in inheritance mapping?",
   "lesson": "data-jpa-mapping",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-1392",
@@ -17405,7 +17420,8 @@
   "difficulty": 2,
   "rawQuestion": "What are Natural IDs in Hibernate, and when should you use",
   "lesson": "data-jpa-mapping",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-1422",
@@ -18253,7 +18269,8 @@
   "difficulty": 2,
   "rawQuestion": "What are Natural IDs in Hibernate, and how are they used?",
   "lesson": "data-jpa-mapping",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-1489",
@@ -18381,7 +18398,8 @@
   "difficulty": 2,
   "rawQuestion": "What are Natural IDs in Hibernate, and why are they used?",
   "lesson": "data-jpa-mapping",
-  "dupOf": "src-1488"
+  "dupOf": "src-1488",
+  "covered": true
  },
  {
   "id": "src-1499",
@@ -18532,7 +18550,8 @@
   "difficulty": 3,
   "rawQuestion": "What is the difference between UserType and AttributeConverter",
   "lesson": "data-jpa-mapping",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-1511",
@@ -19168,7 +19187,8 @@
   "difficulty": 2,
   "rawQuestion": "What are Natural IDs in Hibernate, and when should you use",
   "lesson": "data-jpa-mapping",
-  "dupOf": "src-1421"
+  "dupOf": "src-1421",
+  "covered": true
  },
  {
   "id": "src-1561",
@@ -19650,7 +19670,8 @@
   "difficulty": 2,
   "rawQuestion": "What are Natural IDs in Hibernate, and how are they different from",
   "lesson": "data-jpa-mapping",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-1599",
@@ -19826,7 +19847,8 @@
   "difficulty": 2,
   "rawQuestion": "How does Hibernate handle composite primary keys?",
   "lesson": "data-jpa-mapping",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-1613",
@@ -19929,7 +19951,8 @@
   "difficulty": 2,
   "rawQuestion": "What are composite keys in Hibernate, and how are they mapped?",
   "lesson": "data-jpa-mapping",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-1621",
@@ -20502,7 +20525,8 @@
   "difficulty": 2,
   "rawQuestion": "How does Hibernate handle natural IDs?",
   "lesson": "data-jpa-mapping",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-1666",
@@ -20705,7 +20729,8 @@
   "difficulty": 3,
   "rawQuestion": "What are Hibernate Natural IDs, and how are they used?",
   "lesson": "data-jpa-mapping",
-  "dupOf": "src-1488"
+  "dupOf": "src-1488",
+  "covered": true
  },
  {
   "id": "src-1682",
@@ -20845,7 +20870,8 @@
   "difficulty": 2,
   "rawQuestion": "How does Hibernate handle composite primary keys?",
   "lesson": "data-jpa-mapping",
-  "dupOf": "src-1612"
+  "dupOf": "src-1612",
+  "covered": true
  },
  {
   "id": "src-1693",
@@ -21883,7 +21909,8 @@
   "difficulty": 2,
   "rawQuestion": "Customize Embedded Server Port & Threads",
   "lesson": "data-jpa-mapping",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-1775",
@@ -22580,7 +22607,8 @@
   "difficulty": 2,
   "rawQuestion": "JPA Mapping Basics & Cascades (Order →",
   "lesson": "data-jpa-mapping",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-1832",
@@ -22592,7 +22620,8 @@
   "difficulty": 2,
   "rawQuestion": "Bidirectional One-to-Many — Ensuring the Owner",
   "lesson": "data-jpa-mapping",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-1833",
@@ -22604,7 +22633,8 @@
   "difficulty": 2,
   "rawQuestion": "Many-to-Many with Extra Columns (User ↔ Course",
   "lesson": "data-jpa-mapping",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-1834",
@@ -22616,7 +22646,8 @@
   "difficulty": 2,
   "rawQuestion": "One-to-One — Shared Primary Key vs Foreign Key",
   "lesson": "data-jpa-mapping",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-1835",
@@ -22641,7 +22672,8 @@
   "difficulty": 2,
   "rawQuestion": "Value Objects / Embeddables (Address embedded in",
   "lesson": "data-jpa-mapping",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-1837",
@@ -22653,7 +22685,8 @@
   "difficulty": 2,
   "rawQuestion": "Natural IDs (Fast lookup by SKU with second-level",
   "lesson": "data-jpa-mapping",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-1838",
@@ -22689,7 +22722,8 @@
   "difficulty": 2,
   "rawQuestion": "Composite Keys (Legacy table with composite PK:",
   "lesson": "data-jpa-mapping",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-1841",
@@ -23000,7 +23034,8 @@
   "difficulty": 2,
   "rawQuestion": "Cascading & Orphan Removal Traps (removing a",
   "lesson": "data-jpa-mapping",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-1866",
@@ -24783,7 +24818,8 @@
   "difficulty": 2,
   "rawQuestion": "Association (many-to-many), Doctor↔Patient",
   "lesson": "data-jpa-mapping",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2013",
@@ -29089,7 +29125,8 @@
   "difficulty": 3,
   "rawQuestion": "How do you use WebSocket API for bidirectional",
   "lesson": "data-jpa-mapping",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2370",
@@ -30175,7 +30212,8 @@
   "difficulty": 2,
   "rawQuestion": "gRPC bidirectional streaming client in Java",
   "lesson": "data-jpa-mapping",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2460",
@@ -31731,7 +31769,8 @@
   "difficulty": 2,
   "rawQuestion": "Multiplayer game queue with bidirectional processing",
   "lesson": "data-jpa-mapping",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2587",

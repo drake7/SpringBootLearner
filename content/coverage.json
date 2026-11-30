@@ -157,7 +157,7 @@
  "data-jpa-mapping": {
   "total": 39,
   "unique": 35,
-  "covered": 0
+  "covered": 35
  },
  "data-locking": {
   "total": 10,
