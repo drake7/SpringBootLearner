@@ -20,6 +20,11 @@ const ROUTES = ['/', '/progress', ...CHAPTERS.map((c) => `/c/${c.id}`),
 
 // Per-lesson flow checks: open a scenario tab, jump to the end, expect the computed outcome.
 const DEMO_CHECKS = {
+  'cc-volatile-jmm': [
+    { scenario: 'flag', outcome: 'Worker never sees the stop flag' },
+    { scenario: 'publish', outcome: 'Reader sees the full config' },
+    { scenario: 'dcl', outcome: 'Another thread may see a half-built object' },
+  ],
   'cc-locks': [
     { scenario: 'race', outcome: 'Total below 2,000,000' },
     { scenario: 'finally', outcome: 'Lock never released' },

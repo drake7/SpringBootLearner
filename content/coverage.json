@@ -62,7 +62,7 @@
  "cc-volatile-jmm": {
   "total": 21,
   "unique": 20,
-  "covered": 0
+  "covered": 20
  },
  "col-concurrenthashmap": {
   "total": 9,

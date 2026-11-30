@@ -136,3 +136,6 @@
 
 ## 2026-11-30 — Locks
 - Added the locks lesson: lost updates, synchronized, wrong lock object, unlock in finally, tryLock, read-write upgrade deadlock, plus three review cases.
+
+## 2026-11-30 — Volatile and the memory model
+- Added the volatile and Java memory model lesson: stale flags, happens-before, safe publication, double-checked locking, final fields, plus predict and quiz. Stop-flag and volatile counter behavior checked on a JDK.

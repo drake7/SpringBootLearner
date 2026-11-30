@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>volatile and happens-before · SpringBootJavaInterviewPrep</title>
+<meta name="description" content="volatile and the Java memory model explained: visibility, reordering and happens-before, stale stop flags, safe publication with volatile, double-checked locking, why volatile is not atomic, and the final field guarantee.">
+<link rel="canonical" href="https://springbootjavainterviewprep.vercel.app/l/cc-volatile-jmm">
+<meta name="theme-color" content="#f7f8fa">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231d5fd1'/%3E%3Ctext x='16' y='22' font-size='16' text-anchor='middle' fill='white' font-family='monospace'%3E%7B%7D%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="/assets/style.css">
+<script type="module" src="/assets/app.js"></script>
+</head>
+<body>
+<a class="skip" href="#app">Skip to content</a>
+<header class="top">
+  <a class="brand" href="/"><span class="logo" aria-hidden="true">{}</span> SpringBootJavaInterviewPrep</a>
+  <div id="stats" class="stats"></div>
+</header>
+<main id="app" tabindex="-1">
+<!--ssr-->
+<p><a href="/c/concurrency">3. Concurrency</a></p>
+<h1>volatile and happens-before</h1>
+<h2>Say it first</h2>
+<blockquote>The Java memory model says a thread is only guaranteed to see another thread&#39;s write if there is a happens-before relation between them; otherwise caches, the JIT and the CPU may hide or reorder it. Happens-before comes from unlock then lock of the same lock, a volatile write then a read of it, thread start and join, and the concurrency utilities. volatile gives visibility and ordering for one field, which is right for flags and for publishing data written before the flag, but it does not make count++ atomic, so for that I use atomics or locks. final fields are safely visible after construction, which is why immutable objects are easy to share, and double-checked locking needs a volatile field or a holder class.</blockquote>
+<h2>Code</h2>
+<h3>Flags</h3><pre><code>private boolean stopped;
+void stop() { stopped = true; }
+void run() { while (!stopped) work(); }   // may never see true</code></pre><pre><code>private volatile boolean stopped;
+void stop() { stopped = true; }
+void run() { while (!stopped) work(); }</code></pre>
+<h3>Counters</h3><pre><code>private volatile long hits;
+void hit() { hits++; }          // updates lost under contention</code></pre><pre><code>private final LongAdder hits = new LongAdder();
+void hit() { hits.increment(); }
+long total() { return hits.sum(); }</code></pre>
+<h3>Happens-before</h3><pre><code>Program order        each action in a thread → the next one in that thread
+Monitor lock         unlock(m)          → every later lock(m)
+volatile             write(v)           → every later read(v)
+Thread start         t.start()          → every action in t
+Thread end           every action in t  → t.join() returning in another thread
+Executors            submit(task)       → the task&#39;s actions
+                     task&#39;s actions     → future.get() returning
+Transitive           A → B and B → C   means A → C</code></pre>
+<h2>Things candidates get wrong</h2>
+<ol><li><p><strong>Myth:</strong> volatile makes operations atomic.</p><p><strong>Correction:</strong> Only single reads and writes. count++ on a volatile field still loses updates.</p></li><li><p><strong>Myth:</strong> If it works on my machine, visibility is fine.</p><p><strong>Correction:</strong> Visibility bugs depend on the JIT, the CPU and timing. Code without happens-before can break on another machine or after warm-up.</p></li><li><p><strong>Myth:</strong> synchronized only matters for writes.</p><p><strong>Correction:</strong> Readers must use the same lock too, or they may see stale values.</p></li><li><p><strong>Myth:</strong> Double-checked locking is broken in Java.</p><p><strong>Correction:</strong> It is correct with a volatile field. Without volatile it can publish a half-built object.</p></li><li><p><strong>Myth:</strong> Immutable objects need synchronization to be shared.</p><p><strong>Correction:</strong> Objects whose fields are final and set in the constructor are safe to share once constructed.</p></li></ol>
+<h2>Follow-up questions</h2>
+<details><summary>What is a data race?</summary><p>Two accesses to the same variable from different threads, at least one a write, with no happens-before between them. Programs without data races behave as if executed in some sequential order.</p></details>
+<details><summary>When is volatile enough?</summary><p>When writes do not depend on the current value (setting a flag or replacing a reference) and the field is not part of an invariant with other fields.</p></details>
+<details><summary>What does AtomicInteger use under the hood?</summary><p>Compare-and-set instructions: read the value, compute the new one, and write it only if the value has not changed, retrying otherwise. It has the visibility of a volatile field.</p></details>
+<details><summary>Why is the holder idiom thread safe?</summary><p>Class initialization is done once, under a lock held by the JVM, and finishes before any thread can use the class. So the static field is created lazily and published safely without explicit synchronization.</p></details>
+<details><summary>Does Spring need you to worry about this?</summary><p>Spring publishes singleton beans safely at startup. But mutable fields inside a singleton that change at runtime are shared by all request threads and need the same care as any shared state.</p></details>
+<p>The interactive demo and scored review load with JavaScript.</p>
+<!--/ssr-->
+</main>
+<noscript><p class="wrap">The interactive demos need JavaScript. The lesson text above still works without it.</p></noscript>
+<footer class="foot"><p>Java 25 LTS · Spring Boot 4.x · Progress stays in your browser.</p></footer>
+</body>
+</html>

@@ -153,7 +153,8 @@
   "difficulty": 1,
   "rawQuestion": "Divisibility Check",
   "lesson": "cc-volatile-jmm",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0014",
@@ -1061,7 +1062,8 @@
   "difficulty": 2,
   "rawQuestion": "What is the volatile keyword in Java, and how does it affect thread",
   "lesson": "cc-volatile-jmm",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0089",
@@ -1073,7 +1075,8 @@
   "difficulty": 2,
   "rawQuestion": "What is the difference between synchronized and volatile in Java?",
   "lesson": "cc-volatile-jmm",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0090",
@@ -1133,7 +1136,8 @@
   "difficulty": 3,
   "rawQuestion": "Describe the ThreadLocal class and its use in Java.",
   "lesson": "cc-volatile-jmm",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0095",
@@ -3829,7 +3833,8 @@
   "difficulty": 3,
   "rawQuestion": "Delete a user and their purchases atomically",
   "lesson": "cc-volatile-jmm",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0314",
@@ -4127,7 +4132,8 @@
   "difficulty": 3,
   "rawQuestion": "Insert an employee and log the action atomically",
   "lesson": "cc-volatile-jmm",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0337",
@@ -13667,7 +13673,8 @@
   "difficulty": 2,
   "rawQuestion": "How can Java applications leverage read replicas in cloud",
   "lesson": "cc-volatile-jmm",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-1100",
@@ -25979,7 +25986,8 @@
   "difficulty": 2,
   "rawQuestion": "What is the volatile keyword in Java, and why is it used?",
   "lesson": "cc-volatile-jmm",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2067",
@@ -26465,7 +26473,8 @@
   "difficulty": 2,
   "rawQuestion": "Explain the concept of atomicity in Java and give an example.",
   "lesson": "cc-volatile-jmm",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2106",
@@ -26477,7 +26486,8 @@
   "difficulty": 3,
   "rawQuestion": "What are the advantages of using ThreadLocal in Java?",
   "lesson": "cc-volatile-jmm",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2107",
@@ -26697,7 +26707,8 @@
   "difficulty": 2,
   "rawQuestion": "What is ThreadLocalRandom, and how does it improve random",
   "lesson": "cc-volatile-jmm",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2125",
@@ -26785,7 +26796,8 @@
   "difficulty": 3,
   "rawQuestion": "How does the Java Memory Model (JMM) affect visibility between",
   "lesson": "cc-volatile-jmm",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2132",
@@ -26849,7 +26861,8 @@
   "difficulty": 3,
   "rawQuestion": "What are the trade-offs between synchronized and volatile?",
   "lesson": "cc-volatile-jmm",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2137",
@@ -34449,7 +34462,8 @@
   "difficulty": 2,
   "rawQuestion": "How does the Java Memory Model (JMM) ensure thread safety?",
   "lesson": "cc-volatile-jmm",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2757",
@@ -34509,7 +34523,8 @@
   "difficulty": 3,
   "rawQuestion": "How does the Java Memory Model (JMM) handle the happens-",
   "lesson": "cc-volatile-jmm",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2762",
@@ -34780,7 +34795,8 @@
   "difficulty": 3,
   "rawQuestion": "How does volatile prevent instruction reordering in the Java",
   "lesson": "cc-volatile-jmm",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2784",
@@ -34792,7 +34808,8 @@
   "difficulty": 2,
   "rawQuestion": "How does double-checked locking use volatile to ensure thread",
   "lesson": "cc-volatile-jmm",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2785",
@@ -34804,7 +34821,8 @@
   "difficulty": 2,
   "rawQuestion": "How do thread start and join establish happens-before",
   "lesson": "cc-volatile-jmm",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2786",
@@ -35188,7 +35206,8 @@
   "difficulty": 3,
   "rawQuestion": "Memory visibility and atomicity in a wallet service",
   "lesson": "cc-volatile-jmm",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2817",
@@ -35696,7 +35715,8 @@
   "difficulty": 3,
   "rawQuestion": "Memory visibility and atomicity in a wallet service",
   "lesson": "cc-volatile-jmm",
-  "dupOf": "src-2816"
+  "dupOf": "src-2816",
+  "covered": true
  },
  {
   "id": "src-2858",
@@ -37083,7 +37103,8 @@
   "difficulty": 2,
   "rawQuestion": "How do you perform safe atomic file writes to avoid partial/corrupt",
   "lesson": "cc-volatile-jmm",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2971",
