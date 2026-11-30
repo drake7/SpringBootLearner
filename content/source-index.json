@@ -6988,7 +6988,8 @@
   "difficulty": 3,
   "rawQuestion": "How does method-level security work in Spring?",
   "lesson": "sec-method-security",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0546",
@@ -17463,7 +17464,8 @@
   "difficulty": 3,
   "rawQuestion": "Method-Level Security with Spring",
   "lesson": "sec-method-security",
-  "dupOf": "src-0545"
+  "dupOf": "src-0545",
+  "covered": true
  },
  {
   "id": "src-1354",
@@ -23423,7 +23425,8 @@
   "difficulty": 2,
   "rawQuestion": "Method-Level Security with @PreAuthorize",
   "lesson": "sec-method-security",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-1813",

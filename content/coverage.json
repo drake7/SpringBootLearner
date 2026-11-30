@@ -307,7 +307,7 @@
  "sec-method-security": {
   "total": 3,
   "unique": 2,
-  "covered": 0
+  "covered": 2
  },
  "spring-aop": {
   "total": 9,

@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Method security · SpringBootJavaInterviewPrep</title>
+<meta name="description" content="Method security in Spring Security 7 with Spring Boot 4: @EnableMethodSecurity, @PreAuthorize and @PostAuthorize, ownership checks with beans in SpEL, self-invocation, ordering with @Transactional, meta-annotations, @PreFilter/@PostFilter and @HandleAuthorizationDenied.">
+<link rel="canonical" href="https://springbootjavainterviewprep.vercel.app/l/sec-method-security">
+<meta name="theme-color" content="#f7f8fa">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231d5fd1'/%3E%3Ctext x='16' y='22' font-size='16' text-anchor='middle' fill='white' font-family='monospace'%3E%7B%7D%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="/assets/style.css">
+<script type="module" src="/assets/app.js"></script>
+</head>
+<body>
+<a class="skip" href="#app">Skip to content</a>
+<header class="top">
+  <a class="brand" href="/"><span class="logo" aria-hidden="true">{}</span> SpringBootJavaInterviewPrep</a>
+  <div id="stats" class="stats"></div>
+</header>
+<main id="app" tabindex="-1">
+<!--ssr-->
+<p><a href="/c/security">10. Security</a></p>
+<h1>Method security</h1>
+<h2>Say it first</h2>
+<blockquote>I use URL rules for coarse access and method security for business rules. With @EnableMethodSecurity, @PreAuthorize runs before the method, and in fintech it usually combines a scope or role with an ownership check delegated to a bean, like @accountGuard.owns(#accountId, authentication), so the rule is plain tested Java. @PostAuthorize suits reads, checking returnObject, but never writes: the transaction interceptor sits inside the security one, so the write commits before the post-check fails. Because it is proxy-based, self-invocation skips the check, the same trap as @Transactional. I wrap common rules in meta-annotations like @IsAccountOwner, use @HandleAuthorizationDenied to mask fields instead of failing, and always test the denied path.</blockquote>
+<h2>Code</h2>
+<h3>Readable rules</h3><pre><code>@PreAuthorize(&quot;hasAuthority(&#39;SCOPE_payments:read&#39;) and @accountGuard.owns(#accountId, authentication)&quot;)
+public Balance balance(long accountId) { ... }
+
+@PreAuthorize(&quot;hasAuthority(&#39;SCOPE_payments:read&#39;) and @accountGuard.own(#accountId, authentication)&quot;)  // typo
+public Page&lt;Payment&gt; history(long accountId, Pageable p) { ... }</code></pre><pre><code>@Target(ElementType.METHOD)
+@Retention(RetentionPolicy.RUNTIME)
+@PreAuthorize(&quot;hasAuthority(&#39;SCOPE_payments:read&#39;) and @accountGuard.owns(#accountId, authentication)&quot;)
+public @interface CanReadAccount { }
+
+@CanReadAccount public Balance balance(long accountId) { ... }
+@CanReadAccount public Page&lt;Payment&gt; history(long accountId, Pageable p) { ... }</code></pre>
+<h3>Testing the denied path</h3><pre><code>@SpringBootTest
+class PaymentServiceSecurityTest {
+    @Autowired PaymentService payments;
+
+    @Test
+    @WithMockUser(username = &quot;asha&quot;)
+    void cannotReadSomeoneElsesAccount() {
+        assertThatExceptionOfType(AccessDeniedException.class)
+            .isThrownBy(() -&gt; payments.history(9001L, Pageable.ofSize(20)));
+    }
+}</code></pre>
+<h3>Which annotation</h3><pre><code>Need                                        Use
+Block the call unless allowed               @PreAuthorize
+Check the loaded object (reads only)        @PostAuthorize
+Drop items the caller may not see           @PostFilter (small lists only)
+Return a masked value instead of failing    @HandleAuthorizationDenied
+Role-only legacy annotations                @Secured, @RolesAllowed</code></pre>
+<h2>Things candidates get wrong</h2>
+<ol><li><p><strong>Myth:</strong> Annotating a method is enough.</p><p><strong>Correction:</strong> Without @EnableMethodSecurity the annotations do nothing.</p></li><li><p><strong>Myth:</strong> Calling an annotated method from the same class is checked.</p><p><strong>Correction:</strong> Self-invocation bypasses the proxy, so no check runs.</p></li><li><p><strong>Myth:</strong> @PostAuthorize can protect updates.</p><p><strong>Correction:</strong> The method has already run, and the transaction may already have committed.</p></li><li><p><strong>Myth:</strong> @PostFilter is a good way to page results.</p><p><strong>Correction:</strong> It loads everything and filters in memory. Filter in the query instead.</p></li></ol>
+<h2>Follow-up questions</h2>
+<details><summary>URL rules or method security?</summary><p>Both: URL rules give a coarse, default-deny outer layer; method rules enforce business and ownership checks close to the data.</p></details>
+<details><summary>Does method security work for @KafkaListener or @Scheduled code?</summary><p>Only if there is an Authentication in the context. Listeners usually run as a system identity, so set one explicitly or authorize on message data.</p></details>
+<details><summary>How do you return 404 instead of 403 for other people&#39;s objects?</summary><p>Scope the query to the caller so the object is simply not found, or translate the denial into 404 in an exception handler.</p></details>
+<details><summary>What changed from @EnableGlobalMethodSecurity?</summary><p>@EnableMethodSecurity replaces it, uses AuthorizationManager instead of voters, and turns on pre/post annotations by default.</p></details>
+<p>The interactive demo and scored review load with JavaScript.</p>
+<!--/ssr-->
+</main>
+<noscript><p class="wrap">The interactive demos need JavaScript. The lesson text above still works without it.</p></noscript>
+<footer class="foot"><p>Java 25 LTS · Spring Boot 4.x · Progress stays in your browser.</p></footer>
+</body>
+</html>

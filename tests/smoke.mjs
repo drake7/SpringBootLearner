@@ -20,6 +20,11 @@ const ROUTES = ['/', '/progress', ...CHAPTERS.map((c) => `/c/${c.id}`),
 
 // Per-lesson flow checks: open a scenario tab, jump to the end, expect the computed outcome.
 const DEMO_CHECKS = {
+  'sec-method-security': [
+    { scenario: 'selfcall', outcome: 'Check skipped on internal call' },
+    { scenario: 'postwrite', outcome: 'Write committed, then 403' },
+    { scenario: 'disabled', outcome: 'Annotations silently ignored' },
+  ],
   'sec-jwt-oauth2': [
     { scenario: 'validate', outcome: 'Token verified locally' },
     { scenario: 'audience', outcome: 'Token for another API accepted' },

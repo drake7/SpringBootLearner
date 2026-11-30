@@ -238,3 +238,6 @@
 
 ## 2026-11-30 — JWT and OAuth2
 - Added the JWT and OAuth2 review lesson: resource server validation, audience, expiry, revocation lag, PKCE, key rotation, browser token storage.
+
+## 2026-11-30 — Method security
+- Added the method security lesson: @PreAuthorize with ownership beans, self-invocation, @PostAuthorize with transactions, meta-annotations, masking.
