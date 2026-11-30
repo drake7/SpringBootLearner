@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GC generations · SpringBootJavaInterviewPrep</title>
+<meta name="description" content="Java garbage collection fundamentals for Java 25: reachability from GC roots, young and old generations, copying young collections, stop-the-world pauses and safepoints, full GCs, premature promotion, System.gc(), GC logging and throughput vs latency.">
+<link rel="canonical" href="https://springbootjavainterviewprep.vercel.app/l/jvm-gc">
+<meta name="theme-color" content="#f7f8fa">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231d5fd1'/%3E%3Ctext x='16' y='22' font-size='16' text-anchor='middle' fill='white' font-family='monospace'%3E%7B%7D%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="/assets/style.css">
+<script type="module" src="/assets/app.js"></script>
+</head>
+<body>
+<a class="skip" href="#app">Skip to content</a>
+<header class="top">
+  <a class="brand" href="/"><span class="logo" aria-hidden="true">{}</span> SpringBootJavaInterviewPrep</a>
+  <div id="stats" class="stats"></div>
+</header>
+<main id="app" tabindex="-1">
+<!--ssr-->
+<p><a href="/c/jvm">4. JVM and memory</a></p>
+<h1>GC generations</h1>
+<h2>Say it first</h2>
+<blockquote>The GC decides liveness by tracing from roots, meaning thread stacks, static fields and JNI references, so anything unreachable is garbage, even cycles. HotSpot is generational because most objects die young: new objects go into eden, young collections copy only the survivors, and objects that keep surviving are promoted to the old generation. Young GCs are short because their cost is the live data. The pauses that hurt are full collections, where the whole heap is processed with every thread stopped, and they hit every in-flight request at once. I keep GC logging on in production so I can match latency spikes to pauses, avoid System.gc(), size batch chunks so data does not get promoted just to die, and choose a throughput collector for batch and G1 or ZGC for latency-sensitive APIs.</blockquote>
+<h2>Code</h2>
+<h3>Reading a GC log line</h3><pre><code>[2026-11-30T10:15:02.114+0530][12.345s][info][gc] GC(42) Pause Young (Normal) (G1 Evacuation Pause) 812M-&gt;96M(2048M) 6.1ms
+#                                                     ^ type                 ^ cause               ^ before-&gt;after(heap size) ^ pause
+[...][info][gc] GC(97) Pause Full (G1 Compaction Pause) 1990M-&gt;1710M(2048M) 640.2ms   &lt;- little freed, long pause: live set too big</code></pre>
+<h3>Avoiding unnecessary references</h3><pre><code>List&lt;Txn&gt; all = repo.findAll();          // whole table live at once
+all.forEach(this::reconcile);</code></pre><pre><code>try (Stream&lt;Txn&gt; s = repo.streamAll()) {  // each row garbage after use
+    s.forEach(this::reconcile);
+}</code></pre>
+<h3>Collector choice</h3><pre><code>Serial     single thread, tiny heaps / small containers
+Parallel   max throughput, longer pauses       batch jobs
+G1         default, pause goal (200 ms)         most services
+ZGC        sub-millisecond pauses, more CPU     latency-critical APIs</code></pre>
+<h2>Things candidates get wrong</h2>
+<ol><li><p><strong>Myth:</strong> Setting a reference to null frees memory immediately.</p><p><strong>Correction:</strong> It only makes the object unreachable. Memory is reclaimed at the next collection of that area.</p></li><li><p><strong>Myth:</strong> Java uses reference counting, so cycles leak.</p><p><strong>Correction:</strong> HotSpot traces from roots; cycles with no path from a root are collected.</p></li><li><p><strong>Myth:</strong> More garbage means longer young pauses.</p><p><strong>Correction:</strong> Young pauses scale with survivors. Lots of short-lived garbage is cheap.</p></li><li><p><strong>Myth:</strong> System.gc() is a good way to clean up after big jobs.</p><p><strong>Correction:</strong> It usually triggers a full stop-the-world collection the JVM did not need.</p></li></ol>
+<h2>Follow-up questions</h2>
+<details><summary>What are soft, weak and phantom references?</summary><p>Weak references do not keep objects alive; soft ones are cleared under memory pressure; phantom ones signal after an object is collected, used for cleanup (Cleaner).</p></details>
+<details><summary>Why are finalizers bad?</summary><p>They delay collection, run on an unpredictable thread and are deprecated for removal. Use try-with-resources or Cleaner.</p></details>
+<details><summary>What is a card table?</summary><p>A record of which old-generation areas point into the young generation, so a young GC does not scan the whole old generation.</p></details>
+<details><summary>What does &quot;GC overhead limit exceeded&quot; mean?</summary><p>The JVM spends almost all its time collecting while freeing very little: effectively out of heap.</p></details>
+<p>The interactive demo and scored review load with JavaScript.</p>
+<!--/ssr-->
+</main>
+<noscript><p class="wrap">The interactive demos need JavaScript. The lesson text above still works without it.</p></noscript>
+<footer class="foot"><p>Java 25 LTS · Spring Boot 4.x · Progress stays in your browser.</p></footer>
+</body>
+</html>

@@ -202,7 +202,7 @@
  "jvm-gc": {
   "total": 9,
   "unique": 8,
-  "covered": 0
+  "covered": 8
  },
  "jvm-leaks": {
   "total": 4,

@@ -283,3 +283,6 @@
 
 ## 2026-11-30 — Class loading
 - Added the class loading lesson: delegation, link and init phases, static init failures, version conflicts, loader leaks, Boot fat JARs.
+
+## 2026-11-30 — GC generations
+- Added the GC lesson: roots and reachability, young collections, stop-the-world pauses, premature promotion, System.gc, collector choice.

@@ -14166,7 +14166,8 @@
   "difficulty": 2,
   "rawQuestion": "How does garbage collection (GC) impact Java applications in",
   "lesson": "jvm-gc",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-1091",
@@ -27035,7 +27036,8 @@
   "difficulty": 2,
   "rawQuestion": "What is Garbage Collection in Java? How does it work internally?",
   "lesson": "jvm-gc",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2081",
@@ -35575,7 +35577,8 @@
   "difficulty": 1,
   "rawQuestion": "Memory Management & Garbage Collection",
   "lesson": "jvm-gc",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2738",
@@ -35860,7 +35863,8 @@
   "difficulty": 1,
   "rawQuestion": "What are the main components of JVM Garbage Collection, and",
   "lesson": "jvm-gc",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2760",
@@ -36093,7 +36097,8 @@
   "difficulty": 3,
   "rawQuestion": "How would you tune Garbage Collection for a low-latency",
   "lesson": "jvm-gc",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2778",
@@ -36105,7 +36110,8 @@
   "difficulty": 2,
   "rawQuestion": "How would you tune Garbage Collection for a batch-processing",
   "lesson": "jvm-gc",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2779",
@@ -36155,7 +36161,8 @@
   "difficulty": 3,
   "rawQuestion": "What is escape analysis, and how does it reduce GC pressure?",
   "lesson": "jvm-gc",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2783",
@@ -38839,7 +38846,8 @@
   "difficulty": 3,
   "rawQuestion": "How can you reduce GC pressure in high-throughput NIO apps (buffer",
   "lesson": "jvm-gc",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2990",
@@ -39566,7 +39574,8 @@
   "difficulty": 1,
   "rawQuestion": "How does garbage collection work in Java?",
   "lesson": "jvm-gc",
-  "dupOf": "src-2080"
+  "dupOf": "src-2080",
+  "covered": true
  },
  {
   "id": "src-3048",

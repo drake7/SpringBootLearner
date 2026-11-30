@@ -20,6 +20,11 @@ const ROUTES = ['/', '/progress', ...CHAPTERS.map((c) => `/c/${c.id}`),
 
 // Per-lesson flow checks: open a scenario tab, jump to the end, expect the computed outcome.
 const DEMO_CHECKS = {
+  'jvm-gc': [
+    { scenario: 'reach', outcome: 'Unreachable means collectable' },
+    { scenario: 'stw', outcome: 'Full GC pauses every request' },
+    { scenario: 'premature', outcome: 'Medium-lived data fills old gen' },
+  ],
   'jvm-classloading': [
     { scenario: 'delegate', outcome: 'Parent first, then the app loader' },
     { scenario: 'initfail', outcome: 'First error hidden by later ones' },
