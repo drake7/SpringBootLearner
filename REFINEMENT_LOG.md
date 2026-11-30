@@ -217,3 +217,6 @@
 
 ## 2026-11-30 — Spring Batch basics
 - New chapter Batch and file transfer. Added the jobs, steps and chunks lesson: chunk processing, tasklets, job parameters and instances, Boot launching, filtering.
+
+## 2026-11-30 — Restart, skip and retry
+- Added the batch restart review lesson: ExecutionContext, resourceless repository, skip limits, retry, chunk scanning, idempotent writers.

@@ -20,6 +20,11 @@ const ROUTES = ['/', '/progress', ...CHAPTERS.map((c) => `/c/${c.id}`),
 
 // Per-lesson flow checks: open a scenario tab, jump to the end, expect the computed outcome.
 const DEMO_CHECKS = {
+  'batch-restart': [
+    { scenario: 'resourceless', outcome: 'Restart starts from scratch' },
+    { scenario: 'skip', outcome: 'Bad lines skipped and recorded' },
+    { scenario: 'external', outcome: 'Duplicates at the partner' },
+  ],
   'batch-basics': [
     { scenario: 'failure', outcome: 'Only the failing chunk is lost' },
     { scenario: 'params', outcome: 'Completed instance cannot rerun' },

@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Restart, skip and retry · SpringBootJavaInterviewPrep</title>
+<meta name="description" content="Spring Batch restart, skip and retry explained: ExecutionContext and restart position, the resourceless default repository in Spring Batch 6, skip policies and limits, retry for transient errors, chunk scanning to find bad items, and idempotent writers.">
+<link rel="canonical" href="https://springbootjavainterviewprep.vercel.app/l/batch-restart">
+<meta name="theme-color" content="#f7f8fa">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231d5fd1'/%3E%3Ctext x='16' y='22' font-size='16' text-anchor='middle' fill='white' font-family='monospace'%3E%7B%7D%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="/assets/style.css">
+<script type="module" src="/assets/app.js"></script>
+</head>
+<body>
+<a class="skip" href="#app">Skip to content</a>
+<header class="top">
+  <a class="brand" href="/"><span class="logo" aria-hidden="true">{}</span> SpringBootJavaInterviewPrep</a>
+  <div id="stats" class="stats"></div>
+</header>
+<main id="app" tabindex="-1">
+<!--ssr-->
+<p><a href="/c/batch-files">13. Batch and file transfer</a></p>
+<h1>Restart, skip and retry</h1>
+<h2>Say it first</h2>
+<blockquote>Restart in Spring Batch works because stateful readers and writers implement ItemStream and save their position in the step ExecutionContext before every chunk commit; running the same job instance again restores that position. That requires a persistent repository, and in Spring Batch 6 the default is resourceless, so in Boot I add the batch JDBC starter. For bad data I make the step fault tolerant and skip only specific exceptions, with a limit and a SkipListener that records the rejects, so a broken file fails instead of passing quietly. For transient errors like deadlocks I retry a few times. When a skippable error happens in the writer, Spring Batch rolls back and rewrites the chunk item by item to find the bad one, so processors and writers must be repeatable. Anything outside the chunk transaction, like a partner API, may see duplicates after a restart, so I send idempotency keys.</blockquote>
+<h2>Code</h2>
+<h3>Custom reader</h3><pre><code>class ApiPageReader implements ItemReader&lt;Order&gt; {
+    private int page = 0;            // lost on restart
+    public Order read() { ... }
+}</code></pre><pre><code>class ApiPageReader implements ItemStreamReader&lt;Order&gt; {
+    private int page;
+    public void open(ExecutionContext ctx) { page = ctx.getInt(&quot;apiPage.page&quot;, 0); }
+    public void update(ExecutionContext ctx) { ctx.putInt(&quot;apiPage.page&quot;, page); }   // before each commit
+    public Order read() { ... }
+}</code></pre>
+<h3>Recording skips</h3><pre><code>class ErrorTableSkipListener implements SkipListener&lt;VendorLine, Vendor&gt; {
+    private final JdbcClient jdbc;
+    ErrorTableSkipListener(JdbcClient jdbc) { this.jdbc = jdbc; }
+
+    @Override public void onSkipInRead(Throwable t) {
+        jdbc.sql(&quot;insert into import_errors(phase, message) values (&#39;read&#39;, ?)&quot;)
+            .param(t.getMessage()).update();
+    }
+    @Override public void onSkipInWrite(Vendor item, Throwable t) {
+        jdbc.sql(&quot;insert into import_errors(phase, item_id, message) values (&#39;write&#39;, ?, ?)&quot;)
+            .params(item.id(), t.getMessage()).update();
+    }
+}</code></pre>
+<h3>Decision guide</h3><pre><code>Error                                   Action
+Malformed line, failed validation       skip (with a limit) and record
+Deadlock, lock timeout, brief outage    retry a few times
+Database down for minutes               fail the job, restart later
+Bug in your code                        fail, fix, restart
+External write after a crash            make it idempotent</code></pre>
+<h2>Things candidates get wrong</h2>
+<ol><li><p><strong>Myth:</strong> Restart reruns the whole job.</p><p><strong>Correction:</strong> It resumes from the last committed chunk of the failed step; completed steps are not repeated by default.</p></li><li><p><strong>Myth:</strong> Skipping Exception.class makes jobs robust.</p><p><strong>Correction:</strong> It hides bugs and real outages as &quot;skips&quot;. Skip only specific data errors.</p></li><li><p><strong>Myth:</strong> Retry and skip are interchangeable.</p><p><strong>Correction:</strong> Retry is for errors that may succeed next time; skip is for items that will always fail.</p></li><li><p><strong>Myth:</strong> A processor runs exactly once per item.</p><p><strong>Correction:</strong> During retries and write scans, processing can be repeated, so it must not have side effects.</p></li><li><p><strong>Myth:</strong> Restart works with any custom reader.</p><p><strong>Correction:</strong> Only if it saves and restores its position through ItemStream.</p></li></ol>
+<h2>Follow-up questions</h2>
+<details><summary>How do you stop a running job gracefully?</summary><p>With JobOperator.stop(executionId): the step finishes its current chunk and ends as STOPPED, which can be restarted later.</p></details>
+<details><summary>Can a completed step be rerun on restart?</summary><p>Not by default. allowStartIfComplete(true) makes a step run again on every restart, useful for set-up steps.</p></details>
+<details><summary>What happens if the process is killed with kill -9?</summary><p>The execution stays STARTED in the repository. An operator must mark it FAILED (JobOperator or repository update) before restarting.</p></details>
+<details><summary>How do you keep a list of rejected records?</summary><p>Use a SkipListener to write each skipped item and its error to a table or file, and alert on the skip count.</p></details>
+<details><summary>Should the job repository share the business database?</summary><p>Often yes, so job metadata and business data can commit in one transaction. With separate databases, a crash between the two commits can leave them inconsistent.</p></details>
+<p>The interactive demo and scored review load with JavaScript.</p>
+<!--/ssr-->
+</main>
+<noscript><p class="wrap">The interactive demos need JavaScript. The lesson text above still works without it.</p></noscript>
+<footer class="foot"><p>Java 25 LTS · Spring Boot 4.x · Progress stays in your browser.</p></footer>
+</body>
+</html>
