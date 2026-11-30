@@ -20,6 +20,11 @@ const ROUTES = ['/', '/progress', ...CHAPTERS.map((c) => `/c/${c.id}`),
 
 // Per-lesson flow checks: open a scenario tab, jump to the end, expect the computed outcome.
 const DEMO_CHECKS = {
+  'sftp-transfer': [
+    { scenario: 'restart', outcome: 'All files imported again' },
+    { scenario: 'cluster', outcome: 'One pod per file with a shared store' },
+    { scenario: 'outbound', outcome: 'Upload appears complete or not at all' },
+  ],
   'batch-scaling': [
     { scenario: 'bottleneck', outcome: 'More threads, same speed' },
     { scenario: 'connections', outcome: 'Threads starved of connections' },

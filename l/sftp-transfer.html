@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SFTP with Spring Integration · SpringBootJavaInterviewPrep</title>
+<meta name="description" content="SFTP file transfer with Spring Integration in Spring Boot: session factories, polling inbound adapters, accept-once filters and metadata stores, uploads with temporary names, FileExistsMode, outbound gateway commands, SftpRemoteFileTemplate, multiple instances and streaming large files.">
+<link rel="canonical" href="https://springbootjavainterviewprep.vercel.app/l/sftp-transfer">
+<meta name="theme-color" content="#f7f8fa">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231d5fd1'/%3E%3Ctext x='16' y='22' font-size='16' text-anchor='middle' fill='white' font-family='monospace'%3E%7B%7D%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="/assets/style.css">
+<script type="module" src="/assets/app.js"></script>
+</head>
+<body>
+<a class="skip" href="#app">Skip to content</a>
+<header class="top">
+  <a class="brand" href="/"><span class="logo" aria-hidden="true">{}</span> SpringBootJavaInterviewPrep</a>
+  <div id="stats" class="stats"></div>
+</header>
+<main id="app" tabindex="-1">
+<!--ssr-->
+<p><a href="/c/batch-files">13. Batch and file transfer</a></p>
+<h1>SFTP with Spring Integration</h1>
+<h2>Say it first</h2>
+<blockquote>For SFTP I use Spring Integration. A session factory holds the host, user, private key and known hosts, wrapped in a caching session factory. To receive, an inbound adapter polls the remote directory, filters by pattern, and uses an accept-once filter keyed by name and modified time, so each file is downloaded once and handed on as a message. That filter&#39;s memory must be a persistent, shared metadata store such as JDBC or Redis, otherwise a restart or a second pod re-imports everything. To send, the outbound adapter uploads under a temporary .writing name and renames when complete, so the partner never reads half a file, and I pick FileExistsMode deliberately. For on-demand work, for example inside a batch job, I use the outbound gateway or SftpRemoteFileTemplate to list, get and then move files to an archive folder. Large files I stream rather than download.</blockquote>
+<h2>Code</h2>
+<h3>Filters</h3><pre><code>Sftp.inboundAdapter(sftp)
+    .remoteDirectory(&quot;/outbox&quot;)
+    .patternFilter(&quot;*.csv&quot;)          // default accept-once memory is in-memory
+    .localDirectory(new File(&quot;/data/in&quot;))</code></pre><pre><code>ChainFileListFilter&lt;SftpClient.DirEntry&gt; filter = new ChainFileListFilter&lt;&gt;();
+filter.addFilter(new SftpSimplePatternFileListFilter(&quot;*.csv&quot;));
+filter.addFilter(new SftpPersistentAcceptOnceFileListFilter(jdbcMetadataStore, &quot;partner:&quot;));
+
+Sftp.inboundAdapter(sftp)
+    .remoteDirectory(&quot;/outbox&quot;)
+    .filter(filter)
+    .localDirectory(new File(&quot;/data/in&quot;))
+    .deleteRemoteFiles(false)</code></pre>
+<h3>Boot properties</h3><pre><code>partner:
+  sftp:
+    host: sftp.partner.example
+    user: acme-upload
+    private-key: file:/var/run/secrets/sftp/id_ed25519    # mounted secret
+    known-hosts: file:/var/run/secrets/sftp/known_hosts</code></pre>
+<h3>Adapters at a glance</h3><pre><code>Sftp.inboundAdapter            poll, download to local dir, File messages
+Sftp.inboundStreamingAdapter   poll, InputStream messages, no local copy
+Sftp.outboundAdapter           upload (temp name, rename), FileExistsMode
+Sftp.outboundGateway           ls, get, mget, put, mput, mv, rm on demand
+SftpRemoteFileTemplate         the same from plain Java code</code></pre>
+<h2>Things candidates get wrong</h2>
+<ol><li><p><strong>Myth:</strong> The inbound adapter remembers processed files across restarts by default.</p><p><strong>Correction:</strong> Its default metadata store is in memory. Configure a persistent store, or move files after processing.</p></li><li><p><strong>Myth:</strong> Scaling to several pods is safe without changes.</p><p><strong>Correction:</strong> Each pod polls independently. Use a shared ConcurrentMetadataStore or leader election.</p></li><li><p><strong>Myth:</strong> An uploaded file is visible to the partner only when complete.</p><p><strong>Correction:</strong> Only because the adapter uploads under a temporary name and renames. Disabling that exposes partial files.</p></li><li><p><strong>Myth:</strong> SFTP is FTP over TLS.</p><p><strong>Correction:</strong> SFTP is a separate protocol over SSH. FTPS is FTP over TLS, with its own adapters.</p></li><li><p><strong>Myth:</strong> The outbound adapter never overwrites files.</p><p><strong>Correction:</strong> The default FileExistsMode is REPLACE. Choose FAIL or IGNORE if overwriting is wrong.</p></li></ol>
+<h2>Follow-up questions</h2>
+<details><summary>How do you test SFTP flows?</summary><p>Start an embedded SSHD/SFTP server in tests (Apache MINA SSHD) or a container with Testcontainers, and assert files appear or messages are produced.</p></details>
+<details><summary>What does preserveTimestamp do?</summary><p>It sets the local file&#39;s modified time to the remote one, which helps filters that compare timestamps.</p></details>
+<details><summary>Why use a CachingSessionFactory?</summary><p>Opening an SSH session is slow (handshake, authentication). Caching reuses sessions and can limit how many are open at once.</p></details>
+<details><summary>How do you handle files the partner is still writing?</summary><p>Agree a convention: they upload under a temporary name and rename, or write a marker file when done. Filter on the final name or the marker.</p></details>
+<details><summary>How would you combine SFTP with Spring Batch?</summary><p>Download in a tasklet step (or an inbound flow that launches the job with the file path as a parameter), process in a chunk step, then archive the remote file in a final step.</p></details>
+<p>The interactive demo and scored review load with JavaScript.</p>
+<!--/ssr-->
+</main>
+<noscript><p class="wrap">The interactive demos need JavaScript. The lesson text above still works without it.</p></noscript>
+<footer class="foot"><p>Java 25 LTS · Spring Boot 4.x · Progress stays in your browser.</p></footer>
+</body>
+</html>
