@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bean scopes · SpringBootJavaInterviewPrep</title>
+<meta name="description" content="Spring bean scopes: singleton vs prototype, the prototype-in-singleton trap and its fixes, request and session scopes with scoped proxies, and what happens outside a request.">
+<link rel="canonical" href="https://springbootjavainterviewprep.vercel.app/l/spring-scopes">
+<meta name="theme-color" content="#f7f8fa">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231d5fd1'/%3E%3Ctext x='16' y='22' font-size='16' text-anchor='middle' fill='white' font-family='monospace'%3E%7B%7D%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="/assets/style.css">
+<script type="module" src="/assets/app.js"></script>
+</head>
+<body>
+<a class="skip" href="#app">Skip to content</a>
+<header class="top">
+  <a class="brand" href="/"><span class="logo" aria-hidden="true">{}</span> SpringBootJavaInterviewPrep</a>
+  <div id="stats" class="stats"></div>
+</header>
+<main id="app" tabindex="-1">
+<!--ssr-->
+<p><a href="/c/spring-core">6. Spring core</a></p>
+<h1>Bean scopes</h1>
+<h2>Say it first</h2>
+<blockquote>Singleton is the default: one instance per bean per context, shared by every thread, so it has to be stateless or thread-safe. Prototype gives a new instance per lookup, and Spring does not call its destroy callbacks. The classic trap is injecting a prototype or request-scoped bean into a singleton, because injection happens only once. I fix that with ObjectProvider, @Lookup, or a scoped proxy, which @RequestScope and @SessionScope already use by default.</blockquote>
+<h2>Code</h2>
+<h3>Prototype in singleton</h3><pre><code>@Service
+class CartService {
+  private final ShoppingCart cart;
+
+  CartService(ShoppingCart cart) {
+    this.cart = cart;
+  }
+}</code></pre><pre><code>@Service
+class CartService {
+  private final ObjectProvider&lt;ShoppingCart&gt; carts;
+
+  CartService(ObjectProvider&lt;ShoppingCart&gt; carts) {
+    this.carts = carts;
+  }
+
+  ShoppingCart cart() { return carts.getObject(); }
+}</code></pre>
+<h3>@Lookup</h3><pre><code>@Service
+abstract class ReportJob {
+  // Spring overrides this with a CGLIB subclass
+  // that calls getBean(ReportBuilder.class).
+  @Lookup
+  protected abstract ReportBuilder builder();
+
+  void run() {
+    builder().addSection(&quot;sales&quot;).render();
+  }
+}</code></pre>
+<h3>Session scope</h3><pre><code>@Component
+@SessionScope   // proxied, like @RequestScope
+class Wizard {
+  private int step = 1;
+  int next() { return ++step; }
+}
+
+@RestController
+class WizardController {
+  private final Wizard wizard;   // the proxy
+
+  WizardController(Wizard wizard) {
+    this.wizard = wizard;
+  }
+
+  @PostMapping(&quot;/wizard/next&quot;)
+  int next() { return wizard.next(); }  // per user
+}</code></pre>
+<h2>Things candidates get wrong</h2>
+<ol><li><p><strong>Myth:</strong> A singleton bean is a singleton in the Gang of Four sense: one per JVM.</p><p><strong>Correction:</strong> It is one per bean definition per ApplicationContext. Two contexts (for example in tests) give two instances, and two @Bean methods returning the same class give two beans.</p></li><li><p><strong>Myth:</strong> Spring makes singleton beans thread-safe.</p><p><strong>Correction:</strong> Spring adds no synchronization. Many request threads call the same instance at once, so mutable fields on it are a race. Keep singletons stateless, or use thread-safe types.</p></li><li><p><strong>Myth:</strong> A prototype bean injected anywhere is always fresh.</p><p><strong>Correction:</strong> Injection happens once, when the receiving bean is created. Inside a singleton the prototype is effectively a singleton too. Use ObjectProvider, @Lookup or a scoped proxy to get a new one per use.</p></li><li><p><strong>Myth:</strong> Spring cleans up prototype beans on shutdown.</p><p><strong>Correction:</strong> The container builds a prototype, hands it over and forgets it. @PreDestroy and DisposableBean are not called. If a prototype holds a resource, the caller must close it.</p></li><li><p><strong>Myth:</strong> You can use a @RequestScope bean from any thread.</p><p><strong>Correction:</strong> It only exists while an HTTP request is bound to the current thread. From @Scheduled, @Async or a plain executor you get ScopeNotActiveException.</p></li></ol>
+<h2>Follow-up questions</h2>
+<details><summary>Why can a request-scoped bean be injected into a singleton at all?</summary><p>Because what is injected is a scoped proxy. @RequestScope and @SessionScope set proxyMode = TARGET_CLASS, so Spring generates a CGLIB proxy, and every method call on it looks up the instance for the current request or session. With plain @Scope(&quot;request&quot;) and no proxyMode you get an error at startup instead.</p></details>
+<details><summary>What is the difference between ObjectProvider and @Lookup?</summary><p>Both ask the container at call time. ObjectProvider is an injected object with getObject, getIfAvailable and ifUnique, and it is easy to use in tests. @Lookup makes Spring subclass your bean and override an abstract method, so it needs a non-final class and is harder to construct by hand. ObjectProvider is the usual choice today.</p></details>
+<details><summary>What does the application scope mean, and how is it different from singleton?</summary><p>Application scope is one instance per ServletContext, stored as a ServletContext attribute. A singleton is one per ApplicationContext. They differ only when several Spring contexts share one web application, or when other servlet code reads the attribute.</p></details>
+<details><summary>How do you write a custom scope?</summary><p>Implement org.springframework.beans.factory.config.Scope (get, remove, registerDestructionCallback, and so on) and register it with a CustomScopeConfigurer or ConfigurableBeanFactory.registerScope. Spring&#39;s own thread scope (SimpleThreadScope) is an example that is not registered by default.</p></details>
+<details><summary>Should a singleton hold per-user data in a field?</summary><p>No. Every user shares the instance. Put per-request data in method parameters or local variables, per-user data in a session-scoped bean or a store, and anything you must cache in a thread-safe structure such as ConcurrentHashMap or a cache library.</p></details>
+<p>The interactive demo and scored review load with JavaScript.</p>
+<!--/ssr-->
+</main>
+<noscript><p class="wrap">The interactive demos need JavaScript. The lesson text above still works without it.</p></noscript>
+<footer class="foot"><p>Java 25 LTS · Spring Boot 4.x · Progress stays in your browser.</p></footer>
+</body>
+</html>

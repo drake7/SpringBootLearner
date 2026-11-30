@@ -9597,7 +9597,8 @@
   "difficulty": 2,
   "rawQuestion": "What is the Prototype Design Pattern in Java, and when would",
   "lesson": "spring-scopes",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0800",
@@ -10365,7 +10366,8 @@
   "difficulty": 2,
   "rawQuestion": "Prototype — rich document templates",
   "lesson": "spring-scopes",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0864",
@@ -15498,7 +15500,8 @@
   "difficulty": 3,
   "rawQuestion": "What are the different bean scopes in Spring?",
   "lesson": "spring-scopes",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-1291",
@@ -15510,7 +15513,8 @@
   "difficulty": 3,
   "rawQuestion": "What is the difference between Spring’s singleton bean and the",
   "lesson": "spring-scopes",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-1292",
@@ -15802,7 +15806,8 @@
   "difficulty": 3,
   "rawQuestion": "What are Bean Scopes in Spring?",
   "lesson": "spring-scopes",
-  "dupOf": "src-1290"
+  "dupOf": "src-1290",
+  "covered": true
  },
  {
   "id": "src-1316",
@@ -15814,7 +15819,8 @@
   "difficulty": 3,
   "rawQuestion": "Practical Example: Singleton vs Prototype",
   "lesson": "spring-scopes",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-1317",
@@ -15826,7 +15832,8 @@
   "difficulty": 3,
   "rawQuestion": "Advanced: Mixing Scopes (Prototype inside Singleton)",
   "lesson": "spring-scopes",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-1318",
@@ -15915,7 +15922,8 @@
   "difficulty": 1,
   "rawQuestion": "What are the different bean scopes in Spring, and how do they",
   "lesson": "spring-scopes",
-  "dupOf": "src-1290"
+  "dupOf": "src-1290",
+  "covered": true
  },
  {
   "id": "src-1325",
@@ -15927,7 +15935,8 @@
   "difficulty": 2,
   "rawQuestion": "How do you inject Prototype beans into Singleton beans in Spring?",
   "lesson": "spring-scopes",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-1326",
@@ -21060,7 +21069,8 @@
   "difficulty": 2,
   "rawQuestion": "Using Request/Session Scoped Beans with a",
   "lesson": "spring-scopes",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-1752",
@@ -21134,7 +21144,8 @@
   "difficulty": 2,
   "rawQuestion": "Injecting Prototype into Singleton Correctly",
   "lesson": "spring-scopes",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-1758",
@@ -21258,7 +21269,8 @@
   "difficulty": 2,
   "rawQuestion": "Prototype Injection Pitfall & Safe Access",
   "lesson": "spring-scopes",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-1768",
@@ -37750,7 +37762,8 @@
   "difficulty": 1,
   "rawQuestion": "What is the difference between session and application scope?",
   "lesson": "spring-scopes",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-3143",

@@ -337,7 +337,7 @@
  "spring-scopes": {
   "total": 13,
   "unique": 11,
-  "covered": 0
+  "covered": 11
  },
  "test-mockito": {
   "total": 17,

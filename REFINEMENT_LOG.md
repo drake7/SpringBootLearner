@@ -32,3 +32,6 @@
 ## 2026-11-30 — Spring core: IoC and DI
 - New lesson spring-ioc-di. It has Basics first, 6 flow scenarios (one candidate, two candidates, @Primary, @Qualifier over @Primary, missing bean, List injection), 3 code tabs, 5 gotchas, 6 follow-ups and a 6-question quiz.
 - New shared simple-flow.js for scripted flow demos. The smoke test now reads its routes from the registry. New mark-covered.mjs refreshes coverage (52/52 source items for this lesson).
+
+## 2026-11-30 — Spring core: Bean scopes
+- New lesson spring-scopes. It has Basics, 6 flow scenarios (singleton, prototype, prototype in a singleton, ObjectProvider fix, @RequestScope proxy, outside a request), 3 code tabs, 5 gotchas, 5 follow-ups, 3 predict items and a 5-question quiz. Covers 11/11 source items.
