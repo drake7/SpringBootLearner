@@ -160,3 +160,6 @@
 
 ## 2026-11-30 — Validation
 - Added the validation lesson: @Valid bodies, the two MVC validation exceptions, cascading, parameter constraints, @Validated services, groups and cross-field rules.
+
+## 2026-11-30 — Idempotency
+- Added the idempotency review lesson: retries and double charges, Idempotency-Key with stored responses, concurrent retries (409), key reuse (422), expiry, and consumer deduplication.

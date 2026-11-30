@@ -7108,7 +7108,8 @@
   "difficulty": 3,
   "rawQuestion": "How do you achieve idempotency in REST APIs?",
   "lesson": "web-idempotency",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0575",
@@ -11096,7 +11097,8 @@
   "difficulty": 3,
   "rawQuestion": "Idempotency — duplicate payment callbacks",
   "lesson": "web-idempotency",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0886",

@@ -367,7 +367,7 @@
  "web-idempotency": {
   "total": 2,
   "unique": 2,
-  "covered": 0
+  "covered": 2
  },
  "web-request-flow": {
   "total": 82,

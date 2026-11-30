@@ -20,6 +20,11 @@ const ROUTES = ['/', '/progress', ...CHAPTERS.map((c) => `/c/${c.id}`),
 
 // Per-lesson flow checks: open a scenario tab, jump to the end, expect the computed outcome.
 const DEMO_CHECKS = {
+  'web-idempotency': [
+    { scenario: 'retry', outcome: 'Customer charged twice' },
+    { scenario: 'concurrent', outcome: 'Second request gets 409 while in flight' },
+    { scenario: 'mismatch', outcome: 'Key reuse rejected' },
+  ],
   'web-validation': [
     { scenario: 'missingvalid', outcome: 'Constraints silently ignored' },
     { scenario: 'nested', outcome: 'Nested lines not checked' },
