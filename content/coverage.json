@@ -1,0 +1,314 @@
+{
+ "_system-design": {
+  "total": 295,
+  "unique": 273
+ },
+ "_unmapped": {
+  "total": 4,
+  "unique": 4
+ },
+ "boot-actuator": {
+  "total": 5,
+  "unique": 5
+ },
+ "boot-auto-config": {
+  "total": 15,
+  "unique": 12
+ },
+ "boot-config-profiles": {
+  "total": 25,
+  "unique": 25
+ },
+ "boot-starters-startup": {
+  "total": 24,
+  "unique": 23
+ },
+ "cc-completablefuture": {
+  "total": 30,
+  "unique": 30
+ },
+ "cc-deadlock": {
+  "total": 11,
+  "unique": 10
+ },
+ "cc-locks": {
+  "total": 55,
+  "unique": 52
+ },
+ "cc-sync-utilities": {
+  "total": 21,
+  "unique": 21
+ },
+ "cc-thread-lifecycle": {
+  "total": 61,
+  "unique": 60
+ },
+ "cc-thread-pools": {
+  "total": 18,
+  "unique": 18
+ },
+ "cc-virtual-threads": {
+  "total": 1,
+  "unique": 1
+ },
+ "cc-volatile-jmm": {
+  "total": 21,
+  "unique": 20
+ },
+ "col-concurrenthashmap": {
+  "total": 9,
+  "unique": 9
+ },
+ "col-hashmap": {
+  "total": 6,
+  "unique": 6
+ },
+ "col-iterators": {
+  "total": 9,
+  "unique": 9
+ },
+ "col-list-costs": {
+  "total": 94,
+  "unique": 94
+ },
+ "col-treemap-comparator": {
+  "total": 37,
+  "unique": 36
+ },
+ "core-design-patterns": {
+  "total": 138,
+  "unique": 129
+ },
+ "core-equals-hashcode": {
+  "total": 12,
+  "unique": 11
+ },
+ "core-exceptions": {
+  "total": 96,
+  "unique": 93
+ },
+ "core-generics": {
+  "total": 6,
+  "unique": 6
+ },
+ "core-immutability": {
+  "total": 22,
+  "unique": 18
+ },
+ "core-io-serialization": {
+  "total": 116,
+  "unique": 114
+ },
+ "core-oop": {
+  "total": 251,
+  "unique": 241
+ },
+ "core-pass-by-value": {
+  "total": 2,
+  "unique": 2
+ },
+ "core-reflection": {
+  "total": 110,
+  "unique": 102
+ },
+ "core-strings": {
+  "total": 97,
+  "unique": 96
+ },
+ "data-hikari": {
+  "total": 9,
+  "unique": 7
+ },
+ "data-isolation": {
+  "total": 3,
+  "unique": 3
+ },
+ "data-jdbc": {
+  "total": 112,
+  "unique": 108
+ },
+ "data-jpa-mapping": {
+  "total": 39,
+  "unique": 35
+ },
+ "data-locking": {
+  "total": 10,
+  "unique": 9
+ },
+ "data-n-plus-one": {
+  "total": 31,
+  "unique": 28
+ },
+ "data-persistence-context": {
+  "total": 235,
+  "unique": 150
+ },
+ "data-spring-data": {
+  "total": 37,
+  "unique": 31
+ },
+ "data-transactional": {
+  "total": 30,
+  "unique": 28
+ },
+ "jvm-classloading": {
+  "total": 24,
+  "unique": 23
+ },
+ "jvm-dumps": {
+  "total": 1,
+  "unique": 1
+ },
+ "jvm-g1-zgc": {
+  "total": 7,
+  "unique": 4
+ },
+ "jvm-gc": {
+  "total": 9,
+  "unique": 8
+ },
+ "jvm-leaks": {
+  "total": 4,
+  "unique": 4
+ },
+ "jvm-memory": {
+  "total": 48,
+  "unique": 40
+ },
+ "mj-collectors": {
+  "total": 16,
+  "unique": 16
+ },
+ "mj-lambdas": {
+  "total": 23,
+  "unique": 22
+ },
+ "mj-optional": {
+  "total": 17,
+  "unique": 16
+ },
+ "mj-pattern-matching": {
+  "total": 27,
+  "unique": 24
+ },
+ "mj-records-sealed": {
+  "total": 20,
+  "unique": 16
+ },
+ "mj-streams": {
+  "total": 108,
+  "unique": 107
+ },
+ "mp-caching": {
+  "total": 49,
+  "unique": 44
+ },
+ "mp-circuit-breaker": {
+  "total": 8,
+  "unique": 8
+ },
+ "mp-graceful-shutdown": {
+  "total": 11,
+  "unique": 11
+ },
+ "mp-kafka": {
+  "total": 31,
+  "unique": 28
+ },
+ "mp-kafka-delivery": {
+  "total": 5,
+  "unique": 5
+ },
+ "mp-observability": {
+  "total": 33,
+  "unique": 33
+ },
+ "mp-platform": {
+  "total": 150,
+  "unique": 142
+ },
+ "mp-timeouts-retries": {
+  "total": 32,
+  "unique": 31
+ },
+ "sec-authn-authz": {
+  "total": 181,
+  "unique": 170
+ },
+ "sec-csrf-cors": {
+  "total": 17,
+  "unique": 16
+ },
+ "sec-filter-chain": {
+  "total": 10,
+  "unique": 9
+ },
+ "sec-jwt-oauth2": {
+  "total": 25,
+  "unique": 24
+ },
+ "sec-method-security": {
+  "total": 3,
+  "unique": 2
+ },
+ "spring-aop": {
+  "total": 9,
+  "unique": 9
+ },
+ "spring-circular": {
+  "total": 5,
+  "unique": 4
+ },
+ "spring-ioc-di": {
+  "total": 59,
+  "unique": 52
+ },
+ "spring-lifecycle": {
+  "total": 18,
+  "unique": 14
+ },
+ "spring-proxies": {
+  "total": 23,
+  "unique": 22
+ },
+ "spring-scopes": {
+  "total": 13,
+  "unique": 11
+ },
+ "test-mockito": {
+  "total": 17,
+  "unique": 17
+ },
+ "test-slices": {
+  "total": 75,
+  "unique": 75
+ },
+ "test-testcontainers": {
+  "total": 7,
+  "unique": 7
+ },
+ "web-api-design": {
+  "total": 100,
+  "unique": 94
+ },
+ "web-exception-handling": {
+  "total": 12,
+  "unique": 12
+ },
+ "web-idempotency": {
+  "total": 2,
+  "unique": 2
+ },
+ "web-request-flow": {
+  "total": 81,
+  "unique": 81
+ },
+ "web-validation": {
+  "total": 49,
+  "unique": 46
+ },
+ "web-webflux": {
+  "total": 23,
+  "unique": 22
+ }
+}
