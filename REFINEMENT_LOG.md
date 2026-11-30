@@ -97,3 +97,6 @@
 
 ## 2026-11-30 — Data: Isolation levels
 - Added the Isolation lesson: dirty, non-repeatable and phantom reads, lost update, write skew. Defaults and PostgreSQL/MySQL behavior checked against their docs.
+
+## 2026-11-30 — Data: HikariCP
+- Added the HikariCP review lesson: borrow/return, HTTP call inside a transaction, leak detection, oversized pools, stale connections, pool-locking, plus 3 incident reviews. Defaults checked against the HikariCP README.

@@ -2798,7 +2798,8 @@
   "difficulty": 2,
   "rawQuestion": "Connection Pooling",
   "lesson": "data-hikari",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0233",
@@ -2964,7 +2965,8 @@
   "difficulty": 2,
   "rawQuestion": "What is Connection Pooling and how does it improve JDBC",
   "lesson": "data-hikari",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0246",
@@ -3206,7 +3208,8 @@
   "difficulty": 3,
   "rawQuestion": "How can you handle database connection pooling using",
   "lesson": "data-hikari",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0265",
@@ -4149,7 +4152,8 @@
   "difficulty": 3,
   "rawQuestion": "Use a JDBC connection pool (DataSource) instead of",
   "lesson": "data-hikari",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0340",
@@ -13436,7 +13440,8 @@
   "difficulty": 1,
   "rawQuestion": "How can Java applications use connection pooling for cloud",
   "lesson": "data-hikari",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-1099",
@@ -17851,7 +17856,8 @@
   "difficulty": 2,
   "rawQuestion": "How does Hibernate handle connection pooling?",
   "lesson": "data-hikari",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-1453",
@@ -19021,7 +19027,8 @@
   "difficulty": 3,
   "rawQuestion": "What are database connection pooling best practices with",
   "lesson": "data-hikari",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-1544",
@@ -20878,7 +20885,8 @@
   "difficulty": 3,
   "rawQuestion": "How does Hibernate handle database connection pooling?",
   "lesson": "data-hikari",
-  "dupOf": "src-0264"
+  "dupOf": "src-0264",
+  "covered": true
  },
  {
   "id": "src-1689",
@@ -38203,7 +38211,8 @@
   "difficulty": 1,
   "rawQuestion": "What is connection pooling?",
   "lesson": "data-hikari",
-  "dupOf": "src-0232"
+  "dupOf": "src-0232",
+  "covered": true
  },
  {
   "id": "src-3113",

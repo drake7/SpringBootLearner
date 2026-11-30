@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Connection pooling (HikariCP) · SpringBootJavaInterviewPrep</title>
+<meta name="description" content="Database connection pooling with HikariCP explained: borrowing and returning, pool size and the sizing formula, connectionTimeout, leak detection, maxLifetime and keepalive, pool-locking, and why long transactions drain the pool.">
+<link rel="canonical" href="https://springbootjavainterviewprep.vercel.app/l/data-hikari">
+<meta name="theme-color" content="#f7f8fa">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231d5fd1'/%3E%3Ctext x='16' y='22' font-size='16' text-anchor='middle' fill='white' font-family='monospace'%3E%7B%7D%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="/assets/style.css">
+<script type="module" src="/assets/app.js"></script>
+</head>
+<body>
+<a class="skip" href="#app">Skip to content</a>
+<header class="top">
+  <a class="brand" href="/"><span class="logo" aria-hidden="true">{}</span> SpringBootJavaInterviewPrep</a>
+  <div id="stats" class="stats"></div>
+</header>
+<main id="app" tabindex="-1">
+<!--ssr-->
+<p><a href="/c/data">9. Data</a></p>
+<h1>Connection pooling (HikariCP)</h1>
+<h2>Say it first</h2>
+<blockquote>Spring Boot uses HikariCP, a fixed-size pool of 10 connections by default. A transaction borrows a connection at its start and returns it at commit, so the pool size limits how many transactions run at once, and anything slow inside a transaction, like an HTTP call, holds a connection while doing nothing. When the pool is empty, requests wait up to connectionTimeout and then fail. I keep pools small, budget pods times pool size against the database limit, set maxLifetime below network timeouts, watch the active and pending metrics, and use leak detection to find code that never returns connections.</blockquote>
+<h2>Code</h2>
+<h3>Timeouts</h3><pre><code># connection-timeout 30 s, no HTTP client timeouts
+# During a partner outage: requests pile up, threads and connections are
+# all waiting, and the service stops answering health checks</code></pre><pre><code>spring.datasource.hikari.connection-timeout=2000
+
+@Bean
+RestClient payments(RestClient.Builder b) {
+    var rf = new SimpleClientHttpRequestFactory();
+    rf.setConnectTimeout(Duration.ofSeconds(1));
+    rf.setReadTimeout(Duration.ofSeconds(3));
+    return b.requestFactory(rf).baseUrl(&quot;https://pay.example&quot;).build();
+}</code></pre>
+<h3>Watch the pool</h3><pre><code>// You learn about pool problems from
+// &quot;Connection is not available, request timed out after 30000ms&quot;
+// in the error log, after users have seen 500s</code></pre><pre><code># Micrometer metrics exposed through Actuator / Prometheus
+hikaricp_connections_active{pool=&quot;orders-pool&quot;}
+hikaricp_connections_pending{pool=&quot;orders-pool&quot;}     # alert when &gt; 0 for a while
+hikaricp_connections_acquire_seconds{pool=&quot;orders-pool&quot;}
+hikaricp_connections_usage_seconds{pool=&quot;orders-pool&quot;}  # how long connections are held</code></pre>
+<h3>Sizing</h3><pre><code>Start:     pool ≈ (CPU cores of the DB × 2) + effective spindles
+           e.g. 8 cores, SSD  -&gt;  about 16-20 connections for the whole database
+
+Budget:    sum over all services and pods of maximumPoolSize
+           must stay below the database&#39;s max_connections (minus admin headroom)
+
+Nested:    if a thread can hold C connections at once,
+           pool ≥ threads × (C − 1) + 1  to avoid pool-locking
+
+Then:      load test, watch pending and acquire time, adjust</code></pre>
+<h2>Things candidates get wrong</h2>
+<ol><li><p><strong>Myth:</strong> More connections means more throughput.</p><p><strong>Correction:</strong> The database can only execute about as many queries as it has cores. Beyond that, extra connections add context switching and lock contention. Small pools with a queue in front are usually faster.</p></li><li><p><strong>Myth:</strong> Connection timeouts mean the database is slow.</p><p><strong>Correction:</strong> Often the database is idle and connections are held by code that is doing something else: a remote call, a big loop, or a leak inside a transaction.</p></li><li><p><strong>Myth:</strong> minimumIdle should be low to save resources.</p><p><strong>Correction:</strong> HikariCP recommends leaving it unset so the pool is fixed-size. A variable pool adds connection churn exactly when load spikes.</p></li><li><p><strong>Myth:</strong> Each pod can size its pool independently.</p><p><strong>Correction:</strong> All pods share the database&#39;s connection limit. Pods × pool size is the number that matters.</p></li><li><p><strong>Myth:</strong> close() on a pooled connection is optional.</p><p><strong>Correction:</strong> close() is how the connection goes back. Without it the connection leaks, and after a few leaks the pool is empty.</p></li></ol>
+<h2>Follow-up questions</h2>
+<details><summary>How do you size a pool for a service?</summary><p>Start from the database: about cores × 2 connections in total, divided between all services and pods. Then load test and watch active, pending and acquire time. Raise the size only when the database has spare capacity.</p></details>
+<details><summary>What does open-in-view have to do with the pool?</summary><p>With open-in-view, the persistence context, and with it a connection once one has been used, stays attached until the response is written. Slow rendering or slow clients then hold connections. Turning it off returns connections at the end of the transaction.</p></details>
+<details><summary>Do virtual threads change pool sizing?</summary><p>No. Virtual threads make waiting cheap, but the database still has the same capacity. Thousands of virtual threads will simply wait on the same small pool, so the pool or a semaphore is what protects the database.</p></details>
+<details><summary>When would you use PgBouncer or a similar proxy?</summary><p>When many instances each need a few connections and the total would exceed what the database can handle. The proxy multiplexes many client connections onto fewer server connections, usually in transaction mode.</p></details>
+<details><summary>What happens to borrowed connections on graceful shutdown?</summary><p>Spring waits for in-flight requests (with server.shutdown=graceful), their transactions finish and return connections, and then the pool is closed, which closes all physical connections.</p></details>
+<p>The interactive demo and scored review load with JavaScript.</p>
+<!--/ssr-->
+</main>
+<noscript><p class="wrap">The interactive demos need JavaScript. The lesson text above still works without it.</p></noscript>
+<footer class="foot"><p>Java 25 LTS · Spring Boot 4.x · Progress stays in your browser.</p></footer>
+</body>
+</html>
