@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>@Transactional not rolling back · SpringBootJavaInterviewPrep</title>
+<meta name="description" content="Production incident: @Transactional not rolling back in a Spring Boot ledger. Checked exceptions and the default rollback rules, rollbackOn ALL_EXCEPTIONS, self-invocation, swallowed exceptions, rollback-only and UnexpectedRollbackException, async side effects, and @TransactionalEventListener.">
+<link rel="canonical" href="https://springbootjavainterviewprep.vercel.app/l/inc-tx-not-rolling-back">
+<meta name="theme-color" content="#f7f8fa">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231d5fd1'/%3E%3Ctext x='16' y='22' font-size='16' text-anchor='middle' fill='white' font-family='monospace'%3E%7B%7D%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="/assets/style.css">
+<script type="module" src="/assets/app.js"></script>
+</head>
+<body>
+<a class="skip" href="#app">Skip to content</a>
+<header class="top">
+  <a class="brand" href="/"><span class="logo" aria-hidden="true">{}</span> SpringBootJavaInterviewPrep</a>
+  <div id="stats" class="stats"></div>
+</header>
+<main id="app" tabindex="-1">
+<!--ssr-->
+<p><a href="/c/incidents">14. Production incidents (capstone)</a></p>
+<h1>@Transactional not rolling back</h1>
+<h2>Say it first</h2>
+<blockquote>When a ledger half-commits, I check four things. First, the exception type: Spring rolls back only on unchecked exceptions by default, so a checked exception commits the debit; I use unchecked domain exceptions or set rollbackOn ALL_EXCEPTIONS. Second, whether the call went through the proxy: self-invocation means no transaction at all, which TRACE logs on the transaction interceptor show quickly. Third, swallowed exceptions: a catch that returns normally means commit, so rethrow or mark rollback-only. Fourth, side effects: SMS, emails and calls to other systems are outside the transaction, so I publish events and handle them with @TransactionalEventListener after commit. A joined REQUIRED call that fails marks the whole transaction rollback-only, which surfaces as UnexpectedRollbackException if the outer code catches and continues.</blockquote>
+<h2>Code</h2>
+<h3>Domain exceptions</h3><pre><code>public class InsufficientFundsException extends Exception { ... }   // commits by default</code></pre><pre><code>public class InsufficientFundsException extends RuntimeException { ... }   // rolls back</code></pre>
+<h3>Test that proves rollback</h3><pre><code>@SpringBootTest
+class LedgerServiceRollbackTest {
+    @Autowired LedgerService service;
+    @Autowired LedgerRepository ledger;
+
+    @Test
+    void failedCreditLeavesNoDebit() {
+        assertThatThrownBy(() -&gt; service.transfer(A, FROZEN, new BigDecimal(&quot;10000&quot;)))
+            .isInstanceOf(AccountFrozenException.class);
+        assertThat(ledger.entriesFor(A)).isEmpty();      // not @Transactional on the test!
+    }
+}</code></pre>
+<h3>Triage checklist</h3><pre><code>1. Which exception? checked -&gt; commits by default
+2. Through the proxy? self-call, private/final method, new LedgerService()
+3. Caught and swallowed? proxy sees normal return
+4. Right transaction manager? two DataSources, wrong @Transactional(&quot;...&quot;)
+5. Other threads or systems? @Async, executors, HTTP calls, Kafka sends
+6. Proof: TRACE org.springframework.transaction.interceptor</code></pre>
+<h2>Things candidates get wrong</h2>
+<ol><li><p><strong>Myth:</strong> @Transactional rolls back on any exception.</p><p><strong>Correction:</strong> Only on RuntimeException and Error, unless you configure rollback rules.</p></li><li><p><strong>Myth:</strong> Annotating a method always makes it transactional.</p><p><strong>Correction:</strong> Only calls through the Spring proxy are; internal calls are not.</p></li><li><p><strong>Myth:</strong> Catching the exception keeps the transaction healthy.</p><p><strong>Correction:</strong> Returning normally commits partial work; in a joined transaction it may still be rollback-only.</p></li><li><p><strong>Myth:</strong> A @Transactional test proves rollback works.</p><p><strong>Correction:</strong> Test transactions roll back everything anyway. Test without @Transactional and assert the data.</p></li></ol>
+<h2>Follow-up questions</h2>
+<details><summary>When would you use REQUIRES_NEW?</summary><p>For work that must be kept even if the caller rolls back, such as an audit record of a failed attempt. Beware it holds a second connection.</p></details>
+<details><summary>Why might @Transactional on a private method do nothing?</summary><p>Proxies cannot intercept private methods. Since Spring 6, protected and package-visible methods work with class-based proxies, but private never does.</p></details>
+<details><summary>How do you keep a database write and a Kafka message consistent?</summary><p>Use the transactional outbox: write the message to an outbox table in the same transaction and publish it afterwards.</p></details>
+<details><summary>What about two databases in one transfer?</summary><p>Avoid it, or use a saga with compensations. Distributed (XA) transactions are rarely worth the cost.</p></details>
+<p>The interactive demo and scored review load with JavaScript.</p>
+<!--/ssr-->
+</main>
+<noscript><p class="wrap">The interactive demos need JavaScript. The lesson text above still works without it.</p></noscript>
+<footer class="foot"><p>Java 25 LTS · Spring Boot 4.x · Progress stays in your browser.</p></footer>
+</body>
+</html>

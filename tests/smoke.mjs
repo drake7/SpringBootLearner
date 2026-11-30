@@ -20,6 +20,11 @@ const ROUTES = ['/', '/progress', ...CHAPTERS.map((c) => `/c/${c.id}`),
 
 // Per-lesson flow checks: open a scenario tab, jump to the end, expect the computed outcome.
 const DEMO_CHECKS = {
+  'inc-tx-not-rolling-back': [
+    { scenario: 'checked', outcome: 'Debit kept, credit missing' },
+    { scenario: 'selfcall', outcome: 'Each save committed alone' },
+    { scenario: 'async', outcome: 'Customer notified of a rolled-back transfer' },
+  ],
   'inc-duplicate-payments': [
     { scenario: 'timeout', outcome: 'Customer charged twice' },
     { scenario: 'idemkey', outcome: 'Retry returns the first result' },

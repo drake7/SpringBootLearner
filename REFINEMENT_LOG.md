@@ -250,3 +250,6 @@
 
 ## 2026-11-30 — Duplicate payments after retry
 - Added the duplicate payments incident: timeouts as unknown outcomes, idempotency keys end to end, reconciliation, safe retries, idempotent consumers.
+
+## 2026-11-30 — @Transactional not rolling back
+- Added the rollback incident: checked exceptions, rollbackOn ALL_EXCEPTIONS, self-invocation, swallowed errors, rollback-only, after-commit events.
