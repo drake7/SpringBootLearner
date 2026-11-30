@@ -826,7 +826,7 @@ export const CHAPTERS = [
         kind: "review",
         predict: false,
         tier: "free",
-        ready: false
+        ready: true
       },
       {
         id: "inc-tx-not-rolling-back",

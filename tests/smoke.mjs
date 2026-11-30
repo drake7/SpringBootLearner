@@ -20,6 +20,11 @@ const ROUTES = ['/', '/progress', ...CHAPTERS.map((c) => `/c/${c.id}`),
 
 // Per-lesson flow checks: open a scenario tab, jump to the end, expect the computed outcome.
 const DEMO_CHECKS = {
+  'inc-oom-every-6h': [
+    { scenario: 'timeline', outcome: 'OOM every six hours' },
+    { scenario: 'cause', outcome: 'A new meter per account id' },
+    { scenario: 'fix', outcome: 'Meter count stays flat' },
+  ],
   'jvm-g1-zgc': [
     { scenario: 'g1', outcome: 'Pauses kept near the goal' },
     { scenario: 'humongous', outcome: 'Huge arrays force full GCs' },

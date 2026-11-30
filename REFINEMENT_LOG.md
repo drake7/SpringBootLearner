@@ -289,3 +289,6 @@
 
 ## 2026-11-30 — G1, ZGC and choosing a collector
 - Added the G1 and ZGC lesson: regions and pause goal, mixed collections, humongous objects, generational ZGC, allocation stalls, small pods. JVM chapter complete.
+
+## 2026-11-30 — OOM every six hours
+- Added the OOM every six hours incident: rising live set, class histograms, metric tag cardinality, MeterFilter limits.

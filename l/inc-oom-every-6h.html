@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OOM every 6 hours · SpringBootJavaInterviewPrep</title>
+<meta name="description" content="Production incident: Spring Boot service OOM every six hours. Rising heap floor after GC, comparing class histograms, high-cardinality Micrometer tags from URIs built without templates, MeterFilter limits, mitigation by rollback or controlled restarts, and other per-request leaks.">
+<link rel="canonical" href="https://springbootjavainterviewprep.vercel.app/l/inc-oom-every-6h">
+<meta name="theme-color" content="#f7f8fa">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231d5fd1'/%3E%3Ctext x='16' y='22' font-size='16' text-anchor='middle' fill='white' font-family='monospace'%3E%7B%7D%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="/assets/style.css">
+<script type="module" src="/assets/app.js"></script>
+</head>
+<body>
+<a class="skip" href="#app">Skip to content</a>
+<header class="top">
+  <a class="brand" href="/"><span class="logo" aria-hidden="true">{}</span> SpringBootJavaInterviewPrep</a>
+  <div id="stats" class="stats"></div>
+</header>
+<main id="app" tabindex="-1">
+<!--ssr-->
+<p><a href="/c/incidents">14. Production incidents (capstone)</a></p>
+<h1>OOM every 6 hours</h1>
+<h2>Say it first</h2>
+<blockquote>For an OOM every few hours, I first confirm a rising live set after GC, which means per-request state is being kept. I take two class histograms an hour apart; in our case the fastest-growing classes were Micrometer meter ids and tags. A release had changed RestClient calls from a URI template to string concatenation, so the uri tag held every account id and the registry created a new timer per customer. We mitigated by rolling back, kept one heap dump, then restored templates, added a MeterFilter that caps uri tag values, and a test asserting the meter count stays bounded. I also keep a short list of other usual causes: unbounded caches, ThreadLocals in pooled threads, accidental sessions, and SQL or patterns built with literal values.</blockquote>
+<h2>Code</h2>
+<h3>Tags</h3><pre><code>Counter.builder(&quot;payments.created&quot;)
+    .tag(&quot;customer&quot;, customerId)       // millions of values
+    .register(registry).increment();</code></pre><pre><code>Counter.builder(&quot;payments.created&quot;)
+    .tag(&quot;channel&quot;, channel.name())    // WEB, APP, API
+    .tag(&quot;currency&quot;, currency)         // a few dozen
+    .register(registry).increment();
+// per-customer detail belongs in logs or traces, not metrics</code></pre>
+<h3>Regression test</h3><pre><code>@Test
+void accountCallsShareOneTimer(@Autowired MeterRegistry registry) {
+    for (long id = 1; id &lt;= 500; id++) client.account(id);
+    assertThat(registry.find(&quot;http.client.requests&quot;).timers()).hasSize(1);
+}</code></pre>
+<h3>Postmortem summary</h3><pre><code>Impact      account-service OOM every ~6 h, ~300 failed requests per restart, 3 days
+Cause       URI built by concatenation -&gt; uri tag per account -&gt; unbounded meters
+Detection   late: no alert on live-set growth; noticed from restarts
+Fixes       URI templates; MeterFilter cap on uri tag; test on meter count
+Follow-ups  alert on jvm_gc_live_data_size slope; review new tags in code review</code></pre>
+<h2>Things candidates get wrong</h2>
+<ol><li><p><strong>Myth:</strong> Regular OOMs mean the heap is too small.</p><p><strong>Correction:</strong> A steady climb means a leak. A bigger heap only stretches the interval.</p></li><li><p><strong>Myth:</strong> Metrics are free.</p><p><strong>Correction:</strong> Each meter with histograms costs memory in the app and series in the monitoring system.</p></li><li><p><strong>Myth:</strong> Tags are a good place for ids.</p><p><strong>Correction:</strong> Ids belong in logs and traces. Tags must have low cardinality.</p></li><li><p><strong>Myth:</strong> Scheduled restarts fixed it.</p><p><strong>Correction:</strong> They only hide it until traffic grows.</p></li></ol>
+<h2>Follow-up questions</h2>
+<details><summary>How would you alert on this earlier?</summary><p>Alert on the slope of the live set after GC (for example jvm_gc_live_data_size over hours), and on the number of meters or series per service.</p></details>
+<details><summary>Why does Spring use the URI template as the tag?</summary><p>Because the template has a small, fixed set of values, while the expanded URI includes ids and query values.</p></details>
+<details><summary>How do you find per-customer latency without tags?</summary><p>Use tracing and logs with the customer id, and sample; metrics answer aggregate questions.</p></details>
+<details><summary>What if a library creates high-cardinality meters?</summary><p>Use MeterFilter to remove the tag (ignoreTags) or cap its values, and report the issue upstream.</p></details>
+<p>The interactive demo and scored review load with JavaScript.</p>
+<!--/ssr-->
+</main>
+<noscript><p class="wrap">The interactive demos need JavaScript. The lesson text above still works without it.</p></noscript>
+<footer class="foot"><p>Java 25 LTS · Spring Boot 4.x · Progress stays in your browser.</p></footer>
+</body>
+</html>
