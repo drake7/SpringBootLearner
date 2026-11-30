@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Actuator · SpringBootJavaInterviewPrep</title>
+<meta name="description" content="Spring Boot Actuator explained: endpoint exposure and access, health indicators and groups, liveness and readiness probes, status to HTTP mapping, sanitized env values, a separate management port, and Micrometer metrics.">
+<link rel="canonical" href="https://springbootjavainterviewprep.vercel.app/l/boot-actuator">
+<meta name="theme-color" content="#f7f8fa">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231d5fd1'/%3E%3Ctext x='16' y='22' font-size='16' text-anchor='middle' fill='white' font-family='monospace'%3E%7B%7D%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="/assets/style.css">
+<script type="module" src="/assets/app.js"></script>
+</head>
+<body>
+<a class="skip" href="#app">Skip to content</a>
+<header class="top">
+  <a class="brand" href="/"><span class="logo" aria-hidden="true">{}</span> SpringBootJavaInterviewPrep</a>
+  <div id="stats" class="stats"></div>
+</header>
+<main id="app" tabindex="-1">
+<!--ssr-->
+<p><a href="/c/spring-boot">7. Spring Boot</a></p>
+<h1>Actuator</h1>
+<h2>Say it first</h2>
+<blockquote>Actuator gives a Spring Boot app production endpoints. Only health is exposed by default; I expose the few I need, such as health, info and prometheus, secure the rest, and often move them to a separate management port. Health aggregates indicators and returns the worst status, with DOWN mapped to 503. For Kubernetes I use the liveness and readiness groups, keep liveness to the process&#39;s own state so a database outage does not restart every pod, and let readiness take the instance out of rotation instead. Metrics go through Micrometer, for example http.server.requests scraped by Prometheus.</blockquote>
+<h2>Code</h2>
+<h3>Exposure</h3><pre><code>management:
+  endpoints:
+    web:
+      exposure:
+        include: &quot;*&quot;
+  endpoint:
+    env:
+      show-values: always</code></pre><pre><code>management:
+  server:
+    port: 8081
+  endpoints:
+    web:
+      exposure:
+        include: health,info,prometheus
+  endpoint:
+    health:
+      show-details: when-authorized
+      probes:
+        enabled: true</code></pre>
+<h3>Probes</h3><pre><code>management.endpoint.health.group.liveness.include=livenessState,db
+
+# Kubernetes
+livenessProbe:
+  httpGet: { path: /actuator/health/liveness, port: 8081 }</code></pre><pre><code>management.endpoint.health.group.liveness.include=livenessState
+management.endpoint.health.group.readiness.include=readinessState,db
+
+livenessProbe:
+  httpGet: { path: /actuator/health/liveness, port: 8081 }
+readinessProbe:
+  httpGet: { path: /actuator/health/readiness, port: 8081 }</code></pre>
+<h3>Custom endpoint and metric</h3><pre><code>@Component
+@Endpoint(id = &quot;featureflags&quot;)
+class FeatureFlagsEndpoint {
+    @ReadOperation                                  // GET /actuator/featureflags
+    Map&lt;String, Boolean&gt; flags() { return flags.all(); }
+
+    @WriteOperation                                 // POST, needs unrestricted access
+    void set(@Selector String name, boolean on) { flags.set(name, on); }
+}
+
+@Service
+class Checkout {
+    private final Counter failed;
+    Checkout(MeterRegistry registry) {
+        failed = Counter.builder(&quot;checkout.failed&quot;)
+            .tag(&quot;reason&quot;, &quot;payment&quot;)
+            .register(registry);
+    }
+}</code></pre>
+<h2>Things candidates get wrong</h2>
+<ol><li><p><strong>Myth:</strong> Adding the actuator starter exposes all endpoints over HTTP.</p><p><strong>Correction:</strong> Only health is exposed by default. Every other endpoint has to be included explicitly.</p></li><li><p><strong>Myth:</strong> The health endpoint shows the status of each component by default.</p><p><strong>Correction:</strong> show-details and show-components default to never, so anonymous callers only see the overall status.</p></li><li><p><strong>Myth:</strong> Liveness should check the database, so a broken app is restarted.</p><p><strong>Correction:</strong> Restarting does not fix a database outage. All pods fail together and are restarted in a loop. Liveness covers the process itself; dependencies belong in readiness at most.</p></li><li><p><strong>Myth:</strong> The env endpoint shows secrets in plain text.</p><p><strong>Correction:</strong> Values in env and configprops are masked as ****** by default. The danger is changing show-values to always.</p></li><li><p><strong>Myth:</strong> A health status of DOWN still returns HTTP 200.</p><p><strong>Correction:</strong> DOWN and OUT_OF_SERVICE map to 503 by default, which is what load balancers and probes react to.</p></li></ol>
+<h2>Follow-up questions</h2>
+<details><summary>How do you secure actuator endpoints?</summary><p>Expose only what is needed, put them on a management port that is not public, and add a SecurityFilterChain that allows /actuator/health and requires a role for everything else, using EndpointRequest.toAnyEndpoint() to match them.</p></details>
+<details><summary>How do you change a log level in production without a restart?</summary><p>Expose the loggers endpoint and POST {&quot;configuredLevel&quot;:&quot;DEBUG&quot;} to /actuator/loggers/com.acme.orders. Remember to set it back, and protect the endpoint because it allows writes.</p></details>
+<details><summary>How do you write a health check for an external service?</summary><p>Implement HealthIndicator, keep the check fast with a short timeout, and decide which group it belongs to. If the app can still serve some requests without it, consider reporting it as a detail rather than DOWN.</p></details>
+<details><summary>What does http.server.requests give you?</summary><p>A timer per request, tagged with method, uri template, status, outcome and exception. From it you get request rate, error rate and latency percentiles per endpoint, the basis of most dashboards and alerts.</p></details>
+<details><summary>When does readiness switch to ACCEPTING_TRAFFIC?</summary><p>After ApplicationReadyEvent, so after all runners have finished. During graceful shutdown it switches to REFUSING_TRAFFIC, so the load balancer stops sending new requests first.</p></details>
+<p>The interactive demo and scored review load with JavaScript.</p>
+<!--/ssr-->
+</main>
+<noscript><p class="wrap">The interactive demos need JavaScript. The lesson text above still works without it.</p></noscript>
+<footer class="foot"><p>Java 25 LTS · Spring Boot 4.x · Progress stays in your browser.</p></footer>
+</body>
+</html>

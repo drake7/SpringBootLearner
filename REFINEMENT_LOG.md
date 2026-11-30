@@ -76,3 +76,6 @@
 
 ## 2026-11-30 — Spring Boot: Config and profiles
 - Added the Config and profiles lesson: precedence, profile files, outside-jar files, env var naming, required imports, validated properties. Precedence and locations checked against the Boot 4.2 reference.
+
+## 2026-11-30 — Spring Boot: Actuator
+- Added the Actuator lesson: exposure, health details, DOWN to 503, database in liveness, masked env values, management port. Spring Boot chapter complete; fact labels no longer break mid-word.

@@ -6473,7 +6473,8 @@
   "difficulty": 3,
   "rawQuestion": "What is Spring Boot Actuator, and how is it used?",
   "lesson": "boot-actuator",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0538",
@@ -15004,7 +15005,8 @@
   "difficulty": 1,
   "rawQuestion": "What is Spring Boot Actuator, and how is it useful?",
   "lesson": "boot-actuator",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-1238",
@@ -15257,7 +15259,8 @@
   "difficulty": 2,
   "rawQuestion": "How can you customize Actuator endpoints in Spring Boot?",
   "lesson": "boot-actuator",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-1259",
@@ -15478,7 +15481,8 @@
   "difficulty": 1,
   "rawQuestion": "How do you create custom Actuator endpoints in Spring Boot?",
   "lesson": "boot-actuator",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-1277",
@@ -21583,7 +21587,8 @@
   "difficulty": 2,
   "rawQuestion": "Actuator Security + Selected Endpoints",
   "lesson": "boot-actuator",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-1777",

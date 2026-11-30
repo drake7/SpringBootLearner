@@ -261,4 +261,4 @@ legend { font-weight: 600; margin-bottom: .5rem; padding: 0; }
 @media (prefers-reduced-motion: reduce) { * { scroll-behavior: auto !important; transition: none !important; } }
 
 /* Long identifiers (package names, property keys) must wrap on phones. */
-main :is(p, li, dd, dt, td, th, h1, h2, h3, summary, label) { overflow-wrap: anywhere; }
+main :is(p, li, dd, td, h1, h2, h3, summary, label) { overflow-wrap: anywhere; }

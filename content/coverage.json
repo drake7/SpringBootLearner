@@ -7,7 +7,7 @@
  "boot-actuator": {
   "total": 5,
   "unique": 5,
-  "covered": 0
+  "covered": 5
  },
  "boot-auto-config": {
   "total": 15,
