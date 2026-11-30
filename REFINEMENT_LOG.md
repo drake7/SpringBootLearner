@@ -211,3 +211,6 @@
 
 ## 2026-11-30 — Fail-fast vs fail-safe iterators
 - Added the iterators lesson: modCount and CME, the second-to-last case, Iterator.remove, threads, snapshots, weak consistency, plus predict and quiz.
+
+## 2026-11-30 — TreeMap, Comparable and Comparator
+- Added the TreeMap lesson: navigation, comparator consistency, overflow, mutable keys, composed comparators, BigDecimal. Collections chapter complete.

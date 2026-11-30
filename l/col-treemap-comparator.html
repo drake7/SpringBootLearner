@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TreeMap, Comparable and Comparator · SpringBootJavaInterviewPrep</title>
+<meta name="description" content="TreeMap, Comparable and Comparator explained: red-black tree ordering, floor and ceiling navigation, comparators inconsistent with equals, subtraction overflow, mutating sort keys, building comparators with comparing and thenComparing, and BigDecimal in hash versus tree sets.">
+<link rel="canonical" href="https://springbootjavainterviewprep.vercel.app/l/col-treemap-comparator">
+<meta name="theme-color" content="#f7f8fa">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231d5fd1'/%3E%3Ctext x='16' y='22' font-size='16' text-anchor='middle' fill='white' font-family='monospace'%3E%7B%7D%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="/assets/style.css">
+<script type="module" src="/assets/app.js"></script>
+</head>
+<body>
+<a class="skip" href="#app">Skip to content</a>
+<header class="top">
+  <a class="brand" href="/"><span class="logo" aria-hidden="true">{}</span> SpringBootJavaInterviewPrep</a>
+  <div id="stats" class="stats"></div>
+</header>
+<main id="app" tabindex="-1">
+<!--ssr-->
+<p><a href="/c/collections">2. Collections internals</a></p>
+<h1>TreeMap, Comparable and Comparator</h1>
+<h2>Say it first</h2>
+<blockquote>Comparable gives a type its natural order through compareTo, and a Comparator gives any other order. TreeMap and TreeSet are red-black trees ordered purely by those comparisons: operations are O(log n), iteration is sorted, and I get navigation like floorKey, ceilingKey and subMap. Because they never use equals or hashCode, a comparison of 0 means duplicate, so a comparator on price alone silently drops products with the same price; I always add a unique tie-breaker. I build comparators with comparing and thenComparing, use nullsLast for missing values, and never subtract to compare, because a - b can overflow. Sort fields must not change while an element is in a tree, and I watch for types like BigDecimal where compareTo and equals disagree, which makes a HashSet and a TreeSet treat the same data differently.</blockquote>
+<h2>Code</h2>
+<h3>Comparable</h3><pre><code>record Version(int major, int minor) implements Comparable&lt;Version&gt; {
+    public int compareTo(Version o) {
+        return major != o.major ? major - o.major : minor - o.minor;   // may overflow
+    }
+}</code></pre><pre><code>record Version(int major, int minor) implements Comparable&lt;Version&gt; {
+    private static final Comparator&lt;Version&gt; ORDER =
+        Comparator.comparingInt(Version::major).thenComparingInt(Version::minor);
+    public int compareTo(Version o) { return ORDER.compare(this, o); }
+}</code></pre>
+<h3>Navigation</h3><pre><code>NavigableMap&lt;LocalDate, Price&gt; history = new TreeMap&lt;&gt;();
+history.floorEntry(date);                 // price in effect on that date
+history.subMap(from, true, to, false);    // a date range, as a view
+history.descendingMap().firstEntry();     // latest entry
+history.pollFirstEntry();                 // remove and return the oldest</code></pre>
+<h3>Choosing</h3><pre><code>TreeMap / TreeSet          sorted, O(log n), navigation, no null keys with natural order
+PriorityQueue              only the smallest is ordered, O(log n) offer/poll
+ConcurrentSkipListMap      sorted and thread safe
+LinkedHashMap              insertion order, not sorted
+List + sort                sort once, then read: often fastest for static data</code></pre>
+<h2>Things candidates get wrong</h2>
+<ol><li><p><strong>Myth:</strong> TreeSet uses equals to detect duplicates.</p><p><strong>Correction:</strong> It uses compareTo or the Comparator; a result of 0 means duplicate.</p></li><li><p><strong>Myth:</strong> a - b is a fine comparator for ints.</p><p><strong>Correction:</strong> It overflows for large magnitudes. Use Integer.compare or comparingInt.</p></li><li><p><strong>Myth:</strong> reversed() at the end of a chain reverses only the last key.</p><p><strong>Correction:</strong> It reverses the whole comparator. Pass reverseOrder() to the specific thenComparing instead.</p></li><li><p><strong>Myth:</strong> TreeMap allows a null key like HashMap.</p><p><strong>Correction:</strong> With natural ordering a null key throws NullPointerException; a comparator must handle null explicitly.</p></li><li><p><strong>Myth:</strong> A PriorityQueue iterates in sorted order.</p><p><strong>Correction:</strong> Only poll returns elements in order; iteration order is the heap layout.</p></li></ol>
+<h2>Follow-up questions</h2>
+<details><summary>What contract must compare follow?</summary><p>Antisymmetric (sign of compare(a, b) is the opposite of compare(b, a)), transitive, and consistent: if compare(a, b) == 0 then a and b compare the same against every c.</p></details>
+<details><summary>What does &quot;Comparison method violates its general contract&quot; mean?</summary><p>TimSort detected an inconsistent comparator, typically from overflow, randomness, or comparing mutable state.</p></details>
+<details><summary>Why is TreeMap O(log n)?</summary><p>A red-black tree keeps itself balanced with rotations and colour flips, so its height stays at most about 2 log n.</p></details>
+<details><summary>How would you find the top 10 of a million items?</summary><p>Keep a PriorityQueue (min-heap) of size 10, replacing the smallest when a bigger item arrives: O(n log 10) time and constant memory.</p></details>
+<details><summary>How do you sort strings for people to read?</summary><p>With a java.text.Collator for their locale, which handles accents and language rules, rather than String&#39;s natural order by UTF-16 code units.</p></details>
+<p>The interactive demo and scored review load with JavaScript.</p>
+<!--/ssr-->
+</main>
+<noscript><p class="wrap">The interactive demos need JavaScript. The lesson text above still works without it.</p></noscript>
+<footer class="foot"><p>Java 25 LTS · Spring Boot 4.x · Progress stays in your browser.</p></footer>
+</body>
+</html>

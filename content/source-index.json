@@ -446,7 +446,8 @@
   "difficulty": 2,
   "rawQuestion": "Sorting an Integer Array",
   "lesson": "col-treemap-comparator",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0036",
@@ -510,7 +511,8 @@
   "difficulty": 3,
   "rawQuestion": "Merging Two Sorted Arrays Without Duplicates",
   "lesson": "col-treemap-comparator",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0041",
@@ -756,7 +758,8 @@
   "difficulty": 2,
   "rawQuestion": "Intersection of Two Sorted Arrays (Unique)",
   "lesson": "col-treemap-comparator",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0060",
@@ -1233,7 +1236,8 @@
   "difficulty": 1,
   "rawQuestion": "Explain the difference between Comparable and Comparator",
   "lesson": "col-treemap-comparator",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0097",
@@ -3870,7 +3874,8 @@
   "difficulty": 1,
   "rawQuestion": "Fetch reviews for a dish sorted by rating",
   "lesson": "col-treemap-comparator",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0300",
@@ -7772,7 +7777,8 @@
   "difficulty": 2,
   "rawQuestion": "Pagination, sorting, and filtering for a large movie",
   "lesson": "col-treemap-comparator",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0609",
@@ -8002,7 +8008,8 @@
   "difficulty": 2,
   "rawQuestion": "Dynamic sorting with JavaScript + AJAX on a movie",
   "lesson": "col-treemap-comparator",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0627",
@@ -8911,7 +8918,8 @@
   "difficulty": 1,
   "rawQuestion": "Marketplace – sorting orders by amount",
   "lesson": "col-treemap-comparator",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0697",
@@ -9092,7 +9100,8 @@
   "difficulty": 1,
   "rawQuestion": "Sports league – sorting players by matches played",
   "lesson": "col-treemap-comparator",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0711",
@@ -9169,7 +9178,8 @@
   "difficulty": 1,
   "rawQuestion": "Job portal – sorting applicants by score",
   "lesson": "col-treemap-comparator",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0717",
@@ -9296,7 +9306,8 @@
   "difficulty": 2,
   "rawQuestion": "Marketplace – sorting products by multiple fields",
   "lesson": "col-treemap-comparator",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0727",
@@ -9438,7 +9449,8 @@
   "difficulty": 2,
   "rawQuestion": "Sort employees by department (nulls last), then by",
   "lesson": "col-treemap-comparator",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0738",
@@ -9502,7 +9514,8 @@
   "difficulty": 2,
   "rawQuestion": "Courses – unique, sorted tag list",
   "lesson": "col-treemap-comparator",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0743",
@@ -9579,7 +9592,8 @@
   "difficulty": 2,
   "rawQuestion": "Employees – sort by department (nulls last) then name",
   "lesson": "col-treemap-comparator",
-  "dupOf": "src-0737"
+  "dupOf": "src-0737",
+  "covered": true
  },
  {
   "id": "src-0749",
@@ -16213,7 +16227,8 @@
   "difficulty": 3,
   "rawQuestion": "How do you implement pagination and sorting in Spring Boot REST",
   "lesson": "col-treemap-comparator",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-1270",
@@ -31730,7 +31745,8 @@
   "difficulty": 2,
   "rawQuestion": "What are Comparable and Comparator interfaces in Java?",
   "lesson": "col-treemap-comparator",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2469",
@@ -31781,7 +31797,8 @@
   "difficulty": 2,
   "rawQuestion": "What is a PriorityQueue in Java, and how does it work?",
   "lesson": "col-treemap-comparator",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2473",
@@ -31832,7 +31849,8 @@
   "difficulty": 1,
   "rawQuestion": "How does the Collections.sort() method work?",
   "lesson": "col-treemap-comparator",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2477",
@@ -31883,7 +31901,8 @@
   "difficulty": 2,
   "rawQuestion": "How do you implement a custom Comparator for sorting",
   "lesson": "col-treemap-comparator",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2481",
@@ -31921,7 +31940,8 @@
   "difficulty": 2,
   "rawQuestion": "Explain how TreeMap sorts its keys and how you can customize",
   "lesson": "col-treemap-comparator",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2484",
@@ -32050,7 +32070,8 @@
   "difficulty": 3,
   "rawQuestion": "Explain how a NavigableMap works in Java and provide an",
   "lesson": "col-treemap-comparator",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2494",
@@ -32335,7 +32356,8 @@
   "difficulty": 2,
   "rawQuestion": "What is the difference between Stream.sorted() with and without",
   "lesson": "col-treemap-comparator",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2516",
@@ -32906,7 +32928,8 @@
   "difficulty": 1,
   "rawQuestion": "Inventory product names in sorted order",
   "lesson": "col-treemap-comparator",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2560",
@@ -33022,7 +33045,8 @@
   "difficulty": 2,
   "rawQuestion": "E-commerce products sorted by price with range",
   "lesson": "col-treemap-comparator",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2569",
@@ -33449,7 +33473,8 @@
   "difficulty": 2,
   "rawQuestion": "Flight booking system sorted by departure time",
   "lesson": "col-treemap-comparator",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2602",
@@ -33538,7 +33563,8 @@
   "difficulty": 2,
   "rawQuestion": "Default sorting of employees by numeric ID",
   "lesson": "col-treemap-comparator",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2609",
@@ -33550,7 +33576,8 @@
   "difficulty": 2,
   "rawQuestion": "Sort products by price or by name based on user",
   "lesson": "col-treemap-comparator",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2610",
@@ -33562,7 +33589,8 @@
   "difficulty": 2,
   "rawQuestion": "Movies sorted by release year, then title as a",
   "lesson": "col-treemap-comparator",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2611",
@@ -33574,7 +33602,8 @@
   "difficulty": 2,
   "rawQuestion": "Sorting a leaderboard in descending order",
   "lesson": "col-treemap-comparator",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2612",
@@ -33716,7 +33745,8 @@
   "difficulty": 3,
   "rawQuestion": "Sorted, concurrent map with range queries",
   "lesson": "col-treemap-comparator",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2623",
@@ -34326,7 +34356,8 @@
   "difficulty": 1,
   "rawQuestion": "Sorting strings alphabetically using .compareTo()",
   "lesson": "col-treemap-comparator",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2670",
@@ -34338,7 +34369,8 @@
   "difficulty": 1,
   "rawQuestion": "Case-insensitive sorting using",
   "lesson": "col-treemap-comparator",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2671",
@@ -35650,7 +35682,8 @@
   "difficulty": 3,
   "rawQuestion": "How do you analyze heap dumps to detect memory leaks?",
   "lesson": "col-treemap-comparator",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2773",
@@ -35736,7 +35769,8 @@
   "difficulty": 2,
   "rawQuestion": "Explain how G1GC divides the heap into regions and why it",
   "lesson": "col-treemap-comparator",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2780",
@@ -35748,7 +35782,8 @@
   "difficulty": 3,
   "rawQuestion": "How would you debug a memory leak using heap dumps and",
   "lesson": "col-treemap-comparator",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2781",
@@ -37199,7 +37234,8 @@
   "difficulty": 3,
   "rawQuestion": "Off-heap struct management with FFM arenas",
   "lesson": "col-treemap-comparator",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2896",
@@ -38072,7 +38108,8 @@
   "difficulty": 3,
   "rawQuestion": "When should you use direct ByteBuffer vs heap ByteBuffer?",
   "lesson": "col-treemap-comparator",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2964",

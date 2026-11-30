@@ -20,6 +20,11 @@ const ROUTES = ['/', '/progress', ...CHAPTERS.map((c) => `/c/${c.id}`),
 
 // Per-lesson flow checks: open a scenario tab, jump to the end, expect the computed outcome.
 const DEMO_CHECKS = {
+  'col-treemap-comparator': [
+    { scenario: 'inconsistent', outcome: 'Distinct items silently dropped' },
+    { scenario: 'overflow', outcome: 'Overflow reverses the order' },
+    { scenario: 'bigdecimal', outcome: 'Sets disagree on duplicates' },
+  ],
   'col-iterators': [
     { scenario: 'foreach', outcome: 'ConcurrentModificationException' },
     { scenario: 'secondlast', outcome: 'No exception, element skipped' },
