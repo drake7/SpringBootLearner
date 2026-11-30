@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Immutability and final · SpringBootJavaInterviewPrep</title>
+<meta name="description" content="Immutability and final in Java explained: final variables versus immutable objects, defensive copies in constructors and getters, Collections.unmodifiableList versus List.copyOf, records as shallowly immutable, compact constructors, and final field guarantees for thread safety.">
+<link rel="canonical" href="https://springbootjavainterviewprep.vercel.app/l/core-immutability">
+<meta name="theme-color" content="#f7f8fa">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231d5fd1'/%3E%3Ctext x='16' y='22' font-size='16' text-anchor='middle' fill='white' font-family='monospace'%3E%7B%7D%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="/assets/style.css">
+<script type="module" src="/assets/app.js"></script>
+</head>
+<body>
+<a class="skip" href="#app">Skip to content</a>
+<header class="top">
+  <a class="brand" href="/"><span class="logo" aria-hidden="true">{}</span> SpringBootJavaInterviewPrep</a>
+  <div id="stats" class="stats"></div>
+</header>
+<main id="app" tabindex="-1">
+<!--ssr-->
+<p><a href="/c/java-core">1. Java core</a></p>
+<h1>Immutability and final</h1>
+<h2>Say it first</h2>
+<blockquote>final only means a variable is assigned once; it says nothing about the object it points to, so a final ArrayList can still change. A truly immutable class is final or a record, has private final fields, no setters, copies mutable inputs on the way in with List.copyOf, and never returns mutable internals. I prefer immutable field types such as java.time instead of Date, so there is nothing to copy. I know the difference between Collections.unmodifiableList, a read-only view that still reflects changes to the original, and List.copyOf, a real snapshot. Records are only shallowly immutable, so I copy list components in a compact constructor. The payoff is thread safety: final fields set in the constructor are visible to every thread, as long as this does not escape during construction.</blockquote>
+<h2>Code</h2>
+<h3>Class</h3><pre><code>public final class Schedule {
+    private final List&lt;LocalDate&gt; days;
+    private final Date created;
+    public Schedule(List&lt;LocalDate&gt; days, Date created) { this.days = days; this.created = created; }
+    public List&lt;LocalDate&gt; days() { return days; }
+    public Date created() { return created; }          // Date is mutable
+}</code></pre><pre><code>public record Schedule(List&lt;LocalDate&gt; days, Instant created) {
+    public Schedule {
+        days = List.copyOf(days);                       // copy in
+        Objects.requireNonNull(created);                // Instant is immutable
+    }
+}</code></pre>
+<h3>Views and copies</h3><pre><code>List&lt;String&gt; source = new ArrayList&lt;&gt;(List.of(&quot;a&quot;, &quot;b&quot;));
+
+List&lt;String&gt; view = Collections.unmodifiableList(source);  // read-only, live
+List&lt;String&gt; copy = List.copyOf(source);                   // read-only, snapshot
+
+source.add(&quot;c&quot;);
+view.size();   // 3
+copy.size();   // 2</code></pre>
+<h3>Withers</h3><pre><code>record Price(BigDecimal amount, Currency currency) {
+    Price withAmount(BigDecimal newAmount) {
+        return new Price(newAmount, currency);   // original untouched
+    }
+}
+
+Price p2 = p1.withAmount(p1.amount().add(BigDecimal.TEN));</code></pre>
+<h2>Things candidates get wrong</h2>
+<ol><li><p><strong>Myth:</strong> A final field makes the object it holds immutable.</p><p><strong>Correction:</strong> It only prevents reassigning the field. The referenced object can still change.</p></li><li><p><strong>Myth:</strong> Collections.unmodifiableList returns an immutable copy.</p><p><strong>Correction:</strong> It returns a view. Changes to the original list show through it.</p></li><li><p><strong>Myth:</strong> Records are deeply immutable.</p><p><strong>Correction:</strong> Their fields are final, but a List or array component can still be changed unless you copy it.</p></li><li><p><strong>Myth:</strong> Immutability is too expensive because of copying.</p><p><strong>Correction:</strong> Copies are usually small and cheap, unmodifiable lists can be shared freely, and you save on locks and defensive code elsewhere.</p></li><li><p><strong>Myth:</strong> Immutable objects need synchronization to share between threads.</p><p><strong>Correction:</strong> Properly constructed objects with final fields are safe to share without locks.</p></li></ol>
+<h2>Follow-up questions</h2>
+<details><summary>Why is String immutable?</summary><p>So it can be shared freely: in the string pool, as map keys with a cached hash, across threads, and in security-sensitive places like class names and file paths, without anyone changing it later.</p></details>
+<details><summary>What does List.copyOf do with an already unmodifiable list?</summary><p>If it is one of the unmodifiable lists from List.of or List.copyOf, it may return the same instance instead of copying. It rejects null elements.</p></details>
+<details><summary>How do you build an immutable object with many optional fields?</summary><p>Use a builder that collects values and creates the object once, or a record with withX methods for small changes.</p></details>
+<details><summary>Is an enum immutable?</summary><p>Enum constants are singletons and should be immutable; mutable fields in an enum are shared global state and a common source of bugs.</p></details>
+<details><summary>How do Spring beans relate to immutability?</summary><p>Use constructor injection into final fields, and keep singletons stateless or immutable, since every request thread shares them.</p></details>
+<p>The interactive demo and scored review load with JavaScript.</p>
+<!--/ssr-->
+</main>
+<noscript><p class="wrap">The interactive demos need JavaScript. The lesson text above still works without it.</p></noscript>
+<footer class="foot"><p>Java 25 LTS · Spring Boot 4.x · Progress stays in your browser.</p></footer>
+</body>
+</html>

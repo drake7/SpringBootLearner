@@ -921,7 +921,8 @@
   "difficulty": 1,
   "rawQuestion": "What are final variables in Java, and how do they work?",
   "lesson": "core-immutability",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0077",
@@ -1094,7 +1095,8 @@
   "difficulty": 2,
   "rawQuestion": "Explain the concept of immutability in Java and how to make a class",
   "lesson": "core-immutability",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0091",
@@ -9196,7 +9198,8 @@
   "difficulty": 2,
   "rawQuestion": "Immutable top 3 scores",
   "lesson": "core-immutability",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0736",
@@ -9334,7 +9337,8 @@
   "difficulty": 2,
   "rawQuestion": "Scores – immutable top 3 list",
   "lesson": "core-immutability",
-  "dupOf": "src-0735"
+  "dupOf": "src-0735",
+  "covered": true
  },
  {
   "id": "src-0747",
@@ -20204,7 +20208,8 @@
   "difficulty": 2,
   "rawQuestion": "How does Hibernate handle immutable entities?",
   "lesson": "core-immutability",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-1598",
@@ -20891,7 +20896,8 @@
   "difficulty": 2,
   "rawQuestion": "What is the use of the @Immutable annotation in Hibernate?",
   "lesson": "core-immutability",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-1651",
@@ -20929,7 +20935,8 @@
   "difficulty": 2,
   "rawQuestion": "What is the role of the @Immutable annotation in Hibernate?",
   "lesson": "core-immutability",
-  "dupOf": "src-1650"
+  "dupOf": "src-1650",
+  "covered": true
  },
  {
   "id": "src-1654",
@@ -21110,7 +21117,8 @@
   "difficulty": 2,
   "rawQuestion": "How does Hibernate support immutable entities?",
   "lesson": "core-immutability",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-1668",
@@ -21174,7 +21182,8 @@
   "difficulty": 1,
   "rawQuestion": "What is the use of @Immutable annotation in Hibernate?",
   "lesson": "core-immutability",
-  "dupOf": "src-1650"
+  "dupOf": "src-1650",
+  "covered": true
  },
  {
   "id": "src-1673",
@@ -25280,7 +25289,8 @@
   "difficulty": 3,
   "rawQuestion": "Banking; make UserAccount final to prevent subclassing",
   "lesson": "core-immutability",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-1995",
@@ -25353,7 +25363,8 @@
   "difficulty": 2,
   "rawQuestion": "Security framework, make EncryptionEngine final to",
   "lesson": "core-immutability",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2001",
@@ -25608,7 +25619,8 @@
   "difficulty": 3,
   "rawQuestion": "Final Keyword",
   "lesson": "core-immutability",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2022",
@@ -25680,7 +25692,8 @@
   "difficulty": 1,
   "rawQuestion": "Can we declare a constructor as final, static, or abstract?",
   "lesson": "core-immutability",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2028",
@@ -25896,7 +25909,8 @@
   "difficulty": 2,
   "rawQuestion": "Can we override private/final methods?",
   "lesson": "core-immutability",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2046",
@@ -26078,7 +26092,8 @@
   "difficulty": 1,
   "rawQuestion": "What does the final keyword mean in Java (class, method,",
   "lesson": "core-immutability",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2061",
@@ -31437,7 +31452,8 @@
   "difficulty": 2,
   "rawQuestion": "What are the benefits of using Immutable Collections in Java?",
   "lesson": "core-immutability",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2488",
@@ -32142,7 +32158,8 @@
   "difficulty": 3,
   "rawQuestion": "What is the difference between unmodifiable and immutable",
   "lesson": "core-immutability",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2544",
@@ -33904,7 +33921,8 @@
   "difficulty": 1,
   "rawQuestion": "String Class & Immutability",
   "lesson": "core-immutability",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2688",
@@ -35810,7 +35828,8 @@
   "difficulty": 2,
   "rawQuestion": "Enforcing immutability in feature flag configuration",
   "lesson": "core-immutability",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2841",
@@ -36314,7 +36333,8 @@
   "difficulty": 3,
   "rawQuestion": "Enforcing immutability in feature-flag configuration",
   "lesson": "core-immutability",
-  "dupOf": "src-2840"
+  "dupOf": "src-2840",
+  "covered": true
  },
  {
   "id": "src-2881",
@@ -38360,7 +38380,8 @@
   "difficulty": 1,
   "rawQuestion": "What is the purpose of the 'final' keyword?",
   "lesson": "core-immutability",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-3049",
@@ -38648,7 +38669,8 @@
   "difficulty": 1,
   "rawQuestion": "What is String Immutability and why is it important?",
   "lesson": "core-immutability",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-3073",

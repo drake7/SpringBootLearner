@@ -175,3 +175,6 @@
 
 ## 2026-11-30 — equals and hashCode
 - Added the equals/hashCode lesson: HashMap buckets, equals without hashCode, mutable keys, records with arrays, JPA entity ids, symmetry, plus predict and quiz.
+
+## 2026-11-30 — Immutability and final
+- Added the immutability review lesson: final vs immutable, defensive copies, unmodifiable views vs List.copyOf, shallow records, final field publication.

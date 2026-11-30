@@ -112,7 +112,7 @@
  "core-immutability": {
   "total": 22,
   "unique": 18,
-  "covered": 0
+  "covered": 18
  },
  "core-io-serialization": {
   "total": 116,
