@@ -154,3 +154,6 @@
 
 ## 2026-11-30 — Virtual threads
 - Added the virtual threads lesson: carriers and unmounting, CPU work, explicit limits, no pooling, pinning, ThreadLocal vs ScopedValue, plus a quiz. Concurrency chapter complete.
+
+## 2026-11-30 — Web request flow
+- Added the Spring MVC request flow review lesson: DispatcherServlet path, filters vs interceptors, postHandle timing, exception resolvers, trailing slash removal in Spring 7.

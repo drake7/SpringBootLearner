@@ -20,6 +20,11 @@ const ROUTES = ['/', '/progress', ...CHAPTERS.map((c) => `/c/${c.id}`),
 
 // Per-lesson flow checks: open a scenario tab, jump to the end, expect the computed outcome.
 const DEMO_CHECKS = {
+  'web-request-flow': [
+    { scenario: 'media', outcome: '415 Unsupported Media Type' },
+    { scenario: 'posthandle', outcome: 'Header added too late' },
+    { scenario: 'slash', outcome: '404 for a trailing slash after upgrade' },
+  ],
   'cc-virtual-threads': [
     { scenario: 'cpu', outcome: 'No gain for CPU-bound work' },
     { scenario: 'database', outcome: 'Thousands wait for 20 connections' },

@@ -6075,7 +6075,8 @@
   "difficulty": 1,
   "rawQuestion": "Servlets and JSP",
   "lesson": "web-request-flow",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0494",
@@ -6135,7 +6136,8 @@
   "difficulty": 2,
   "rawQuestion": "What are the main components of Spring MVC?",
   "lesson": "web-request-flow",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0499",
@@ -6171,7 +6173,8 @@
   "difficulty": 1,
   "rawQuestion": "Explain the importance of CSS in web development.",
   "lesson": "web-request-flow",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0502",
@@ -6219,7 +6222,8 @@
   "difficulty": 2,
   "rawQuestion": "What is Spring MVC, and what are its key components?",
   "lesson": "web-request-flow",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0506",
@@ -6243,7 +6247,8 @@
   "difficulty": 3,
   "rawQuestion": "What are front-end technologies, and why are they important in",
   "lesson": "web-request-flow",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0508",
@@ -6304,7 +6309,8 @@
   "difficulty": 3,
   "rawQuestion": "What is @RestController in Spring?",
   "lesson": "web-request-flow",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0513",
@@ -6341,7 +6347,8 @@
   "difficulty": 3,
   "rawQuestion": "What is the difference between @Controller and",
   "lesson": "web-request-flow",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0516",
@@ -6439,7 +6446,8 @@
   "difficulty": 3,
   "rawQuestion": "What is the difference between @RequestParam and",
   "lesson": "web-request-flow",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0524",
@@ -6527,7 +6535,8 @@
   "difficulty": 3,
   "rawQuestion": "Explain @RequestBody and @ResponseBody in Spring MVC.",
   "lesson": "web-request-flow",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0531",
@@ -6985,7 +6994,8 @@
   "difficulty": 3,
   "rawQuestion": "What are the key differences between Monolithic and",
   "lesson": "web-request-flow",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0567",
@@ -7324,7 +7334,8 @@
   "difficulty": 3,
   "rawQuestion": "Prevent overselling in an e-commerce inventory",
   "lesson": "web-request-flow",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0594",
@@ -7423,7 +7434,8 @@
   "difficulty": 3,
   "rawQuestion": "Shopping cart that persists across devices and",
   "lesson": "web-request-flow",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0602",
@@ -7435,7 +7447,8 @@
   "difficulty": 2,
   "rawQuestion": "Flexible product search with dynamic filters,",
   "lesson": "web-request-flow",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0603",
@@ -7595,7 +7608,8 @@
   "difficulty": 2,
   "rawQuestion": "Using @PathVariable in Spring MVC",
   "lesson": "web-request-flow",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0616",
@@ -7607,7 +7621,8 @@
   "difficulty": 2,
   "rawQuestion": "Difference between @GetMapping and",
   "lesson": "web-request-flow",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0617",
@@ -7631,7 +7646,8 @@
   "difficulty": 1,
   "rawQuestion": "Global data sharing with ServletContext",
   "lesson": "web-request-flow",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0619",
@@ -7655,7 +7671,8 @@
   "difficulty": 1,
   "rawQuestion": "Purpose and use of @RequestMapping in Spring MVC",
   "lesson": "web-request-flow",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0621",
@@ -7776,7 +7793,8 @@
   "difficulty": 2,
   "rawQuestion": "Shopping cart frontend for a travel booking site",
   "lesson": "web-request-flow",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0631",
@@ -7788,7 +7806,8 @@
   "difficulty": 2,
   "rawQuestion": "Dynamic product (book) display in a multi-user web",
   "lesson": "web-request-flow",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0632",
@@ -7813,7 +7832,8 @@
   "difficulty": 1,
   "rawQuestion": "Forward vs Redirect",
   "lesson": "web-request-flow",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0634",
@@ -7837,7 +7857,8 @@
   "difficulty": 1,
   "rawQuestion": "DOM vs SAX vs StAX",
   "lesson": "web-request-flow",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0636",
@@ -7861,7 +7882,8 @@
   "difficulty": 1,
   "rawQuestion": "Spring MVC vs JSF",
   "lesson": "web-request-flow",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0638",
@@ -8790,7 +8812,8 @@
   "difficulty": 1,
   "rawQuestion": "Library – filtering books below circulation threshold",
   "lesson": "web-request-flow",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0710",
@@ -9774,7 +9797,8 @@
   "difficulty": 1,
   "rawQuestion": "How is MVC used in Web Applications?",
   "lesson": "web-request-flow",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0787",
@@ -12527,7 +12551,8 @@
   "difficulty": 2,
   "rawQuestion": "Safe File Uploads for Support Tickets",
   "lesson": "web-request-flow",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-1007",
@@ -12539,7 +12564,8 @@
   "difficulty": 2,
   "rawQuestion": "Preventing Path Escapes in Download Links",
   "lesson": "web-request-flow",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-1008",
@@ -12647,7 +12673,8 @@
   "difficulty": 2,
   "rawQuestion": "Hardening Session Cookies",
   "lesson": "web-request-flow",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-1017",
@@ -15128,7 +15155,8 @@
   "difficulty": 1,
   "rawQuestion": "What is the difference between @Controller and @RestController",
   "lesson": "web-request-flow",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-1212",
@@ -15679,7 +15707,8 @@
   "difficulty": 2,
   "rawQuestion": "How does Spring MVC handle request mapping?",
   "lesson": "web-request-flow",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-1255",
@@ -15703,7 +15732,8 @@
   "difficulty": 3,
   "rawQuestion": "What is the difference between Filters and Interceptors in Spring",
   "lesson": "web-request-flow",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-1257",
@@ -15793,7 +15823,8 @@
   "difficulty": 2,
   "rawQuestion": "How do you handle file upload and download in Spring Boot?",
   "lesson": "web-request-flow",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-1264",
@@ -18929,7 +18960,8 @@
   "difficulty": 3,
   "rawQuestion": "What is the difference between Interceptors and Event Listeners",
   "lesson": "web-request-flow",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-1508",
@@ -22503,7 +22535,8 @@
   "difficulty": 2,
   "rawQuestion": "File Upload Limits",
   "lesson": "web-request-flow",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-1785",
@@ -22705,7 +22738,8 @@
   "difficulty": 2,
   "rawQuestion": "Replace Tomcat with Undertow",
   "lesson": "web-request-flow",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-1801",
@@ -22717,7 +22751,8 @@
   "difficulty": 2,
   "rawQuestion": "Custom WebMvcConfigurer for Interceptors",
   "lesson": "web-request-flow",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-1802",
@@ -23260,7 +23295,8 @@
   "difficulty": 3,
   "rawQuestion": "Row Filters / Multi-Tenancy Flag (organizationId",
   "lesson": "web-request-flow",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-1845",
@@ -27185,7 +27221,8 @@
   "difficulty": 1,
   "rawQuestion": "Runnable vs Thread in a web application",
   "lesson": "web-request-flow",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2159",
@@ -28668,7 +28705,8 @@
   "difficulty": 3,
   "rawQuestion": "In a layered application (Controller → Service → DAO), how",
   "lesson": "web-request-flow",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2277",
@@ -28969,7 +29007,8 @@
   "difficulty": 1,
   "rawQuestion": "Restricting file uploads that exceed allowed size",
   "lesson": "web-request-flow",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2302",
@@ -29240,7 +29279,8 @@
   "difficulty": 2,
   "rawQuestion": "Managing file uploads with size violations and",
   "lesson": "web-request-flow",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2324",
@@ -29264,7 +29304,8 @@
   "difficulty": 2,
   "rawQuestion": "Continue image filters even if one fails",
   "lesson": "web-request-flow",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2326",
@@ -29688,7 +29729,8 @@
   "difficulty": 2,
   "rawQuestion": "How can you upload files to a server in Java using",
   "lesson": "web-request-flow",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2361",
@@ -29762,7 +29804,8 @@
   "difficulty": 3,
   "rawQuestion": "How can you download files in parallel in Java to improve",
   "lesson": "web-request-flow",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2367",
@@ -30079,7 +30122,8 @@
   "difficulty": 3,
   "rawQuestion": "Show upload progress for large file backups",
   "lesson": "web-request-flow",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2393",
@@ -30345,7 +30389,8 @@
   "difficulty": 1,
   "rawQuestion": "Verify downloaded file type before saving",
   "lesson": "web-request-flow",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2415",
@@ -30467,7 +30512,8 @@
   "difficulty": 2,
   "rawQuestion": "Downloading large files in chunks",
   "lesson": "web-request-flow",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2425",
@@ -30527,7 +30573,8 @@
   "difficulty": 3,
   "rawQuestion": "Maintaining cookies across requests",
   "lesson": "web-request-flow",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2430",
@@ -30539,7 +30586,8 @@
   "difficulty": 3,
   "rawQuestion": "Resuming large file downloads with Range requests",
   "lesson": "web-request-flow",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2431",
@@ -30551,7 +30599,8 @@
   "difficulty": 3,
   "rawQuestion": "Uploading a file with multipart/form-data",
   "lesson": "web-request-flow",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2432",
@@ -31490,7 +31539,8 @@
   "difficulty": 1,
   "rawQuestion": "What are the differences between Stream.filter() and",
   "lesson": "web-request-flow",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2508",
@@ -32005,7 +32055,8 @@
   "difficulty": 2,
   "rawQuestion": "What is the difference between removeIf() and filter() in Java?",
   "lesson": "web-request-flow",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2549",
@@ -33593,7 +33644,8 @@
   "difficulty": 3,
   "rawQuestion": "Extracting HTML tags or attributes",
   "lesson": "web-request-flow",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2680",
@@ -34662,7 +34714,8 @@
   "difficulty": 3,
   "rawQuestion": "How do you implement context-specific deserialization filters in",
   "lesson": "web-request-flow",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2767",
@@ -36729,7 +36782,8 @@
   "difficulty": 3,
   "rawQuestion": "How can Java’s ObjectInputFilter be used to make deserialization",
   "lesson": "web-request-flow",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2934",
@@ -37831,7 +37885,8 @@
   "difficulty": 3,
   "rawQuestion": "Multi-threaded downloader that records progress and",
   "lesson": "web-request-flow",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-3024",
@@ -38962,7 +39017,8 @@
   "difficulty": 1,
   "rawQuestion": "What is Servlet?",
   "lesson": "web-request-flow",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-3118",
@@ -38974,7 +39030,8 @@
   "difficulty": 1,
   "rawQuestion": "What are the types of Servlets?",
   "lesson": "web-request-flow",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-3119",
@@ -38986,7 +39043,8 @@
   "difficulty": 1,
   "rawQuestion": "What packages need to be imported to create a servlet in Java?",
   "lesson": "web-request-flow",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-3120",
@@ -38998,7 +39056,8 @@
   "difficulty": 1,
   "rawQuestion": "What is the difference between javax.servlet and jakarta.servlet?",
   "lesson": "web-request-flow",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-3121",
@@ -39022,7 +39081,8 @@
   "difficulty": 1,
   "rawQuestion": "Which class do you extend when writing a servlet? Why?",
   "lesson": "web-request-flow",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-3123",
@@ -39034,7 +39094,8 @@
   "difficulty": 1,
   "rawQuestion": "What is the purpose of importing ServletException and IOException?",
   "lesson": "web-request-flow",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-3124",
@@ -39046,7 +39107,8 @@
   "difficulty": 1,
   "rawQuestion": "Why do we import PrintWriter in a servlet? From which package does it",
   "lesson": "web-request-flow",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-3125",
@@ -39106,7 +39168,8 @@
   "difficulty": 1,
   "rawQuestion": "How do you handle multipart form data in Servlets? Which package do",
   "lesson": "web-request-flow",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-3130",
@@ -39118,7 +39181,8 @@
   "difficulty": 1,
   "rawQuestion": "What interfaces do you implement or use when adding filters or",
   "lesson": "web-request-flow",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-3131",
@@ -39130,7 +39194,8 @@
   "difficulty": 1,
   "rawQuestion": "Explain the use of ServletContext and its import path.",
   "lesson": "web-request-flow",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-3132",
@@ -39166,7 +39231,8 @@
   "difficulty": 1,
   "rawQuestion": "What is JSP?",
   "lesson": "web-request-flow",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-3135",
@@ -39178,7 +39244,8 @@
   "difficulty": 1,
   "rawQuestion": "What are the differences between JSP and Servlet?",
   "lesson": "web-request-flow",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-3136",
@@ -39190,7 +39257,8 @@
   "difficulty": 1,
   "rawQuestion": "What is the JSP life cycle?",
   "lesson": "web-request-flow",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-3137",
@@ -39202,7 +39270,8 @@
   "difficulty": 1,
   "rawQuestion": "What is the difference between include directive and include action in",
   "lesson": "web-request-flow",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-3138",
@@ -39214,7 +39283,8 @@
   "difficulty": 1,
   "rawQuestion": "What are tag libraries in JSP?",
   "lesson": "web-request-flow",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-3139",
@@ -39238,7 +39308,8 @@
   "difficulty": 1,
   "rawQuestion": "Explain the use of the jsp:useBean tag.",
   "lesson": "web-request-flow",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-3141",
@@ -39250,7 +39321,8 @@
   "difficulty": 1,
   "rawQuestion": "What are JSP implicit objects?",
   "lesson": "web-request-flow",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-3142",
@@ -39275,7 +39347,8 @@
   "difficulty": 1,
   "rawQuestion": "What are the different types of JSP directives?",
   "lesson": "web-request-flow",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-3144",
@@ -39287,7 +39360,8 @@
   "difficulty": 1,
   "rawQuestion": "What is the purpose of the jsp:forward action?",
   "lesson": "web-request-flow",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-3145",
@@ -39299,7 +39373,8 @@
   "difficulty": 1,
   "rawQuestion": "What are the advantages of using JSP over HTML?",
   "lesson": "web-request-flow",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-3146",
@@ -39311,7 +39386,8 @@
   "difficulty": 1,
   "rawQuestion": "How does error handling work in JSP?",
   "lesson": "web-request-flow",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-3147",
@@ -39335,7 +39411,8 @@
   "difficulty": 1,
   "rawQuestion": "How can you share data between multiple JSP pages?",
   "lesson": "web-request-flow",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-3149",
@@ -39347,7 +39424,8 @@
   "difficulty": 1,
   "rawQuestion": "What is a custom tag in JSP?",
   "lesson": "web-request-flow",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-3150",
@@ -39371,7 +39449,8 @@
   "difficulty": 1,
   "rawQuestion": "What is the difference between out.println() and <%= %> in JSP?",
   "lesson": "web-request-flow",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-3152",
@@ -39383,7 +39462,8 @@
   "difficulty": 1,
   "rawQuestion": "How do you handle multiple exceptions in JSP?",
   "lesson": "web-request-flow",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-3153",
@@ -39395,7 +39475,8 @@
   "difficulty": 1,
   "rawQuestion": "How do you use JSTL in JSP?",
   "lesson": "web-request-flow",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-3154",
@@ -39407,7 +39488,8 @@
   "difficulty": 1,
   "rawQuestion": "Difference between Servlet and JSP.",
   "lesson": "web-request-flow",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-3155",

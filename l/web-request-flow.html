@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Request flow: filters, DispatcherServlet, interceptors · SpringBootJavaInterviewPrep</title>
+<meta name="description" content="The life of a request in Spring MVC: servlet filters, DispatcherServlet, HandlerMapping, HandlerInterceptor, argument resolvers and HttpMessageConverters, return value handling, exception resolvers and ProblemDetail, plus 415 and 406 errors, postHandle limits and trailing slash matching.">
+<link rel="canonical" href="https://springbootjavainterviewprep.vercel.app/l/web-request-flow">
+<meta name="theme-color" content="#f7f8fa">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231d5fd1'/%3E%3Ctext x='16' y='22' font-size='16' text-anchor='middle' fill='white' font-family='monospace'%3E%7B%7D%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="/assets/style.css">
+<script type="module" src="/assets/app.js"></script>
+</head>
+<body>
+<a class="skip" href="#app">Skip to content</a>
+<header class="top">
+  <a class="brand" href="/"><span class="logo" aria-hidden="true">{}</span> SpringBootJavaInterviewPrep</a>
+  <div id="stats" class="stats"></div>
+</header>
+<main id="app" tabindex="-1">
+<!--ssr-->
+<p><a href="/c/web-rest">8. Web and REST</a></p>
+<h1>Request flow: filters, DispatcherServlet, interceptors</h1>
+<h2>Say it first</h2>
+<blockquote>A request first passes the servlet filter chain, where Spring Security, CORS and logging live, and then reaches the DispatcherServlet. A HandlerMapping picks the controller method, interceptors run preHandle, argument resolvers build the parameters, with HttpMessageConverters reading JSON for @RequestBody and validation running, and then the method runs. The return value is written by a converter chosen from the Accept header, and for @ResponseBody the response is committed before postHandle, so headers must be set earlier, for example in a ResponseBodyAdvice. Exceptions go through the resolver chain, @ExceptionHandler first, and I return RFC 9457 ProblemDetail bodies. Errors like 404, 405, 406 and 415 come from the framework before my code runs.</blockquote>
+<h2>Code</h2>
+<h3>Where to put it</h3><pre><code>class EverythingInterceptor implements HandlerInterceptor {
+    // checks JWTs, logs bodies, adds headers in postHandle
+}</code></pre><pre><code>SecurityFilterChain          // authentication, authorization
+OncePerRequestFilter         // request id, access log, MDC
+HandlerInterceptor           // handler-aware: per-endpoint metrics, locale
+ResponseBodyAdvice           // change JSON bodies or headers before writing
+@RestControllerAdvice        // map exceptions to ProblemDetail</code></pre>
+<h3>Status codes</h3><pre><code>@ExceptionHandler(Exception.class)
+ResponseEntity&lt;String&gt; all(Exception e) {
+    return ResponseEntity.status(500).body(e.getMessage());   // leaks internals, hides 4xx
+}</code></pre><pre><code>@ExceptionHandler
+ProblemDetail notFound(OrderNotFoundException e) {
+    return ProblemDetail.forStatusAndDetail(HttpStatus.NOT_FOUND, e.getMessage());
+}
+// extend ResponseEntityExceptionHandler to keep Spring&#39;s standard 4xx mappings</code></pre>
+<h3>Pipeline</h3><pre><code>client
+  → servlet filters (Security, CORS, logging)
+  → DispatcherServlet
+      → HandlerMapping          404 / 405 if nothing matches
+      → interceptor preHandle
+      → argument resolvers      415 wrong Content-Type, 400 bad JSON or validation
+      → controller method
+      → return value handler    406 if Accept cannot be produced
+      → interceptor postHandle  (response already committed for @ResponseBody)
+      → exception resolvers     on any exception
+      → interceptor afterCompletion
+  → filters (unwinding)
+→ client</code></pre>
+<h2>Things candidates get wrong</h2>
+<ol><li><p><strong>Myth:</strong> Interceptors are a good place for security checks.</p><p><strong>Correction:</strong> The Spring docs recommend Spring Security or filters; interceptor path patterns can disagree with controller matching.</p></li><li><p><strong>Myth:</strong> postHandle can change any response.</p><p><strong>Correction:</strong> For @ResponseBody and ResponseEntity, the response is already committed. Use ResponseBodyAdvice.</p></li><li><p><strong>Myth:</strong> A 415 or 400 means my controller threw an error.</p><p><strong>Correction:</strong> These usually come from Spring before the controller runs: unsupported Content-Type, unreadable JSON, failed validation.</p></li><li><p><strong>Myth:</strong> /orders/ and /orders are the same path.</p><p><strong>Correction:</strong> Since Spring Framework 7, trailing slash matching is gone. Use UrlHandlerFilter if clients send both.</p></li><li><p><strong>Myth:</strong> Filters and interceptors are the same thing.</p><p><strong>Correction:</strong> Filters are servlet-level and see every request; interceptors run inside Spring MVC and know the chosen handler.</p></li></ol>
+<h2>Follow-up questions</h2>
+<details><summary>How does Spring choose JSON or XML for the response?</summary><p>Content negotiation: it looks at the Accept header (and optionally other strategies) and the media types the method produces, then picks a converter that can write the return type in that format.</p></details>
+<details><summary>What is the difference between @Controller and @RestController?</summary><p>@RestController is @Controller plus @ResponseBody on every method, so return values are written to the body by message converters instead of being resolved as view names.</p></details>
+<details><summary>How do you log request and response bodies?</summary><p>In a filter, wrapping the request and response with ContentCachingRequestWrapper and ContentCachingResponseWrapper, logging after the chain runs, and copying the cached body back to the response. Mask secrets and limit sizes.</p></details>
+<details><summary>Where does Spring Boot&#39;s /error come from?</summary><p>Exceptions not handled by Spring MVC reach the servlet container, which forwards to /error, handled by Boot&#39;s BasicErrorController. It returns JSON or a whitelabel page depending on the client.</p></details>
+<details><summary>How does API versioning work in Spring Framework 7?</summary><p>It has built-in support: configure how the version is read (header, query parameter, media type parameter or path), then map methods with a version attribute on @RequestMapping.</p></details>
+<p>The interactive demo and scored review load with JavaScript.</p>
+<!--/ssr-->
+</main>
+<noscript><p class="wrap">The interactive demos need JavaScript. The lesson text above still works without it.</p></noscript>
+<footer class="foot"><p>Java 25 LTS · Spring Boot 4.x · Progress stays in your browser.</p></footer>
+</body>
+</html>

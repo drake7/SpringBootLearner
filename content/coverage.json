@@ -372,7 +372,7 @@
  "web-request-flow": {
   "total": 82,
   "unique": 82,
-  "covered": 0
+  "covered": 82
  },
  "web-validation": {
   "total": 49,
