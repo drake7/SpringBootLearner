@@ -20,6 +20,11 @@ const ROUTES = ['/', '/progress', ...CHAPTERS.map((c) => `/c/${c.id}`),
 
 // Per-lesson flow checks: open a scenario tab, jump to the end, expect the computed outcome.
 const DEMO_CHECKS = {
+  'jvm-g1-zgc': [
+    { scenario: 'g1', outcome: 'Pauses kept near the goal' },
+    { scenario: 'humongous', outcome: 'Huge arrays force full GCs' },
+    { scenario: 'stall', outcome: 'Requests stall waiting for memory' },
+  ],
   'jvm-gc': [
     { scenario: 'reach', outcome: 'Unreachable means collectable' },
     { scenario: 'stw', outcome: 'Full GC pauses every request' },

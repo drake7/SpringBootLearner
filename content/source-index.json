@@ -36149,7 +36149,8 @@
   "difficulty": 3,
   "rawQuestion": "Compare G1GC, ZGC, and Shenandoah in terms of their",
   "lesson": "jvm-g1-zgc",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2782",
@@ -36590,7 +36591,8 @@
   "difficulty": 3,
   "rawQuestion": "Tuning GC for a bursty, low-latency e-commerce",
   "lesson": "jvm-g1-zgc",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2816",
@@ -36836,7 +36838,8 @@
   "difficulty": 3,
   "rawQuestion": "GC tuning for a live sports-streaming analytics app",
   "lesson": "jvm-g1-zgc",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2835",
@@ -36991,7 +36994,8 @@
   "difficulty": 3,
   "rawQuestion": "Adding runtime behavior in a plugin-based CMS",
   "lesson": "jvm-g1-zgc",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2847",
@@ -37094,7 +37098,8 @@
   "difficulty": 3,
   "rawQuestion": "Tuning GC for a bursty, low-latency e-commerce",
   "lesson": "jvm-g1-zgc",
-  "dupOf": "src-2815"
+  "dupOf": "src-2815",
+  "covered": true
  },
  {
   "id": "src-2855",
@@ -37353,7 +37358,8 @@
   "difficulty": 3,
   "rawQuestion": "GC tuning for a live sports-streaming analytics app",
   "lesson": "jvm-g1-zgc",
-  "dupOf": "src-2834"
+  "dupOf": "src-2834",
+  "covered": true
  },
  {
   "id": "src-2875",
@@ -37508,7 +37514,8 @@
   "difficulty": 3,
   "rawQuestion": "Adding runtime behavior in a plugin-based CMS",
   "lesson": "jvm-g1-zgc",
-  "dupOf": "src-2846"
+  "dupOf": "src-2846",
+  "covered": true
  },
  {
   "id": "src-2887",

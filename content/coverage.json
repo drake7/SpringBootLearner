@@ -197,7 +197,7 @@
  "jvm-g1-zgc": {
   "total": 7,
   "unique": 4,
-  "covered": 0
+  "covered": 4
  },
  "jvm-gc": {
   "total": 9,

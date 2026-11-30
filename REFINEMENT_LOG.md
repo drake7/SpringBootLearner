@@ -286,3 +286,6 @@
 
 ## 2026-11-30 — GC generations
 - Added the GC lesson: roots and reachability, young collections, stop-the-world pauses, premature promotion, System.gc, collector choice.
+
+## 2026-11-30 — G1, ZGC and choosing a collector
+- Added the G1 and ZGC lesson: regions and pause goal, mixed collections, humongous objects, generational ZGC, allocation stalls, small pods. JVM chapter complete.
