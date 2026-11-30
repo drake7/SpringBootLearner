@@ -242,7 +242,7 @@
  "mj-streams": {
   "total": 111,
   "unique": 110,
-  "covered": 0
+  "covered": 110
  },
  "mp-caching": {
   "total": 49,

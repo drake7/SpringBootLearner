@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Streams: laziness and parallel pitfalls · SpringBootJavaInterviewPrep</title>
+<meta name="description" content="Java streams explained: lazy evaluation, element-by-element processing, short-circuiting, stateful operations like sorted(), single use, and when parallel streams go wrong.">
+<link rel="canonical" href="https://springbootjavainterviewprep.vercel.app/l/mj-streams">
+<meta name="theme-color" content="#f7f8fa">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231d5fd1'/%3E%3Ctext x='16' y='22' font-size='16' text-anchor='middle' fill='white' font-family='monospace'%3E%7B%7D%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="/assets/style.css">
+<script type="module" src="/assets/app.js"></script>
+</head>
+<body>
+<a class="skip" href="#app">Skip to content</a>
+<header class="top">
+  <a class="brand" href="/"><span class="logo" aria-hidden="true">{}</span> SpringBootJavaInterviewPrep</a>
+  <div id="stats" class="stats"></div>
+</header>
+<main id="app" tabindex="-1">
+<!--ssr-->
+<p><a href="/c/modern-java">5. Modern Java (8 → 25)</a></p>
+<h1>Streams: laziness and parallel pitfalls</h1>
+<h2>Say it first</h2>
+<blockquote>A stream is a lazy pipeline: intermediate operations like filter and map only describe the work, and nothing runs until a terminal operation such as toList or findFirst pulls elements through, one element at a time. Short-circuiting operations stop early, while stateful ones like sorted must read everything first. A stream can be used only once, and lambdas in it should have no side effects. Parallel streams use the common ForkJoinPool, so I only use them for large, CPU-bound work with no shared mutable state.</blockquote>
+<h2>Code</h2>
+<h3>Side effects</h3><pre><code>Map&lt;String, Integer&gt; totals = new HashMap&lt;&gt;();
+orders.stream()
+    .forEach(o -&gt; totals.merge(
+        o.customer(), o.cents(),
+        Integer::sum));
+// breaks as soon as someone adds .parallel()</code></pre><pre><code>Map&lt;String, Integer&gt; totals = orders.stream()
+    .collect(Collectors.groupingBy(
+        Order::customer,
+        Collectors.summingInt(Order::cents)));
+// safe sequential or parallel</code></pre>
+<h3>flatMap and mapMulti</h3><pre><code>record Order(List&lt;Line&gt; lines) { }
+
+// One order -&gt; many lines, flattened into one stream
+List&lt;Line&gt; all = orders.stream()
+    .flatMap(o -&gt; o.lines().stream())
+    .toList();
+
+// Java 16+: mapMulti pushes 0..n results without
+// creating a small stream per element
+List&lt;Line&gt; paid = orders.stream()
+    .&lt;Line&gt;mapMulti((o, sink) -&gt; {
+      for (Line l : o.lines()) if (l.paid()) sink.accept(l);
+    })
+    .toList();</code></pre>
+<h3>Gatherers (Java 24+)</h3><pre><code>// Built-in gatherers add operations streams lacked.
+List&lt;List&lt;Integer&gt;&gt; pairs = Stream.of(1, 2, 3, 4, 5)
+    .gather(Gatherers.windowFixed(2))
+    .toList();          // [[1, 2], [3, 4], [5]]
+
+List&lt;List&lt;Integer&gt;&gt; sliding = Stream.of(1, 2, 3, 4)
+    .gather(Gatherers.windowSliding(3))
+    .toList();          // [[1, 2, 3], [2, 3, 4]]</code></pre>
+<h3>Parallel done right</h3><pre><code>// Good fit: big array, CPU-bound, no shared state,
+// and an associative reduction.
+long primes = LongStream.rangeClosed(2, 20_000_000)
+    .parallel()
+    .filter(Primes::isPrime)
+    .count();
+
+// Poor fit: blocking I/O on the common pool, which
+// every other parallel stream in the JVM shares.
+// urls.parallelStream().map(http::get).toList();  // avoid</code></pre>
+<h2>Things candidates get wrong</h2>
+<ol><li><p><strong>Myth:</strong> Each stage processes the whole list before the next stage starts.</p><p><strong>Correction:</strong> Elements go through the pipeline one at a time: filter then map for element 1, then for element 2, and so on. Only stateful operations like sorted() collect everything before passing it on.</p></li><li><p><strong>Myth:</strong> peek() is a good way to debug or to trigger side effects.</p><p><strong>Correction:</strong> peek only runs if a terminal operation pulls elements, and may not run at all: since Java 9, count() on a sized source can skip the pipeline entirely. Use it only for debugging, never for logic.</p></li><li><p><strong>Myth:</strong> A stream can be reused if you keep a reference to it.</p><p><strong>Correction:</strong> Streams are single-use. A second terminal operation throws IllegalStateException. Create a new stream from the source, or keep a Supplier&lt;Stream&lt;T&gt;&gt;.</p></li><li><p><strong>Myth:</strong> parallel() always makes it faster.</p><p><strong>Correction:</strong> It adds splitting and merging costs and uses the shared common ForkJoinPool. It helps only for large, CPU-heavy work on easily split sources such as arrays or ranges. Small lists, LinkedList, Stream.iterate, blocking I/O and order-sensitive operations often make it slower.</p></li><li><p><strong>Myth:</strong> stream().toList() and collect(Collectors.toList()) are the same.</p><p><strong>Correction:</strong> Stream.toList() (Java 16+) returns an unmodifiable list. Collectors.toList() makes no promise about mutability; in practice it returns an ArrayList, and code that later adds to it breaks if you switch to toList().</p></li></ol>
+<h2>Follow-up questions</h2>
+<details><summary>How does a parallel stream decide how to split the work?</summary><p>The source&#39;s Spliterator splits itself in halves recursively (trySplit), and the chunks run as ForkJoin tasks on ForkJoinPool.commonPool(), which has (CPU cores − 1) worker threads by default plus the calling thread. Array-backed sources split evenly and cheaply. Linked structures and iterate() split badly.</p></details>
+<details><summary>Why must the function passed to reduce be associative?</summary><p>In a parallel stream, each chunk is reduced separately and the partial results are combined. That only gives the same answer as the sequential version if (a op b) op c equals a op (b op c), and if the identity really is neutral. Subtraction, or an identity of 1 for a sum, gives wrong parallel results.</p></details>
+<details><summary>When would you still use a plain for loop?</summary><p>When you need checked exceptions, early return or break with complex conditions, indexes, or several mutable results at once. Also in very hot code where the JIT does not remove the stream overhead. Readability is the main test: a stream should read like a description of the result.</p></details>
+<details><summary>What are stream gatherers?</summary><p>Gatherers (JEP 485, final in Java 24) let you write custom intermediate operations with Stream.gather(...), the way collectors let you write custom terminal ones. The JDK ships some in Gatherers: windowFixed, windowSliding, fold, scan and mapConcurrent.</p></details>
+<details><summary>What does findAny give you that findFirst does not?</summary><p>In a parallel stream, findAny can return whichever matching element any worker finds first, so it does less coordination. findFirst must respect encounter order. On a sequential stream both usually return the first match.</p></details>
+<p>The interactive demo and scored review load with JavaScript.</p>
+<!--/ssr-->
+</main>
+<noscript><p class="wrap">The interactive demos need JavaScript. The lesson text above still works without it.</p></noscript>
+<footer class="foot"><p>Java 25 LTS · Spring Boot 4.x · Progress stays in your browser.</p></footer>
+</body>
+</html>

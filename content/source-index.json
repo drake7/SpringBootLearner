@@ -573,7 +573,8 @@
   "difficulty": 2,
   "rawQuestion": "Emergency Cutoff on Temperature Stream (IoT)",
   "lesson": "mj-streams",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0049",
@@ -3606,7 +3607,8 @@
   "difficulty": 1,
   "rawQuestion": "Fetch transactions of a given type for a user",
   "lesson": "mj-streams",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0301",
@@ -4278,7 +4280,8 @@
   "difficulty": 3,
   "rawQuestion": "Stream millions of rows without blowing memory",
   "lesson": "mj-streams",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0357",
@@ -5311,7 +5314,8 @@
   "difficulty": 1,
   "rawQuestion": "Filtering high-value transactions",
   "lesson": "mj-streams",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0443",
@@ -7782,7 +7786,8 @@
   "difficulty": 2,
   "rawQuestion": "What is the purpose of the reduce operation in the Streams",
   "lesson": "mj-streams",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0648",
@@ -7819,7 +7824,8 @@
   "difficulty": 2,
   "rawQuestion": "What is the difference between map and flatMap in Streams?",
   "lesson": "mj-streams",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0651",
@@ -7843,7 +7849,8 @@
   "difficulty": 2,
   "rawQuestion": "What is the difference between orElse and orElseGet in",
   "lesson": "mj-streams",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0653",
@@ -7855,7 +7862,8 @@
   "difficulty": 2,
   "rawQuestion": "What is the use of peek in Streams?",
   "lesson": "mj-streams",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0654",
@@ -7955,7 +7963,8 @@
   "difficulty": 2,
   "rawQuestion": "Explain the difference between findFirst() and findAny() in",
   "lesson": "mj-streams",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0662",
@@ -7979,7 +7988,8 @@
   "difficulty": 3,
   "rawQuestion": "How does reduce() work with a custom accumulator and",
   "lesson": "mj-streams",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0664",
@@ -8039,7 +8049,8 @@
   "difficulty": 2,
   "rawQuestion": "How can Stream.iterate() be used to create infinite streams, and",
   "lesson": "mj-streams",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0669",
@@ -8051,7 +8062,8 @@
   "difficulty": 2,
   "rawQuestion": "How can Stream.generate() be used to create streams, and how",
   "lesson": "mj-streams",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0670",
@@ -8075,7 +8087,8 @@
   "difficulty": 2,
   "rawQuestion": "How can Stream.concat() be used to combine multiple streams?",
   "lesson": "mj-streams",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0672",
@@ -8087,7 +8100,8 @@
   "difficulty": 2,
   "rawQuestion": "How does Stream.flatMap() handle nested structures, such as",
   "lesson": "mj-streams",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0673",
@@ -8111,7 +8125,8 @@
   "difficulty": 2,
   "rawQuestion": "How does Stream.distinct() work, and what are its limitations?",
   "lesson": "mj-streams",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0675",
@@ -8123,7 +8138,8 @@
   "difficulty": 1,
   "rawQuestion": "How can Stream.allMatch(), anyMatch(), and noneMatch() be",
   "lesson": "mj-streams",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0676",
@@ -8135,7 +8151,8 @@
   "difficulty": 2,
   "rawQuestion": "How does Stream.peek() differ from forEach(), and when should",
   "lesson": "mj-streams",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0677",
@@ -8147,7 +8164,8 @@
   "difficulty": 3,
   "rawQuestion": "How does parallelStream() work, and what are the potential",
   "lesson": "mj-streams",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0678",
@@ -8171,7 +8189,8 @@
   "difficulty": 3,
   "rawQuestion": "What are performance considerations when using Streams?",
   "lesson": "mj-streams",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0680",
@@ -8208,7 +8227,8 @@
   "difficulty": 2,
   "rawQuestion": "What are short-circuiting operations in Streams?",
   "lesson": "mj-streams",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0683",
@@ -8233,7 +8253,8 @@
   "difficulty": 2,
   "rawQuestion": "How does ordering work in Streams, and why does it matter?",
   "lesson": "mj-streams",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0685",
@@ -8245,7 +8266,8 @@
   "difficulty": 3,
   "rawQuestion": "Why are side effects discouraged in Streams, and what",
   "lesson": "mj-streams",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0686",
@@ -8257,7 +8279,8 @@
   "difficulty": 2,
   "rawQuestion": "What is lazy evaluation in Streams, and what pitfalls can it",
   "lesson": "mj-streams",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0687",
@@ -8269,7 +8292,8 @@
   "difficulty": 2,
   "rawQuestion": "How do you safely work with infinite streams, and what are best",
   "lesson": "mj-streams",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0688",
@@ -8306,7 +8330,8 @@
   "difficulty": 1,
   "rawQuestion": "Online bookstore sales analysis",
   "lesson": "mj-streams",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0691",
@@ -8318,7 +8343,8 @@
   "difficulty": 1,
   "rawQuestion": "Ride-hailing longest trip per driver",
   "lesson": "mj-streams",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0692",
@@ -8330,7 +8356,8 @@
   "difficulty": 1,
   "rawQuestion": "Food delivery calorie tracking",
   "lesson": "mj-streams",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0693",
@@ -8342,7 +8369,8 @@
   "difficulty": 1,
   "rawQuestion": "Movie rental trending analysis",
   "lesson": "mj-streams",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0694",
@@ -8354,7 +8382,8 @@
   "difficulty": 1,
   "rawQuestion": "Online learning platform – average study time",
   "lesson": "mj-streams",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0695",
@@ -8366,7 +8395,8 @@
   "difficulty": 1,
   "rawQuestion": "E-sports platform – highest match score per player",
   "lesson": "mj-streams",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0696",
@@ -8390,7 +8420,8 @@
   "difficulty": 1,
   "rawQuestion": "Food delivery – revenue by city",
   "lesson": "mj-streams",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0698",
@@ -8402,7 +8433,8 @@
   "difficulty": 1,
   "rawQuestion": "Bike-sharing – total rental hours per bike type",
   "lesson": "mj-streams",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0699",
@@ -8414,7 +8446,8 @@
   "difficulty": 1,
   "rawQuestion": "Cinema booking – total bill per booking",
   "lesson": "mj-streams",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0700",
@@ -8426,7 +8459,8 @@
   "difficulty": 2,
   "rawQuestion": "Video streaming – unique shows per viewer",
   "lesson": "mj-streams",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0701",
@@ -8438,7 +8472,8 @@
   "difficulty": 1,
   "rawQuestion": "Ride-sharing – average trip distance per driver",
   "lesson": "mj-streams",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0702",
@@ -8450,7 +8485,8 @@
   "difficulty": 1,
   "rawQuestion": "Coding challenge – personal best per coder",
   "lesson": "mj-streams",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0703",
@@ -8462,7 +8498,8 @@
   "difficulty": 1,
   "rawQuestion": "Marketplace – total units sold per seller",
   "lesson": "mj-streams",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0704",
@@ -8474,7 +8511,8 @@
   "difficulty": 1,
   "rawQuestion": "Fitness app – total reward points per member",
   "lesson": "mj-streams",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0705",
@@ -8498,7 +8536,8 @@
   "difficulty": 2,
   "rawQuestion": "Online university – average pay per subject",
   "lesson": "mj-streams",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0707",
@@ -8510,7 +8549,8 @@
   "difficulty": 2,
   "rawQuestion": "Food delivery – top-rated restaurants",
   "lesson": "mj-streams",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0708",
@@ -8522,7 +8562,8 @@
   "difficulty": 1,
   "rawQuestion": "Bug-tracking system – issues by status",
   "lesson": "mj-streams",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0709",
@@ -8558,7 +8599,8 @@
   "difficulty": 2,
   "rawQuestion": "Review portal – detecting duplicate comments",
   "lesson": "mj-streams",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0712",
@@ -8570,7 +8612,8 @@
   "difficulty": 1,
   "rawQuestion": "Streaming platform – grouping scores by show",
   "lesson": "mj-streams",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0713",
@@ -8582,7 +8625,8 @@
   "difficulty": 1,
   "rawQuestion": "Music library – extracting unique artists",
   "lesson": "mj-streams",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0714",
@@ -8594,7 +8638,8 @@
   "difficulty": 1,
   "rawQuestion": "Fitness app – total calories per meal type",
   "lesson": "mj-streams",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0715",
@@ -8606,7 +8651,8 @@
   "difficulty": 1,
   "rawQuestion": "Art auction – most expensive artwork",
   "lesson": "mj-streams",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0716",
@@ -8630,7 +8676,8 @@
   "difficulty": 2,
   "rawQuestion": "Fitness app – highest calories burned per user",
   "lesson": "mj-streams",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0718",
@@ -8654,7 +8701,8 @@
   "difficulty": 1,
   "rawQuestion": "App store – average rating per app",
   "lesson": "mj-streams",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0720",
@@ -8678,7 +8726,8 @@
   "difficulty": 1,
   "rawQuestion": "Ride-hailing – total fare after tax for high-value trips",
   "lesson": "mj-streams",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0722",
@@ -8690,7 +8739,8 @@
   "difficulty": 1,
   "rawQuestion": "Music subscription – revenue per plan",
   "lesson": "mj-streams",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0723",
@@ -8714,7 +8764,8 @@
   "difficulty": 2,
   "rawQuestion": "Bookstore – apply discount to expensive books",
   "lesson": "mj-streams",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0725",
@@ -8762,7 +8813,8 @@
   "difficulty": 1,
   "rawQuestion": "Financial system – total salary of high earners",
   "lesson": "mj-streams",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0729",
@@ -8798,7 +8850,8 @@
   "difficulty": 2,
   "rawQuestion": "Courses – extracting unique tags",
   "lesson": "mj-streams",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0732",
@@ -8810,7 +8863,8 @@
   "difficulty": 2,
   "rawQuestion": "Compute both min and max in one pass",
   "lesson": "mj-streams",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0733",
@@ -8822,7 +8876,8 @@
   "difficulty": 3,
   "rawQuestion": "Summing millions of sales with parallel streams",
   "lesson": "mj-streams",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0734",
@@ -8834,7 +8889,8 @@
   "difficulty": 2,
   "rawQuestion": "Customer segmentation – premium vs regular",
   "lesson": "mj-streams",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0735",
@@ -8858,7 +8914,8 @@
   "difficulty": 3,
   "rawQuestion": "Build a CSV line of product names in alphabetical",
   "lesson": "mj-streams",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0737",
@@ -8954,7 +9011,8 @@
   "difficulty": 3,
   "rawQuestion": "Sales totals – using parallel streams safely",
   "lesson": "mj-streams",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0745",
@@ -8966,7 +9024,8 @@
   "difficulty": 2,
   "rawQuestion": "Customer segmentation – premium vs regular",
   "lesson": "mj-streams",
-  "dupOf": "src-0734"
+  "dupOf": "src-0734",
+  "covered": true
  },
  {
   "id": "src-0746",
@@ -8990,7 +9049,8 @@
   "difficulty": 3,
   "rawQuestion": "Products – CSV of names in alphabetical order",
   "lesson": "mj-streams",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0748",
@@ -9014,7 +9074,8 @@
   "difficulty": 2,
   "rawQuestion": "Order analytics – all key stats",
   "lesson": "mj-streams",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0750",
@@ -9062,7 +9123,8 @@
   "difficulty": 3,
   "rawQuestion": "Money totals – use BigDecimal (and rounding) for",
   "lesson": "mj-streams",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0754",
@@ -9086,7 +9148,8 @@
   "difficulty": 3,
   "rawQuestion": "Compute min and max together (one pass with teeing)",
   "lesson": "mj-streams",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0756",
@@ -12570,7 +12633,8 @@
   "difficulty": 2,
   "rawQuestion": "Logs as event streams",
   "lesson": "mj-streams",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-1045",
@@ -13386,7 +13450,8 @@
   "difficulty": 3,
   "rawQuestion": "How can Java applications handle real-time data streaming in",
   "lesson": "mj-streams",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-1113",
@@ -13602,7 +13667,8 @@
   "difficulty": 3,
   "rawQuestion": "How can Java applications perform real-time stream processing",
   "lesson": "mj-streams",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-1131",
@@ -21832,7 +21898,8 @@
   "difficulty": 2,
   "rawQuestion": "SSE / Streaming Responses",
   "lesson": "mj-streams",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-1810",
@@ -22448,7 +22515,8 @@
   "difficulty": 3,
   "rawQuestion": "Scrollable/Streaming Results (process huge result",
   "lesson": "mj-streams",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-1861",
@@ -22703,7 +22771,8 @@
   "difficulty": 3,
   "rawQuestion": "ID Generation Strategies & Hi/Lo — reduce sequence",
   "lesson": "mj-streams",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-1882",
@@ -23513,7 +23582,8 @@
   "difficulty": 3,
   "rawQuestion": "Private constructor, Restrict instantiation",
   "lesson": "mj-streams",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-1949",
@@ -23981,7 +24051,8 @@
   "difficulty": 3,
   "rawQuestion": "Streaming; Regular vs Premium override playContent() =",
   "lesson": "mj-streams",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-1988",
@@ -25162,7 +25233,8 @@
   "difficulty": 2,
   "rawQuestion": "What are Streams in Java, and how do they work?",
   "lesson": "mj-streams",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2086",
@@ -25247,7 +25319,8 @@
   "difficulty": 3,
   "rawQuestion": "Java 8+ Enhancements",
   "lesson": "mj-streams",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2093",
@@ -26630,7 +26703,8 @@
   "difficulty": 3,
   "rawQuestion": "Parallel streams corrupt output due to shared mutable",
   "lesson": "mj-streams",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2208",
@@ -26678,7 +26752,8 @@
   "difficulty": 2,
   "rawQuestion": "Parallel stream runs slower than sequential on small data",
   "lesson": "mj-streams",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2212",
@@ -28396,7 +28471,8 @@
   "difficulty": 1,
   "rawQuestion": "How does the getInputStream() method work in Java URL",
   "lesson": "mj-streams",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2355",
@@ -28504,7 +28580,8 @@
   "difficulty": 3,
   "rawQuestion": "How can you create a custom URLStreamHandler in Java?",
   "lesson": "mj-streams",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2364",
@@ -28817,7 +28894,8 @@
   "difficulty": 3,
   "rawQuestion": "Live cricket score server that streams updates",
   "lesson": "mj-streams",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2390",
@@ -29888,7 +29966,8 @@
   "difficulty": 2,
   "rawQuestion": "What are Streams in Java, and how are they used with",
   "lesson": "mj-streams",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2479",
@@ -30104,7 +30183,8 @@
   "difficulty": 2,
   "rawQuestion": "How does the flatMap() method work in Java Streams?",
   "lesson": "mj-streams",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2497",
@@ -30128,7 +30208,8 @@
   "difficulty": 3,
   "rawQuestion": "What are parallel streams in Java, and when would you use",
   "lesson": "mj-streams",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2499",
@@ -30152,7 +30233,8 @@
   "difficulty": 2,
   "rawQuestion": "What is the difference between Stream.map() and",
   "lesson": "mj-streams",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2501",
@@ -30164,7 +30246,8 @@
   "difficulty": 2,
   "rawQuestion": "What is the difference between Collection.stream() and",
   "lesson": "mj-streams",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2502",
@@ -30188,7 +30271,8 @@
   "difficulty": 2,
   "rawQuestion": "What is the difference between peek() and forEach() in streams?",
   "lesson": "mj-streams",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2504",
@@ -30212,7 +30296,8 @@
   "difficulty": 2,
   "rawQuestion": "What is the difference between reduce() and collect() in Java",
   "lesson": "mj-streams",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2506",
@@ -30248,7 +30333,8 @@
   "difficulty": 1,
   "rawQuestion": "How does distinct() work in Java Streams?",
   "lesson": "mj-streams",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2509",
@@ -30296,7 +30382,8 @@
   "difficulty": 2,
   "rawQuestion": "What is the difference between Stream.generate() and",
   "lesson": "mj-streams",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2513",
@@ -30356,7 +30443,8 @@
   "difficulty": 2,
   "rawQuestion": "What is the difference between map() and flatMap() when",
   "lesson": "mj-streams",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2518",
@@ -30368,7 +30456,8 @@
   "difficulty": 3,
   "rawQuestion": "What are primitive streams in Java, and why are they useful?",
   "lesson": "mj-streams",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2519",
@@ -30380,7 +30469,8 @@
   "difficulty": 2,
   "rawQuestion": "What is the difference between Stream.concat() and flatMap()",
   "lesson": "mj-streams",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2520",
@@ -30404,7 +30494,8 @@
   "difficulty": 3,
   "rawQuestion": "What is the difference between Stream.forEach() and",
   "lesson": "mj-streams",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2522",
@@ -30416,7 +30507,8 @@
   "difficulty": 2,
   "rawQuestion": "How does Stream.peek() help in debugging?",
   "lesson": "mj-streams",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2523",
@@ -30428,7 +30520,8 @@
   "difficulty": 2,
   "rawQuestion": "What is the difference between Stream.collect() and",
   "lesson": "mj-streams",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2524",
@@ -30440,7 +30533,8 @@
   "difficulty": 2,
   "rawQuestion": "What is the difference between Stream.anyMatch() and",
   "lesson": "mj-streams",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2525",
@@ -30464,7 +30558,8 @@
   "difficulty": 2,
   "rawQuestion": "What is the difference between Stream.of() and Arrays.stream()?",
   "lesson": "mj-streams",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2527",
@@ -30476,7 +30571,8 @@
   "difficulty": 2,
   "rawQuestion": "What is the difference between Stream.empty() and",
   "lesson": "mj-streams",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2528",
@@ -30500,7 +30596,8 @@
   "difficulty": 2,
   "rawQuestion": "What is the difference between Stream.reduce() and",
   "lesson": "mj-streams",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2530",
@@ -30656,7 +30753,8 @@
   "difficulty": 3,
   "rawQuestion": "What are the pitfalls of using parallel streams in Java?",
   "lesson": "mj-streams",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2543",
@@ -30692,7 +30790,8 @@
   "difficulty": 1,
   "rawQuestion": "How do count(), min(), and max() work in Java Streams?",
   "lesson": "mj-streams",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2546",
@@ -31520,7 +31619,8 @@
   "difficulty": 2,
   "rawQuestion": "Counting high-value transactions with Streams",
   "lesson": "mj-streams",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2615",
@@ -32265,7 +32365,8 @@
   "difficulty": 1,
   "rawQuestion": "Formatting date/time into a human-readable string",
   "lesson": "mj-streams",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2677",
@@ -35007,7 +35108,8 @@
   "difficulty": 1,
   "rawQuestion": "Java I/O Streams",
   "lesson": "mj-streams",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2905",
@@ -35103,7 +35205,8 @@
   "difficulty": 1,
   "rawQuestion": "What is the difference between FileInputStream and FileOutputStream?",
   "lesson": "mj-streams",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2913",
@@ -35151,7 +35254,8 @@
   "difficulty": 2,
   "rawQuestion": "What is the purpose of the ObjectInputStream class in Java?",
   "lesson": "mj-streams",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2917",
@@ -35163,7 +35267,8 @@
   "difficulty": 2,
   "rawQuestion": "What is the use of the ObjectOutputStream class in Java?",
   "lesson": "mj-streams",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2918",
@@ -35307,7 +35412,8 @@
   "difficulty": 2,
   "rawQuestion": "What is a PipedInputStream and PipedOutputStream, and how are",
   "lesson": "mj-streams",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2930",
@@ -35319,7 +35425,8 @@
   "difficulty": 2,
   "rawQuestion": "How can you use ByteArrayOutputStream and ByteArrayInputStream",
   "lesson": "mj-streams",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2931",
@@ -35487,7 +35594,8 @@
   "difficulty": 2,
   "rawQuestion": "What is DataInputStream and DataOutputStream in Java, and how are",
   "lesson": "mj-streams",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2945",
@@ -35523,7 +35631,8 @@
   "difficulty": 1,
   "rawQuestion": "What is BufferedInputStream and BufferedOutputStream in Java, and",
   "lesson": "mj-streams",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2948",
@@ -35931,7 +36040,8 @@
   "difficulty": 2,
   "rawQuestion": "Pipe vs PipedInputStream/PipedOutputStream — when do you use",
   "lesson": "mj-streams",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2982",
@@ -36496,7 +36606,8 @@
   "difficulty": 3,
   "rawQuestion": "Streaming audio in small chunks to minimize memory",
   "lesson": "mj-streams",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-3029",

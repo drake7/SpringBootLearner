@@ -52,3 +52,6 @@
 
 ## 2026-11-30 — Modern Java: Lambdas
 - New lesson mj-lambdas. It has Basics, 4 flows (non-capturing, capturing, changing a captured local, method ref on null), 4 code tabs (lambda vs anonymous class, method reference kinds, default-method conflicts, checked exceptions) and a 6-question quiz. Covers 22/22 source items. The chapter is renamed 'Modern Java (8 → 25)'.
+
+## 2026-11-30 — Modern Java: Streams
+- New lesson mj-streams. It has Basics, 5 element-by-element flows (lazy short-circuit, no terminal op, sorted() barrier, reuse, parallel side effects), 4 code tabs (incl. gatherers), 4 predict items run on a real JDK, and a 5-question quiz. Covers 110/110 source items.
