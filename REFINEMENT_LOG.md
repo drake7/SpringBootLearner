@@ -265,3 +265,6 @@
 
 ## 2026-11-30 — Unit vs slice vs integration tests
 - Added the test slices lesson: unit vs slice vs full tests, @WebMvcTest, @MockitoBean, real DB slices, flushing, RANDOM_PORT, context caching.
+
+## 2026-11-30 — Mockito pitfalls
+- Added the Mockito pitfalls lesson: strict stubs, matchers, BigDecimal stubs, spies, over-mocking, captors. Testing chapter complete.

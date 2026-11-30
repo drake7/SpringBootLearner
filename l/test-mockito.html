@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mockito pitfalls · SpringBootJavaInterviewPrep</title>
+<meta name="description" content="Mockito pitfalls in Spring Boot tests: strict stubs and UnnecessaryStubbingException, mixing matchers with values, BigDecimal equality in stubs, stubbing spies with doReturn, over-mocking and brittle verifications, ArgumentCaptor, and @MockitoBean.">
+<link rel="canonical" href="https://springbootjavainterviewprep.vercel.app/l/test-mockito">
+<meta name="theme-color" content="#f7f8fa">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231d5fd1'/%3E%3Ctext x='16' y='22' font-size='16' text-anchor='middle' fill='white' font-family='monospace'%3E%7B%7D%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="/assets/style.css">
+<script type="module" src="/assets/app.js"></script>
+</head>
+<body>
+<a class="skip" href="#app">Skip to content</a>
+<header class="top">
+  <a class="brand" href="/"><span class="logo" aria-hidden="true">{}</span> SpringBootJavaInterviewPrep</a>
+  <div id="stats" class="stats"></div>
+</header>
+<main id="app" tabindex="-1">
+<!--ssr-->
+<p><a href="/c/testing">11. Testing</a></p>
+<h1>Mockito pitfalls</h1>
+<h2>Say it first</h2>
+<blockquote>I use Mockito for boundaries I do not own: the payment provider, the clock, an external ledger API. With MockitoExtension strict stubs are on, so unused or mismatched stubs fail fast. The common traps: mixing raw values with matchers, which needs eq(); BigDecimal stubs that do not match because equals compares scale, so I match with compareTo; and stubbing spies with when(), which calls the real method, so I use doReturn or, better, a fake. I avoid verifying every internal call because those tests break on harmless refactors; I assert outcomes, and use ArgumentCaptor when I need to check exactly what was sent out. In Spring tests I use @MockitoBean, which replaced Boot&#39;s @MockBean, and keep mocks consistent to preserve context caching.</blockquote>
+<h2>Code</h2>
+<h3>What to mock</h3><pre><code>@Mock AccountRepository accounts;
+@Mock FeeCalculator fees;           // pure logic, why mock?
+@Mock TransferValidator validator;  // pure logic
+@InjectMocks TransferService service;
+// test verifies 9 interactions and asserts nothing about balances</code></pre><pre><code>FeeCalculator fees = new FeeCalculator(RATE, CAP);         // real
+TransferValidator validator = new TransferValidator(LIMITS); // real
+@Mock PaymentProvider provider;                             // external
+Clock clock = Clock.fixed(Instant.parse(&quot;2026-12-01T10:00:00Z&quot;), ZoneOffset.UTC);</code></pre>
+<h3>Quick fixes</h3><pre><code>Symptom                                   Likely cause / fix
+UnnecessaryStubbingException              unused stub: delete it
+PotentialStubbingProblem                  stub args differ from call args
+InvalidUseOfMatchersException             mixed matchers and values: use eq()
+NullPointerException from a mock          no stub matched (BigDecimal scale?)
+Real method ran during stubbing           spy + when(): use doReturn()
+Wanted but not invoked                    code path not reached, or wrong args</code></pre>
+<h2>Things candidates get wrong</h2>
+<ol><li><p><strong>Myth:</strong> More mocks make a better unit test.</p><p><strong>Correction:</strong> Mocking your own logic tests nothing real. Mock external boundaries.</p></li><li><p><strong>Myth:</strong> A stub with new BigDecimal(&quot;100.00&quot;) matches 100.</p><p><strong>Correction:</strong> equals() compares scale, so it does not. Use compareTo via argThat.</p></li><li><p><strong>Myth:</strong> when(spy.method()) is safe.</p><p><strong>Correction:</strong> It calls the real method first. Use doReturn().when(spy).method().</p></li><li><p><strong>Myth:</strong> verify() is how you check behaviour.</p><p><strong>Correction:</strong> Prefer asserting results; verify calls to external systems where the call is the behaviour.</p></li></ol>
+<h2>Follow-up questions</h2>
+<details><summary>Can Mockito mock final classes and static methods?</summary><p>Yes. Mockito 5 uses the inline mock maker by default, and mockStatic works in a try-with-resources block. Needing it often is a design smell.</p></details>
+<details><summary>How do you control time in tests?</summary><p>Inject a java.time.Clock and pass Clock.fixed in tests instead of mocking LocalDateTime.now().</p></details>
+<details><summary>Mockito warns about a dynamically loaded agent on new JDKs. What do you do?</summary><p>Configure Mockito as a Java agent in the build (Surefire argLine) as its documentation describes, since future JDKs will block dynamic loading.</p></details>
+<details><summary>When are spies acceptable?</summary><p>Rarely, for legacy code you cannot restructure yet. Prefer a small fake or extracting the collaborator.</p></details>
+<p>The interactive demo and scored review load with JavaScript.</p>
+<!--/ssr-->
+</main>
+<noscript><p class="wrap">The interactive demos need JavaScript. The lesson text above still works without it.</p></noscript>
+<footer class="foot"><p>Java 25 LTS · Spring Boot 4.x · Progress stays in your browser.</p></footer>
+</body>
+</html>

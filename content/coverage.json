@@ -342,7 +342,7 @@
  "test-mockito": {
   "total": 17,
   "unique": 17,
-  "covered": 0
+  "covered": 17
  },
  "test-slices": {
   "total": 75,

@@ -4776,7 +4776,8 @@
   "difficulty": 1,
   "rawQuestion": "Mockito and Mocking",
   "lesson": "test-mockito",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0369",
@@ -4840,7 +4841,8 @@
   "difficulty": 2,
   "rawQuestion": "What is mocking in Java testing, and why is it needed?",
   "lesson": "test-mockito",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0374",
@@ -4930,7 +4932,8 @@
   "difficulty": 2,
   "rawQuestion": "What is Mockito, and how is it used in testing?",
   "lesson": "test-mockito",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0381",
@@ -4968,7 +4971,8 @@
   "difficulty": 2,
   "rawQuestion": "What is the difference between @Mock and @InjectMocks in",
   "lesson": "test-mockito",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0384",
@@ -4993,7 +4997,8 @@
   "difficulty": 2,
   "rawQuestion": "What is the difference between spy and mock in Mockito?",
   "lesson": "test-mockito",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0386",
@@ -5031,7 +5036,8 @@
   "difficulty": 2,
   "rawQuestion": "What is the role of @Captor in Mockito?",
   "lesson": "test-mockito",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0389",
@@ -5056,7 +5062,8 @@
   "difficulty": 3,
   "rawQuestion": "How do you mock static methods in Mockito?",
   "lesson": "test-mockito",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0391",
@@ -5198,7 +5205,8 @@
   "difficulty": 3,
   "rawQuestion": "How do you mock final classes or methods in Mockito?",
   "lesson": "test-mockito",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0402",
@@ -5990,7 +5998,8 @@
   "difficulty": 3,
   "rawQuestion": "Weather app — API unavailable test with Mockito",
   "lesson": "test-mockito",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0463",
@@ -6028,7 +6037,8 @@
   "difficulty": 2,
   "rawQuestion": "Verify email sending on user registration with Mockito",
   "lesson": "test-mockito",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0466",
@@ -6196,7 +6206,8 @@
   "difficulty": 2,
   "rawQuestion": "External REST API — mock client responses with",
   "lesson": "test-mockito",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0479",
@@ -6234,7 +6245,8 @@
   "difficulty": 2,
   "rawQuestion": "Verifying call order with Mockito’s InOrder",
   "lesson": "test-mockito",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0482",
@@ -6246,7 +6258,8 @@
   "difficulty": 3,
   "rawQuestion": "Stubbing void methods to throw exceptions in",
   "lesson": "test-mockito",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0483",
@@ -6271,7 +6284,8 @@
   "difficulty": 3,
   "rawQuestion": "Verifying zero interactions on a mock",
   "lesson": "test-mockito",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0485",
@@ -6309,7 +6323,8 @@
   "difficulty": 3,
   "rawQuestion": "Verifying specific invocation counts with Mockito",
   "lesson": "test-mockito",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0488",
@@ -6334,7 +6349,8 @@
   "difficulty": 2,
   "rawQuestion": "Mocking static methods in legacy code",
   "lesson": "test-mockito",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0490",
@@ -6372,7 +6388,8 @@
   "difficulty": 3,
   "rawQuestion": "Verifying no unexpected interactions with mocks",
   "lesson": "test-mockito",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0493",
