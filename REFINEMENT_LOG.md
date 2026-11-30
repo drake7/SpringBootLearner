@@ -73,3 +73,6 @@
 
 ## 2026-11-30 — Spring Boot: Starters and startup
 - Added the Starters and startup lesson: run() phases and events, failing runner, non-web app, port in use, early listeners, lazy init. Facts checked against the Boot 4.2 reference.
+
+## 2026-11-30 — Spring Boot: Config and profiles
+- Added the Config and profiles lesson: precedence, profile files, outside-jar files, env var naming, required imports, validated properties. Precedence and locations checked against the Boot 4.2 reference.

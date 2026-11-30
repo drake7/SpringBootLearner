@@ -17,7 +17,7 @@
  "boot-config-profiles": {
   "total": 25,
   "unique": 25,
-  "covered": 0
+  "covered": 25
  },
  "boot-starters-startup": {
   "total": 24,

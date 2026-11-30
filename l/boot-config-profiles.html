@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Externalized config, profiles, precedence · SpringBootJavaInterviewPrep</title>
+<meta name="description" content="Spring Boot externalized configuration explained: property source precedence, profile-specific files, config file locations, environment variable mapping, spring.config.import, profile groups, and type-safe @ConfigurationProperties with validation.">
+<link rel="canonical" href="https://springbootjavainterviewprep.vercel.app/l/boot-config-profiles">
+<meta name="theme-color" content="#f7f8fa">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231d5fd1'/%3E%3Ctext x='16' y='22' font-size='16' text-anchor='middle' fill='white' font-family='monospace'%3E%7B%7D%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="/assets/style.css">
+<script type="module" src="/assets/app.js"></script>
+</head>
+<body>
+<a class="skip" href="#app">Skip to content</a>
+<header class="top">
+  <a class="brand" href="/"><span class="logo" aria-hidden="true">{}</span> SpringBootJavaInterviewPrep</a>
+  <div id="stats" class="stats"></div>
+</header>
+<main id="app" tabindex="-1">
+<!--ssr-->
+<p><a href="/c/spring-boot">7. Spring Boot</a></p>
+<h1>Externalized config, profiles, precedence</h1>
+<h2>Say it first</h2>
+<blockquote>Spring Boot merges configuration from many sources into one Environment, in a fixed precedence order: command-line arguments beat Java system properties, which beat environment variables, which beat application files. Within files, profile-specific files beat the base file and files outside the jar beat those inside it. I group related settings in a @ConfigurationProperties record with @Validated, so a missing or wrong value fails the deploy at startup instead of on the first request. For secrets I import them with spring.config.import, for example from a Kubernetes config tree, rather than committing them.</blockquote>
+<h2>Code</h2>
+<h3>Typed settings</h3><pre><code>@Service
+class PaymentClient {
+    @Value(&quot;${payments.url}&quot;) String url;
+    @Value(&quot;${payments.timeout-ms:2000}&quot;) int timeoutMs;
+    @Value(&quot;${payments.retries:3}&quot;) int retries;
+    // typos in keys only show up at run time, no validation
+}</code></pre><pre><code>@ConfigurationProperties(&quot;payments&quot;)
+@Validated
+public record PaymentsProperties(
+        @NotBlank String url,
+        @DefaultValue(&quot;2s&quot;) Duration timeout,
+        @DefaultValue(&quot;3&quot;) @Min(0) int retries) { }
+
+@Service
+class PaymentClient {
+    PaymentClient(PaymentsProperties props) { ... }
+}</code></pre>
+<h3>Profiles in code</h3><pre><code>@Service
+class Mailer {
+    @Autowired Environment env;
+
+    void send(Mail m) {
+        if (env.matchesProfiles(&quot;prod&quot;)) smtp.send(m);
+        else log.info(&quot;would send {}&quot;, m);
+    }
+}</code></pre><pre><code>interface Mailer { void send(Mail m); }
+
+@Service @Profile(&quot;prod&quot;)
+class SmtpMailer implements Mailer { ... }
+
+@Service @Profile(&quot;!prod&quot;)
+class LoggingMailer implements Mailer { ... }</code></pre>
+<h3>Profiles and groups</h3><pre><code># application.yml
+spring:
+  profiles:
+    group:
+      prod: [proddb, prodmq]   # activating prod also activates these
+    default: local             # used when nothing is active
+---
+spring:
+  config:
+    activate:
+      on-profile: &quot;prod | staging&quot;
+server:
+  shutdown: graceful
+
+# Activate:
+#   SPRING_PROFILES_ACTIVE=prod
+#   java -jar app.jar --spring.profiles.active=prod
+# @Profile expressions: &quot;prod&quot;, &quot;!prod&quot;, &quot;prod &amp; eu&quot;, &quot;prod | staging&quot;</code></pre>
+<h2>Things candidates get wrong</h2>
+<ol><li><p><strong>Myth:</strong> application-prod.yml replaces application.yml.</p><p><strong>Correction:</strong> Both are loaded and merged key by key. The profile file only overrides the keys it defines; everything else still comes from the base file.</p></li><li><p><strong>Myth:</strong> Environment variables are the strongest source.</p><p><strong>Correction:</strong> Java system properties and command-line arguments rank above them, and test properties rank above everything. Config files rank below environment variables.</p></li><li><p><strong>Myth:</strong> APP_RETRY_COUNT sets app.retry-count.</p><p><strong>Correction:</strong> Underscores become dots, so it means app.retry.count. Remove the dash instead: APP_RETRYCOUNT.</p></li><li><p><strong>Myth:</strong> You can set spring.profiles.active inside application-prod.yml.</p><p><strong>Correction:</strong> Activation properties are only allowed in non-profile-specific documents. Use profile groups to activate several profiles together.</p></li><li><p><strong>Myth:</strong> @Value and @ConfigurationProperties are interchangeable.</p><p><strong>Correction:</strong> @ConfigurationProperties binds a whole group with relaxed names, type conversion, validation and IDE metadata. @Value injects one key and supports SpEL, but checks nothing until it is used.</p></li></ol>
+<h2>Follow-up questions</h2>
+<details><summary>How do you keep secrets out of the repository?</summary><p>Keep only placeholders in application.yml, and supply real values from environment variables, a mounted Kubernetes secret imported with spring.config.import=optional:configtree:/etc/secrets/, or a secret store such as Vault. Never commit them to profile files.</p></details>
+<details><summary>How do you see where a property value came from?</summary><p>The Actuator env endpoint shows each key with the property source that supplied it (values are masked by default). Locally, the configprops endpoint shows the bound @ConfigurationProperties beans.</p></details>
+<details><summary>What happens if two active profiles set the same key?</summary><p>The profile listed last in spring.profiles.active wins, because its file is applied later.</p></details>
+<details><summary>How do you override a property in one test?</summary><p>With @SpringBootTest(properties = &quot;key=value&quot;) or @TestPropertySource, which rank above all normal sources. For values only known at run time, such as a Testcontainers port, use @DynamicPropertySource.</p></details>
+<details><summary>Can configuration change without a restart?</summary><p>Not by default: properties are bound at startup. Spring Cloud can refresh beans annotated with @RefreshScope, but for most apps a rolling restart with the new config is simpler and safer.</p></details>
+<p>The interactive demo and scored review load with JavaScript.</p>
+<!--/ssr-->
+</main>
+<noscript><p class="wrap">The interactive demos need JavaScript. The lesson text above still works without it.</p></noscript>
+<footer class="foot"><p>Java 25 LTS · Spring Boot 4.x · Progress stays in your browser.</p></footer>
+</body>
+</html>

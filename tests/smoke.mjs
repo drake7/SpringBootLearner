@@ -20,6 +20,11 @@ const ROUTES = ['/', '/progress', ...CHAPTERS.map((c) => `/c/${c.id}`),
 
 // Per-lesson flow checks: open a scenario tab, jump to the end, expect the computed outcome.
 const DEMO_CHECKS = {
+  'boot-config-profiles': [
+    { scenario: 'precedence', outcome: '7070' },
+    { scenario: 'envvar', outcome: 'Default 3 used' },
+    { scenario: 'import', outcome: 'ConfigDataLocationNotFoundException' },
+  ],
   'boot-starters-startup': [
     { scenario: 'run', outcome: 'ApplicationReadyEvent' },
     { scenario: 'listener', outcome: 'Listener never called' },
