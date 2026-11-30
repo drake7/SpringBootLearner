@@ -67,6 +67,8 @@ async function checkLesson(page, route, id) {
     await demo.locator(`[data-scenario="${c.scenario}"]`).click();
     await demo.locator('[data-ctl="next"]').click();
     if ((await demo.getAttribute('data-step')) !== '0') fail(route, `scenario ${c.scenario}: Step did not advance`);
+    await demo.locator('[data-ctl="next"]').click();
+    if (!(await demo.locator('.fl-edge.now').count())) fail(route, `scenario ${c.scenario}: no arrow drawn for the current hop`);
     await demo.locator('[data-ctl="end"]').click();
     const out = await demo.locator('[data-outcome]').getAttribute('data-outcome');
     if (out !== c.outcome) fail(route, `scenario ${c.scenario}: outcome "${out}", expected "${c.outcome}"`);

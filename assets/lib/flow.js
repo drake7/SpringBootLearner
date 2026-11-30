@@ -1,5 +1,8 @@
 // Step-through flow diagram: scenario tabs, a column of nodes, and Back / Play / Step / End.
 // Each step highlights one node and shows a caption, so the reader can follow the request.
+// An SVG layer draws the arrows between nodes as a flow chart: the scenario's whole route is drawn faintly,
+// travelled arrows turn solid, and the current hop is bold with a dot travelling along it. Downward hops
+// that skip nodes curve through the right gutter, upward (return) hops curve through the left.
 //
 // renderFlow(root, {
 //   scenarios: [{ id, label, intro?,
@@ -9,6 +12,15 @@
 //     extra?: () => Element }],         // optional content under the diagram (e.g. code)
 // })
 import { h, nextId } from './dom.js';
+
+const SVGNS = 'http://www.w3.org/2000/svg';
+const KINDS = ['plain', 'ok', 'bad', 'warn', 'tx'];
+function svg(tag, attrs = {}, ...kids) {
+  const el = document.createElementNS(SVGNS, tag);
+  for (const [k, v] of Object.entries(attrs)) if (v != null) el.setAttribute(k, v);
+  el.append(...kids);
+  return el;
+}
 
 const reduceMotion = () => typeof matchMedia === 'function' && matchMedia('(prefers-reduced-motion: reduce)').matches;
 
@@ -40,6 +52,9 @@ export function renderFlow(root, { scenarios, label = 'Flow scenarios' }) {
   const panelEl = h('div', { class: 'fl-panel' });
   const logEl = h('ol', { class: 'fl-log', 'aria-label': 'Steps so far' });
   const extraEl = h('div', { class: 'fl-extra' });
+  const edgesSvg = svg('svg', { class: 'fl-edges', 'aria-hidden': 'true', focusable: 'false' });
+  const diagramEl = h('div', { class: 'fl-diagram' }, nodesEl);
+  diagramEl.prepend(edgesSvg);
 
   root.append(
     h('div', { class: 'tablist fl-tabs', role: 'tablist', 'aria-label': label }, tabs),
@@ -49,7 +64,7 @@ export function renderFlow(root, { scenarios, label = 'Flow scenarios' }) {
         h('div', { class: 'fl-ctl' },
           h('div', { class: 'fl-controls', role: 'group', 'aria-label': 'Playback' }, back, play, next, end, restart, counter),
           caption),
-        h('div', { class: 'fl-diagram' }, nodesEl),
+        diagramEl,
         panelEl,
         h('details', { class: 'fl-logbox' }, h('summary', null, 'All steps so far'), logEl)),
       extraEl));
@@ -88,11 +103,88 @@ export function renderFlow(root, { scenarios, label = 'Flow scenarios' }) {
       : h('p', null, 'Press ▶ Play or Step ▶ to follow the request.'));
     logEl.replaceChildren(...sc.steps.slice(0, step + 1).map((x) => h('li', { class: `k-${x.kind || 'plain'}` }, h('span', { class: 'who' }, nodeLabel(x.node)), ' ', x.text)));
     panelEl.replaceChildren(...(sc.panel ? [sc.panel(step)] : []));
+    drawEdges(true);
     back.disabled = step < 0;
     next.disabled = end.disabled = step >= sc.steps.length - 1;
     root.dataset.step = String(step);
     root.dataset.scenario = sc.id;
   }
+
+  // Hops between consecutive steps that change node. hop k ends at step index `at`.
+  function hops() {
+    const out = [];
+    for (let i = 1; i < sc.steps.length; i++) {
+      const from = sc.steps[i - 1].node, to = sc.steps[i].node;
+      if (from !== to) out.push({ from, to, at: i, kind: sc.steps[i].kind || 'plain' });
+    }
+    return out;
+  }
+
+  function drawEdges(animate) {
+    const box = diagramEl.getBoundingClientRect();
+    if (!box.width) return;
+    const order = sc.nodes.map((n) => n.id);
+    const rect = {};
+    nodesEl.querySelectorAll('.fl-node').forEach((el) => {
+      const r = el.getBoundingClientRect();
+      rect[el.dataset.node] = { l: r.left - box.left, r: r.right - box.left, t: r.top - box.top, b: r.bottom - box.top, cx: (r.left + r.right) / 2 - box.left, cy: (r.top + r.bottom) / 2 - box.top };
+    });
+    const pathFor = (from, to) => {
+      const a = rect[from], b = rect[to];
+      if (!a || !b) return null;
+      const ia = order.indexOf(from), ib = order.indexOf(to), span = Math.abs(ib - ia);
+      const down = ib > ia;
+      if (span === 1) {
+        const x = a.cx + (down ? -14 : 14);
+        return down ? `M${x},${a.b} L${x},${b.t - 1}` : `M${x},${a.t} L${x},${b.b + 1}`;
+      }
+      // Longer jumps bend further out and land higher on the target, so parallel curves nest instead of overlapping.
+      const bend = 8 + Math.min(span, 5) * 5;
+      const land = (n) => n.t + (n.b - n.t) * Math.max(0.25, Math.min(0.75, 0.9 - span * 0.13));
+      if (down) { const x1 = a.r, x2 = b.r + 1, y2 = land(b); return `M${x1},${a.cy} C${x1 + bend},${a.cy} ${x2 + bend},${y2} ${x2},${y2}`; }
+      const x1 = a.l, x2 = b.l - 1, y2 = b.b - (land(b) - b.t); return `M${x1},${a.cy} C${x1 - bend},${a.cy} ${x2 - bend},${y2} ${x2},${y2}`;
+    };
+    const all = hops();
+    const edges = new Map();
+    for (const hp of all) {
+      const key = `${hp.from}>${hp.to}`;
+      const e = edges.get(key) || { ...hp, past: false, now: false };
+      if (hp.at < step) e.past = true;
+      if (hp.at === step) { e.now = true; e.kind = hp.kind; }
+      edges.set(key, e);
+    }
+    const id = (k) => `${listId}-mk-${k}`;
+    const defs = svg('defs', {}, ...['ghost', 'past', ...KINDS].map((k) => svg('marker', {
+      id: id(k), class: `fl-mk fl-mk-${k}`, viewBox: '0 0 10 10', refX: '9', refY: '5', markerWidth: '9', markerHeight: '9', markerUnits: 'userSpaceOnUse', orient: 'auto-start-reverse',
+    }, svg('path', { d: 'M0,0 L10,5 L0,10 z' }))));
+    const ghost = [], past = [], now = [];
+    for (const e of edges.values()) {
+      const d = pathFor(e.from, e.to);
+      if (!d) continue;
+      const state = e.now ? `now k-${e.kind}` : e.past ? 'past' : 'ghost';
+      const p = svg('path', { d, class: `fl-edge ${state}`, 'marker-end': `url(#${id(e.now ? e.kind : e.past ? 'past' : 'ghost')})`, 'data-edge': `${e.from}>${e.to}` });
+      if (!e.now) (e.past ? past : ghost).push(p);
+      if (e.now) {
+        const dot = svg('circle', { r: '4.5', class: `fl-dot k-${e.kind}` });
+        if (animate && !reduceMotion()) {
+          const m = svg('animateMotion', { dur: '0.6s', begin: 'indefinite', fill: 'freeze', path: d, calcMode: 'spline', keyTimes: '0;1', keySplines: '0.4 0 0.2 1' });
+          dot.append(m);
+          now.push(dot);
+          queueMicrotask(() => { try { m.beginElement(); } catch { /* old browsers: dot stays at start */ } });
+        } else {
+          const end = d.match(/(-?[\d.]+),(-?[\d.]+)$/);
+          if (end) { dot.setAttribute('cx', end[1]); dot.setAttribute('cy', end[2]); }
+          now.push(dot);
+        }
+        now.push(p);
+      }
+    }
+    edgesSvg.setAttribute('viewBox', `0 0 ${box.width} ${box.height}`);
+    edgesSvg.setAttribute('width', box.width);
+    edgesSvg.setAttribute('height', box.height);
+    edgesSvg.replaceChildren(defs, ...ghost, ...past, ...now);
+  }
+  if (typeof ResizeObserver === 'function') new ResizeObserver(() => drawEdges(false)).observe(diagramEl);
 
   const nodeLabel = (id) => sc.nodes.find((n) => n.id === id)?.label || id;
   function start() {

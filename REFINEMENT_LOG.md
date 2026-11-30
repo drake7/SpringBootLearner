@@ -19,3 +19,8 @@
 ## 2026-11-30 · Rework: flow diagrams + code windows
 - Replaced the @Transactional control panel with `lib/flow.js`: 6 scenario tabs, Play/Step/Back/End, active-node highlight, caption, DB state per step (incl. "pending"). Driven by the same `simulate()` model.
 - Every code block now has a Copy button and wraps to width; snippets rewritten to short lines. Smoke test checks copy + clipboard, no sideways code scroll, flow stepping.
+
+## 2026-11-30 — Flow chart arrows
+- flow.js now draws SVG arrows between nodes. The scenario's whole route shows faintly, travelled hops turn solid, and the current hop is bold with a dot travelling along it.
+- Jumps that skip nodes (proxy → transaction manager, returns to the controller) curve through the side gutters, and longer jumps nest outside shorter ones. The old static ↓ markers are gone.
+- Smoke test now checks that every scenario draws an arrow for the current hop.
