@@ -232,3 +232,6 @@
 
 ## 2026-11-30 — Securing SFTP
 - Added the SFTP security lesson: host keys, key auth, mounted secrets, session limits, key rotation. Batch and file transfer chapter complete.
+
+## 2026-11-30 — Authentication vs authorization
+- Added the authn vs authz lesson: 401 vs 403, SecurityContext, password hashing, ROLE_ prefix, rule order, ownership (IDOR) checks.

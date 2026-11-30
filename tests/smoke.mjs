@@ -20,6 +20,11 @@ const ROUTES = ['/', '/progress', ...CHAPTERS.map((c) => `/c/${c.id}`),
 
 // Per-lesson flow checks: open a scenario tab, jump to the end, expect the computed outcome.
 const DEMO_CHECKS = {
+  'sec-authn-authz': [
+    { scenario: 'anonymous', outcome: '401: identify yourself first' },
+    { scenario: 'ownership', outcome: 'Another customer\'s balance returned' },
+    { scenario: 'order', outcome: 'Customer reaches admin endpoint' },
+  ],
   'sftp-security': [
     { scenario: 'unknown', outcome: 'Files sent to an impostor' },
     { scenario: 'mountedkey', outcome: 'Key from a mounted secret' },

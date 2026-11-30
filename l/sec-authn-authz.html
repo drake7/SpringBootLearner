@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Authentication vs authorization · SpringBootJavaInterviewPrep</title>
+<meta name="description" content="Authentication vs authorization in Spring Security 7 for Spring Boot 4: 401 vs 403, the SecurityContext, ProviderManager and DaoAuthenticationProvider, password hashing with BCrypt and DelegatingPasswordEncoder, roles vs authorities, rule order, and object-level (ownership) checks.">
+<link rel="canonical" href="https://springbootjavainterviewprep.vercel.app/l/sec-authn-authz">
+<meta name="theme-color" content="#f7f8fa">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231d5fd1'/%3E%3Ctext x='16' y='22' font-size='16' text-anchor='middle' fill='white' font-family='monospace'%3E%7B%7D%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="/assets/style.css">
+<script type="module" src="/assets/app.js"></script>
+</head>
+<body>
+<a class="skip" href="#app">Skip to content</a>
+<header class="top">
+  <a class="brand" href="/"><span class="logo" aria-hidden="true">{}</span> SpringBootJavaInterviewPrep</a>
+  <div id="stats" class="stats"></div>
+</header>
+<main id="app" tabindex="-1">
+<!--ssr-->
+<p><a href="/c/security">10. Security</a></p>
+<h1>Authentication vs authorization</h1>
+<h2>Say it first</h2>
+<blockquote>Authentication establishes who the caller is; authorization decides what they may do. In Spring Security, authentication filters put an Authentication into the SecurityContext; for passwords, ProviderManager hands off to DaoAuthenticationProvider, which checks a slow adaptive hash through the DelegatingPasswordEncoder, BCrypt by default. AuthorizationFilter evaluates URL rules in order, first match wins, so specific rules go first and I finish with denyAll. A failure becomes 401 if the caller is not authenticated and 403 if they are. hasRole adds the ROLE_ prefix while hasAuthority matches exactly. Most importantly in fintech, a role check is not enough: every account or payment lookup is scoped to the caller, either in the query or with method security, otherwise changing an id in the URL exposes someone else&#39;s money.</blockquote>
+<h2>Code</h2>
+<h3>Ownership</h3><pre><code>@GetMapping(&quot;/api/accounts/{id}&quot;)
+AccountView get(@PathVariable long id) {
+    return accounts.findById(id).map(AccountView::of).orElseThrow();
+}</code></pre><pre><code>@GetMapping(&quot;/api/accounts/{id}&quot;)
+AccountView get(@PathVariable long id, @AuthenticationPrincipal Jwt jwt) {
+    return accounts.findByIdAndOwnerId(id, jwt.getSubject())
+        .map(AccountView::of)
+        .orElseThrow(() -&gt; new ResponseStatusException(HttpStatus.NOT_FOUND));
+}</code></pre>
+<h3>Custom 401 and 403 bodies</h3><pre><code>http.exceptionHandling(ex -&gt; ex
+    .authenticationEntryPoint((req, res, e) -&gt;
+        problem(res, HttpStatus.UNAUTHORIZED, &quot;Authentication required&quot;))
+    .accessDeniedHandler((req, res, e) -&gt;
+        problem(res, HttpStatus.FORBIDDEN, &quot;Not allowed&quot;)));</code></pre>
+<h3>401 vs 403 vs 404</h3><pre><code>Situation                                    Answer
+No or invalid credentials                    401
+Valid user, missing role or scope            403
+Valid user, object belongs to someone else   404 (do not confirm it exists)
+                                             or 403 if existence is not secret</code></pre>
+<h2>Things candidates get wrong</h2>
+<ol><li><p><strong>Myth:</strong> 401 means &quot;not allowed&quot;.</p><p><strong>Correction:</strong> 401 means &quot;not authenticated&quot;. A known user without rights gets 403.</p></li><li><p><strong>Myth:</strong> hasRole(&quot;ADMIN&quot;) and hasAuthority(&quot;ADMIN&quot;) are the same.</p><p><strong>Correction:</strong> hasRole looks for ROLE_ADMIN; hasAuthority looks for the exact string.</p></li><li><p><strong>Myth:</strong> If the URL rule checks the role, the endpoint is secure.</p><p><strong>Correction:</strong> Roles do not say which accounts a user owns. Object-level checks are separate.</p></li><li><p><strong>Myth:</strong> Spring Security picks the most specific matching rule.</p><p><strong>Correction:</strong> It applies the first rule that matches, in the order you wrote them.</p></li><li><p><strong>Myth:</strong> A fast hash like SHA-256 is fine for passwords.</p><p><strong>Correction:</strong> Passwords need slow, salted, adaptive hashing such as BCrypt or Argon2, tuned to about a second.</p></li></ol>
+<h2>Follow-up questions</h2>
+<details><summary>Where is the SecurityContext stored, and what about async code?</summary><p>In a ThreadLocal by default. Work on other threads needs it propagated, for example with DelegatingSecurityContextExecutor or Spring&#39;s context propagation.</p></details>
+<details><summary>How do you migrate old SHA-1 password hashes?</summary><p>Keep them under a {sha1}-style id in DelegatingPasswordEncoder and re-encode on next successful login using a UserDetailsPasswordService.</p></details>
+<details><summary>How do you add step-up authentication for large payments?</summary><p>Require a stronger factor (OTP, WebAuthn) for those endpoints and check for it in authorization, so a stolen session alone cannot move money.</p></details>
+<details><summary>How do you protect login from brute force?</summary><p>Rate limit by account and IP, lock or slow down after repeated failures, and alert on spikes, without revealing which usernames exist.</p></details>
+<details><summary>What are role hierarchies?</summary><p>A RoleHierarchy bean such as ROLE_ADMIN &gt; ROLE_OPS lets higher roles inherit lower ones, so rules do not have to list every role.</p></details>
+<p>The interactive demo and scored review load with JavaScript.</p>
+<!--/ssr-->
+</main>
+<noscript><p class="wrap">The interactive demos need JavaScript. The lesson text above still works without it.</p></noscript>
+<footer class="foot"><p>Java 25 LTS · Spring Boot 4.x · Progress stays in your browser.</p></footer>
+</body>
+</html>
