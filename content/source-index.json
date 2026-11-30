@@ -1035,7 +1035,8 @@
   "difficulty": 2,
   "rawQuestion": "What is multithreading in Java, and how does it improve program",
   "lesson": "cc-thread-lifecycle",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0087",
@@ -7526,7 +7527,8 @@
   "difficulty": 3,
   "rawQuestion": "Concurrent calls to multiple airline APIs without",
   "lesson": "cc-thread-lifecycle",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0612",
@@ -22888,7 +22890,8 @@
   "difficulty": 3,
   "rawQuestion": "Limiting Concurrent Sessions per User",
   "lesson": "cc-thread-lifecycle",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-1820",
@@ -23655,7 +23658,8 @@
   "difficulty": 3,
   "rawQuestion": "Concurrency with Version on Child Rows (avoid",
   "lesson": "cc-thread-lifecycle",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-1880",
@@ -23821,7 +23825,8 @@
   "difficulty": 3,
   "rawQuestion": "Parallel Step Execution (run flows in parallel)",
   "lesson": "cc-thread-lifecycle",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-1893",
@@ -26235,7 +26240,8 @@
   "difficulty": 2,
   "rawQuestion": "Inter-Thread Communication",
   "lesson": "cc-thread-lifecycle",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2090",
@@ -26259,7 +26265,8 @@
   "difficulty": 2,
   "rawQuestion": "Advanced Concurrency Utilities",
   "lesson": "cc-thread-lifecycle",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2092",
@@ -26308,7 +26315,8 @@
   "difficulty": 1,
   "rawQuestion": "What are daemon threads in Java?",
   "lesson": "cc-thread-lifecycle",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2096",
@@ -26344,7 +26352,8 @@
   "difficulty": 2,
   "rawQuestion": "What is the purpose of the join() method in Java, and how does it",
   "lesson": "cc-thread-lifecycle",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2099",
@@ -26356,7 +26365,8 @@
   "difficulty": 1,
   "rawQuestion": "What are daemon threads in Java?",
   "lesson": "cc-thread-lifecycle",
-  "dupOf": "src-2095"
+  "dupOf": "src-2095",
+  "covered": true
  },
  {
   "id": "src-2100",
@@ -26620,7 +26630,8 @@
   "difficulty": 3,
   "rawQuestion": "What is a RecursiveTask, and how does it differ from",
   "lesson": "cc-thread-lifecycle",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2122",
@@ -26669,7 +26680,8 @@
   "difficulty": 3,
   "rawQuestion": "How does Counted Completer work in the Fork/Join framework?",
   "lesson": "cc-thread-lifecycle",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2126",
@@ -26705,7 +26717,8 @@
   "difficulty": 1,
   "rawQuestion": "What happens if you call run() instead of start() on a Thread?",
   "lesson": "cc-thread-lifecycle",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2129",
@@ -26717,7 +26730,8 @@
   "difficulty": 1,
   "rawQuestion": "Can you restart a thread once it’s terminated? Why or why not?",
   "lesson": "cc-thread-lifecycle",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2130",
@@ -26729,7 +26743,8 @@
   "difficulty": 1,
   "rawQuestion": "What is the difference between user threads and daemon threads?",
   "lesson": "cc-thread-lifecycle",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2131",
@@ -26934,7 +26949,8 @@
   "difficulty": 3,
   "rawQuestion": "What is the difference between RecursiveTask, RecursiveAction,",
   "lesson": "cc-thread-lifecycle",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2148",
@@ -27031,7 +27047,8 @@
   "difficulty": 3,
   "rawQuestion": "How does CompletionService help when collecting results from",
   "lesson": "cc-thread-lifecycle",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2156",
@@ -27104,7 +27121,8 @@
   "difficulty": 3,
   "rawQuestion": "Correctly updating a shared counter under contention",
   "lesson": "cc-thread-lifecycle",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2162",
@@ -27128,7 +27146,8 @@
   "difficulty": 3,
   "rawQuestion": "Producer makes parts, assembler must wait",
   "lesson": "cc-thread-lifecycle",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2164",
@@ -27153,7 +27172,8 @@
   "difficulty": 2,
   "rawQuestion": "Process results as soon as tasks finish",
   "lesson": "cc-thread-lifecycle",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2166",
@@ -27190,7 +27210,8 @@
   "difficulty": 2,
   "rawQuestion": "Phase-by-phase coordination across threads",
   "lesson": "cc-thread-lifecycle",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2169",
@@ -27202,7 +27223,8 @@
   "difficulty": 3,
   "rawQuestion": "Enforce per-task time limits with clean cancellation",
   "lesson": "cc-thread-lifecycle",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2170",
@@ -27239,7 +27261,8 @@
   "difficulty": 3,
   "rawQuestion": "Heavy computations in parallel with limited threads",
   "lesson": "cc-thread-lifecycle",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2173",
@@ -27276,7 +27299,8 @@
   "difficulty": 3,
   "rawQuestion": "Orchestrating interdependent tasks (DAG style)",
   "lesson": "cc-thread-lifecycle",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2176",
@@ -27288,7 +27312,8 @@
   "difficulty": 3,
   "rawQuestion": "Strict task order (A → B → C) without thread juggling",
   "lesson": "cc-thread-lifecycle",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2177",
@@ -27313,7 +27338,8 @@
   "difficulty": 3,
   "rawQuestion": "Fire many independent tasks and resume only when all",
   "lesson": "cc-thread-lifecycle",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2179",
@@ -27337,7 +27363,8 @@
   "difficulty": 3,
   "rawQuestion": "Threads keep “dodging” each other and never make",
   "lesson": "cc-thread-lifecycle",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2181",
@@ -27349,7 +27376,8 @@
   "difficulty": 3,
   "rawQuestion": "Enforce a hard deadline for work",
   "lesson": "cc-thread-lifecycle",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2182",
@@ -27361,7 +27389,8 @@
   "difficulty": 3,
   "rawQuestion": "Handling InterruptedException the right way",
   "lesson": "cc-thread-lifecycle",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2183",
@@ -27385,7 +27414,8 @@
   "difficulty": 3,
   "rawQuestion": "Many CPU-heavy tasks without melting the machine",
   "lesson": "cc-thread-lifecycle",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2185",
@@ -27397,7 +27427,8 @@
   "difficulty": 3,
   "rawQuestion": "Server handling lots of requests without one-thread-per-",
   "lesson": "cc-thread-lifecycle",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2186",
@@ -27422,7 +27453,8 @@
   "difficulty": 3,
   "rawQuestion": "Two-way money transfers sometimes freeze the system",
   "lesson": "cc-thread-lifecycle",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2188",
@@ -27434,7 +27466,8 @@
   "difficulty": 3,
   "rawQuestion": "Mixed-duration jobs with limited workers",
   "lesson": "cc-thread-lifecycle",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2189",
@@ -27446,7 +27479,8 @@
   "difficulty": 3,
   "rawQuestion": "Cap concurrent client connections",
   "lesson": "cc-thread-lifecycle",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2190",
@@ -27458,7 +27492,8 @@
   "difficulty": 3,
   "rawQuestion": "Start many tasks, handle results the moment they’re",
   "lesson": "cc-thread-lifecycle",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2191",
@@ -27495,7 +27530,8 @@
   "difficulty": 3,
   "rawQuestion": "Many quick tasks—don’t spawn a thread per task",
   "lesson": "cc-thread-lifecycle",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2194",
@@ -27507,7 +27543,8 @@
   "difficulty": 2,
   "rawQuestion": "Don’t start the app until all subsystems are ready",
   "lesson": "cc-thread-lifecycle",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2195",
@@ -27616,7 +27653,8 @@
   "difficulty": 2,
   "rawQuestion": "Run recurring tasks reliably",
   "lesson": "cc-thread-lifecycle",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2204",
@@ -27677,7 +27715,8 @@
   "difficulty": 2,
   "rawQuestion": "Threads must finish initialization before main continues",
   "lesson": "cc-thread-lifecycle",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2209",
@@ -27702,7 +27741,8 @@
   "difficulty": 3,
   "rawQuestion": "Cancel long-running tasks if they exceed a deadline",
   "lesson": "cc-thread-lifecycle",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2211",
@@ -27739,7 +27779,8 @@
   "difficulty": 3,
   "rawQuestion": "Coordinating different tasks that must run in order",
   "lesson": "cc-thread-lifecycle",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2214",
@@ -27775,7 +27816,8 @@
   "difficulty": 3,
   "rawQuestion": "Parallel aggregation of large datasets",
   "lesson": "cc-thread-lifecycle",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2217",
@@ -27836,7 +27878,8 @@
   "difficulty": 3,
   "rawQuestion": "Run thousands of tasks efficiently",
   "lesson": "cc-thread-lifecycle",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2222",
@@ -27860,7 +27903,8 @@
   "difficulty": 3,
   "rawQuestion": "Process results as soon as they finish",
   "lesson": "cc-thread-lifecycle",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2224",
@@ -28295,7 +28339,8 @@
   "difficulty": 3,
   "rawQuestion": "What is the Thread.UncaughtExceptionHandler in Java, and",
   "lesson": "cc-thread-lifecycle",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2260",
@@ -28382,7 +28427,8 @@
   "difficulty": 3,
   "rawQuestion": "How does Java handle exceptions in multi-threaded",
   "lesson": "cc-thread-lifecycle",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2267",
@@ -28984,7 +29030,8 @@
   "difficulty": 3,
   "rawQuestion": "Keep multi-threaded document processing running",
   "lesson": "cc-thread-lifecycle",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2317",
@@ -29275,7 +29322,8 @@
   "difficulty": 2,
   "rawQuestion": "How can you implement a multi-threaded server in Java using",
   "lesson": "cc-thread-lifecycle",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2341",
@@ -31361,7 +31409,8 @@
   "difficulty": 2,
   "rawQuestion": "What is the difference between sequential() and parallel() in",
   "lesson": "cc-thread-lifecycle",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2512",
@@ -32659,7 +32708,8 @@
   "difficulty": 3,
   "rawQuestion": "High-concurrency session store with fast reads/writes",
   "lesson": "cc-thread-lifecycle",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2618",
@@ -32695,7 +32745,8 @@
   "difficulty": 3,
   "rawQuestion": "Concurrent priority scheduling (highest priority first)",
   "lesson": "cc-thread-lifecycle",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2621",
@@ -33833,7 +33884,8 @@
   "difficulty": 2,
   "rawQuestion": "What is the purpose of String.join() in Java, and how does it",
   "lesson": "cc-thread-lifecycle",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2715",
@@ -34574,7 +34626,8 @@
   "difficulty": 3,
   "rawQuestion": "How does the new PRNG framework improve multi-threaded",
   "lesson": "cc-thread-lifecycle",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2775",
@@ -34992,7 +35045,8 @@
   "difficulty": 2,
   "rawQuestion": "Why is java.util.Random not suitable for parallel applications?",
   "lesson": "cc-thread-lifecycle",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2809",
@@ -36599,7 +36653,8 @@
   "difficulty": 3,
   "rawQuestion": "Explain how to implement multi-threaded file reading in Java.",
   "lesson": "cc-thread-lifecycle",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2940",
@@ -36647,7 +36702,8 @@
   "difficulty": 2,
   "rawQuestion": "Explain how Java NIO’s Pipe can facilitate inter-thread",
   "lesson": "cc-thread-lifecycle",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2944",
@@ -37472,7 +37528,8 @@
   "difficulty": 3,
   "rawQuestion": "Per-thread temporary files that get cleaned up after",
   "lesson": "cc-thread-lifecycle",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-3012",
@@ -37509,7 +37566,8 @@
   "difficulty": 3,
   "rawQuestion": "Concurrently processing a very large numeric file by",
   "lesson": "cc-thread-lifecycle",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-3015",
@@ -38450,7 +38508,8 @@
   "difficulty": 1,
   "rawQuestion": "What Is Multithreading?",
   "lesson": "cc-thread-lifecycle",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-3095",
@@ -38462,7 +38521,8 @@
   "difficulty": 1,
   "rawQuestion": "How to create a thread in Java?",
   "lesson": "cc-thread-lifecycle",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-3096",
@@ -38474,7 +38534,8 @@
   "difficulty": 1,
   "rawQuestion": "What are thread priorities?",
   "lesson": "cc-thread-lifecycle",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-3097",

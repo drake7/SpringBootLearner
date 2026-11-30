@@ -130,3 +130,6 @@
 
 ## 2026-11-30 — Containers and the JVM
 - Added the containers, Kubernetes and JVM lesson: heap sizing, OOMKilled, CPU throttling, layered images, AOT cache, plus a quiz. Microservices chapter complete.
+
+## 2026-11-30 — Thread lifecycle
+- Added the thread lifecycle lesson: six states, run vs start, BLOCKED vs WAITING, wait/notify, interrupts, daemon threads, plus a quiz. Snippets checked on a JDK.

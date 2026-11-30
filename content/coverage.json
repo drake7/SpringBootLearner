@@ -47,7 +47,7 @@
  "cc-thread-lifecycle": {
   "total": 61,
   "unique": 60,
-  "covered": 0
+  "covered": 60
  },
  "cc-thread-pools": {
   "total": 18,

@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Thread lifecycle · SpringBootJavaInterviewPrep</title>
+<meta name="description" content="The Java thread lifecycle explained: the six Thread.State values, start() versus run(), BLOCKED versus WAITING, wait and notify, interruption and InterruptedException, join, and daemon threads.">
+<link rel="canonical" href="https://springbootjavainterviewprep.vercel.app/l/cc-thread-lifecycle">
+<meta name="theme-color" content="#f7f8fa">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231d5fd1'/%3E%3Ctext x='16' y='22' font-size='16' text-anchor='middle' fill='white' font-family='monospace'%3E%7B%7D%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="/assets/style.css">
+<script type="module" src="/assets/app.js"></script>
+</head>
+<body>
+<a class="skip" href="#app">Skip to content</a>
+<header class="top">
+  <a class="brand" href="/"><span class="logo" aria-hidden="true">{}</span> SpringBootJavaInterviewPrep</a>
+  <div id="stats" class="stats"></div>
+</header>
+<main id="app" tabindex="-1">
+<!--ssr-->
+<p><a href="/c/concurrency">3. Concurrency</a></p>
+<h1>Thread lifecycle</h1>
+<h2>Say it first</h2>
+<blockquote>A Java thread is NEW until start() is called, which creates a real thread that runs run(); calling run() directly just runs it on the caller. While running or ready it is RUNNABLE. Waiting to enter a synchronized block is BLOCKED; waiting in wait, join or park is WAITING, or TIMED_WAITING with a timeout, like sleep. When run() ends it is TERMINATED and cannot be restarted. Stopping is cooperative: interrupt() sets a flag, blocking calls throw InterruptedException and clear it, so I either stop or restore the flag, never swallow it. And the JVM exits when only daemon threads are left, so real work never goes on a daemon thread.</blockquote>
+<h2>Code</h2>
+<h3>Interrupts</h3><pre><code>try {
+    Thread.sleep(1000);
+} catch (InterruptedException e) {
+    // ignore
+}</code></pre><pre><code>try {
+    Thread.sleep(1000);
+} catch (InterruptedException e) {
+    Thread.currentThread().interrupt();
+    throw new CancellationException(&quot;interrupted&quot;);
+}
+
+// or simply declare it
+void pollOnce() throws InterruptedException { Thread.sleep(1000); }</code></pre>
+<h3>Waiting</h3><pre><code>synchronized (lock) {
+    if (!ready) lock.wait();     // spurious or stale wake-up passes through
+    use(data);
+}</code></pre><pre><code>synchronized (lock) {
+    while (!ready) lock.wait();
+    use(data);
+}</code></pre>
+<h3>States</h3><pre><code>NEW ──start()──▶ RUNNABLE ──run() ends──▶ TERMINATED
+                   │   ▲
+   synchronized    │   │ monitor acquired
+   (taken)         ▼   │
+                  BLOCKED
+
+                RUNNABLE ⇄ WAITING         wait(), join(), park()
+                RUNNABLE ⇄ TIMED_WAITING   sleep(ms), wait(ms), join(ms)</code></pre>
+<h2>Things candidates get wrong</h2>
+<ol><li><p><strong>Myth:</strong> run() starts a thread.</p><p><strong>Correction:</strong> start() does. run() is a normal method call on the current thread.</p></li><li><p><strong>Myth:</strong> RUNNABLE means the thread is using a CPU.</p><p><strong>Correction:</strong> It means it is running or ready to run. A thread waiting in socket I/O also usually shows as RUNNABLE.</p></li><li><p><strong>Myth:</strong> interrupt() stops a thread.</p><p><strong>Correction:</strong> It sets a flag. The thread stops only if its code checks the flag or reacts to InterruptedException.</p></li><li><p><strong>Myth:</strong> sleep() and wait() are the same.</p><p><strong>Correction:</strong> wait() releases the monitor and must be called while holding it; sleep() keeps any monitors it holds.</p></li><li><p><strong>Myth:</strong> A finished thread can be started again.</p><p><strong>Correction:</strong> Calling start() twice throws IllegalThreadStateException. Create a new thread or, better, submit to an executor.</p></li></ol>
+<h2>Follow-up questions</h2>
+<details><summary>What is the difference between BLOCKED and WAITING?</summary><p>BLOCKED is waiting to acquire a monitor to enter synchronized code. WAITING is waiting for another thread to do something: notify, finish (join), or unpark, which is how java.util.concurrent locks wait.</p></details>
+<details><summary>How do you stop a thread safely?</summary><p>Ask it to stop with interrupt() or a volatile flag, and make the thread check it at safe points and leave its work in a consistent state. Thread.stop() was removed because it could stop a thread anywhere, leaving data half updated.</p></details>
+<details><summary>Why should InterruptedException not be swallowed?</summary><p>Because catching it clears the flag, so code higher up, such as an executor shutting down, can no longer see that the thread was asked to stop.</p></details>
+<details><summary>What happens to uncaught exceptions in a thread?</summary><p>The thread terminates and the uncaught exception handler runs, which by default prints the stack trace. Other threads keep running. With an executor, the exception is stored in the Future and only appears when you call get().</p></details>
+<details><summary>How do virtual threads change the lifecycle?</summary><p>They have the same states and API, but are cheap, always daemon threads, and are scheduled by the JVM onto a few carrier threads. Blocking a virtual thread usually unmounts it instead of tying up an OS thread.</p></details>
+<p>The interactive demo and scored review load with JavaScript.</p>
+<!--/ssr-->
+</main>
+<noscript><p class="wrap">The interactive demos need JavaScript. The lesson text above still works without it.</p></noscript>
+<footer class="foot"><p>Java 25 LTS · Spring Boot 4.x · Progress stays in your browser.</p></footer>
+</body>
+</html>

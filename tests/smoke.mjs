@@ -20,6 +20,11 @@ const ROUTES = ['/', '/progress', ...CHAPTERS.map((c) => `/c/${c.id}`),
 
 // Per-lesson flow checks: open a scenario tab, jump to the end, expect the computed outcome.
 const DEMO_CHECKS = {
+  'cc-thread-lifecycle': [
+    { scenario: 'run', outcome: 'Ran on the caller, no new thread' },
+    { scenario: 'blocked', outcome: 'T2 BLOCKED on the monitor' },
+    { scenario: 'interrupt', outcome: 'Interrupt lost, thread keeps running' },
+  ],
   'mp-platform': [
     { scenario: 'heap', outcome: 'Heap capped at 256 MB of 1 GiB' },
     { scenario: 'oomkill', outcome: 'OOMKilled, exit code 137' },
