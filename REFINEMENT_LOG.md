@@ -38,3 +38,7 @@
 
 ## 2026-11-30 — Spring core: Lifecycle and BeanPostProcessor
 - New lesson spring-lifecycle. It has Basics, 5 phase-by-phase flows (full lifecycle, field used in the constructor, @Transactional inside @PostConstruct, a BPP proxy, a BPP with early dependencies), 3 code tabs, 2 predict items and a 5-question quiz. Covers 14/14 source items.
+
+## 2026-11-30 — Spring core: Circular dependencies
+- New lesson spring-circular. It has Basics, 5 flows (constructor cycle, field cycle under the Boot default, allowed with an early reference, @Lazy, extract a third bean), 3 code tabs and 2 scored reviews (a Boot upgrade failure, @Async in a cycle).
+- game.js now shows review options in a stable shuffled order, so the best answer is no longer always first.

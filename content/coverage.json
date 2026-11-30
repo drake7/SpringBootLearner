@@ -317,7 +317,7 @@
  "spring-circular": {
   "total": 5,
   "unique": 4,
-  "covered": 0
+  "covered": 4
  },
  "spring-ioc-di": {
   "total": 59,

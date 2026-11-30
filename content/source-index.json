@@ -15432,7 +15432,8 @@
   "difficulty": 2,
   "rawQuestion": "What are circular dependencies in Spring, and how are they",
   "lesson": "spring-circular",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-1285",
@@ -20940,7 +20941,8 @@
   "difficulty": 2,
   "rawQuestion": "Handling Circular Dependencies",
   "lesson": "spring-circular",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-1740",
@@ -34240,7 +34242,8 @@
   "difficulty": 3,
   "rawQuestion": "Eliminating circular module dependencies in an",
   "lesson": "spring-circular",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2846",
@@ -34720,7 +34723,8 @@
   "difficulty": 3,
   "rawQuestion": "Eliminating circular module dependencies in an",
   "lesson": "spring-circular",
-  "dupOf": "src-2845"
+  "dupOf": "src-2845",
+  "covered": true
  },
  {
   "id": "src-2886",
@@ -36292,7 +36296,8 @@
   "difficulty": 3,
   "rawQuestion": "Circular log file that overwrites old entries once full",
   "lesson": "spring-circular",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-3017",

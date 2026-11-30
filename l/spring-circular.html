@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Circular dependencies · SpringBootJavaInterviewPrep</title>
+<meta name="description" content="Spring circular dependencies: why constructor cycles fail, why Spring Boot forbids field cycles by default, how early references work, and how @Lazy, events or a third bean break the loop.">
+<link rel="canonical" href="https://springbootjavainterviewprep.vercel.app/l/spring-circular">
+<meta name="theme-color" content="#f7f8fa">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231d5fd1'/%3E%3Ctext x='16' y='22' font-size='16' text-anchor='middle' fill='white' font-family='monospace'%3E%7B%7D%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="/assets/style.css">
+<script type="module" src="/assets/app.js"></script>
+</head>
+<body>
+<a class="skip" href="#app">Skip to content</a>
+<header class="top">
+  <a class="brand" href="/"><span class="logo" aria-hidden="true">{}</span> SpringBootJavaInterviewPrep</a>
+  <div id="stats" class="stats"></div>
+</header>
+<main id="app" tabindex="-1">
+<!--ssr-->
+<p><a href="/c/spring-core">6. Spring core</a></p>
+<h1>Circular dependencies</h1>
+<h2>Say it first</h2>
+<blockquote>A circular dependency is a loop in the bean graph. With constructor injection it can never be resolved, because neither object can be built first, so Spring throws BeanCurrentlyInCreationException. With field injection Spring could hand out an early, half-built reference, but Spring Boot has forbidden that by default since 2.6. I treat a cycle as a design smell: I extract the shared logic into a third bean or use an event, and only use @Lazy as a stopgap.</blockquote>
+<h2>Code</h2>
+<h3>Break with an event</h3><pre><code>@Service
+class OrderService {
+  OrderService(CustomerService c) { }
+  void place(Order o) {
+    customers.addPoints(o);
+  }
+}
+
+@Service
+class CustomerService {
+  CustomerService(OrderService o) { }
+  void addPoints(Order o) {
+    orders.findRecent(o.customer());
+  }
+}</code></pre><pre><code>@Service
+class OrderService {
+  private final ApplicationEventPublisher events;
+  OrderService(ApplicationEventPublisher e) {
+    this.events = e;
+  }
+  void place(Order o) {
+    events.publishEvent(new OrderPlaced(o));
+  }
+}
+
+@Service
+class CustomerService {
+  @EventListener
+  void on(OrderPlaced e) { /* add points */ }
+}</code></pre>
+<h3>ObjectProvider</h3><pre><code>@Service
+class CustomerService {
+  private final ObjectProvider&lt;OrderService&gt; orders;
+
+  CustomerService(ObjectProvider&lt;OrderService&gt; orders) {
+    this.orders = orders;   // nothing resolved yet
+  }
+
+  List&lt;Order&gt; recent(Customer c) {
+    return orders.getObject().findRecent(c);
+  }
+}</code></pre>
+<h3>Find the cycle in a test</h3><pre><code>// Fails fast in CI if anyone adds a cycle, because
+// the full context is started with Boot&#39;s defaults.
+@SpringBootTest
+class ContextStartsTest {
+  @Test
+  void contextLoads() { }
+}</code></pre>
+<h2>Things candidates get wrong</h2>
+<ol><li><p><strong>Myth:</strong> Spring resolves circular dependencies automatically.</p><p><strong>Correction:</strong> It never resolves constructor cycles. It could resolve field or setter cycles with early references, but Spring Boot has disabled that by default since 2.6, so most Boot apps fail at startup.</p></li><li><p><strong>Myth:</strong> Switching to field injection is the fix for a constructor cycle.</p><p><strong>Correction:</strong> It only moves the problem, and on Boot it still fails unless you also set allow-circular-references=true. The loop in the design remains. Break the loop instead.</p></li><li><p><strong>Myth:</strong> @Lazy removes the circular dependency.</p><p><strong>Correction:</strong> @Lazy hides it: one side gets a proxy that resolves the real bean on first use. Startup works, but the classes still depend on each other, and errors move from startup to the first call.</p></li><li><p><strong>Myth:</strong> Prototype beans can be in a cycle if the singletons around them are fine.</p><p><strong>Correction:</strong> Cycles that involve only prototype beans are never resolvable: each request would create a new instance, which needs another new instance, forever. Spring throws BeanCurrentlyInCreationException.</p></li><li><p><strong>Myth:</strong> Setting allow-circular-references=true is harmless.</p><p><strong>Correction:</strong> Beans in the cycle see each other half-initialized, and beans wrapped by post-processors that do not support early references, such as @Async, fail with &quot;injected into other beans in its raw version&quot;. It is an escape hatch for upgrades, not a fix.</p></li></ol>
+<h2>Follow-up questions</h2>
+<details><summary>How does Spring resolve a setter-injection cycle when it is allowed?</summary><p>It keeps three maps: finished singletons, early references already handed out, and factories that can produce an early reference. After the constructor runs, the bean&#39;s factory is registered. When the cycle asks for the bean, the factory is called, which also lets AOP create the proxy early through getEarlyBeanReference. The partially built object is then handed out and finished later.</p></details>
+<details><summary>Why did Spring Boot 2.6 prohibit circular references by default?</summary><p>Because a cycle is almost always a design problem, and resolving it silently hides that. Early references also expose half-initialized beans and interact badly with some proxies. Failing at startup forces the team to notice and fix it.</p></details>
+<details><summary>Can a cycle exist across @Configuration classes?</summary><p>Yes. A @Bean method parameter is a dependency like any other, so config A needing a bean from config B, which needs a bean from A, is the same cycle. Splitting configuration differently, or making one @Bean method take an ObjectProvider, breaks it.</p></details>
+<details><summary>What does the error look like and how do you find the loop?</summary><p>Spring Boot&#39;s failure analyzer prints the cycle as a box listing each bean, where it is defined, and which field or parameter creates the link. Follow the arrows: the class with the least reason to know about the other usually holds the link to remove.</p></details>
+<details><summary>Is a cycle between packages or modules a problem even if Spring is happy?</summary><p>Yes. A cycle between packages makes them impossible to understand or release separately. Tools such as ArchUnit or Spring Modulith can enforce one-way dependencies in tests, independently of how Spring wires the beans.</p></details>
+<p>The interactive demo and scored review load with JavaScript.</p>
+<!--/ssr-->
+</main>
+<noscript><p class="wrap">The interactive demos need JavaScript. The lesson text above still works without it.</p></noscript>
+<footer class="foot"><p>Java 25 LTS · Spring Boot 4.x · Progress stays in your browser.</p></footer>
+</body>
+</html>

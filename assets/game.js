@@ -4,8 +4,11 @@
 //             fix: {prompt, options:[...]}, explain }
 import { h, nextId } from './lib/dom.js';
 import { codeBlock } from './quiz.js';
+import { rng } from './lib/prng.js';
 
-function choiceGroup(step, label) {
+// Options are shown in a stable shuffled order (seeded by the prompt), so authors can list the best answer
+// first without it always appearing first. Values keep the original index.
+function choiceGroup(step, label, seed) {
   const name = nextId('rv');
   const legendId = nextId('lg');
   const items = step.options.map((o, i) => {
@@ -16,14 +19,14 @@ function choiceGroup(step, label) {
   });
   const fs = h('fieldset', { 'aria-labelledby': legendId },
     h('legend', { id: legendId }, h('span', { class: 'qnum' }, label), ' ', step.prompt),
-    h('div', { class: 'opts' }, items));
+    h('div', { class: 'opts' }, rng(`${seed}|${step.prompt}`).shuffle(items.map((_, i) => i)).map((i) => items[i])));
   return { fs, items, name };
 }
 
 function scenarioCard(sc, index, total, onScored) {
   const max = Math.max(...sc.diagnosis.options.map((o) => o.points)) + Math.max(...sc.fix.options.map((o) => o.points));
-  const dx = choiceGroup(sc.diagnosis, 'Diagnosis');
-  const fx = choiceGroup(sc.fix, 'Fix');
+  const dx = choiceGroup(sc.diagnosis, 'Diagnosis', sc.title);
+  const fx = choiceGroup(sc.fix, 'Fix', sc.title);
   const out = h('div', { class: 'fb', role: 'status', 'aria-live': 'polite' });
   const submit = h('button', { type: 'submit', class: 'btn primary' }, 'Submit diagnosis and fix');
   const form = h('form', { class: 'rcard' },
