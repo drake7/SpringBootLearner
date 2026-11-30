@@ -32,7 +32,7 @@
  "cc-deadlock": {
   "total": 11,
   "unique": 10,
-  "covered": 0
+  "covered": 10
  },
  "cc-locks": {
   "total": 55,

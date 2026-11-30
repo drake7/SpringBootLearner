@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Deadlock and livelock · SpringBootJavaInterviewPrep</title>
+<meta name="description" content="Java deadlocks explained: the four conditions, opposite lock order, global lock ordering, tryLock with random back off and livelock, finding deadlocks in thread dumps, holding locks during slow calls, and calling listeners under a lock.">
+<link rel="canonical" href="https://springbootjavainterviewprep.vercel.app/l/cc-deadlock">
+<meta name="theme-color" content="#f7f8fa">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231d5fd1'/%3E%3Ctext x='16' y='22' font-size='16' text-anchor='middle' fill='white' font-family='monospace'%3E%7B%7D%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="/assets/style.css">
+<script type="module" src="/assets/app.js"></script>
+</head>
+<body>
+<a class="skip" href="#app">Skip to content</a>
+<header class="top">
+  <a class="brand" href="/"><span class="logo" aria-hidden="true">{}</span> SpringBootJavaInterviewPrep</a>
+  <div id="stats" class="stats"></div>
+</header>
+<main id="app" tabindex="-1">
+<!--ssr-->
+<p><a href="/c/concurrency">3. Concurrency</a></p>
+<h1>Deadlock and livelock</h1>
+<h2>Say it first</h2>
+<blockquote>A deadlock is a cycle of threads each holding a lock the next one needs, and it needs four conditions: exclusive locks, hold and wait, no preemption, and a circular wait. The standard prevention is a global lock order, for example always locking the lower account id first; the alternative is tryLock with a timeout, releasing everything and retrying after a random back off so it does not turn into livelock. I keep critical sections short, never do I/O or call listeners while holding a lock, and prefer concurrent collections and atomics. When it happens anyway, a thread dump from jcmd shows threads BLOCKED with no CPU, and the JVM prints the cycle at the end.</blockquote>
+<h2>Code</h2>
+<h3>Lock order</h3><pre><code>synchronized (from) {
+    synchronized (to) { move(from, to); }
+}</code></pre><pre><code>var pair = from.id() &lt; to.id() ? List.of(from, to) : List.of(to, from);
+synchronized (pair.get(0)) {
+    synchronized (pair.get(1)) { move(from, to); }
+}</code></pre>
+<h3>Critical sections</h3><pre><code>synchronized Token token() {
+    if (expired()) cached = authServer.fetchToken();   // seconds, lock held
+    return cached;
+}</code></pre><pre><code>Token token() {
+    Token t = cached;                     // volatile field
+    if (!t.expired()) return t;
+    Token fresh = authServer.fetchToken();   // no lock held
+    cached = fresh;
+    return fresh;
+}</code></pre>
+<h3>Diagnose</h3><pre><code>Symptom: requests hang, CPU idle, thread count stable
+
+1. jcmd &lt;pid&gt; Thread.print &gt; dump.txt      (take 2-3, a few seconds apart)
+2. Search for &quot;Found one Java-level deadlock&quot;
+3. Otherwise look for many threads BLOCKED / WAITING on the same lock,
+   and what the owning thread is doing (often I/O under the lock)
+
+In code: ThreadMXBean.findDeadlockedThreads()</code></pre>
+<h2>Things candidates get wrong</h2>
+<ol><li><p><strong>Myth:</strong> Deadlocks only happen with many locks.</p><p><strong>Correction:</strong> Two locks taken in opposite orders by two threads are enough.</p></li><li><p><strong>Myth:</strong> The JVM resolves deadlocks automatically.</p><p><strong>Correction:</strong> It can detect and report them in a thread dump, but the threads stay stuck until the process restarts.</p></li><li><p><strong>Myth:</strong> tryLock removes the problem completely.</p><p><strong>Correction:</strong> Without random back off, threads can retry in lockstep forever. That is livelock.</p></li><li><p><strong>Myth:</strong> If it is not a deadlock, locks are fine.</p><p><strong>Correction:</strong> A lock held during a slow call makes every other thread wait. Not a deadlock, but just as bad for users.</p></li><li><p><strong>Myth:</strong> Using identityHashCode gives a safe order.</p><p><strong>Correction:</strong> Two objects can have the same identity hash. Use a real unique key, with a tie-breaker lock if needed.</p></li></ol>
+<h2>Follow-up questions</h2>
+<details><summary>What are the four conditions for deadlock?</summary><p>Mutual exclusion, hold and wait, no preemption, and circular wait. Removing any one prevents deadlock; lock ordering removes the circular wait.</p></details>
+<details><summary>How is a database deadlock different?</summary><p>Databases detect deadlocks between transactions and abort one of them with an error, which the application can retry. Java does not abort threads for you.</p></details>
+<details><summary>What is lock striping?</summary><p>Splitting one lock into several, each guarding part of the data, so threads touching different parts do not contend. ConcurrentHashMap uses per-bin locking along these lines.</p></details>
+<details><summary>Can virtual threads deadlock?</summary><p>Yes, exactly like platform threads. They also show in thread dumps, though with many virtual threads you use jcmd Thread.dump_to_file for a full dump.</p></details>
+<details><summary>How do you test for deadlocks?</summary><p>Stress tests with many threads and randomised timing, plus a check of ThreadMXBean.findDeadlockedThreads(). Code review of lock order is still the most reliable defense.</p></details>
+<p>The interactive demo and scored review load with JavaScript.</p>
+<!--/ssr-->
+</main>
+<noscript><p class="wrap">The interactive demos need JavaScript. The lesson text above still works without it.</p></noscript>
+<footer class="foot"><p>Java 25 LTS · Spring Boot 4.x · Progress stays in your browser.</p></footer>
+</body>
+</html>

@@ -148,3 +148,6 @@
 
 ## 2026-11-30 — CompletableFuture
 - Added the CompletableFuture lesson: thenApply vs thenCompose, allOf, the common pool trap, failures, timeouts, lost errors, plus predict and quiz. Snippets checked on a JDK.
+
+## 2026-11-30 — Deadlocks
+- Added the deadlock lesson: opposite lock order, global ordering, tryLock back off, thread dumps, slow calls and listeners under a lock, plus three review cases.

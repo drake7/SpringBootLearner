@@ -1050,7 +1050,8 @@
   "difficulty": 3,
   "rawQuestion": "Explain deadlock in Java and how it can be prevented.",
   "lesson": "cc-deadlock",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0088",
@@ -3071,7 +3072,8 @@
   "difficulty": 3,
   "rawQuestion": "How do you handle deadlocks in JDBC?",
   "lesson": "cc-deadlock",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0253",
@@ -19821,7 +19823,8 @@
   "difficulty": 3,
   "rawQuestion": "How do you handle deadlocks in Hibernate?",
   "lesson": "cc-deadlock",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-1577",
@@ -26446,7 +26449,8 @@
   "difficulty": 3,
   "rawQuestion": "Explain livelock and how it differs from deadlock.",
   "lesson": "cc-deadlock",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2102",
@@ -27451,7 +27455,8 @@
   "difficulty": 3,
   "rawQuestion": "Prevent starvation when many threads compete",
   "lesson": "cc-deadlock",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2180",
@@ -27733,7 +27738,8 @@
   "difficulty": 3,
   "rawQuestion": "Avoid deadlock in two-account transfer",
   "lesson": "cc-deadlock",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2202",
@@ -27745,7 +27751,8 @@
   "difficulty": 3,
   "rawQuestion": "Prevent starvation under heavy contention",
   "lesson": "cc-deadlock",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2203",
@@ -27898,7 +27905,8 @@
   "difficulty": 3,
   "rawQuestion": "Detect and recover from livelock",
   "lesson": "cc-deadlock",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2215",
@@ -27974,7 +27982,8 @@
   "difficulty": 3,
   "rawQuestion": "Handling starvation in lock-heavy system",
   "lesson": "cc-deadlock",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2221",
@@ -35396,7 +35405,8 @@
   "difficulty": 3,
   "rawQuestion": "Avoiding deadlocks in a hotel booking system",
   "lesson": "cc-deadlock",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2827",
@@ -35893,7 +35903,8 @@
   "difficulty": 3,
   "rawQuestion": "Avoiding deadlocks in a hotel booking system",
   "lesson": "cc-deadlock",
-  "dupOf": "src-2826"
+  "dupOf": "src-2826",
+  "covered": true
  },
  {
   "id": "src-2867",
