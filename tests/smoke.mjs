@@ -20,6 +20,11 @@ const ROUTES = ['/', '/progress', ...CHAPTERS.map((c) => `/c/${c.id}`),
 
 // Per-lesson flow checks: open a scenario tab, jump to the end, expect the computed outcome.
 const DEMO_CHECKS = {
+  'core-generics': [
+    { scenario: 'raw', outcome: 'ClassCastException far from the bug' },
+    { scenario: 'newt', outcome: 'Pass the type in explicitly' },
+    { scenario: 'typetoken', outcome: 'Type kept through a subclass' },
+  ],
   'core-exceptions': [
     { scenario: 'swallow', outcome: 'Failures invisible' },
     { scenario: 'cause', outcome: 'Root cause lost' },

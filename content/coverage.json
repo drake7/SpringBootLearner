@@ -107,7 +107,7 @@
  "core-generics": {
   "total": 6,
   "unique": 6,
-  "covered": 0
+  "covered": 6
  },
  "core-immutability": {
   "total": 22,

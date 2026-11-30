@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Generics and type erasure · SpringBootJavaInterviewPrep</title>
+<meta name="description" content="Java generics and type erasure explained: compile-time checks, erasure to raw classes, raw types and heap pollution, PECS with ? extends and ? super, invariance versus covariant arrays, why new T() is impossible, and super type tokens like ParameterizedTypeReference.">
+<link rel="canonical" href="https://springbootjavainterviewprep.vercel.app/l/core-generics">
+<meta name="theme-color" content="#f7f8fa">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231d5fd1'/%3E%3Ctext x='16' y='22' font-size='16' text-anchor='middle' fill='white' font-family='monospace'%3E%7B%7D%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="/assets/style.css">
+<script type="module" src="/assets/app.js"></script>
+</head>
+<body>
+<a class="skip" href="#app">Skip to content</a>
+<header class="top">
+  <a class="brand" href="/"><span class="logo" aria-hidden="true">{}</span> SpringBootJavaInterviewPrep</a>
+  <div id="stats" class="stats"></div>
+</header>
+<main id="app" tabindex="-1">
+<!--ssr-->
+<p><a href="/c/java-core">1. Java core</a></p>
+<h1>Generics and type erasure</h1>
+<h2>Say it first</h2>
+<blockquote>Generics give compile-time type safety: the compiler checks that a List&lt;String&gt; only gets strings and inserts the casts. Then it erases the type arguments, so at run time there is only a raw List; that is why new T(), T.class and instanceof List&lt;String&gt; are impossible, and why APIs ask for a Class&lt;T&gt; or a Supplier. Generic types are invariant, so List&lt;Integer&gt; is not a List&lt;Number&gt;, unlike arrays, which are covariant and fail at run time with ArrayStoreException. For flexible APIs I use PECS: ? extends T for sources I read from, ? super T for destinations I write to. I avoid raw types because they cause heap pollution and ClassCastExceptions far from the bug, and for generic responses in Spring I use ParameterizedTypeReference, which keeps the type in an anonymous subclass&#39;s signature.</blockquote>
+<h2>Code</h2>
+<h3>API design</h3><pre><code>double total(List&lt;Number&gt; items) { ... }
+
+total(List.of(1, 2, 3));      // compile error: List&lt;Integer&gt; is not List&lt;Number&gt;</code></pre><pre><code>double total(Collection&lt;? extends Number&gt; items) {
+    return items.stream().mapToDouble(Number::doubleValue).sum();
+}
+
+total(List.of(1, 2, 3));      // fine</code></pre>
+<h3>Bounded types</h3><pre><code>record Range&lt;T extends Comparable&lt;? super T&gt;&gt;(T from, T to) {
+    Range {
+        if (from.compareTo(to) &gt; 0) throw new IllegalArgumentException(&quot;from &gt; to&quot;);
+    }
+    boolean contains(T value) {
+        return value.compareTo(from) &gt;= 0 &amp;&amp; value.compareTo(to) &lt;= 0;
+    }
+}
+
+new Range&lt;&gt;(LocalDate.of(2026, 1, 1), LocalDate.of(2026, 12, 31));</code></pre>
+<h3>Erasure checklist</h3><pre><code>Not allowed                  Use instead
+new T()                      Supplier&lt;T&gt; factory
+T.class                      Class&lt;T&gt; parameter
+new T[n]                     List&lt;T&gt;, or Array.newInstance(type, n)
+instanceof List&lt;String&gt;      instanceof List&lt;?&gt;, then check elements
+overloads differing only     different method names
+  by type argument
+static T field               static fields cannot use the class&#39;s T</code></pre>
+<h2>Things candidates get wrong</h2>
+<ol><li><p><strong>Myth:</strong> List&lt;Integer&gt; is a subtype of List&lt;Number&gt;.</p><p><strong>Correction:</strong> Generics are invariant. Use List&lt;? extends Number&gt; to accept both.</p></li><li><p><strong>Myth:</strong> Generic type information is available at run time.</p><p><strong>Correction:</strong> It is erased from objects. It survives only in declarations (fields, method signatures, superclasses) readable by reflection.</p></li><li><p><strong>Myth:</strong> Raw types are fine for old code.</p><p><strong>Correction:</strong> They disable checks and allow heap pollution. Use List&lt;?&gt; if you do not care about the element type.</p></li><li><p><strong>Myth:</strong> You can add elements to a List&lt;? extends Number&gt;.</p><p><strong>Correction:</strong> No, except null. The compiler does not know which subtype the list really holds.</p></li><li><p><strong>Myth:</strong> Generics slow code down because of boxing and casts.</p><p><strong>Correction:</strong> Casts are cheap, and erasure means no extra classes. Boxing of primitives is the real cost, which is why IntStream and similar exist.</p></li></ol>
+<h2>Follow-up questions</h2>
+<details><summary>What is a bridge method?</summary><p>A synthetic method the compiler generates when a generic method is overridden with a specific type, so that calls through the erased signature still reach the override.</p></details>
+<details><summary>Why can&#39;t you overload m(List&lt;String&gt;) and m(List&lt;Integer&gt;)?</summary><p>After erasure both have the signature m(List), which would clash.</p></details>
+<details><summary>What is the difference between List&lt;?&gt; and List&lt;Object&gt;?</summary><p>List&lt;Object&gt; accepts any object to add but only a List&lt;Object&gt; can be passed. List&lt;?&gt; accepts a list of any type but you cannot add to it.</p></details>
+<details><summary>What does @SafeVarargs mean?</summary><p>It promises that a generic varargs method does not store or expose the generic array unsafely, suppressing heap pollution warnings at call sites.</p></details>
+<details><summary>How does Spring resolve generic types for injection?</summary><p>It reads generic information from declarations with ResolvableType, so you can inject Repository&lt;Order&gt; and get the matching bean.</p></details>
+<p>The interactive demo and scored review load with JavaScript.</p>
+<!--/ssr-->
+</main>
+<noscript><p class="wrap">The interactive demos need JavaScript. The lesson text above still works without it.</p></noscript>
+<footer class="foot"><p>Java 25 LTS · Spring Boot 4.x · Progress stays in your browser.</p></footer>
+</body>
+</html>

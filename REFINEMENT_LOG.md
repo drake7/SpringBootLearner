@@ -187,3 +187,6 @@
 
 ## 2026-11-30 — Exceptions and try-with-resources
 - Added the exceptions lesson: checked vs unchecked and rollback, swallowing, causes, try-with-resources and suppressed, finally, interrupts, plus predict and quiz.
+
+## 2026-11-30 — Generics and type erasure
+- Added the generics lesson: erasure, raw types, PECS, invariance vs arrays, new T(), type tokens.

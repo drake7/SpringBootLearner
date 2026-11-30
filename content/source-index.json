@@ -1808,7 +1808,8 @@
   "difficulty": 2,
   "rawQuestion": "How can reflection be used to create instances of generic types",
   "lesson": "core-generics",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0149",
@@ -1965,7 +1966,8 @@
   "difficulty": 2,
   "rawQuestion": "What’s the risk of using reflection with generics?",
   "lesson": "core-generics",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0162",
@@ -2109,7 +2111,8 @@
   "difficulty": 3,
   "rawQuestion": "How do you get generic type information at runtime using",
   "lesson": "core-generics",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0174",
@@ -3537,7 +3540,8 @@
   "difficulty": 3,
   "rawQuestion": "How can you use reflection with generics in Java?",
   "lesson": "core-generics",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0288",
@@ -26322,7 +26326,8 @@
   "difficulty": 2,
   "rawQuestion": "Explain the concept of Generics in Java",
   "lesson": "core-generics",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2078",
@@ -39622,7 +39627,8 @@
   "difficulty": 1,
   "rawQuestion": "What is GenericServlet and how is it different from HttpServlet?",
   "lesson": "core-generics",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-3133",
