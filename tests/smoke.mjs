@@ -20,6 +20,11 @@ const ROUTES = ['/', '/progress', ...CHAPTERS.map((c) => `/c/${c.id}`),
 
 // Per-lesson flow checks: open a scenario tab, jump to the end, expect the computed outcome.
 const DEMO_CHECKS = {
+  'sec-filter-chain': [
+    { scenario: 'order', outcome: 'API answered with a login redirect' },
+    { scenario: 'twice', outcome: 'Valid webhooks rejected' },
+    { scenario: 'ignoring', outcome: 'Every actuator endpoint exposed' },
+  ],
   'sec-csrf-cors': [
     { scenario: 'forged', outcome: 'Forged transfer goes through' },
     { scenario: 'bearer', outcome: 'No ambient credential, no CSRF' },

@@ -6915,7 +6915,8 @@
   "difficulty": 3,
   "rawQuestion": "How does Spring Security handle authentication and",
   "lesson": "sec-filter-chain",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0540",
@@ -6978,7 +6979,8 @@
   "difficulty": 3,
   "rawQuestion": "How do you create a custom filter in Spring Security?",
   "lesson": "sec-filter-chain",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0545",
@@ -7003,7 +7005,8 @@
   "difficulty": 3,
   "rawQuestion": "How are passwords stored securely in Spring Security?",
   "lesson": "sec-filter-chain",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0547",
@@ -11535,7 +11538,8 @@
   "difficulty": 2,
   "rawQuestion": "Spring Security & Session Management",
   "lesson": "sec-filter-chain",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0896",
@@ -12143,7 +12147,8 @@
   "difficulty": 2,
   "rawQuestion": "What is a session fixation attack, and how does Spring Security",
   "lesson": "sec-filter-chain",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0943",
@@ -15999,7 +16004,8 @@
   "difficulty": 2,
   "rawQuestion": "What is Spring Security, and how does it integrate with Spring Boot?",
   "lesson": "sec-filter-chain",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-1240",
@@ -16050,7 +16056,8 @@
   "difficulty": 2,
   "rawQuestion": "How does Spring Security handle role-based and method-level",
   "lesson": "sec-filter-chain",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-1244",
@@ -16062,7 +16069,8 @@
   "difficulty": 2,
   "rawQuestion": "What are filters in Spring Security, and how does the filter chain",
   "lesson": "sec-filter-chain",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-1245",
@@ -17503,7 +17511,8 @@
   "difficulty": 2,
   "rawQuestion": "Session Management in Spring Security",
   "lesson": "sec-filter-chain",
-  "dupOf": "src-0895"
+  "dupOf": "src-0895",
+  "covered": true
  },
  {
   "id": "src-1356",
@@ -22532,7 +22541,8 @@
   "difficulty": 3,
   "rawQuestion": "Securing REST APIs with Spring Security",
   "lesson": "sec-filter-chain",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-1743",

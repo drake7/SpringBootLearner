@@ -297,7 +297,7 @@
  "sec-filter-chain": {
   "total": 10,
   "unique": 9,
-  "covered": 0
+  "covered": 9
  },
  "sec-jwt-oauth2": {
   "total": 25,

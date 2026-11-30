@@ -244,3 +244,6 @@
 
 ## 2026-11-30 — CSRF and CORS
 - Added the CSRF and CORS lesson: forged transfers, tokens, csrf.spa(), bearer APIs, preflights, wildcard origins with credentials.
+
+## 2026-11-30 — Security filter chain
+- Added the filter chain lesson: FilterChainProxy, chain order, custom filters registered twice, API-key filter, ignoring vs permitAll, TRACE logs. Security chapter complete.
