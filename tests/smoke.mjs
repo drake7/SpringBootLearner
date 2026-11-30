@@ -20,6 +20,11 @@ const ROUTES = ['/', '/progress', ...CHAPTERS.map((c) => `/c/${c.id}`),
 
 // Per-lesson flow checks: open a scenario tab, jump to the end, expect the computed outcome.
 const DEMO_CHECKS = {
+  'boot-starters-startup': [
+    { scenario: 'run', outcome: 'ApplicationReadyEvent' },
+    { scenario: 'listener', outcome: 'Listener never called' },
+    { scenario: 'lazy', outcome: 'Fails on first request' },
+  ],
   'boot-auto-config': [
     { scenario: 'default', outcome: 'Embedded H2 DataSource' },
     { scenario: 'backoff', outcome: 'Your DataSource is used' },

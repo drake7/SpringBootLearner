@@ -22,7 +22,7 @@
  "boot-starters-startup": {
   "total": 24,
   "unique": 23,
-  "covered": 0
+  "covered": 23
  },
  "cc-completablefuture": {
   "total": 30,

@@ -70,3 +70,6 @@
 
 ## 2026-11-30 — Spring Boot: Auto-configuration
 - Added the Auto-configuration review lesson: 6 condition scenarios and 3 incident reviews, facts checked against the Boot 4.2 reference. Long identifiers in text now wrap on phones.
+
+## 2026-11-30 — Spring Boot: Starters and startup
+- Added the Starters and startup lesson: run() phases and events, failing runner, non-web app, port in use, early listeners, lazy init. Facts checked against the Boot 4.2 reference.

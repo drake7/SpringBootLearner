@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Starters and startup sequence · SpringBootJavaInterviewPrep</title>
+<meta name="description" content="Spring Boot starters and startup explained: what a starter contains, dependency management, the SpringApplication.run sequence, application events, runners, web application type, failure analyzers and lazy initialization.">
+<link rel="canonical" href="https://springbootjavainterviewprep.vercel.app/l/boot-starters-startup">
+<meta name="theme-color" content="#f7f8fa">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231d5fd1'/%3E%3Ctext x='16' y='22' font-size='16' text-anchor='middle' fill='white' font-family='monospace'%3E%7B%7D%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="/assets/style.css">
+<script type="module" src="/assets/app.js"></script>
+</head>
+<body>
+<a class="skip" href="#app">Skip to content</a>
+<header class="top">
+  <a class="brand" href="/"><span class="logo" aria-hidden="true">{}</span> SpringBootJavaInterviewPrep</a>
+  <div id="stats" class="stats"></div>
+</header>
+<main id="app" tabindex="-1">
+<!--ssr-->
+<p><a href="/c/spring-boot">7. Spring Boot</a></p>
+<h1>Starters and startup sequence</h1>
+<h2>Say it first</h2>
+<blockquote>A starter is a curated set of dependencies, with versions managed by Spring Boot&#39;s bill of materials, and the auto-configuration inside those jars does the actual setup. On startup, SpringApplication prepares the Environment, picks the context type from the classpath, and refreshes the context, which creates the singletons and starts the embedded server. Then it publishes ApplicationStartedEvent, calls the ApplicationRunner and CommandLineRunner beans, and publishes ApplicationReadyEvent. Any exception along the way, including from a runner, fails startup with ApplicationFailedEvent, and a failure analyzer explains the common cases.</blockquote>
+<h2>Code</h2>
+<h3>Versions</h3><pre><code>dependencies {
+    implementation &#39;org.springframework:spring-webmvc:7.0.1&#39;
+    implementation &#39;org.apache.tomcat.embed:tomcat-embed-core:11.0.2&#39;
+    implementation &#39;org.hibernate.validator:hibernate-validator:9.0.0.Final&#39;
+    // versions drift apart on the next upgrade
+}</code></pre><pre><code>dependencies {
+    implementation &#39;org.springframework.boot:spring-boot-starter-webmvc&#39;
+}
+
+// Override one managed version (Gradle, dependency-management plugin)
+ext[&#39;tomcat.version&#39;] = &#39;11.0.x&#39;</code></pre>
+<h3>Startup work</h3><pre><code>@Service
+class PriceCache {
+    @PostConstruct
+    void load() {
+        // other beans, proxies and the web server may not be ready yet,
+        // and a slow call here blocks the whole refresh
+        prices = remoteClient.fetchAll();
+    }
+}</code></pre><pre><code>@Bean
+ApplicationRunner loadPrices(PriceCache cache) {
+    return args -&gt; cache.load();         // startup fails if this fails
+}
+
+@EventListener(ApplicationReadyEvent.class)
+void warmUp() {
+    executor.submit(reportCache::warm);  // optional, after the app is ready
+}</code></pre>
+<h3>A company starter</h3><pre><code>acme-audit-spring-boot-autoconfigure/
+  src/main/java/com/acme/audit/autoconfigure/AuditAutoConfiguration.java
+  src/main/java/com/acme/audit/autoconfigure/AuditProperties.java
+  src/main/resources/META-INF/spring/
+      org.springframework.boot.autoconfigure.AutoConfiguration.imports
+
+acme-audit-spring-boot-starter/          (no code)
+  build.gradle:
+    api project(&#39;:acme-audit-spring-boot-autoconfigure&#39;)
+    api &#39;com.acme:audit-client&#39;
+
+Naming: spring-boot-starter-* is reserved for official starters.</code></pre>
+<h2>Things candidates get wrong</h2>
+<ol><li><p><strong>Myth:</strong> A starter contains the configuration code.</p><p><strong>Correction:</strong> A starter is usually just a build file with dependencies. The auto-configuration classes live in other jars that the starter pulls in.</p></li><li><p><strong>Myth:</strong> The web server starts after ApplicationReadyEvent.</p><p><strong>Correction:</strong> The embedded server starts during the context refresh, before ApplicationStartedEvent. The app can receive requests while runners are still running, which is why readiness only switches after ApplicationReadyEvent.</p></li><li><p><strong>Myth:</strong> Any listener can be a @Component.</p><p><strong>Correction:</strong> ApplicationStartingEvent and ApplicationEnvironmentPreparedEvent are published before the context exists, so bean listeners never see them. Register those with SpringApplication.addListeners or spring.factories.</p></li><li><p><strong>Myth:</strong> Lazy initialization is a free startup speed-up.</p><p><strong>Correction:</strong> Configuration errors move from startup to the first request, the first requests are slower, and the heap must still fit all beans. Use it carefully, for example in development.</p></li><li><p><strong>Myth:</strong> An exception in a CommandLineRunner is just logged.</p><p><strong>Correction:</strong> Runners are part of startup. An exception fails the application with ApplicationFailedEvent and the process exits.</p></li></ol>
+<h2>Follow-up questions</h2>
+<details><summary>ApplicationRunner or CommandLineRunner?</summary><p>Both run at the same point. CommandLineRunner gets the raw String[] args; ApplicationRunner gets ApplicationArguments with parsed --option=value pairs. Order several runners with @Order.</p></details>
+<details><summary>How do you speed up Spring Boot startup?</summary><p>Measure first with the startup actuator endpoint or ApplicationStartup. Then remove unused starters, avoid slow work in constructors and @PostConstruct, consider lazy init where errors can wait, and use class data sharing (CDS), AOT processing or a GraalVM native image when startup really matters.</p></details>
+<details><summary>How does Kubernetes know the app is ready?</summary><p>Boot tracks liveness and readiness. Readiness becomes ACCEPTING_TRAFFIC after ApplicationReadyEvent, and Actuator exposes it at /actuator/health/readiness for the readiness probe.</p></details>
+<details><summary>How do you write your own FailureAnalyzer?</summary><p>Extend AbstractFailureAnalyzer&lt;YourException&gt;, return a FailureAnalysis with a description and an action, and register it in META-INF/spring.factories under org.springframework.boot.diagnostics.FailureAnalyzer.</p></details>
+<details><summary>What decides whether you get Tomcat, Jetty or no server at all?</summary><p>The classpath. The webmvc starter brings Tomcat; swap it for Jetty by excluding the Tomcat starter and adding the Jetty one. With no web stack on the classpath, the app type is NONE and no server starts.</p></details>
+<p>The interactive demo and scored review load with JavaScript.</p>
+<!--/ssr-->
+</main>
+<noscript><p class="wrap">The interactive demos need JavaScript. The lesson text above still works without it.</p></noscript>
+<footer class="foot"><p>Java 25 LTS · Spring Boot 4.x · Progress stays in your browser.</p></footer>
+</body>
+</html>

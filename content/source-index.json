@@ -6184,7 +6184,8 @@
   "difficulty": 2,
   "rawQuestion": "Explain how Spring Boot simplifies the development of Spring-",
   "lesson": "boot-starters-startup",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0515",
@@ -6404,7 +6405,8 @@
   "difficulty": 3,
   "rawQuestion": "How do you optimize the performance of a Spring Boot",
   "lesson": "boot-starters-startup",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0533",
@@ -13964,7 +13966,8 @@
   "difficulty": 2,
   "rawQuestion": "Spring Boot to Amazon RDS (PostgreSQL)",
   "lesson": "boot-starters-startup",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-1153",
@@ -13988,7 +13991,8 @@
   "difficulty": 3,
   "rawQuestion": "Spring Boot to Amazon RDS (PostgreSQL)",
   "lesson": "boot-starters-startup",
-  "dupOf": "src-1152"
+  "dupOf": "src-1152",
+  "covered": true
  },
  {
   "id": "src-1155",
@@ -14688,7 +14692,8 @@
   "difficulty": 1,
   "rawQuestion": "What are Spring Boot starters, and how do they simplify",
   "lesson": "boot-starters-startup",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-1213",
@@ -14882,7 +14887,8 @@
   "difficulty": 1,
   "rawQuestion": "What are the main components of a Spring Boot application?",
   "lesson": "boot-starters-startup",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-1229",
@@ -15171,7 +15177,8 @@
   "difficulty": 2,
   "rawQuestion": "What is Spring Boot DevTools, and why is it useful?",
   "lesson": "boot-starters-startup",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-1253",
@@ -15399,7 +15406,8 @@
   "difficulty": 3,
   "rawQuestion": "What is internationalization (i18n) in Spring Boot, and how is it",
   "lesson": "boot-starters-startup",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-1272",
@@ -15435,7 +15443,8 @@
   "difficulty": 1,
   "rawQuestion": "What is a custom Spring Boot starter, and why would you create",
   "lesson": "boot-starters-startup",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-1275",
@@ -15447,7 +15456,8 @@
   "difficulty": 1,
   "rawQuestion": "What is Spring Boot CLI, and how is it used?",
   "lesson": "boot-starters-startup",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-1276",
@@ -15775,7 +15785,8 @@
   "difficulty": 2,
   "rawQuestion": "How do CommandLineRunner and ApplicationRunner fit into the",
   "lesson": "boot-starters-startup",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-1302",
@@ -15865,7 +15876,8 @@
   "difficulty": 2,
   "rawQuestion": "How does Spring Boot start up internally?",
   "lesson": "boot-starters-startup",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-1309",
@@ -15889,7 +15901,8 @@
   "difficulty": 1,
   "rawQuestion": "What are the different ApplicationContext types in Spring Boot?",
   "lesson": "boot-starters-startup",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-1311",
@@ -16146,7 +16159,8 @@
   "difficulty": 2,
   "rawQuestion": "What is the difference between CommandLineRunner and",
   "lesson": "boot-starters-startup",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-1331",
@@ -16171,7 +16185,8 @@
   "difficulty": 1,
   "rawQuestion": "What is a Custom Spring Boot Starter, and why create one?",
   "lesson": "boot-starters-startup",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-1333",
@@ -16579,7 +16594,8 @@
   "difficulty": 3,
   "rawQuestion": "Zero Trust Architecture with Spring Boot",
   "lesson": "boot-starters-startup",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-1367",
@@ -16639,7 +16655,8 @@
   "difficulty": 3,
   "rawQuestion": "What does SOC 2 mean for a Spring Boot service, practically?",
   "lesson": "boot-starters-startup",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-1372",
@@ -21159,7 +21176,8 @@
   "difficulty": 2,
   "rawQuestion": "Sending Emails in a Spring Boot Application",
   "lesson": "boot-starters-startup",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-1746",
@@ -21183,7 +21201,8 @@
   "difficulty": 2,
   "rawQuestion": "Scheduling Tasks in Spring Boot",
   "lesson": "boot-starters-startup",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-1748",
@@ -21219,7 +21238,8 @@
   "difficulty": 2,
   "rawQuestion": "Custom Message Converters in Spring Boot",
   "lesson": "boot-starters-startup",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-1751",
@@ -21606,7 +21626,8 @@
   "difficulty": 2,
   "rawQuestion": "CommandLineRunner Initialization",
   "lesson": "boot-starters-startup",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-1782",
@@ -21679,7 +21700,8 @@
   "difficulty": 2,
   "rawQuestion": "Spring Boot DevTools for Hot Reload",
   "lesson": "boot-starters-startup",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-1788",
@@ -21907,7 +21929,8 @@
   "difficulty": 2,
   "rawQuestion": "Custom Starter (High Level)",
   "lesson": "boot-starters-startup",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-1807",
@@ -21919,7 +21942,8 @@
   "difficulty": 2,
   "rawQuestion": "ApplicationRunner Ordering",
   "lesson": "boot-starters-startup",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-1808",
