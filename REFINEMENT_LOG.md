@@ -94,3 +94,6 @@
 
 ## 2026-11-30 — Data: N+1
 - Added the N+1 review lesson: lazy loop, join fetch, batch fetching, paging over a collection fetch, multiple bags, DTO projection, plus 3 incident reviews.
+
+## 2026-11-30 — Data: Isolation levels
+- Added the Isolation lesson: dirty, non-repeatable and phantom reads, lost update, write skew. Defaults and PostgreSQL/MySQL behavior checked against their docs.

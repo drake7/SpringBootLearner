@@ -147,7 +147,7 @@
  "data-isolation": {
   "total": 3,
   "unique": 3,
-  "covered": 0
+  "covered": 3
  },
  "data-jdbc": {
   "total": 122,

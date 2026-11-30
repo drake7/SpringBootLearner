@@ -3079,7 +3079,8 @@
   "difficulty": 3,
   "rawQuestion": "What are the different types of transaction isolation levels in",
   "lesson": "data-isolation",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0255",
@@ -3217,7 +3218,8 @@
   "difficulty": 3,
   "rawQuestion": "What is the Transaction Isolation Level in JDBC and how does it",
   "lesson": "data-isolation",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0266",
@@ -27917,7 +27919,8 @@
   "difficulty": 3,
   "rawQuestion": "What are Phantom References, and how do they relate to",
   "lesson": "data-isolation",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2264",

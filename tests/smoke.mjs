@@ -20,6 +20,11 @@ const ROUTES = ['/', '/progress', ...CHAPTERS.map((c) => `/c/${c.id}`),
 
 // Per-lesson flow checks: open a scenario tab, jump to the end, expect the computed outcome.
 const DEMO_CHECKS = {
+  'data-isolation': [
+    { scenario: 'nonrepeat', outcome: '100, then 50' },
+    { scenario: 'lost', outcome: 'Stock 9 instead of 8' },
+    { scenario: 'skew', outcome: 'Nobody on call' },
+  ],
   'data-n-plus-one': [
     { scenario: 'lazy', outcome: '51 queries' },
     { scenario: 'batch', outcome: '2 queries' },

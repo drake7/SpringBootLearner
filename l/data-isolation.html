@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Isolation levels and anomalies · SpringBootJavaInterviewPrep</title>
+<meta name="description" content="Transaction isolation levels explained: READ UNCOMMITTED, READ COMMITTED, REPEATABLE READ and SERIALIZABLE, dirty, non-repeatable and phantom reads, lost updates, write skew, database defaults, and @Transactional(isolation).">
+<link rel="canonical" href="https://springbootjavainterviewprep.vercel.app/l/data-isolation">
+<meta name="theme-color" content="#f7f8fa">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231d5fd1'/%3E%3Ctext x='16' y='22' font-size='16' text-anchor='middle' fill='white' font-family='monospace'%3E%7B%7D%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="/assets/style.css">
+<script type="module" src="/assets/app.js"></script>
+</head>
+<body>
+<a class="skip" href="#app">Skip to content</a>
+<header class="top">
+  <a class="brand" href="/"><span class="logo" aria-hidden="true">{}</span> SpringBootJavaInterviewPrep</a>
+  <div id="stats" class="stats"></div>
+</header>
+<main id="app" tabindex="-1">
+<!--ssr-->
+<p><a href="/c/data">9. Data</a></p>
+<h1>Isolation levels and anomalies</h1>
+<h2>Say it first</h2>
+<blockquote>Isolation controls what concurrent transactions see of each other. READ COMMITTED, the default in PostgreSQL and Oracle, prevents dirty reads but allows non-repeatable and phantom reads. REPEATABLE READ keeps a stable view, and in PostgreSQL and MySQL that is a snapshot. SERIALIZABLE prevents everything, including write skew, by aborting conflicting transactions, so callers must retry. None of the lower levels stops a lost update from a read-modify-write in Java, so for counters and stock I use an atomic UPDATE, optimistic locking with @Version, or SELECT FOR UPDATE.</blockquote>
+<h2>Code</h2>
+<h3>Counters and stock</h3><pre><code>@Transactional
+public void redeem(long cardId, long cents) {
+    GiftCard c = cards.findById(cardId).orElseThrow();
+    if (c.getBalance() &lt; cents) throw new InsufficientFunds();
+    c.setBalance(c.getBalance() - cents);   // two requests can both pass the check
+}</code></pre><pre><code>@Modifying
+@Query(&quot;&quot;&quot;
+    update GiftCard c set c.balance = c.balance - :cents
+    where c.id = :id and c.balance &gt;= :cents&quot;&quot;&quot;)
+int redeem(long id, long cents);
+
+// service
+if (cards.redeem(cardId, cents) == 0) throw new InsufficientFunds();</code></pre>
+<h3>SERIALIZABLE needs retries</h3><pre><code>@Transactional(isolation = Isolation.SERIALIZABLE)
+public void transfer(...) { ... }
+// under load: &quot;could not serialize access ...&quot; reaches the user as a 500</code></pre><pre><code>// Caller, outside the transaction: each attempt is a new transaction
+for (int attempt = 1; ; attempt++) {
+    try {
+        transferService.transfer(from, to, cents);   // @Transactional(SERIALIZABLE)
+        break;
+    } catch (ConcurrencyFailureException e) {
+        if (attempt == 3) throw e;
+        Thread.sleep(20L * attempt);                 // small backoff
+    }
+}</code></pre>
+<h3>Levels and anomalies</h3><pre><code>                    dirty   non-repeatable   phantom   lost update*   write skew
+READ UNCOMMITTED    yes     yes              yes       yes            yes
+READ COMMITTED      no      yes              yes       yes            yes
+REPEATABLE READ     no      no               std: yes  depends**      yes
+SERIALIZABLE        no      no               no        no             no
+
+*  for read-modify-write done in application code
+** PostgreSQL aborts the second writer; MySQL InnoDB does not by default
+
+Defaults: PostgreSQL, Oracle, SQL Server = READ COMMITTED; MySQL InnoDB = REPEATABLE READ</code></pre>
+<h2>Things candidates get wrong</h2>
+<ol><li><p><strong>Myth:</strong> @Transactional makes concurrent updates safe.</p><p><strong>Correction:</strong> It makes a unit of work atomic. At the default level, two transactions can still read the same value and overwrite each other&#39;s update.</p></li><li><p><strong>Myth:</strong> REPEATABLE READ means the same thing in every database.</p><p><strong>Correction:</strong> PostgreSQL implements it as snapshot isolation with no phantoms and aborts on conflicting updates; MySQL InnoDB uses snapshots for plain reads but locking reads see the latest data. Check your database.</p></li><li><p><strong>Myth:</strong> SERIALIZABLE just makes things slower.</p><p><strong>Correction:</strong> It also makes the database abort transactions that could conflict. Without retry logic, users see errors under load.</p></li><li><p><strong>Myth:</strong> Higher isolation is always safer, so use SERIALIZABLE everywhere.</p><p><strong>Correction:</strong> It costs throughput and needs retries. Most code is fine at READ COMMITTED with targeted fixes: atomic updates, version checks or row locks where it matters.</p></li><li><p><strong>Myth:</strong> Isolation.DEFAULT means READ COMMITTED.</p><p><strong>Correction:</strong> It means &quot;whatever the database or connection is set to&quot;, which differs between databases.</p></li></ol>
+<h2>Follow-up questions</h2>
+<details><summary>What happens if you set an isolation level on a method that joins an existing transaction?</summary><p>Nothing: the level applies only when a new transaction starts. By default Spring ignores it for a joined transaction; with validateExistingTransaction enabled on the transaction manager, a mismatch throws instead.</p></details>
+<details><summary>How does MVCC work?</summary><p>Multi-version concurrency control keeps old row versions so readers see a consistent snapshot without blocking writers. Writers create new versions; old ones are cleaned up later (VACUUM in PostgreSQL, purge in InnoDB).</p></details>
+<details><summary>How do you prevent write skew without SERIALIZABLE?</summary><p>Lock the rows the decision depends on with SELECT ... FOR UPDATE, materialize the rule as a row both transactions must update, or enforce it with a database constraint.</p></details>
+<details><summary>Which isolation level does a read-only report need?</summary><p>If it runs several queries that must agree with each other, REPEATABLE READ (a snapshot) in a read-only transaction. A single query is consistent on its own at READ COMMITTED.</p></details>
+<details><summary>What exception do you get from a serialization failure in Spring?</summary><p>The SQLException is translated into a ConcurrencyFailureException subtype, such as CannotAcquireLockException or PessimisticLockingFailureException, depending on the database error code. Retry on ConcurrencyFailureException.</p></details>
+<p>The interactive demo and scored review load with JavaScript.</p>
+<!--/ssr-->
+</main>
+<noscript><p class="wrap">The interactive demos need JavaScript. The lesson text above still works without it.</p></noscript>
+<footer class="foot"><p>Java 25 LTS · Spring Boot 4.x · Progress stays in your browser.</p></footer>
+</body>
+</html>
