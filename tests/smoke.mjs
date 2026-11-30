@@ -20,6 +20,11 @@ const ROUTES = ['/', '/progress', ...CHAPTERS.map((c) => `/c/${c.id}`),
 
 // Per-lesson flow checks: open a scenario tab, jump to the end, expect the computed outcome.
 const DEMO_CHECKS = {
+  'jvm-classloading': [
+    { scenario: 'delegate', outcome: 'Parent first, then the app loader' },
+    { scenario: 'initfail', outcome: 'First error hidden by later ones' },
+    { scenario: 'leak', outcome: 'Old loaders leak metaspace' },
+  ],
   'jvm-memory': [
     { scenario: 'alloc', outcome: 'Short-lived objects die young' },
     { scenario: 'stack', outcome: 'Stack overflow from a cycle' },

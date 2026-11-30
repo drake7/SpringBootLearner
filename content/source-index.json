@@ -217,7 +217,8 @@
   "difficulty": 1,
   "rawQuestion": "Factorial Calculation for Statistics Module",
   "lesson": "jvm-classloading",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0018",
@@ -7509,7 +7510,8 @@
   "difficulty": 3,
   "rawQuestion": "How do you deploy a Spring Boot application as a JAR vs a",
   "lesson": "jvm-classloading",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0579",
@@ -24888,7 +24890,8 @@
   "difficulty": 1,
   "rawQuestion": "Upload Spring Boot JAR to EC2",
   "lesson": "jvm-classloading",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-1916",
@@ -25498,7 +25501,8 @@
   "difficulty": 3,
   "rawQuestion": "Modules with common interface - FinanceModule vs",
   "lesson": "jvm-classloading",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-1963",
@@ -25835,7 +25839,8 @@
   "difficulty": 3,
   "rawQuestion": "Enterprise modules; FinanceModule & LogisticsModule",
   "lesson": "jvm-classloading",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-1989",
@@ -35634,7 +35639,8 @@
   "difficulty": 2,
   "rawQuestion": "What are Java Modules (introduced in Java 9)?",
   "lesson": "jvm-classloading",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2743",
@@ -35763,7 +35769,8 @@
   "difficulty": 2,
   "rawQuestion": "What are Module Import Declarations in Java (introduced in",
   "lesson": "jvm-classloading",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2753",
@@ -35840,7 +35847,8 @@
   "difficulty": 3,
   "rawQuestion": "How do custom ClassLoaders enhance application security and",
   "lesson": "jvm-classloading",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2759",
@@ -35864,7 +35872,8 @@
   "difficulty": 2,
   "rawQuestion": "How do Java Modules improve dependency management in",
   "lesson": "jvm-classloading",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2761",
@@ -35980,7 +35989,8 @@
   "difficulty": 3,
   "rawQuestion": "How do you debug ClassLoader issues in Java applications?",
   "lesson": "jvm-classloading",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2770",
@@ -36274,7 +36284,8 @@
   "difficulty": 3,
   "rawQuestion": "How would you prevent classpath conflicts in large enterprise",
   "lesson": "jvm-classloading",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2793",
@@ -36286,7 +36297,8 @@
   "difficulty": 1,
   "rawQuestion": "What problem does the Java Module System solve compared to",
   "lesson": "jvm-classloading",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2794",
@@ -36298,7 +36310,8 @@
   "difficulty": 3,
   "rawQuestion": "How would you migrate a legacy monolith to Java modules?",
   "lesson": "jvm-classloading",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2795",
@@ -36544,7 +36557,8 @@
   "difficulty": 2,
   "rawQuestion": "How do module import declarations simplify large modular",
   "lesson": "jvm-classloading",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2814",
@@ -36556,7 +36570,8 @@
   "difficulty": 2,
   "rawQuestion": "How do requires and import differ in Java modules?",
   "lesson": "jvm-classloading",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2815",
@@ -36606,7 +36621,8 @@
   "difficulty": 3,
   "rawQuestion": "Custom class loading with cyclic plugin references",
   "lesson": "jvm-classloading",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2819",
@@ -36618,7 +36634,8 @@
   "difficulty": 3,
   "rawQuestion": "Using JPMS for a service-oriented payments codebase",
   "lesson": "jvm-classloading",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2820",
@@ -37121,7 +37138,8 @@
   "difficulty": 3,
   "rawQuestion": "Custom class loading with cyclic plugin references",
   "lesson": "jvm-classloading",
-  "dupOf": "src-2818"
+  "dupOf": "src-2818",
+  "covered": true
  },
  {
   "id": "src-2859",
@@ -37133,7 +37151,8 @@
   "difficulty": 3,
   "rawQuestion": "Using Java Platform Modules (JPMS) for a service-",
   "lesson": "jvm-classloading",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2860",
@@ -37637,7 +37656,8 @@
   "difficulty": 3,
   "rawQuestion": "Module import declarations in large codebases (JDK",
   "lesson": "jvm-classloading",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2899",
@@ -37675,7 +37695,8 @@
   "difficulty": 3,
   "rawQuestion": "Advanced module usage with services and reflection",
   "lesson": "jvm-classloading",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2902",
@@ -37687,7 +37708,8 @@
   "difficulty": 3,
   "rawQuestion": "ClassLoader conflicts and split-package resolution",
   "lesson": "jvm-classloading",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2903",
@@ -39453,7 +39475,8 @@
   "difficulty": 1,
   "rawQuestion": "What is the role of the ClassLoader?",
   "lesson": "jvm-classloading",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-3041",
@@ -39465,7 +39488,8 @@
   "difficulty": 1,
   "rawQuestion": "What is the difference between a path and a classpath in Java?",
   "lesson": "jvm-classloading",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-3042",

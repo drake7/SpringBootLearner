@@ -280,3 +280,6 @@
 
 ## 2026-11-30 — Heap, stack, metaspace, JIT
 - Added the JVM memory lesson: eden and TLABs, promotion, stacks, metaspace, escape analysis, tiered JIT.
+
+## 2026-11-30 — Class loading
+- Added the class loading lesson: delegation, link and init phases, static init failures, version conflicts, loader leaks, Boot fat JARs.
