@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Securing SFTP · SpringBootJavaInterviewPrep</title>
+<meta name="description" content="Securing SFTP in Spring Boot with Spring Integration: host key verification with known_hosts, why allowUnknownKeys is dangerous, key authentication instead of passwords, secrets mounted not committed, CachingSessionFactory limits and timeouts, least-privilege accounts and key rotation.">
+<link rel="canonical" href="https://springbootjavainterviewprep.vercel.app/l/sftp-security">
+<meta name="theme-color" content="#f7f8fa">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231d5fd1'/%3E%3Ctext x='16' y='22' font-size='16' text-anchor='middle' fill='white' font-family='monospace'%3E%7B%7D%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="/assets/style.css">
+<script type="module" src="/assets/app.js"></script>
+</head>
+<body>
+<a class="skip" href="#app">Skip to content</a>
+<header class="top">
+  <a class="brand" href="/"><span class="logo" aria-hidden="true">{}</span> SpringBootJavaInterviewPrep</a>
+  <div id="stats" class="stats"></div>
+</header>
+<main id="app" tabindex="-1">
+<!--ssr-->
+<p><a href="/c/batch-files">13. Batch and file transfer</a></p>
+<h1>Securing SFTP</h1>
+<h2>Say it first</h2>
+<blockquote>For SFTP security I check both identities. The server must match a known host key that the partner gave us out of band, so allowUnknownKeys stays false; otherwise anyone in the network path can pose as the partner. We authenticate with an Ed25519 key pair, not a password, and the private key lives in a secret store, mounted into the pod as a file that configuration points at, so nothing secret is in git. I wrap the session factory in a CachingSessionFactory sized below the partner&#39;s session limit, with a wait timeout and a connection timeout so failures are quick. I ask for a least-privilege account locked to one folder, and I rotate keys by having the partner trust old and new keys during an overlap window.</blockquote>
+<h2>Code</h2>
+<h3>Host verification</h3><pre><code>f.setAllowUnknownKeys(true);</code></pre><pre><code>f.setKnownHostsResource(new FileSystemResource(&quot;/var/run/secrets/sftp/known_hosts&quot;));
+// known_hosts line from the partner, checked against their fingerprint:
+// sftp.partner.example ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAA...</code></pre>
+<h3>Secrets layout</h3><pre><code>In git                          Mounted at runtime
+application.yml (paths only)    /var/run/secrets/sftp/id_ed25519
+known_hosts (public, optional)  /var/run/secrets/sftp/passphrase
+                                (rotated in the secret store)</code></pre>
+<h3>Hardening checklist</h3><pre><code>[ ] known_hosts set, allowUnknownKeys false
+[ ] Ed25519 key, passphrase if the platform allows
+[ ] no secrets in git, logs or error messages
+[ ] session cache below partner limit, timeouts set
+[ ] account jailed to one folder, minimal rights
+[ ] key rotation with overlap, old key removed
+[ ] IP allow-list on both sides where possible</code></pre>
+<h2>Things candidates get wrong</h2>
+<ol><li><p><strong>Myth:</strong> SSH is encrypted, so host keys do not matter.</p><p><strong>Correction:</strong> Encryption to an impostor is still a leak. The host key check is what proves you reached the right server.</p></li><li><p><strong>Myth:</strong> A password in an environment-specific yml file is safe.</p><p><strong>Correction:</strong> If it is in git, it is in every clone and in history. Mount secrets at runtime.</p></li><li><p><strong>Myth:</strong> More sessions always means faster transfers.</p><p><strong>Correction:</strong> Partners cap sessions per account; exceeding it gets logins refused or the account locked.</p></li><li><p><strong>Myth:</strong> Rotating a key means a planned outage.</p><p><strong>Correction:</strong> Have the partner trust both keys for a while, switch, then remove the old one.</p></li></ol>
+<h2>Follow-up questions</h2>
+<details><summary>How do you get the right host key in the first place?</summary><p>From the partner over a separate trusted channel, as a fingerprint you compare with what the server presents. Never trust the first key you see.</p></details>
+<details><summary>What if the partner changes their host key?</summary><p>Connections fail with a key mismatch. Confirm the change with the partner out of band, then update known_hosts. Never switch on allowUnknownKeys to get past it.</p></details>
+<details><summary>Should files be encrypted as well?</summary><p>For very sensitive data, yes: PGP-encrypt files so they stay protected at rest on the server and in archives, not only in transit.</p></details>
+<details><summary>How do you test SFTP code without a real partner?</summary><p>Run an SFTP server in Testcontainers or an embedded Apache MINA SSHD server, with its own test host key in a test known_hosts file.</p></details>
+<p>The interactive demo and scored review load with JavaScript.</p>
+<!--/ssr-->
+</main>
+<noscript><p class="wrap">The interactive demos need JavaScript. The lesson text above still works without it.</p></noscript>
+<footer class="foot"><p>Java 25 LTS · Spring Boot 4.x · Progress stays in your browser.</p></footer>
+</body>
+</html>

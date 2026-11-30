@@ -20,6 +20,11 @@ const ROUTES = ['/', '/progress', ...CHAPTERS.map((c) => `/c/${c.id}`),
 
 // Per-lesson flow checks: open a scenario tab, jump to the end, expect the computed outcome.
 const DEMO_CHECKS = {
+  'sftp-security': [
+    { scenario: 'unknown', outcome: 'Files sent to an impostor' },
+    { scenario: 'mountedkey', outcome: 'Key from a mounted secret' },
+    { scenario: 'pool', outcome: 'Sessions capped below the limit' },
+  ],
   'sftp-reliability': [
     { scenario: 'partial', outcome: 'Half a file imported' },
     { scenario: 'marker', outcome: 'Only complete files picked up' },

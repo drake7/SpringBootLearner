@@ -229,3 +229,6 @@
 
 ## 2026-11-30 — Reliable file transfer
 - Added the reliable transfer review lesson: completion signals, marker files, checksums, duplicate files, archiving, retries. Prefix ft, because sr is the screen-reader CSS class.
+
+## 2026-11-30 — Securing SFTP
+- Added the SFTP security lesson: host keys, key auth, mounted secrets, session limits, key rotation. Batch and file transfer chapter complete.
