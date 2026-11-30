@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>I/O, NIO and serialization · SpringBootJavaInterviewPrep</title>
+<meta name="description" content="Java I/O, NIO and serialization explained: streams versus readers, buffering, charsets and the UTF-8 default from Java 18, reading large files, atomic writes with Files.move, serialVersionUID, and why deserializing untrusted data is dangerous.">
+<link rel="canonical" href="https://springbootjavainterviewprep.vercel.app/l/core-io-serialization">
+<meta name="theme-color" content="#f7f8fa">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231d5fd1'/%3E%3Ctext x='16' y='22' font-size='16' text-anchor='middle' fill='white' font-family='monospace'%3E%7B%7D%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="/assets/style.css">
+<script type="module" src="/assets/app.js"></script>
+</head>
+<body>
+<a class="skip" href="#app">Skip to content</a>
+<header class="top">
+  <a class="brand" href="/"><span class="logo" aria-hidden="true">{}</span> SpringBootJavaInterviewPrep</a>
+  <div id="stats" class="stats"></div>
+</header>
+<main id="app" tabindex="-1">
+<!--ssr-->
+<p><a href="/c/java-core">1. Java core</a></p>
+<h1>I/O, NIO and serialization</h1>
+<h2>Say it first</h2>
+<blockquote>For files I use NIO&#39;s Files and Path API. Bytes go through streams and text through readers and writers with an explicit charset, because data from partners is not always UTF-8, although UTF-8 has been the default since Java 18. I always read in buffered blocks, since unbuffered single-byte reads cost a system call each, and I stream large files with Files.lines in try-with-resources instead of loading them into memory. To replace a file safely I write a temp file in the same directory and do an atomic move, so readers never see half a file. I avoid Java serialization: it breaks when serialVersionUID changes and, more importantly, deserializing untrusted bytes can execute code through gadget chains, so I use JSON, and if Java serialization is unavoidable I set an ObjectInputFilter allowlist.</blockquote>
+<h2>Code</h2>
+<h3>Reading text</h3><pre><code>BufferedReader r = new BufferedReader(new FileReader(&quot;partner.csv&quot;));
+String line = r.readLine();</code></pre><pre><code>try (BufferedReader r = Files.newBufferedReader(Path.of(&quot;partner.csv&quot;), StandardCharsets.UTF_8)) {
+    String header = r.readLine();
+    for (String line; (line = r.readLine()) != null; ) process(line);
+}</code></pre>
+<h3>Copying</h3><pre><code>Files.copy(source, target, StandardCopyOption.REPLACE_EXISTING);
+
+try (InputStream in = url.openStream();
+     OutputStream out = Files.newOutputStream(target)) {
+    in.transferTo(out);                       // buffered copy
+}</code></pre>
+<h3>Instead of serialization</h3><pre><code>record Session(String userId, Instant created, Set&lt;String&gt; roles) {}
+
+String json = objectMapper.writeValueAsString(session);         // explicit, readable format
+Session back = objectMapper.readValue(json, Session.class);     // only this type is created</code></pre>
+<h2>Things candidates get wrong</h2>
+<ol><li><p><strong>Myth:</strong> A Reader without a charset always uses UTF-8.</p><p><strong>Correction:</strong> Only since Java 18. Older runtimes used the platform default, and files from outside may use any encoding.</p></li><li><p><strong>Myth:</strong> BufferedReader makes reading a huge file safe.</p><p><strong>Correction:</strong> Buffering reduces system calls; memory is safe only if you process line by line instead of collecting everything.</p></li><li><p><strong>Myth:</strong> Java serialization is a good format for caches and messages.</p><p><strong>Correction:</strong> It is fragile across versions, Java-only and dangerous with untrusted data. Use an explicit format.</p></li><li><p><strong>Myth:</strong> Validating the object after readObject keeps you safe.</p><p><strong>Correction:</strong> The harmful code runs during deserialization, before readObject returns.</p></li><li><p><strong>Myth:</strong> Overwriting a file in place is atomic.</p><p><strong>Correction:</strong> Readers can see a truncated or partial file. Write a temp file and move it into place.</p></li></ol>
+<h2>Follow-up questions</h2>
+<details><summary>What does NIO add over classic java.io?</summary><p>Path and Files for file operations, channels and buffers, non-blocking sockets with selectors, memory-mapped files, file attributes and a WatchService for directory changes.</p></details>
+<details><summary>When would you memory-map a file?</summary><p>For large files read randomly, such as indexes, where letting the OS page data in is faster than explicit reads. It has limits on size per mapping and unmapping is not under your control.</p></details>
+<details><summary>What is transient?</summary><p>A field modifier that excludes the field from Java serialization, for example caches or secrets.</p></details>
+<details><summary>How do you watch a directory for new files?</summary><p>With WatchService: register the directory for ENTRY_CREATE, then poll or take keys. Treat a new file as possibly still being written, which is why senders should rename when done.</p></details>
+<details><summary>Why is flush not the same as fsync?</summary><p>flush moves data from Java buffers to the OS. To be sure it reached the disk, use FileChannel.force or open with StandardOpenOption.SYNC or DSYNC.</p></details>
+<p>The interactive demo and scored review load with JavaScript.</p>
+<!--/ssr-->
+</main>
+<noscript><p class="wrap">The interactive demos need JavaScript. The lesson text above still works without it.</p></noscript>
+<footer class="foot"><p>Java 25 LTS · Spring Boot 4.x · Progress stays in your browser.</p></footer>
+</body>
+</html>

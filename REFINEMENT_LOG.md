@@ -196,3 +196,6 @@
 
 ## 2026-11-30 — Annotations and reflection
 - Added the annotations and reflection lesson: retention, Spring scanning and meta-annotations, @AliasFor, strong encapsulation, MethodHandles, records.
+
+## 2026-11-30 — I/O, NIO and serialization
+- Added the I/O review lesson: buffering, charsets, large files, atomic moves, serialVersionUID, unsafe deserialization. Java core chapter complete.

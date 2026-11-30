@@ -117,7 +117,7 @@
  "core-io-serialization": {
   "total": 116,
   "unique": 114,
-  "covered": 0
+  "covered": 114
  },
  "core-oop": {
   "total": 253,

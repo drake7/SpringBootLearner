@@ -1163,7 +1163,8 @@
   "difficulty": 2,
   "rawQuestion": "What is the transient keyword in Java, and when would you use it?",
   "lesson": "core-io-serialization",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0092",
@@ -1691,7 +1692,8 @@
   "difficulty": 1,
   "rawQuestion": "How do you determine if a method is annotated with a specific",
   "lesson": "core-io-serialization",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0133",
@@ -13259,7 +13261,8 @@
   "difficulty": 2,
   "rawQuestion": "Port binding (your app runs as a service)",
   "lesson": "core-io-serialization",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-1042",
@@ -21075,7 +21078,8 @@
   "difficulty": 1,
   "rawQuestion": "What is the difference between transient, persistent, and",
   "lesson": "core-io-serialization",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-1647",
@@ -22397,7 +22401,8 @@
   "difficulty": 2,
   "rawQuestion": "Custom Serializers in Jackson",
   "lesson": "core-io-serialization",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-1749",
@@ -24199,7 +24204,8 @@
   "difficulty": 2,
   "rawQuestion": "ItemReader / ItemProcessor / ItemWriter (transform",
   "lesson": "core-io-serialization",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-1889",
@@ -24985,7 +24991,8 @@
   "difficulty": 2,
   "rawQuestion": "Single Inheritance - Transport → Truck, Scooter",
   "lesson": "core-io-serialization",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-1950",
@@ -25114,7 +25121,8 @@
   "difficulty": 2,
   "rawQuestion": "Overloaded bookTicket() - passenger ID vs passport",
   "lesson": "core-io-serialization",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-1960",
@@ -25410,7 +25418,8 @@
   "difficulty": 3,
   "rawQuestion": "Logistics; abstract transport fare (Coach, Locomotive,",
   "lesson": "core-io-serialization",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-1983",
@@ -25953,7 +25962,8 @@
   "difficulty": 2,
   "rawQuestion": "What is a Copy Constructor? Does Java support it directly?",
   "lesson": "core-io-serialization",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2025",
@@ -27884,7 +27894,8 @@
   "difficulty": 2,
   "rawQuestion": "Many readers, few writers",
   "lesson": "core-io-serialization",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2174",
@@ -28388,7 +28399,8 @@
   "difficulty": 3,
   "rawQuestion": "Multiple readers, single writer with high read frequency",
   "lesson": "core-io-serialization",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2213",
@@ -29917,7 +29929,8 @@
   "difficulty": 1,
   "rawQuestion": "Networking Fundamentals",
   "lesson": "core-io-serialization",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2331",
@@ -29929,7 +29942,8 @@
   "difficulty": 1,
   "rawQuestion": "Socket Programming",
   "lesson": "core-io-serialization",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2332",
@@ -29992,7 +30006,8 @@
   "difficulty": 2,
   "rawQuestion": "How does Java handle URLs with the URLConnection class?",
   "lesson": "core-io-serialization",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2337",
@@ -30017,7 +30032,8 @@
   "difficulty": 1,
   "rawQuestion": "What is InetAddress, and how does it work in Java?",
   "lesson": "core-io-serialization",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2339",
@@ -30169,7 +30185,8 @@
   "difficulty": 1,
   "rawQuestion": "What is the difference between TCP and UDP protocols in Java",
   "lesson": "core-io-serialization",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2351",
@@ -30181,7 +30198,8 @@
   "difficulty": 2,
   "rawQuestion": "How do DatagramSocket and DatagramPacket work in Java?",
   "lesson": "core-io-serialization",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2352",
@@ -30206,7 +30224,8 @@
   "difficulty": 1,
   "rawQuestion": "How can you retrieve the host and port from a URL in Java?",
   "lesson": "core-io-serialization",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2354",
@@ -30426,7 +30445,8 @@
   "difficulty": 2,
   "rawQuestion": "How does Java handle DNS resolution for hostnames?",
   "lesson": "core-io-serialization",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2371",
@@ -30451,7 +30471,8 @@
   "difficulty": 2,
   "rawQuestion": "What is the difference between URLConnection,",
   "lesson": "core-io-serialization",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2373",
@@ -30475,7 +30496,8 @@
   "difficulty": 3,
   "rawQuestion": "Why do Java sockets sometimes fail due to firewalls or NAT,",
   "lesson": "core-io-serialization",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2375",
@@ -30512,7 +30534,8 @@
   "difficulty": 2,
   "rawQuestion": "How does Java support object serialization over the network?",
   "lesson": "core-io-serialization",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2378",
@@ -30524,7 +30547,8 @@
   "difficulty": 3,
   "rawQuestion": "What is Java RMI (Remote Method Invocation)?",
   "lesson": "core-io-serialization",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2379",
@@ -30536,7 +30560,8 @@
   "difficulty": 2,
   "rawQuestion": "How do you debug common networking errors in Java?",
   "lesson": "core-io-serialization",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2380",
@@ -30548,7 +30573,8 @@
   "difficulty": 1,
   "rawQuestion": "Logistics tracking server reachability (IP:port)",
   "lesson": "core-io-serialization",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2381",
@@ -30560,7 +30586,8 @@
   "difficulty": 3,
   "rawQuestion": "Multiplayer game lobby with multiple players",
   "lesson": "core-io-serialization",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2382",
@@ -30597,7 +30624,8 @@
   "difficulty": 3,
   "rawQuestion": "Automatic TCP reconnection for trading app",
   "lesson": "core-io-serialization",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2385",
@@ -30738,7 +30766,8 @@
   "difficulty": 3,
   "rawQuestion": "Real-time stock prices over Server-Sent Events (SSE)",
   "lesson": "core-io-serialization",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2396",
@@ -30789,7 +30818,8 @@
   "difficulty": 3,
   "rawQuestion": "File transfer between two machines over sockets",
   "lesson": "core-io-serialization",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2400",
@@ -30826,7 +30856,8 @@
   "difficulty": 3,
   "rawQuestion": "Restrict an admin server to trusted IPs",
   "lesson": "core-io-serialization",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2403",
@@ -30851,7 +30882,8 @@
   "difficulty": 3,
   "rawQuestion": "Detecting hostname → IP changes (dynamic DNS)",
   "lesson": "core-io-serialization",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2405",
@@ -30889,7 +30921,8 @@
   "difficulty": 3,
   "rawQuestion": "Restricting server access to trusted IPs",
   "lesson": "core-io-serialization",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2408",
@@ -30914,7 +30947,8 @@
   "difficulty": 2,
   "rawQuestion": "Detecting hostname → IP changes (dynamic DNS)",
   "lesson": "core-io-serialization",
-  "dupOf": "src-2404"
+  "dupOf": "src-2404",
+  "covered": true
  },
  {
   "id": "src-2410",
@@ -30926,7 +30960,8 @@
   "difficulty": 3,
   "rawQuestion": "Reusing TCP connections with Keep-Alive",
   "lesson": "core-io-serialization",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2411",
@@ -30964,7 +30999,8 @@
   "difficulty": 1,
   "rawQuestion": "Sending lightweight heartbeats with UDP",
   "lesson": "core-io-serialization",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2414",
@@ -31002,7 +31038,8 @@
   "difficulty": 3,
   "rawQuestion": "Talking to a legacy/custom TCP protocol",
   "lesson": "core-io-serialization",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2417",
@@ -31014,7 +31051,8 @@
   "difficulty": 2,
   "rawQuestion": "Checking server reachability by IP and port",
   "lesson": "core-io-serialization",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2418",
@@ -31026,7 +31064,8 @@
   "difficulty": 1,
   "rawQuestion": "Simple client-server time service",
   "lesson": "core-io-serialization",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2419",
@@ -31114,7 +31153,8 @@
   "difficulty": 2,
   "rawQuestion": "Performing DNS lookup for a domain",
   "lesson": "core-io-serialization",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2426",
@@ -31126,7 +31166,8 @@
   "difficulty": 3,
   "rawQuestion": "Reverse DNS lookup for an IP address",
   "lesson": "core-io-serialization",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2427",
@@ -31138,7 +31179,8 @@
   "difficulty": 1,
   "rawQuestion": "Checking if a port is available",
   "lesson": "core-io-serialization",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2428",
@@ -31202,7 +31244,8 @@
   "difficulty": 3,
   "rawQuestion": "Getting local machine hostname and IP",
   "lesson": "core-io-serialization",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2433",
@@ -31291,7 +31334,8 @@
   "difficulty": 2,
   "rawQuestion": "Heartbeat messages in persistent TCP connections",
   "lesson": "core-io-serialization",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2440",
@@ -31303,7 +31347,8 @@
   "difficulty": 3,
   "rawQuestion": "Allowing quick server restarts with port reuse",
   "lesson": "core-io-serialization",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2441",
@@ -31404,7 +31449,8 @@
   "difficulty": 3,
   "rawQuestion": "Designing a robust custom binary protocol (length-",
   "lesson": "core-io-serialization",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2449",
@@ -31468,7 +31514,8 @@
   "difficulty": 3,
   "rawQuestion": "Zero-copy file transfer with FileChannel",
   "lesson": "core-io-serialization",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2454",
@@ -32686,7 +32733,8 @@
   "difficulty": 1,
   "rawQuestion": "Document indexing by file path",
   "lesson": "core-io-serialization",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2551",
@@ -33002,7 +33050,8 @@
   "difficulty": 2,
   "rawQuestion": "Prioritizing urgent tickets in a support system",
   "lesson": "core-io-serialization",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2577",
@@ -33111,7 +33160,8 @@
   "difficulty": 3,
   "rawQuestion": "File tracker maintaining recent files (unique, ordered",
   "lesson": "core-io-serialization",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2586",
@@ -33796,7 +33846,8 @@
   "difficulty": 2,
   "rawQuestion": "Extracting all email addresses from text files",
   "lesson": "core-io-serialization",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2641",
@@ -33821,7 +33872,8 @@
   "difficulty": 2,
   "rawQuestion": "Extracting URLs from text",
   "lesson": "core-io-serialization",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2643",
@@ -34106,7 +34158,8 @@
   "difficulty": 1,
   "rawQuestion": "Checking if a filename ends with .txt",
   "lesson": "core-io-serialization",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2665",
@@ -34272,7 +34325,8 @@
   "difficulty": 2,
   "rawQuestion": "Extracting IP addresses from logs",
   "lesson": "core-io-serialization",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2678",
@@ -37164,7 +37218,8 @@
   "difficulty": 1,
   "rawQuestion": "File Handling",
   "lesson": "core-io-serialization",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2906",
@@ -37176,7 +37231,8 @@
   "difficulty": 1,
   "rawQuestion": "Serialization",
   "lesson": "core-io-serialization",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2907",
@@ -37188,7 +37244,8 @@
   "difficulty": 1,
   "rawQuestion": "Java NIO",
   "lesson": "core-io-serialization",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2908",
@@ -37200,7 +37257,8 @@
   "difficulty": 1,
   "rawQuestion": "Explain how to read a file using FileReader in Java.",
   "lesson": "core-io-serialization",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2909",
@@ -37212,7 +37270,8 @@
   "difficulty": 1,
   "rawQuestion": "What is the purpose of FileWriter in Java?",
   "lesson": "core-io-serialization",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2910",
@@ -37224,7 +37283,8 @@
   "difficulty": 2,
   "rawQuestion": "What is Serialization in Java?",
   "lesson": "core-io-serialization",
-  "dupOf": "src-2906"
+  "dupOf": "src-2906",
+  "covered": true
  },
  {
   "id": "src-2911",
@@ -37236,7 +37296,8 @@
   "difficulty": 2,
   "rawQuestion": "How does Deserialization work in Java?",
   "lesson": "core-io-serialization",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2912",
@@ -37261,7 +37322,8 @@
   "difficulty": 2,
   "rawQuestion": "What is Java NIO, and how is it different from standard I/O?",
   "lesson": "core-io-serialization",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2914",
@@ -37273,7 +37335,8 @@
   "difficulty": 1,
   "rawQuestion": "What is BufferedReader in Java, and how does it improve file reading",
   "lesson": "core-io-serialization",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2915",
@@ -37285,7 +37348,8 @@
   "difficulty": 1,
   "rawQuestion": "How does BufferedWriter differ from FileWriter, and when should it",
   "lesson": "core-io-serialization",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2916",
@@ -37323,7 +37387,8 @@
   "difficulty": 1,
   "rawQuestion": "Explain the concept of Serializable in Java.",
   "lesson": "core-io-serialization",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2919",
@@ -37335,7 +37400,8 @@
   "difficulty": 2,
   "rawQuestion": "What is the transient keyword in Java, and how does it relate to",
   "lesson": "core-io-serialization",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2920",
@@ -37347,7 +37413,8 @@
   "difficulty": 2,
   "rawQuestion": "How does FileChannel in Java NIO improve file handling?",
   "lesson": "core-io-serialization",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2921",
@@ -37359,7 +37426,8 @@
   "difficulty": 2,
   "rawQuestion": "What is a Path in Java NIO, and how is it different from the File class?",
   "lesson": "core-io-serialization",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2922",
@@ -37371,7 +37439,8 @@
   "difficulty": 2,
   "rawQuestion": "Explain the purpose of Files utility class in Java NIO.",
   "lesson": "core-io-serialization",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2923",
@@ -37383,7 +37452,8 @@
   "difficulty": 2,
   "rawQuestion": "What is a ByteBuffer in Java NIO, and how is it used?\\",
   "lesson": "core-io-serialization",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2924",
@@ -37395,7 +37465,8 @@
   "difficulty": 3,
   "rawQuestion": "How can you serialize an object with non-serializable fields in Java?",
   "lesson": "core-io-serialization",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2925",
@@ -37407,7 +37478,8 @@
   "difficulty": 2,
   "rawQuestion": "What are the differences between RandomAccessFile and FileChannel",
   "lesson": "core-io-serialization",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2926",
@@ -37444,7 +37516,8 @@
   "difficulty": 3,
   "rawQuestion": "How does Selector in Java NIO work, and how can it be used for non-",
   "lesson": "core-io-serialization",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2929",
@@ -37482,7 +37555,8 @@
   "difficulty": 2,
   "rawQuestion": "How does the Files.walk method in Java NIO work, and what are its",
   "lesson": "core-io-serialization",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2932",
@@ -37519,7 +37593,8 @@
   "difficulty": 3,
   "rawQuestion": "How can the Externalizable interface be used for custom serialization in",
   "lesson": "core-io-serialization",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2935",
@@ -37531,7 +37606,8 @@
   "difficulty": 1,
   "rawQuestion": "What are the differences between Java NIO’s Path and File classes?",
   "lesson": "core-io-serialization",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2936",
@@ -37594,7 +37670,8 @@
   "difficulty": 2,
   "rawQuestion": "How does Java handle symbolic links in NIO, and what methods are",
   "lesson": "core-io-serialization",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2941",
@@ -37606,7 +37683,8 @@
   "difficulty": 3,
   "rawQuestion": "What is DatagramChannel in Java NIO, and how is it used?",
   "lesson": "core-io-serialization",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2942",
@@ -37657,7 +37735,8 @@
   "difficulty": 1,
   "rawQuestion": "What is PrintWriter in Java, and when should it be used?",
   "lesson": "core-io-serialization",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2946",
@@ -37695,7 +37774,8 @@
   "difficulty": 2,
   "rawQuestion": "How does Files.newBufferedReader and Files.newBufferedWriter",
   "lesson": "core-io-serialization",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2949",
@@ -37720,7 +37800,8 @@
   "difficulty": 3,
   "rawQuestion": "How can SeekableByteChannel be used in Java NIO?",
   "lesson": "core-io-serialization",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2951",
@@ -37732,7 +37813,8 @@
   "difficulty": 1,
   "rawQuestion": "How can you copy or move files using Java NIO.2?",
   "lesson": "core-io-serialization",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2952",
@@ -37744,7 +37826,8 @@
   "difficulty": 2,
   "rawQuestion": "How does Java NIO.2 support working with file attributes?",
   "lesson": "core-io-serialization",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2953",
@@ -37756,7 +37839,8 @@
   "difficulty": 2,
   "rawQuestion": "What is the difference between SocketChannel and",
   "lesson": "core-io-serialization",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2954",
@@ -37768,7 +37852,8 @@
   "difficulty": 3,
   "rawQuestion": "What are Scattering Reads and Gathering Writes in Java NIO?",
   "lesson": "core-io-serialization",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2955",
@@ -37806,7 +37891,8 @@
   "difficulty": 3,
   "rawQuestion": "What is the difference between FileChannel and",
   "lesson": "core-io-serialization",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2958",
@@ -37856,7 +37942,8 @@
   "difficulty": 3,
   "rawQuestion": "How do you use DatagramChannel for UDP multicast in Java NIO?",
   "lesson": "core-io-serialization",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2962",
@@ -37868,7 +37955,8 @@
   "difficulty": 3,
   "rawQuestion": "What is zero-copy file transfer with transferTo/transferFrom, and",
   "lesson": "core-io-serialization",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2963",
@@ -37917,7 +38005,8 @@
   "difficulty": 3,
   "rawQuestion": "How do you implement framed protocols over NIO (length-prefix or",
   "lesson": "core-io-serialization",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2967",
@@ -37929,7 +38018,8 @@
   "difficulty": 3,
   "rawQuestion": "How do you detect idle connections and implement heartbeats in a non-",
   "lesson": "core-io-serialization",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2968",
@@ -38018,7 +38108,8 @@
   "difficulty": 2,
   "rawQuestion": "How do you manage file permissions with POSIX attributes in Java",
   "lesson": "core-io-serialization",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2975",
@@ -38030,7 +38121,8 @@
   "difficulty": 3,
   "rawQuestion": "How do you treat a ZIP file as a filesystem using the NIO FileSystem",
   "lesson": "core-io-serialization",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2976",
@@ -38093,7 +38185,8 @@
   "difficulty": 2,
   "rawQuestion": "How do you check disk space and target store before large writes?",
   "lesson": "core-io-serialization",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2981",
@@ -38131,7 +38224,8 @@
   "difficulty": 3,
   "rawQuestion": "How do you verify file integrity with",
   "lesson": "core-io-serialization",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2984",
@@ -38181,7 +38275,8 @@
   "difficulty": 1,
   "rawQuestion": "What’s a safe way to recursively delete a directory tree?",
   "lesson": "core-io-serialization",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2988",
@@ -38217,7 +38312,8 @@
   "difficulty": 3,
   "rawQuestion": "How do you defend against zip-slip when extracting archives?",
   "lesson": "core-io-serialization",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2991",
@@ -38242,7 +38338,8 @@
   "difficulty": 3,
   "rawQuestion": "How do you make a resilient file watcher that survives restarts and",
   "lesson": "core-io-serialization",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2993",
@@ -38267,7 +38364,8 @@
   "difficulty": 1,
   "rawQuestion": "File content comparison ignoring spaces and line",
   "lesson": "core-io-serialization",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2995",
@@ -38279,7 +38377,8 @@
   "difficulty": 2,
   "rawQuestion": "Size-based log rotation for high-volume applications",
   "lesson": "core-io-serialization",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2996",
@@ -38304,7 +38403,8 @@
   "difficulty": 1,
   "rawQuestion": "Persisting and restoring a player's game state",
   "lesson": "core-io-serialization",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2998",
@@ -38316,7 +38416,8 @@
   "difficulty": 1,
   "rawQuestion": "Searching for lines with a keyword in a large file",
   "lesson": "core-io-serialization",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2999",
@@ -38328,7 +38429,8 @@
   "difficulty": 2,
   "rawQuestion": "Cleaning outdated records from a log file",
   "lesson": "core-io-serialization",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-3000",
@@ -38340,7 +38442,8 @@
   "difficulty": 2,
   "rawQuestion": "Serializing user accounts while excluding sensitive",
   "lesson": "core-io-serialization",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-3001",
@@ -38352,7 +38455,8 @@
   "difficulty": 1,
   "rawQuestion": "Reading raw binary data from image files",
   "lesson": "core-io-serialization",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-3002",
@@ -38390,7 +38494,8 @@
   "difficulty": 3,
   "rawQuestion": "Reading large binary files in manageable chunks",
   "lesson": "core-io-serialization",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-3005",
@@ -38402,7 +38507,8 @@
   "difficulty": 1,
   "rawQuestion": "Dynamic directory and file creation",
   "lesson": "core-io-serialization",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-3006",
@@ -38414,7 +38520,8 @@
   "difficulty": 2,
   "rawQuestion": "Appending logs to daily files named by date",
   "lesson": "core-io-serialization",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-3007",
@@ -38426,7 +38533,8 @@
   "difficulty": 1,
   "rawQuestion": "Loading configuration options line-by-line",
   "lesson": "core-io-serialization",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-3008",
@@ -38438,7 +38546,8 @@
   "difficulty": 3,
   "rawQuestion": "Reading binary numbers from large binary files",
   "lesson": "core-io-serialization",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-3009",
@@ -38462,7 +38571,8 @@
   "difficulty": 3,
   "rawQuestion": "Serializing many objects into a single file and",
   "lesson": "core-io-serialization",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-3011",
@@ -38500,7 +38610,8 @@
   "difficulty": 3,
   "rawQuestion": "Compressing files before transfer with GZIP",
   "lesson": "core-io-serialization",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-3014",
@@ -38525,7 +38636,8 @@
   "difficulty": 3,
   "rawQuestion": "Watching multiple directories and reacting to file",
   "lesson": "core-io-serialization",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-3016",
@@ -38665,7 +38777,8 @@
   "difficulty": 3,
   "rawQuestion": "Serialize objects for clients while excluding sensitive",
   "lesson": "core-io-serialization",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-3027",
@@ -38677,7 +38790,8 @@
   "difficulty": 3,
   "rawQuestion": "Random access to large image files for zoom/pan",
   "lesson": "core-io-serialization",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-3028",
@@ -38715,7 +38829,8 @@
   "difficulty": 3,
   "rawQuestion": "Watching a directory for create/modify/delete events",
   "lesson": "core-io-serialization",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-3031",
@@ -38727,7 +38842,8 @@
   "difficulty": 2,
   "rawQuestion": "Compress multiple files into a single ZIP archive",
   "lesson": "core-io-serialization",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-3032",
