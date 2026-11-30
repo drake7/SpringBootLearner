@@ -172,7 +172,7 @@
  "data-persistence-context": {
   "total": 235,
   "unique": 150,
-  "covered": 0
+  "covered": 150
  },
  "data-spring-data": {
   "total": 37,

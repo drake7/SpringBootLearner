@@ -82,3 +82,6 @@
 
 ## 2026-11-30 — Data: JDBC
 - Added the JDBC lesson: query lifecycle, SQL injection, leaked connections, auto-commit transfer, batching, empty queryForObject. JdbcClient API checked against the Spring Framework 7.1 Javadoc.
+
+## 2026-11-30 — Data: Persistence context
+- Added the Persistence context lesson: first-level cache, dirty checking, detached edits, lazy loading after the transaction, auto flush, bulk flush/clear. Links checked: Jakarta Persistence 3.2, Hibernate 7.0 guide.

@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Persistence context and dirty checking · SpringBootJavaInterviewPrep</title>
+<meta name="description" content="JPA persistence context explained: entity states, the first-level cache, dirty checking, flush modes, detached entities and merge, LazyInitializationException, open-in-view, and flush/clear for bulk work.">
+<link rel="canonical" href="https://springbootjavainterviewprep.vercel.app/l/data-persistence-context">
+<meta name="theme-color" content="#f7f8fa">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231d5fd1'/%3E%3Ctext x='16' y='22' font-size='16' text-anchor='middle' fill='white' font-family='monospace'%3E%7B%7D%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="/assets/style.css">
+<script type="module" src="/assets/app.js"></script>
+</head>
+<body>
+<a class="skip" href="#app">Skip to content</a>
+<header class="top">
+  <a class="brand" href="/"><span class="logo" aria-hidden="true">{}</span> SpringBootJavaInterviewPrep</a>
+  <div id="stats" class="stats"></div>
+</header>
+<main id="app" tabindex="-1">
+<!--ssr-->
+<p><a href="/c/data">9. Data</a></p>
+<h1>Persistence context and dirty checking</h1>
+<h2>Say it first</h2>
+<blockquote>The persistence context is the set of managed entities in one EntityManager, usually one per transaction. It is a first-level cache, so finding the same id twice returns the same object without a second SELECT, and it tracks changes: at flush, Hibernate compares each managed entity with its snapshot and writes UPDATEs, so I do not call save for loaded entities. Flush happens before commit and, in AUTO mode, before queries that need it. Once the transaction ends, entities are detached: changes are ignored and lazy associations throw LazyInitializationException, so I fetch what I need inside the transaction or return DTOs. For bulk work I flush and clear in chunks.</blockquote>
+<h2>Code</h2>
+<h3>Updating an entity</h3><pre><code>// Controller
+CustomerDto update(long id, CustomerDto in) {
+    Customer c = service.load(id);      // detached on return
+    c.setName(in.name());
+    return toDto(service.save(c));      // merge: extra SELECT, copies every field
+}</code></pre><pre><code>// Service
+@Transactional
+public CustomerDto rename(long id, String name) {
+    Customer c = customers.findById(id).orElseThrow();
+    c.setName(name);                    // dirty checking writes it
+    return toDto(c);                    // build the DTO while managed
+}</code></pre>
+<h3>Lazy loading</h3><pre><code># default: true, and Boot logs a warning
+spring.jpa.open-in-view=true
+
+// Controller serializes order.getItems() -&gt; extra SELECTs
+// while the response is written, holding a connection</code></pre><pre><code>spring.jpa.open-in-view=false
+
+@EntityGraph(attributePaths = &quot;items&quot;)
+Optional&lt;Order&gt; findWithItemsById(long id);</code></pre>
+<h3>EntityManager operations</h3><pre><code>Customer c = new Customer(&quot;ana&quot;);   // transient
+em.persist(c);                      // managed (INSERT at flush)
+
+Customer same = em.find(Customer.class, c.getId());  // from the context, same object
+
+em.detach(c);                       // detached: changes ignored
+Customer managed = em.merge(c);     // copy onto a managed instance; c stays detached
+
+em.remove(managed);                 // removed (DELETE at flush)
+
+em.flush();                         // send SQL now, do not commit
+em.clear();                         // detach everything</code></pre>
+<h2>Things candidates get wrong</h2>
+<ol><li><p><strong>Myth:</strong> You must call save() after changing an entity.</p><p><strong>Correction:</strong> A managed entity&#39;s changes are written at flush by dirty checking. save() is for new entities; for a managed one it is unnecessary.</p></li><li><p><strong>Myth:</strong> flush() commits the transaction.</p><p><strong>Correction:</strong> flush only sends SQL. The changes are still part of the open transaction and are undone by a rollback.</p></li><li><p><strong>Myth:</strong> merge() attaches the object you pass in.</p><p><strong>Correction:</strong> merge returns a different, managed instance and leaves your object detached. Keep using the returned instance.</p></li><li><p><strong>Myth:</strong> The first-level cache is shared between requests.</p><p><strong>Correction:</strong> It belongs to one persistence context, usually one transaction. A second-level cache is a separate, optional feature.</p></li><li><p><strong>Myth:</strong> FetchType.EAGER fixes LazyInitializationException.</p><p><strong>Correction:</strong> It loads the association on every query, often causing N+1 selects. Fetch what each use case needs with join fetch, entity graphs or DTO projections.</p></li></ol>
+<h2>Follow-up questions</h2>
+<details><summary>What does @Transactional(readOnly = true) change for Hibernate?</summary><p>Spring sets the session to read-only and the flush mode to manual, so Hibernate skips dirty checking and does not keep snapshots for loaded entities. That saves memory and CPU on read paths.</p></details>
+<details><summary>When does Hibernate run the INSERT for persist()?</summary><p>Usually at the next flush. The exception is IDENTITY id generation: Hibernate must INSERT immediately to learn the id, which also prevents JDBC batching of inserts. Sequences avoid both problems.</p></details>
+<details><summary>Why is open-in-view considered harmful?</summary><p>It holds a database connection for the whole request, including view rendering and serialization, and hides lazy loading that runs outside your transaction. Turn it off and fetch explicitly.</p></details>
+<details><summary>What is the difference between persist and merge?</summary><p>persist makes the given new object managed and fails for a detached one. merge copies the state of any object onto a managed instance, loading or creating it, and returns that instance.</p></details>
+<details><summary>How can you see when Hibernate flushes?</summary><p>Enable SQL logging (org.hibernate.SQL at debug) and statistics (hibernate.generate_statistics), or use a datasource proxy in tests to count statements per transaction.</p></details>
+<p>The interactive demo and scored review load with JavaScript.</p>
+<!--/ssr-->
+</main>
+<noscript><p class="wrap">The interactive demos need JavaScript. The lesson text above still works without it.</p></noscript>
+<footer class="foot"><p>Java 25 LTS · Spring Boot 4.x · Progress stays in your browser.</p></footer>
+</body>
+</html>

@@ -20,6 +20,11 @@ const ROUTES = ['/', '/progress', ...CHAPTERS.map((c) => `/c/${c.id}`),
 
 // Per-lesson flow checks: open a scenario tab, jump to the end, expect the computed outcome.
 const DEMO_CHECKS = {
+  'data-persistence-context': [
+    { scenario: 'cache', outcome: '1 SELECT' },
+    { scenario: 'detached', outcome: 'Change lost' },
+    { scenario: 'lazy', outcome: 'LazyInitializationException' },
+  ],
   'data-jdbc': [
     { scenario: 'prepared', outcome: '2 rows' },
     { scenario: 'leak', outcome: 'Pool exhausted' },
