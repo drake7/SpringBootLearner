@@ -1,6 +1,6 @@
 # PLAN: SpringBootJavaInterviewPrep (Phase 0)
 
-Status: **draft for review**. No site code yet.
+Status: **approved 30 Nov 2026** (decisions recorded in section 6).
 
 ## 1. What's in the zip
 
@@ -21,8 +21,8 @@ Status: **draft for review**. No site code yet.
 ## 2. Versions (checked 30 Nov 2026)
 
 - **Spring Boot 4.2.0** is the current GA (released 19 Nov 2026; 4.1.3 is the latest patch on the previous line). Boot 4 is built on Spring Framework 7 and Jakarta EE 11.
-- **Java**: you asked for 21 LTS. Note that **Java 25 is now the newest LTS** (Sept 2025). See open question 3.
-- The rule I'll use: wherever behaviour differs, the lesson shows a version badge, such as "Boot 3.x vs 4.x", "JDK 21 vs 24+" (virtual-thread pinning on `synchronized` was fixed by JEP 491 in JDK 24), or "Boot 2.6+" (circular references banned by default). I'll recheck each version claim against official docs when I build that lesson.
+- **Java 25 LTS** is the baseline (decided). Features finalized after 21 that matter here are labelled, for example JEP 491 (no virtual-thread pinning on `synchronized`, JDK 24), and Scoped Values and Compact Source Files (final in JDK 25). Lessons say "since JDK 21" etc. where interviewers on older JDKs would see different behaviour.
+- The rule I'll use: wherever behaviour differs, the lesson shows a version badge, such as "Boot 3.x vs 4.x", "JDK 21 vs 24+", or "Boot 2.6+" (circular references banned by default). I'll recheck each version claim against official docs when I build that lesson.
 
 ## 3. Chapters and lessons
 
@@ -78,7 +78,7 @@ Status: **draft for review**. No site code yet.
 | **OOM types** `jvm-oom` | review | Error-to-cause matcher: Java heap space, Metaspace, GC overhead, unable to create native thread, direct buffer. | 0 ⚠️ |
 | **Reading heap and thread dumps** `jvm-dumps` | review | Read a synthetic thread dump to find the BLOCKED chain; read a histogram/dominator view to find the retainer. | 1 ⚠️ |
 
-### 5. Modern Java (8 → 21)
+### 5. Modern Java (8 → 25)
 
 | Lesson (id) | Kind | Demo | Src |
 |---|---|---|---|
@@ -234,7 +234,7 @@ Each batch is its own branch off `main`, smoke-tested, with a `REFINEMENT_LOG.md
 
 The order is most-asked first, then grouped so demos can share engines (proxy diagram → Spring; queue model → pools/Hikari; timeline → locks/isolation).
 
-## 5. Open questions for you
+## 5. Open questions (history)
 
 1. **Hosting:** which GitHub repo should this live in (name, public or private)? Until you say, everything stays in a local git repo on branch `phase-0-plan`, and nothing has been pushed.
 2. **Source licence:** the kit says "personal use only, no redistribution". The site will be all my own words, but `source-index.json` holds the kit's question headings verbatim. I've **gitignored it by default** so it can't be deployed to Vercel. The committed `coverage.json` holds only counts. OK, or do you want it committed (for example, in a private repo)?
@@ -244,3 +244,11 @@ The order is most-asked first, then grouped so demos can share engines (proxy di
 6. **Scope:** 83 lessons is about 21 batches. Is that fine, or should I cut to a "core 50" first and add the rest later?
 7. **Highlighter:** I plan a tiny hand-written Java/YAML highlighter (~2 KB, no dependency). Is that OK, or would you prefer Prism from a CDN?
 8. **Site title:** keep "SpringBootJavaInterviewPrep", or use a shorter display name?
+
+## 6. Decisions (30 Nov 2026)
+
+1. Hosting: a new **private** GitHub repo under `drake7`.
+2. Licence: personal use only. The repo is private, so `content/source-index.json` **is committed**. Vercel deploys must exclude `content/` (handled with `.vercelignore` in Batch 0).
+3. Baseline: **Java 25 LTS**.
+4. Baseline: **Spring Boot 4.x** (4.2 at the time of writing), with "3.x differs" notes.
+5–8 are still open and don't block anything. Defaults until you say otherwise: system design is parked, all 83 lessons, a hand-written highlighter, and the title "SpringBootJavaInterviewPrep".

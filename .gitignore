@@ -1,5 +1,3 @@
-# Source-derived text from the licensed kit (personal use only) — never deploy
-content/source-index.json
 # Local config with keys
 assets/config.js
 node_modules/
