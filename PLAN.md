@@ -247,7 +247,7 @@ The order is most-asked first, then grouped so demos can share engines (proxy di
 
 ## 6. Decisions (30 Nov 2026)
 
-1. Hosting: a new **private** GitHub repo under `drake7`.
+1. Hosting: **local git only for now**; a private GitHub repo comes later. Nothing is pushed until you say so.
 2. Licence: personal use only. The repo is private, so `content/source-index.json` **is committed**. Vercel deploys must exclude `content/` (handled with `.vercelignore` in Batch 0).
 3. Baseline: **Java 25 LTS**.
 4. Baseline: **Spring Boot 4.x** (4.2 at the time of writing), with "3.x differs" notes.
