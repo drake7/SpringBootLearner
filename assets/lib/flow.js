@@ -3,10 +3,12 @@
 // An SVG layer draws the arrows between nodes as a flow chart: the scenario's whole route is drawn faintly,
 // travelled arrows turn solid, and the current hop is bold with a dot travelling along it. Downward hops
 // that skip nodes curve through the right gutter, upward (return) hops curve through the left.
+// When the diagram is at least HORIZ_MIN px wide it switches to a horizontal flow chart: main nodes left to
+// right in one row, and nodes with lane: 'side' (e.g. the transaction manager) in a full-width bar below.
 //
 // renderFlow(root, {
 //   scenarios: [{ id, label, intro?,
-//     nodes: [{ id, label, sub?, state?: 'skipped' }],
+//     nodes: [{ id, label, sub?, state?: 'skipped', lane?: 'side' }],
 //     steps: [{ node, text, kind?: 'ok'|'bad'|'warn'|'tx' }],
 //     panel?: (stepIndex) => Element,   // optional side panel (e.g. DB state) for a step; -1 = before start
 //     extra?: () => Element }],         // optional content under the diagram (e.g. code)
@@ -22,6 +24,9 @@ function svg(tag, attrs = {}, ...kids) {
   return el;
 }
 
+const HORIZ_MIN = 640;
+// Allow line breaks after dots and arrows so OrderService.placeOrder() wraps as "OrderService." / "placeOrder()".
+const withBreaks = (t) => String(t).split(/(?<=[.→])|(?=\()/).flatMap((part, i) => (i ? [document.createElement('wbr'), part] : [part]));
 const reduceMotion = () => typeof matchMedia === 'function' && matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 export function renderFlow(root, { scenarios, label = 'Flow scenarios' }) {
@@ -75,10 +80,16 @@ export function renderFlow(root, { scenarios, label = 'Flow scenarios' }) {
     tabs.forEach((t, j) => { t.setAttribute('aria-selected', String(i === j)); t.tabIndex = i === j ? 0 : -1; });
     introEl.textContent = sc.intro || '';
     introEl.hidden = !sc.intro;
-    nodesEl.replaceChildren(...sc.nodes.map((n) => h('li', { class: `fl-node${n.state === 'skipped' ? ' skipped' : ''}`, dataset: { node: n.id } },
-      h('span', { class: 'fl-nl' }, n.label),
-      n.sub ? h('span', { class: 'fl-ns' }, n.sub) : null,
+    nodesEl.replaceChildren(...sc.nodes.map((n) => h('li', { class: `fl-node${n.state === 'skipped' ? ' skipped' : ''}${n.lane === 'side' ? ' side' : ''}`, dataset: { node: n.id } },
+      h('span', { class: 'fl-nl' }, ...withBreaks(n.label)),
+      n.sub ? h('span', { class: 'fl-ns' }, ...withBreaks(n.sub)) : null,
       n.state === 'skipped' ? h('span', { class: 'fl-tag' }, 'skipped') : null)));
+    const main = sc.nodes.filter((n) => n.lane !== 'side').length;
+    nodesEl.style.setProperty('--fl-cols', String(main));
+    let col = 0;
+    nodesEl.querySelectorAll('.fl-node').forEach((el) => {
+      if (el.classList.contains('side')) { el.style.gridColumn = '1 / -1'; el.style.gridRow = '2'; } else { col += 1; el.style.gridColumn = String(col); el.style.gridRow = '1'; }
+    });
     extraEl.replaceChildren(...(sc.extra ? [sc.extra()] : []));
     go(-1);
   }
@@ -121,8 +132,16 @@ export function renderFlow(root, { scenarios, label = 'Flow scenarios' }) {
   }
 
   function drawEdges(animate) {
-    const box = diagramEl.getBoundingClientRect();
+    let box = diagramEl.getBoundingClientRect();
     if (!box.width) return;
+    const horiz = box.width >= HORIZ_MIN;
+    if (diagramEl.classList.contains('horiz') !== horiz) { diagramEl.classList.toggle('horiz', horiz); box = diagramEl.getBoundingClientRect(); }
+    const side = new Set(sc.nodes.filter((n) => n.lane === 'side').map((n) => n.id));
+    const mainOrder = sc.nodes.filter((n) => !side.has(n.id)).map((n) => n.id);
+    const all = hops();
+    // Reserve room above the row only when some hop arcs over it.
+    diagramEl.classList.toggle('arcs', horiz && all.some((hp) => !side.has(hp.from) && !side.has(hp.to) && Math.abs(mainOrder.indexOf(hp.to) - mainOrder.indexOf(hp.from)) > 1));
+    box = diagramEl.getBoundingClientRect();
     const order = sc.nodes.map((n) => n.id);
     const rect = {};
     nodesEl.querySelectorAll('.fl-node').forEach((el) => {
@@ -132,6 +151,7 @@ export function renderFlow(root, { scenarios, label = 'Flow scenarios' }) {
     const pathFor = (from, to) => {
       const a = rect[from], b = rect[to];
       if (!a || !b) return null;
+      if (horiz) return hpath(from, to, a, b);
       const ia = order.indexOf(from), ib = order.indexOf(to), span = Math.abs(ib - ia);
       const down = ib > ia;
       if (span === 1) {
@@ -144,7 +164,18 @@ export function renderFlow(root, { scenarios, label = 'Flow scenarios' }) {
       if (down) { const x1 = a.r, x2 = b.r + 1, y2 = land(b); return `M${x1},${a.cy} C${x1 + bend},${a.cy} ${x2 + bend},${y2} ${x2},${y2}`; }
       const x1 = a.l, x2 = b.l - 1, y2 = b.b - (land(b) - b.t); return `M${x1},${a.cy} C${x1 - bend},${a.cy} ${x2 - bend},${y2} ${x2},${y2}`;
     };
-    const all = hops();
+    // Horizontal chart: arrows run left/right inside the row, arc over the row when they skip nodes,
+    // and drop straight down to (or rise from) the side bar under the source column.
+    function hpath(from, to, a, b) {
+      const clampX = (x, n) => Math.max(n.l + 10, Math.min(n.r - 10, x));
+      if (side.has(to) && !side.has(from)) { const x = a.cx - 8; return `M${x},${a.b} L${clampX(x, b)},${b.t - 1}`; }
+      if (side.has(from) && !side.has(to)) { const x = b.cx + 8; return `M${clampX(x, a)},${a.t} L${x},${b.b + 1}`; }
+      const ia = mainOrder.indexOf(from), ib = mainOrder.indexOf(to), span = Math.abs(ib - ia), fwd = ib > ia;
+      if (span === 1) return fwd ? `M${a.r},${a.cy - 7} L${b.l - 1},${b.cy - 7}` : `M${a.l},${a.cy + 7} L${b.r + 1},${b.cy + 7}`;
+      const top = Math.min(a.t, b.t), lift = 14 + Math.min(span, 5) * 6 + (fwd ? 0 : 18);
+      const x1 = a.cx + (fwd ? 10 : -10), x2 = b.cx + (fwd ? -10 : 10);
+      return `M${x1},${a.t} C${x1},${top - lift} ${x2},${top - lift} ${x2},${b.t - 1}`;
+    }
     const edges = new Map();
     for (const hp of all) {
       const key = `${hp.from}>${hp.to}`;

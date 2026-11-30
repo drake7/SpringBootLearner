@@ -231,7 +231,7 @@ function nodesFor(cfg) {
       ? { id: 'proxyB', label: 'TX proxy', sub: 'this.record() skips it', state: 'skipped' }
       : { id: 'proxyB', label: 'TX proxy', sub: 'around record()' },
     { id: 'rec', label: `${cfg.call === 'self' ? 'OrderService' : 'AuditService'}.record()`, sub: `@Transactional(${cfg.prop})` },
-    { id: 'txm', label: 'Transaction manager', sub: cfg.tm === 'jpa' ? 'JpaTransactionManager' : 'DataSourceTransactionManager' },
+    { id: 'txm', lane: 'side', label: 'Transaction manager', sub: cfg.tm === 'jpa' ? 'JpaTransactionManager' : 'DataSourceTransactionManager' },
   ];
 }
 
@@ -275,6 +275,54 @@ export const lesson = {
   prefix: 'tx',
   description: '@Transactional explained with a live proxy demo: self-invocation, REQUIRED vs REQUIRES_NEW vs NESTED, rollback rules for checked exceptions, and UnexpectedRollbackException.',
   versions: ['Spring Boot 4.x', 'Spring Framework 7', 'Java 25'],
+  basics: {
+    what: [
+      'A transaction groups several database writes so they succeed or fail together. Either every write is committed, or none of them is (they are rolled back).',
+      '@Transactional is how Spring lets you ask for that without writing begin, commit and rollback yourself. You put it on a public method or a class, and Spring wraps the call in a transaction.',
+    ],
+    how: [
+      'At startup Spring sees @Transactional on a bean and hands out a proxy for that bean instead of the bean itself.',
+      'When another bean calls the method, the call reaches the proxy first.',
+      'The proxy asks the transaction manager to start a transaction, or to join one that is already running. The propagation setting decides which.',
+      'The proxy calls your real method. Repositories you call inside it share the same connection and transaction.',
+      'When the method returns, the proxy commits. If it throws an unchecked exception or an Error, the proxy rolls back. A checked exception commits unless you set rollbackFor.',
+    ],
+    terms: [
+      ['Proxy', 'A generated wrapper object that Spring injects in place of your bean. It runs the transaction logic around each call.'],
+      ['Transaction manager', 'The component that really begins, commits and rolls back. With JPA it is JpaTransactionManager; with plain JDBC it is DataSourceTransactionManager.'],
+      ['Propagation', 'What to do if a transaction already exists. REQUIRED (the default) joins it, REQUIRES_NEW suspends it and starts a fresh one, and NESTED uses a savepoint.'],
+      ['Rollback rules', 'Which exceptions cause a rollback. The default is RuntimeException and Error only. Change it with rollbackFor or noRollbackFor.'],
+      ['Self-invocation', 'A call from one method to another in the same object (this.method()). It never reaches the proxy, so no transaction rules apply to it.'],
+    ],
+    example: {
+      title: 'Smallest example',
+      code: `@Service
+class TransferService {
+  private final Accounts repo;
+
+  TransferService(Accounts repo) {
+    this.repo = repo;
+  }
+
+  // Both updates commit, or neither.
+  @Transactional
+  public void move(long from, long to,
+                   long cents) {
+    repo.debit(from, cents);
+    // If credit() throws, the debit
+    // is rolled back too.
+    repo.credit(to, cents);
+  }
+}`,
+    },
+    readMore: [
+      { title: 'Using @Transactional', url: 'https://docs.spring.io/spring-framework/reference/data-access/transaction/declarative/annotations.html', note: 'Spring reference' },
+      { title: 'How declarative transactions work (proxies)', url: 'https://docs.spring.io/spring-framework/reference/data-access/transaction/declarative/tx-decl-explained.html', note: 'Spring reference' },
+      { title: 'Transaction propagation', url: 'https://docs.spring.io/spring-framework/reference/data-access/transaction/declarative/tx-propagation.html', note: 'Spring reference' },
+      { title: 'Rolling back a declarative transaction', url: 'https://docs.spring.io/spring-framework/reference/data-access/transaction/declarative/rolling-back.html', note: 'Spring reference' },
+      { title: '@Transactional Javadoc', url: 'https://docs.spring.io/spring-framework/docs/current/javadoc-api/org/springframework/transaction/annotation/Transactional.html', note: 'every attribute and its default' },
+    ],
+  },
   sayIt: '@Transactional is applied by a proxy. The proxy starts or joins a transaction before the call and commits or rolls back after it. So it only applies when the call goes through the proxy: a this.method() call inside the same class skips it. By default it rolls back only for unchecked exceptions and Errors, so a checked exception commits.',
   demoTitle: 'Follow the call',
   demoIntro: 'Pick a scenario, then step through the call. Each step lights up the component that acts, and the table shows which rows survive.',

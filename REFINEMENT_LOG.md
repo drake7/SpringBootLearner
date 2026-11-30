@@ -24,3 +24,7 @@
 - flow.js now draws SVG arrows between nodes. The scenario's whole route shows faintly, travelled hops turn solid, and the current hop is bold with a dot travelling along it.
 - Jumps that skip nodes (proxy → transaction manager, returns to the controller) curve through the side gutters, and longer jumps nest outside shorter ones. The old static ↓ markers are gone.
 - Smoke test now checks that every scenario draws an arrow for the current hop.
+
+## 2026-11-30 — Horizontal flow + Basics first
+- Flow chart is horizontal at ≥640px wide: the call chain runs left to right, and the transaction manager is a full-width bar below it with arrows dropping to it. Hops that skip nodes arc over the row. Phones keep the vertical layout.
+- New "Basics first" section (kit.js `lesson.basics`) gives a definition, how it works, key terms, the smallest example and official Spring doc links. @Transactional is the first lesson to have it, and the links were checked and load.

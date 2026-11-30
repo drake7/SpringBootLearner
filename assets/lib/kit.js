@@ -41,10 +41,22 @@ function tabs(items) {
   return h('div', { class: 'tabs' }, h('div', { role: 'tablist', 'aria-label': 'Code examples', class: 'tablist' }, btns), panels);
 }
 
+// Prerequisite primer: a definition, how it works, key terms, a minimal example, and official links for more depth.
+function basics(b) {
+  return h('div', { class: 'basics' },
+    b.what.map((p) => h('p', null, p)),
+    b.how?.length ? [h('h3', null, 'How it works'), h('ol', { class: 'how' }, b.how.map((x) => h('li', null, x)))] : null,
+    b.terms?.length ? [h('h3', null, 'Key terms'), h('dl', { class: 'terms' }, b.terms.map(([t, d]) => h('div', null, h('dt', null, t), h('dd', null, d))))] : null,
+    b.example ? [h('h3', null, b.example.title || 'Smallest example'), codeBlock(b.example.code, b.example.lang || 'java', b.example.title || 'Smallest example')] : null,
+    b.readMore?.length ? h('aside', { class: 'readmore', 'aria-label': 'Read more' },
+      h('h3', null, 'Read more (official docs)'),
+      h('ul', null, b.readMore.map((r) => h('li', null, h('a', { href: r.url, target: '_blank', rel: 'noopener noreferrer' }, r.title, h('span', { class: 'sr' }, ' (opens in a new tab)')), r.note ? h('span', { class: 'rm-note' }, ` · ${r.note}`) : null)))) : null);
+}
+
 export function renderLesson(root, lesson, ctx) {
   const meta = ctx.lesson;
   const cleanups = [];
-  const nav = [['say', 'Say it'], ['demo', 'Demo'], ['code', 'Code'], ['wrong', 'Gotchas'], ['follow', 'Follow-ups']];
+  const nav = [...(lesson.basics ? [['basics', 'Basics']] : []), ['say', 'Say it'], ['demo', 'Demo'], ['code', 'Code'], ['wrong', 'Gotchas'], ['follow', 'Follow-ups']];
   if (lesson.predict?.length) nav.push(['predict', 'Predict']);
   nav.push(['assess', meta.kind === 'review' ? 'Review' : 'Quiz']);
 
@@ -62,6 +74,7 @@ export function renderLesson(root, lesson, ctx) {
         lesson.predict?.length ? h('span', { class: 'chip' }, 'Predict the output') : null,
         (lesson.versions || []).map((v) => h('span', { class: 'chip ver' }, v))),
       h('nav', { class: 'jump', 'aria-label': 'Lesson sections' }, nav.map(([id, t]) => h('a', { href: `#${id}` }, t)))),
+    lesson.basics ? section('basics', 'Basics first', basics(lesson.basics)) : null,
     section('say', 'Say it first', h('blockquote', { class: 'sayit' }, lesson.sayIt)),
     section('demo', lesson.demoTitle || 'Interactive demo', lesson.demoIntro ? h('p', null, lesson.demoIntro) : null, demoEl),
     section('code', 'Code', tabs(lesson.code)),

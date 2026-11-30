@@ -258,3 +258,7 @@ The order is most-asked first, then grouped so demos can share engines (proxy di
 6. **Demos are step-through flow diagrams**, not control-panel simulations. Each lesson has fixed scenario tabs with Play / Step / Back / End. Each step lights up one component and shows a caption plus the resulting state. Steps still come from a model computed in code where one exists (for example `@Transactional`). The "Demo" column above now describes the diagram's subject.
 7. **Code windows** have a Copy button and wrap to the container width, with no sideways scroll. Snippets are written with lines of about 44 characters or less.
 8. **In-browser Run** (CheerpJ, plain Java only, starting with predict-the-output) is a later, separate step. Spring code stays copy-only.
+
+### Lesson standard (30 Nov 2026)
+- Every lesson opens with **Basics first**: a definition, how it works, key terms, the smallest example, and 3–5 official-doc links (vendor reference docs and Javadoc only, no blogs). The content is our own; the links are optional depth.
+- Flow diagrams are horizontal when the diagram is at least 640px wide and vertical on phones. Infrastructure nodes (`lane: 'side'`) sit in a full-width bar under the call chain.
