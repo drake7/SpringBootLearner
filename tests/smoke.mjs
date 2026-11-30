@@ -20,6 +20,11 @@ const ROUTES = ['/', '/progress', ...CHAPTERS.map((c) => `/c/${c.id}`),
 
 // Per-lesson flow checks: open a scenario tab, jump to the end, expect the computed outcome.
 const DEMO_CHECKS = {
+  'data-locking': [
+    { scenario: 'optimistic', outcome: 'ObjectOptimisticLockingFailureException' },
+    { scenario: 'pessimistic', outcome: 'Stock 8, T2 waited' },
+    { scenario: 'deadlock', outcome: 'Deadlock: one transaction aborted' },
+  ],
   'data-hikari': [
     { scenario: 'slowtx', outcome: 'Request timed out after 30000ms' },
     { scenario: 'oversize', outcome: 'Database refuses new connections' },

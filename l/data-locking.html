@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Optimistic vs pessimistic locking · SpringBootJavaInterviewPrep</title>
+<meta name="description" content="Optimistic and pessimistic locking explained: @Version and optimistic lock failures, retries, SELECT FOR UPDATE with @Lock, lock timeouts, deadlocks and lock ordering, SKIP LOCKED work queues, and unique constraints.">
+<link rel="canonical" href="https://springbootjavainterviewprep.vercel.app/l/data-locking">
+<meta name="theme-color" content="#f7f8fa">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231d5fd1'/%3E%3Ctext x='16' y='22' font-size='16' text-anchor='middle' fill='white' font-family='monospace'%3E%7B%7D%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="/assets/style.css">
+<script type="module" src="/assets/app.js"></script>
+</head>
+<body>
+<a class="skip" href="#app">Skip to content</a>
+<header class="top">
+  <a class="brand" href="/"><span class="logo" aria-hidden="true">{}</span> SpringBootJavaInterviewPrep</a>
+  <div id="stats" class="stats"></div>
+</header>
+<main id="app" tabindex="-1">
+<!--ssr-->
+<p><a href="/c/data">9. Data</a></p>
+<h1>Optimistic vs pessimistic locking</h1>
+<h2>Say it first</h2>
+<blockquote>For concurrent updates I choose between optimistic and pessimistic locking. Optimistic locking with @Version holds no locks; the update checks the version, and a conflict surfaces as ObjectOptimisticLockingFailureException, which I retry or turn into a 409. Pessimistic locking with @Lock(PESSIMISTIC_WRITE) issues SELECT FOR UPDATE, which makes others wait, so I keep those transactions short, set a lock timeout, and lock rows in a consistent order to avoid deadlocks. For job queues I use SKIP LOCKED, and for invariants like &quot;one booking per seat&quot; I rely on a unique constraint.</blockquote>
+<h2>Code</h2>
+<h3>Optimistic locking over HTTP</h3><pre><code>@PutMapping(&quot;/products/{id}&quot;)
+void update(@PathVariable long id, @RequestBody ProductForm f) {
+    Product p = products.findById(id).orElseThrow();   // loads the latest version
+    p.setPrice(f.price());                             // check can never fail
+}</code></pre><pre><code>@PutMapping(&quot;/products/{id}&quot;)
+ResponseEntity&lt;?&gt; update(@PathVariable long id,
+                         @RequestHeader(&quot;If-Match&quot;) long version,
+                         @RequestBody ProductForm f) {
+    Product p = products.findById(id).orElseThrow();
+    if (!p.getVersion().equals(version))
+        return ResponseEntity.status(HttpStatus.PRECONDITION_FAILED).build();
+    p.setPrice(f.price());
+    return ResponseEntity.noContent().build();
+}</code></pre>
+<h3>Preventing double bookings</h3><pre><code>if (!bookings.existsByShowIdAndSeat(showId, seat)) {
+    bookings.save(new Booking(showId, seat, user));   // two requests can both pass
+}</code></pre><pre><code>@Table(uniqueConstraints =
+    @UniqueConstraint(columnNames = { &quot;show_id&quot;, &quot;seat&quot; }))
+class Booking { ... }
+
+try {
+    bookings.saveAndFlush(new Booking(showId, seat, user));
+} catch (DataIntegrityViolationException e) {
+    throw new SeatTakenException(seat);
+}</code></pre>
+<h3>Choosing a strategy</h3><pre><code>Atomic UPDATE ... WHERE    counters, stock, balances: one statement, no lock code
+Unique constraint          &quot;only one X per Y&quot;: seats, emails, idempotency keys
+Optimistic (@Version)      user edits, rare conflicts, long think time; needs retry or 409
+Pessimistic (FOR UPDATE)   hot rows with frequent conflicts; keep transactions short
+SKIP LOCKED                job queues: many workers, no duplicates, no waiting
+Distributed lock           only when the resource is not in one database</code></pre>
+<h2>Things candidates get wrong</h2>
+<ol><li><p><strong>Myth:</strong> Optimistic locking locks the row.</p><p><strong>Correction:</strong> It holds no lock. It detects a conflict at write time by checking the version, so it never blocks readers or writers.</p></li><li><p><strong>Myth:</strong> @Version is checked when the entity is loaded.</p><p><strong>Correction:</strong> It is checked in the UPDATE (and DELETE) statement. A conflict appears at flush or commit.</p></li><li><p><strong>Myth:</strong> Pessimistic locks are released when the method returns.</p><p><strong>Correction:</strong> They are held until the transaction commits or rolls back. A long transaction holds them for its whole duration.</p></li><li><p><strong>Myth:</strong> Deadlocks are a database bug.</p><p><strong>Correction:</strong> They come from transactions locking the same rows in different orders. Lock in a consistent order and keep transactions short.</p></li><li><p><strong>Myth:</strong> synchronized in Java prevents concurrent updates.</p><p><strong>Correction:</strong> It only works inside one JVM. With several instances, use the database: constraints, version checks or row locks.</p></li></ol>
+<h2>Follow-up questions</h2>
+<details><summary>When would you choose pessimistic over optimistic locking?</summary><p>When conflicts are frequent, for example a hot row like a popular product&#39;s stock, so optimistic retries would keep failing. Also when a retry is expensive or has side effects you cannot repeat.</p></details>
+<details><summary>What is OPTIMISTIC_FORCE_INCREMENT for?</summary><p>It increments the version of an entity even if it did not change, for example the parent Order when only its items change, so concurrent edits to the aggregate conflict.</p></details>
+<details><summary>How do you avoid waiting forever for a lock?</summary><p>Set a lock timeout with the jakarta.persistence.lock.timeout hint or the database setting, or use NOWAIT / SKIP LOCKED. Handle the resulting exception as a conflict.</p></details>
+<details><summary>What happens to @Version with bulk JPQL updates?</summary><p>Bulk updates bypass entities, so the version is not incremented unless you set it in the query (set p.version = p.version + 1) or use Hibernate&#39;s versioned update.</p></details>
+<details><summary>How would you implement a distributed lock?</summary><p>Preferably avoid it by using the database (a row lock or advisory lock). If needed across systems, use a lease with a fencing token, for example via ShedLock, ZooKeeper or Redis, and design for the lock being lost.</p></details>
+<p>The interactive demo and scored review load with JavaScript.</p>
+<!--/ssr-->
+</main>
+<noscript><p class="wrap">The interactive demos need JavaScript. The lesson text above still works without it.</p></noscript>
+<footer class="foot"><p>Java 25 LTS · Spring Boot 4.x · Progress stays in your browser.</p></footer>
+</body>
+</html>

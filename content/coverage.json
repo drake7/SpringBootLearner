@@ -162,7 +162,7 @@
  "data-locking": {
   "total": 10,
   "unique": 9,
-  "covered": 0
+  "covered": 9
  },
  "data-n-plus-one": {
   "total": 31,

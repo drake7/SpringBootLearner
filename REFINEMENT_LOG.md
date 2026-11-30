@@ -100,3 +100,6 @@
 
 ## 2026-11-30 — Data: HikariCP
 - Added the HikariCP review lesson: borrow/return, HTTP call inside a transaction, leak detection, oversized pools, stale connections, pool-locking, plus 3 incident reviews. Defaults checked against the HikariCP README.
+
+## 2026-11-30 — Data: Locking
+- Added the Locking review lesson: @Version conflicts, retries, SELECT FOR UPDATE, deadlocks, SKIP LOCKED queues, plus 3 incident reviews. Data chapter complete.

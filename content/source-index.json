@@ -6768,7 +6768,8 @@
   "difficulty": 3,
   "rawQuestion": "What is optimistic locking vs pessimistic locking in JPA?",
   "lesson": "data-locking",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0554",
@@ -7271,7 +7272,8 @@
   "difficulty": 2,
   "rawQuestion": "Concurrency control with pessimistic locking in a",
   "lesson": "data-locking",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0595",
@@ -14971,7 +14973,8 @@
   "difficulty": 1,
   "rawQuestion": "What is @OptimisticLocking in Hibernate, and how does it work?",
   "lesson": "data-locking",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-1224",
@@ -17972,7 +17975,8 @@
   "difficulty": 3,
   "rawQuestion": "How does Hibernate handle concurrency control (Optimistic vs",
   "lesson": "data-locking",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-1462",
@@ -20564,7 +20568,8 @@
   "difficulty": 3,
   "rawQuestion": "How does Hibernate handle optimistic vs. pessimistic locking?",
   "lesson": "data-locking",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-1664",
@@ -20743,7 +20748,8 @@
   "difficulty": 3,
   "rawQuestion": "How do you configure optimistic vs. pessimistic locking in",
   "lesson": "data-locking",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-1678",
@@ -20988,7 +20994,8 @@
   "difficulty": 3,
   "rawQuestion": "What is the difference between optimistic and pessimistic locking",
   "lesson": "data-locking",
-  "dupOf": "src-0553"
+  "dupOf": "src-0553",
+  "covered": true
  },
  {
   "id": "src-1697",
@@ -23009,7 +23016,8 @@
   "difficulty": 3,
   "rawQuestion": "Optimistic Locking (concurrent profile edits should",
   "lesson": "data-locking",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-1858",
@@ -23021,7 +23029,8 @@
   "difficulty": 3,
   "rawQuestion": "Pessimistic Locking (safe inventory decrement under",
   "lesson": "data-locking",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-1859",
@@ -26418,7 +26427,8 @@
   "difficulty": 3,
   "rawQuestion": "How does StampedLock’s optimistic read differ from a regular read",
   "lesson": "data-locking",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2139",
