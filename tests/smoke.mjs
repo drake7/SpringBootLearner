@@ -20,6 +20,11 @@ const ROUTES = ['/', '/progress', ...CHAPTERS.map((c) => `/c/${c.id}`),
 
 // Per-lesson flow checks: open a scenario tab, jump to the end, expect the computed outcome.
 const DEMO_CHECKS = {
+  'jvm-dumps': [
+    { scenario: 'take', outcome: 'Three dumps show the stuck threads' },
+    { scenario: 'blocked', outcome: 'One lock holder blocks 180 threads' },
+    { scenario: 'deadlock', outcome: 'Transfers deadlocked' },
+  ],
   'jvm-leaks': [
     { scenario: 'floor', outcome: 'Floor rises after every GC' },
     { scenario: 'threadlocal', outcome: 'Stale data kept on pooled threads' },

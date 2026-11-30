@@ -274,3 +274,6 @@
 
 ## 2026-11-30 — Finding memory leaks
 - Added the memory leaks lesson: rising floor after GC, static caches, ThreadLocals, listeners, bounded caches, GC root paths.
+
+## 2026-11-30 — Reading thread and heap dumps
+- Added the dumps lesson: taking thread dumps, blocked threads, deadlocks, hot CPU loops, virtual threads, reading heap dumps.

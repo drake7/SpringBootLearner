@@ -16045,7 +16045,8 @@
   "difficulty": 2,
   "rawQuestion": "How does Spring Boot handle application profiling?",
   "lesson": "jvm-dumps",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-1236",

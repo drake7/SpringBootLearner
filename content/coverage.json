@@ -192,7 +192,7 @@
  "jvm-dumps": {
   "total": 1,
   "unique": 1,
-  "covered": 0
+  "covered": 1
  },
  "jvm-g1-zgc": {
   "total": 7,

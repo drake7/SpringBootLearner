@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Reading heap and thread dumps · SpringBootJavaInterviewPrep</title>
+<meta name="description" content="Reading thread dumps and heap dumps for Spring Boot services: taking dumps with jcmd, thread states, BLOCKED lock chains, deadlock reports, mapping CPU-hot threads, virtual threads with Thread.dump_to_file, and heap dump histograms, dominator trees and GC root paths.">
+<link rel="canonical" href="https://springbootjavainterviewprep.vercel.app/l/jvm-dumps">
+<meta name="theme-color" content="#f7f8fa">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231d5fd1'/%3E%3Ctext x='16' y='22' font-size='16' text-anchor='middle' fill='white' font-family='monospace'%3E%7B%7D%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="/assets/style.css">
+<script type="module" src="/assets/app.js"></script>
+</head>
+<body>
+<a class="skip" href="#app">Skip to content</a>
+<header class="top">
+  <a class="brand" href="/"><span class="logo" aria-hidden="true">{}</span> SpringBootJavaInterviewPrep</a>
+  <div id="stats" class="stats"></div>
+</header>
+<main id="app" tabindex="-1">
+<!--ssr-->
+<p><a href="/c/jvm">4. JVM and memory</a></p>
+<h1>Reading heap and thread dumps</h1>
+<h2>Say it first</h2>
+<blockquote>When a service hangs, I take three thread dumps with jcmd a few seconds apart before anyone restarts it. Threads with the same stack every time are stuck. If many are BLOCKED, I follow &quot;waiting to lock&quot; to the thread that shows &quot;locked&quot; on the same address; usually it is doing slow I/O inside a lock. Deadlocks are reported at the end of the dump, and the fix is a consistent lock order. For CPU spikes, I map the hot thread from top -H to the hex nid in the dump. With virtual threads I use Thread.dump_to_file in JSON, since the classic dump does not show them. For memory, the histogram tells me which classes are big, but the dominator tree and the path to GC roots tell me which field keeps them alive, and that is what I fix.</blockquote>
+<h2>Code</h2>
+<h3>Lock order</h3><pre><code>void transfer(Account from, Account to, BigDecimal amt) {
+    synchronized (from) {
+        synchronized (to) { move(from, to, amt); }
+    }
+}</code></pre><pre><code>void transfer(Account from, Account to, BigDecimal amt) {
+    Account first  = from.id() &lt; to.id() ? from : to;
+    Account second = first == from ? to : from;
+    synchronized (first) {
+        synchronized (second) { move(from, to, amt); }
+    }
+}</code></pre>
+<h3>What to search for</h3><pre><code>Question                     Search the thread dump for
+Who holds the lock?          &quot;locked &lt;0x...&gt;&quot; matching &quot;waiting to lock &lt;0x...&gt;&quot;
+Deadlock?                    &quot;Found one Java-level deadlock&quot; (end of dump)
+Waiting for DB connection?   HikariPool.getConnection
+Waiting on a remote call?    SocketDispatcher.read / SocketInputStream.read
+Hot CPU thread?              nid=0x&lt;hex of top -H thread id&gt;
+Pool sizes?                  count threads by name prefix (http-nio, task-, kafka)</code></pre>
+<h2>Things candidates get wrong</h2>
+<ol><li><p><strong>Myth:</strong> RUNNABLE means the thread is using CPU.</p><p><strong>Correction:</strong> Threads blocked in native socket reads also show RUNNABLE. Check the stack.</p></li><li><p><strong>Myth:</strong> One thread dump is enough.</p><p><strong>Correction:</strong> One dump is a snapshot. Several dumps show which threads are actually stuck.</p></li><li><p><strong>Myth:</strong> The biggest class in the histogram is the leak.</p><p><strong>Correction:</strong> Usually byte[] or String. The dominator tree shows the owner.</p></li><li><p><strong>Myth:</strong> jstack shows all virtual threads.</p><p><strong>Correction:</strong> Use jcmd Thread.dump_to_file with JSON output to include them.</p></li></ol>
+<h2>Follow-up questions</h2>
+<details><summary>How do you get a thread dump from a pod?</summary><p>kubectl exec into the container and run jcmd (it must be in the image), or expose Actuator&#39;s threaddump endpoint to operators only.</p></details>
+<details><summary>Is taking a heap dump safe in production?</summary><p>It pauses the JVM for seconds and writes a large file. Take it from an instance out of rotation, and protect the file: it contains secrets and customer data.</p></details>
+<details><summary>What does a pinned virtual thread look like?</summary><p>Diagnostics such as JFR events show a virtual thread stuck on its carrier while blocking; JDK 24 removed most pinning caused by synchronized.</p></details>
+<details><summary>Which tools read heap dumps?</summary><p>Eclipse MAT, VisualVM or IntelliJ&#39;s profiler. MAT&#39;s leak suspects report is a good start.</p></details>
+<p>The interactive demo and scored review load with JavaScript.</p>
+<!--/ssr-->
+</main>
+<noscript><p class="wrap">The interactive demos need JavaScript. The lesson text above still works without it.</p></noscript>
+<footer class="foot"><p>Java 25 LTS · Spring Boot 4.x · Progress stays in your browser.</p></footer>
+</body>
+</html>
