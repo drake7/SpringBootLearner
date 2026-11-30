@@ -801,7 +801,8 @@
   "difficulty": 1,
   "rawQuestion": "JVM, JRE, and JDK",
   "lesson": "jvm-memory",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0063",
@@ -7949,7 +7950,8 @@
   "difficulty": 3,
   "rawQuestion": "Performance optimization for a high-traffic food",
   "lesson": "jvm-memory",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0613",
@@ -14149,7 +14151,8 @@
   "difficulty": 2,
   "rawQuestion": "How can JVM tuning improve Java application performance in",
   "lesson": "jvm-memory",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-1090",
@@ -24261,7 +24264,8 @@
   "difficulty": 2,
   "rawQuestion": "Bytecode Enhancement & Dirty Tracking (optimize",
   "lesson": "jvm-memory",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-1868",
@@ -28546,7 +28550,8 @@
   "difficulty": 2,
   "rawQuestion": "Ensure JVM waits for critical work before exit",
   "lesson": "jvm-memory",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2198",
@@ -29208,7 +29213,8 @@
   "difficulty": 3,
   "rawQuestion": "What are the performance implications of using exceptions in",
   "lesson": "jvm-memory",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2249",
@@ -30871,7 +30877,8 @@
   "difficulty": 3,
   "rawQuestion": "What are the performance considerations when building Java",
   "lesson": "jvm-memory",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2377",
@@ -35316,7 +35323,8 @@
   "difficulty": 2,
   "rawQuestion": "What are the performance implications of string concatenation",
   "lesson": "jvm-memory",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2719",
@@ -35574,7 +35582,8 @@
   "difficulty": 2,
   "rawQuestion": "JVM Architecture",
   "lesson": "jvm-memory",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2739",
@@ -35586,7 +35595,8 @@
   "difficulty": 1,
   "rawQuestion": "Performance Optimization",
   "lesson": "jvm-memory",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2740",
@@ -35714,7 +35724,8 @@
   "difficulty": 2,
   "rawQuestion": "What are Enhanced Pseudo-Random Number Generators in",
   "lesson": "jvm-memory",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2750",
@@ -35816,7 +35827,8 @@
   "difficulty": 3,
   "rawQuestion": "How do you optimize JVM performance through JVM Tuning?",
   "lesson": "jvm-memory",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2758",
@@ -35942,7 +35954,8 @@
   "difficulty": 3,
   "rawQuestion": "How does JVM handle memory fragmentation, and how can it",
   "lesson": "jvm-memory",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2768",
@@ -36018,7 +36031,8 @@
   "difficulty": 3,
   "rawQuestion": "What are the limitations of the Foreign Function and Memory",
   "lesson": "jvm-memory",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2774",
@@ -36182,7 +36196,8 @@
   "difficulty": 2,
   "rawQuestion": "How does JIT compilation improve performance in the JVM?",
   "lesson": "jvm-memory",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2787",
@@ -36194,7 +36209,8 @@
   "difficulty": 3,
   "rawQuestion": "What is escape analysis, and how does it optimize object",
   "lesson": "jvm-memory",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2788",
@@ -36206,7 +36222,8 @@
   "difficulty": 3,
   "rawQuestion": "What are safepoints in the JVM, and why can they impact",
   "lesson": "jvm-memory",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2789",
@@ -36244,7 +36261,8 @@
   "difficulty": 3,
   "rawQuestion": "How do you implement a plugin system using custom",
   "lesson": "jvm-memory",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2792",
@@ -36409,7 +36427,8 @@
   "difficulty": 3,
   "rawQuestion": "How does MemorySegment in FFM ensure safety compared to",
   "lesson": "jvm-memory",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2805",
@@ -36486,7 +36505,8 @@
   "difficulty": 3,
   "rawQuestion": "What is the difference between global and context-specific",
   "lesson": "jvm-memory",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2811",
@@ -36498,7 +36518,8 @@
   "difficulty": 3,
   "rawQuestion": "How would primitive classes improve a high-performance",
   "lesson": "jvm-memory",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2812",
@@ -36572,7 +36593,8 @@
   "difficulty": 3,
   "rawQuestion": "JVM on constrained edge devices (smart meters)",
   "lesson": "jvm-memory",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2818",
@@ -36673,7 +36695,8 @@
   "difficulty": 3,
   "rawQuestion": "Modularizing a university management system with",
   "lesson": "jvm-memory",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2826",
@@ -36801,7 +36824,8 @@
   "difficulty": 3,
   "rawQuestion": "Simplifying heterogeneous payload handling with",
   "lesson": "jvm-memory",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2836",
@@ -36826,7 +36850,8 @@
   "difficulty": 3,
   "rawQuestion": "Breaking dependency cycles in a modular travel",
   "lesson": "jvm-memory",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2838",
@@ -36877,7 +36902,8 @@
   "difficulty": 3,
   "rawQuestion": "Scalable random number generation for online",
   "lesson": "jvm-memory",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2842",
@@ -36902,7 +36928,8 @@
   "difficulty": 2,
   "rawQuestion": "Replacing verbose DTOs in a logistics platform",
   "lesson": "jvm-memory",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2844",
@@ -36914,7 +36941,8 @@
   "difficulty": 3,
   "rawQuestion": "Accelerating graph algorithms with SIMD",
   "lesson": "jvm-memory",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2845",
@@ -37054,7 +37082,8 @@
   "difficulty": 3,
   "rawQuestion": "JVM on constrained edge devices (smart meters)",
   "lesson": "jvm-memory",
-  "dupOf": "src-2817"
+  "dupOf": "src-2817",
+  "covered": true
  },
  {
   "id": "src-2856",
@@ -37181,7 +37210,8 @@
   "difficulty": 3,
   "rawQuestion": "Modularizing a university management system with",
   "lesson": "jvm-memory",
-  "dupOf": "src-2825"
+  "dupOf": "src-2825",
+  "covered": true
  },
  {
   "id": "src-2866",
@@ -37309,7 +37339,8 @@
   "difficulty": 3,
   "rawQuestion": "Simplifying heterogeneous payload handling with",
   "lesson": "jvm-memory",
-  "dupOf": "src-2835"
+  "dupOf": "src-2835",
+  "covered": true
  },
  {
   "id": "src-2876",
@@ -37334,7 +37365,8 @@
   "difficulty": 3,
   "rawQuestion": "Breaking dependency cycles in a modular travel",
   "lesson": "jvm-memory",
-  "dupOf": "src-2837"
+  "dupOf": "src-2837",
+  "covered": true
  },
  {
   "id": "src-2878",
@@ -37385,7 +37417,8 @@
   "difficulty": 3,
   "rawQuestion": "Scalable random number generation for online",
   "lesson": "jvm-memory",
-  "dupOf": "src-2841"
+  "dupOf": "src-2841",
+  "covered": true
  },
  {
   "id": "src-2882",
@@ -37410,7 +37443,8 @@
   "difficulty": 3,
   "rawQuestion": "Replacing verbose DTOs in a logistics platform",
   "lesson": "jvm-memory",
-  "dupOf": "src-2843"
+  "dupOf": "src-2843",
+  "covered": true
  },
  {
   "id": "src-2884",
@@ -37422,7 +37456,8 @@
   "difficulty": 3,
   "rawQuestion": "Accelerating graph algorithms with SIMD",
   "lesson": "jvm-memory",
-  "dupOf": "src-2844"
+  "dupOf": "src-2844",
+  "covered": true
  },
  {
   "id": "src-2885",
@@ -37550,7 +37585,8 @@
   "difficulty": 3,
   "rawQuestion": "Calling native libraries with the Foreign Function &",
   "lesson": "jvm-memory",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2895",
@@ -37575,7 +37611,8 @@
   "difficulty": 3,
   "rawQuestion": "Primitive classes for telemetry data (JDK 23)",
   "lesson": "jvm-memory",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2897",
@@ -37612,7 +37649,8 @@
   "difficulty": 3,
   "rawQuestion": "JVM performance tuning with escape analysis",
   "lesson": "jvm-memory",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2900",
@@ -37624,7 +37662,8 @@
   "difficulty": 3,
   "rawQuestion": "Diagnosing latency spikes caused by safepoints",
   "lesson": "jvm-memory",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2901",
@@ -37972,7 +38011,8 @@
   "difficulty": 3,
   "rawQuestion": "What is memory-mapped file I/O in Java NIO, and when is it useful?",
   "lesson": "jvm-memory",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2928",
@@ -38374,7 +38414,8 @@
   "difficulty": 3,
   "rawQuestion": "What are some practical use cases of Memory-Mapped Files in Java",
   "lesson": "jvm-memory",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2959",
@@ -38451,7 +38492,8 @@
   "difficulty": 3,
   "rawQuestion": "What socket/channel options matter for performance tuning in NIO",
   "lesson": "jvm-memory",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2965",
@@ -38762,7 +38804,8 @@
   "difficulty": 3,
   "rawQuestion": "How do you handle very large memory-mapped files safely (Windows",
   "lesson": "jvm-memory",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2989",
@@ -39358,7 +39401,8 @@
   "difficulty": 1,
   "rawQuestion": "Why is Java a Platform-Independent Language?",
   "lesson": "jvm-memory",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-3035",
@@ -39370,7 +39414,8 @@
   "difficulty": 1,
   "rawQuestion": "How does JVM works",
   "lesson": "jvm-memory",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-3036",
@@ -39382,7 +39427,8 @@
   "difficulty": 1,
   "rawQuestion": "Describe the difference between JDK, JRE, and JVM.",
   "lesson": "jvm-memory",
-  "dupOf": "src-0062"
+  "dupOf": "src-0062",
+  "covered": true
  },
  {
   "id": "src-3037",
@@ -39394,7 +39440,8 @@
   "difficulty": 1,
   "rawQuestion": "JDK: Java Development Kit (JDK) is a software development kit used to develop and",
   "lesson": "jvm-memory",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-3040",
@@ -39482,7 +39529,8 @@
   "difficulty": 1,
   "rawQuestion": "What is bytecode in the context of Java?",
   "lesson": "jvm-memory",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-3047",

@@ -20,6 +20,11 @@ const ROUTES = ['/', '/progress', ...CHAPTERS.map((c) => `/c/${c.id}`),
 
 // Per-lesson flow checks: open a scenario tab, jump to the end, expect the computed outcome.
 const DEMO_CHECKS = {
+  'jvm-memory': [
+    { scenario: 'alloc', outcome: 'Short-lived objects die young' },
+    { scenario: 'stack', outcome: 'Stack overflow from a cycle' },
+    { scenario: 'warmup', outcome: 'Cold JIT slows the first requests' },
+  ],
   'jvm-dumps': [
     { scenario: 'take', outcome: 'Three dumps show the stuck threads' },
     { scenario: 'blocked', outcome: 'One lock holder blocks 180 threads' },

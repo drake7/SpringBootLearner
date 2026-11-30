@@ -212,7 +212,7 @@
  "jvm-memory": {
   "total": 48,
   "unique": 40,
-  "covered": 0
+  "covered": 40
  },
  "mj-collectors": {
   "total": 16,

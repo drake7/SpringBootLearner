@@ -277,3 +277,6 @@
 
 ## 2026-11-30 — Reading thread and heap dumps
 - Added the dumps lesson: taking thread dumps, blocked threads, deadlocks, hot CPU loops, virtual threads, reading heap dumps.
+
+## 2026-11-30 — Heap, stack, metaspace, JIT
+- Added the JVM memory lesson: eden and TLABs, promotion, stacks, metaspace, escape analysis, tiered JIT.
