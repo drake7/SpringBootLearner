@@ -357,7 +357,7 @@
  "web-api-design": {
   "total": 100,
   "unique": 94,
-  "covered": 0
+  "covered": 94
  },
  "web-exception-handling": {
   "total": 12,

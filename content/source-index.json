@@ -2192,7 +2192,8 @@
   "difficulty": 1,
   "rawQuestion": "Ensuring correct method overriding in subclasses",
   "lesson": "web-api-design",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0182",
@@ -2401,7 +2402,8 @@
   "difficulty": 2,
   "rawQuestion": "Measuring method execution time for performance",
   "lesson": "web-api-design",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0199",
@@ -2600,7 +2602,8 @@
   "difficulty": 1,
   "rawQuestion": "Enforcing deprecated API usage warnings",
   "lesson": "web-api-design",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0215",
@@ -6100,7 +6103,8 @@
   "difficulty": 1,
   "rawQuestion": "Spring MVC and REST APIs",
   "lesson": "web-api-design",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0495",
@@ -6112,7 +6116,8 @@
   "difficulty": 1,
   "rawQuestion": "JSON/XML Handling",
   "lesson": "web-api-design",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0496",
@@ -6161,7 +6166,8 @@
   "difficulty": 2,
   "rawQuestion": "How do you parse JSON data in Java?",
   "lesson": "web-api-design",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0500",
@@ -6210,7 +6216,8 @@
   "difficulty": 1,
   "rawQuestion": "What is XML, and how is it used in web applications?",
   "lesson": "web-api-design",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0504",
@@ -6222,7 +6229,8 @@
   "difficulty": 1,
   "rawQuestion": "How do you parse XML data in Java?",
   "lesson": "web-api-design",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0505",
@@ -6272,7 +6280,8 @@
   "difficulty": 2,
   "rawQuestion": "What is JSON, and how is it used in Java?",
   "lesson": "web-api-design",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0509",
@@ -6284,7 +6293,8 @@
   "difficulty": 2,
   "rawQuestion": "What are HTTP methods, and how are they used in web",
   "lesson": "web-api-design",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0510",
@@ -6373,7 +6383,8 @@
   "difficulty": 3,
   "rawQuestion": "How does Spring MVC handle JSON data in RESTful",
   "lesson": "web-api-design",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0517",
@@ -6524,7 +6535,8 @@
   "difficulty": 3,
   "rawQuestion": "What are WebSockets in Java, and how are they used?",
   "lesson": "web-api-design",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0529",
@@ -7124,7 +7136,8 @@
   "difficulty": 3,
   "rawQuestion": "How do you implement API versioning in RESTful services?",
   "lesson": "web-api-design",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0576",
@@ -7149,7 +7162,8 @@
   "difficulty": 3,
   "rawQuestion": "What is HATEOAS in REST, and why is it useful?",
   "lesson": "web-api-design",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0578",
@@ -7276,7 +7290,8 @@
   "difficulty": 3,
   "rawQuestion": "What are best practices for implementing pagination in REST",
   "lesson": "web-api-design",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0588",
@@ -7301,7 +7316,8 @@
   "difficulty": 3,
   "rawQuestion": "How do you document REST APIs in Spring Boot?",
   "lesson": "web-api-design",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0590",
@@ -7603,7 +7619,8 @@
   "difficulty": 2,
   "rawQuestion": "Posts and comments API with efficient pagination",
   "lesson": "web-api-design",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0614",
@@ -7615,7 +7632,8 @@
   "difficulty": 1,
   "rawQuestion": "JSON basics and handling in a Java REST API",
   "lesson": "web-api-design",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0615",
@@ -7653,7 +7671,8 @@
   "difficulty": 1,
   "rawQuestion": "Configuring JSP in a Spring MVC web app",
   "lesson": "web-api-design",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0618",
@@ -7716,7 +7735,8 @@
   "difficulty": 2,
   "rawQuestion": "Parsing large XML files in Java",
   "lesson": "web-api-design",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0623",
@@ -7728,7 +7748,8 @@
   "difficulty": 1,
   "rawQuestion": "Difference between GET and POST in HTTP",
   "lesson": "web-api-design",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0624",
@@ -7790,7 +7811,8 @@
   "difficulty": 1,
   "rawQuestion": "Pagination in Spring MVC for a large bookstore",
   "lesson": "web-api-design",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0629",
@@ -7802,7 +7824,8 @@
   "difficulty": 2,
   "rawQuestion": "RESTful Blog API with JAX-RS (create, update, delete",
   "lesson": "web-api-design",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0630",
@@ -7892,7 +7915,8 @@
   "difficulty": 1,
   "rawQuestion": "Spring DispatcherServlet Flow",
   "lesson": "web-api-design",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0637",
@@ -7943,7 +7967,8 @@
   "difficulty": 1,
   "rawQuestion": "Streams API",
   "lesson": "web-api-design",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0641",
@@ -8006,7 +8031,8 @@
   "difficulty": 1,
   "rawQuestion": "Describe the filter operation in the Streams API.",
   "lesson": "web-api-design",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0646",
@@ -8018,7 +8044,8 @@
   "difficulty": 1,
   "rawQuestion": "Explain the map operation in the Streams API.",
   "lesson": "web-api-design",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0647",
@@ -8043,7 +8070,8 @@
   "difficulty": 2,
   "rawQuestion": "How does the collect operation work in the Streams API?",
   "lesson": "web-api-design",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0649",
@@ -12162,7 +12190,8 @@
   "difficulty": 1,
   "rawQuestion": "How do you prevent sensitive data exposure in Java REST",
   "lesson": "web-api-design",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0973",
@@ -12514,7 +12543,8 @@
   "difficulty": 3,
   "rawQuestion": "Guarding Private Endpoints",
   "lesson": "web-api-design",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-1002",
@@ -12538,7 +12568,8 @@
   "difficulty": 2,
   "rawQuestion": "Hardening a Public POST Endpoint",
   "lesson": "web-api-design",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-1004",
@@ -12625,7 +12656,8 @@
   "difficulty": 2,
   "rawQuestion": "Securing a Public API from MITM",
   "lesson": "web-api-design",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-1011",
@@ -12673,7 +12705,8 @@
   "difficulty": 3,
   "rawQuestion": "Managing Service-to-Service API Keys",
   "lesson": "web-api-design",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-1015",
@@ -15039,7 +15072,8 @@
   "difficulty": 1,
   "rawQuestion": "Spring Boot and REST APIs",
   "lesson": "web-api-design",
-  "dupOf": "src-0589"
+  "dupOf": "src-0589",
+  "covered": true
  },
  {
   "id": "src-1201",
@@ -15862,7 +15896,8 @@
   "difficulty": 3,
   "rawQuestion": "What are REST API best practices in Spring Boot?",
   "lesson": "web-api-design",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-1265",
@@ -15886,7 +15921,8 @@
   "difficulty": 3,
   "rawQuestion": "How do you implement API versioning in Spring Boot?",
   "lesson": "web-api-design",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-1267",
@@ -15898,7 +15934,8 @@
   "difficulty": 3,
   "rawQuestion": "What is HATEOAS, and how is it used in Spring Boot?",
   "lesson": "web-api-design",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-1268",
@@ -15910,7 +15947,8 @@
   "difficulty": 3,
   "rawQuestion": "How do you document APIs in Spring Boot using Swagger/OpenAPI?",
   "lesson": "web-api-design",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-1269",
@@ -16323,7 +16361,8 @@
   "difficulty": 1,
   "rawQuestion": "What built-in events does Spring Boot provide during startup?",
   "lesson": "web-api-design",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-1301",
@@ -21724,7 +21763,8 @@
   "difficulty": 2,
   "rawQuestion": "Building a Simple GET Endpoint in Spring Boot",
   "lesson": "web-api-design",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-1719",
@@ -21904,7 +21944,8 @@
   "difficulty": 2,
   "rawQuestion": "Handling HTTP POST Requests",
   "lesson": "web-api-design",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-1733",
@@ -21916,7 +21957,8 @@
   "difficulty": 2,
   "rawQuestion": "Configuring a Custom REST Response",
   "lesson": "web-api-design",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-1734",
@@ -22057,7 +22099,8 @@
   "difficulty": 2,
   "rawQuestion": "Implementing File Uploads in a Spring Boot REST API",
   "lesson": "web-api-design",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-1745",
@@ -23672,7 +23715,8 @@
   "difficulty": 2,
   "rawQuestion": "Custom User Types (map PostgreSQL jsonb to a",
   "lesson": "web-api-design",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-1871",
@@ -24613,7 +24657,8 @@
   "difficulty": 2,
   "rawQuestion": "Default constructor, Courier assigns a tracking ID.",
   "lesson": "web-api-design",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-1945",
@@ -24964,7 +25009,8 @@
   "difficulty": 3,
   "rawQuestion": "Static method, courier tracking ID generator",
   "lesson": "web-api-design",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-1974",
@@ -25108,7 +25154,8 @@
   "difficulty": 3,
   "rawQuestion": "File processing; abstract parse() for CSVFile, XMLFile,",
   "lesson": "web-api-design",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-1986",
@@ -28786,7 +28833,8 @@
   "difficulty": 1,
   "rawQuestion": "Handling missing file during read",
   "lesson": "web-api-design",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2280",
@@ -29435,7 +29483,8 @@
   "difficulty": 1,
   "rawQuestion": "HTTP and URL Handling",
   "lesson": "web-api-design",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2333",
@@ -29447,7 +29496,8 @@
   "difficulty": 1,
   "rawQuestion": "API Communication",
   "lesson": "web-api-design",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2334",
@@ -29459,7 +29509,8 @@
   "difficulty": 1,
   "rawQuestion": "What is the HTTP Protocol, and how is it used in Java?",
   "lesson": "web-api-design",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2335",
@@ -29495,7 +29546,8 @@
   "difficulty": 2,
   "rawQuestion": "What is HttpURLConnection, and how is it used in Java?",
   "lesson": "web-api-design",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2338",
@@ -29556,7 +29608,8 @@
   "difficulty": 2,
   "rawQuestion": "How can you parse JSON data from an HTTP response in Java?",
   "lesson": "web-api-design",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2343",
@@ -29568,7 +29621,8 @@
   "difficulty": 2,
   "rawQuestion": "How do you handle large file uploads/downloads over HTTP in",
   "lesson": "web-api-design",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2344",
@@ -29580,7 +29634,8 @@
   "difficulty": 3,
   "rawQuestion": "What are WebSockets, and how are they implemented in Java?",
   "lesson": "web-api-design",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2345",
@@ -29605,7 +29660,8 @@
   "difficulty": 1,
   "rawQuestion": "How can you create a custom HTTP header in an",
   "lesson": "web-api-design",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2347",
@@ -29641,7 +29697,8 @@
   "difficulty": 1,
   "rawQuestion": "How can you handle redirection in an HttpURLConnection",
   "lesson": "web-api-design",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2350",
@@ -29677,7 +29734,8 @@
   "difficulty": 1,
   "rawQuestion": "What is the difference between URL and URI in Java?",
   "lesson": "web-api-design",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2353",
@@ -29738,7 +29796,8 @@
   "difficulty": 2,
   "rawQuestion": "How can you handle cookies with HttpURLConnection in Java?",
   "lesson": "web-api-design",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2358",
@@ -29763,7 +29822,8 @@
   "difficulty": 1,
   "rawQuestion": "How can you read response headers in HttpURLConnection?",
   "lesson": "web-api-design",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2360",
@@ -29788,7 +29848,8 @@
   "difficulty": 1,
   "rawQuestion": "How do you handle HTTP response codes in Java and take",
   "lesson": "web-api-design",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2362",
@@ -29800,7 +29861,8 @@
   "difficulty": 2,
   "rawQuestion": "How can you manage sessions in Java HTTP client requests?",
   "lesson": "web-api-design",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2363",
@@ -29863,7 +29925,8 @@
   "difficulty": 2,
   "rawQuestion": "How do you implement Keep-Alive HTTP connections in Java?",
   "lesson": "web-api-design",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2368",
@@ -30081,7 +30144,8 @@
   "difficulty": 3,
   "rawQuestion": "WebSocket reconnection for real-time sports",
   "lesson": "web-api-design",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2386",
@@ -30093,7 +30157,8 @@
   "difficulty": 2,
   "rawQuestion": "Handling HTTP redirects in a travel booking app",
   "lesson": "web-api-design",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2387",
@@ -30143,7 +30208,8 @@
   "difficulty": 2,
   "rawQuestion": "Serialize/deserialize JSON to exchange user data",
   "lesson": "web-api-design",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2391",
@@ -30181,7 +30247,8 @@
   "difficulty": 3,
   "rawQuestion": "Compress JSON with GZIP before sending",
   "lesson": "web-api-design",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2394",
@@ -30193,7 +30260,8 @@
   "difficulty": 3,
   "rawQuestion": "Parallel download of a large video with HTTP ranges",
   "lesson": "web-api-design",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2395",
@@ -30217,7 +30285,8 @@
   "difficulty": 3,
   "rawQuestion": "Two-way chat over WebSockets (server side)",
   "lesson": "web-api-design",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2397",
@@ -30229,7 +30298,8 @@
   "difficulty": 2,
   "rawQuestion": "Download a protected report with HTTP Basic Auth",
   "lesson": "web-api-design",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2398",
@@ -30265,7 +30335,8 @@
   "difficulty": 3,
   "rawQuestion": "Streaming very large JSON responses (news feed)",
   "lesson": "web-api-design",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2401",
@@ -30301,7 +30372,8 @@
   "difficulty": 2,
   "rawQuestion": "Adding API keys via custom HTTP headers",
   "lesson": "web-api-design",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2404",
@@ -30325,7 +30397,8 @@
   "difficulty": 2,
   "rawQuestion": "Reusing HTTP connections with Keep-Alive",
   "lesson": "web-api-design",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2406",
@@ -30362,7 +30435,8 @@
   "difficulty": 3,
   "rawQuestion": "Adding API keys via custom HTTP headers",
   "lesson": "web-api-design",
-  "dupOf": "src-2403"
+  "dupOf": "src-2403",
+  "covered": true
  },
  {
   "id": "src-2409",
@@ -30535,7 +30609,8 @@
   "difficulty": 2,
   "rawQuestion": "Reuse HTTP/TCP connections with Keep-Alive",
   "lesson": "web-api-design",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2423",
@@ -30547,7 +30622,8 @@
   "difficulty": 1,
   "rawQuestion": "Sending JSON in a POST request",
   "lesson": "web-api-design",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2424",
@@ -30770,7 +30846,8 @@
   "difficulty": 3,
   "rawQuestion": "Streaming API responses instead of full load",
   "lesson": "web-api-design",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2442",
@@ -30808,7 +30885,8 @@
   "difficulty": 3,
   "rawQuestion": "Handling HTTP redirects manually",
   "lesson": "web-api-design",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2445",
@@ -30908,7 +30986,8 @@
   "difficulty": 3,
   "rawQuestion": "Calling a gRPC service from Java",
   "lesson": "web-api-design",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2453",
@@ -32273,7 +32352,8 @@
   "difficulty": 3,
   "rawQuestion": "Directory with nearest name lookups",
   "lesson": "web-api-design",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2563",
@@ -34534,7 +34614,8 @@
   "difficulty": 3,
   "rawQuestion": "What is the Foreign Function and Memory API in Java (Java",
   "lesson": "web-api-design",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2748",
@@ -34635,7 +34716,8 @@
   "difficulty": 3,
   "rawQuestion": "What are the advantages of the Vector API over traditional loops",
   "lesson": "web-api-design",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2756",
@@ -34760,7 +34842,8 @@
   "difficulty": 3,
   "rawQuestion": "What is the Vector API, and how does it leverage hardware",
   "lesson": "web-api-design",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2766",
@@ -35234,7 +35317,8 @@
   "difficulty": 3,
   "rawQuestion": "How does the Foreign Function & Memory (FFM) API compare",
   "lesson": "web-api-design",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2804",
@@ -35258,7 +35342,8 @@
   "difficulty": 3,
   "rawQuestion": "How would you use the Vector API to implement matrix",
   "lesson": "web-api-design",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2806",
@@ -35270,7 +35355,8 @@
   "difficulty": 3,
   "rawQuestion": "How does the Vector API compare to parallel streams for",
   "lesson": "web-api-design",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2807",
@@ -35480,7 +35566,8 @@
   "difficulty": 3,
   "rawQuestion": "Accelerating numeric kernels with the Vector API",
   "lesson": "web-api-design",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2824",
@@ -35542,7 +35629,8 @@
   "difficulty": 3,
   "rawQuestion": "Capturing method execution time with dynamic",
   "lesson": "web-api-design",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2829",
@@ -35567,7 +35655,8 @@
   "difficulty": 3,
   "rawQuestion": "Accelerating climate simulation with the Vector API",
   "lesson": "web-api-design",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2831",
@@ -35667,7 +35756,8 @@
   "difficulty": 3,
   "rawQuestion": "Using the Vector API in recommendation engines",
   "lesson": "web-api-design",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2839",
@@ -35980,7 +36070,8 @@
   "difficulty": 3,
   "rawQuestion": "Accelerating numeric kernels with the Vector API",
   "lesson": "web-api-design",
-  "dupOf": "src-2823"
+  "dupOf": "src-2823",
+  "covered": true
  },
  {
   "id": "src-2864",
@@ -36042,7 +36133,8 @@
   "difficulty": 3,
   "rawQuestion": "Capturing method execution time with dynamic",
   "lesson": "web-api-design",
-  "dupOf": "src-2828"
+  "dupOf": "src-2828",
+  "covered": true
  },
  {
   "id": "src-2869",
@@ -36067,7 +36159,8 @@
   "difficulty": 3,
   "rawQuestion": "Accelerating climate simulation with the Vector API",
   "lesson": "web-api-design",
-  "dupOf": "src-2830"
+  "dupOf": "src-2830",
+  "covered": true
  },
  {
   "id": "src-2871",
@@ -36167,7 +36260,8 @@
   "difficulty": 3,
   "rawQuestion": "Using the Vector API in recommendation engines",
   "lesson": "web-api-design",
-  "dupOf": "src-2838"
+  "dupOf": "src-2838",
+  "covered": true
  },
  {
   "id": "src-2879",
@@ -37129,7 +37223,8 @@
   "difficulty": 2,
   "rawQuestion": "How can you integrate NIO with Streams API in Java 8+?",
   "lesson": "web-api-design",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2957",
@@ -37912,7 +38007,8 @@
   "difficulty": 3,
   "rawQuestion": "Resumable file downloads over HTTP (continue after",
   "lesson": "web-api-design",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-3021",
@@ -37936,7 +38032,8 @@
   "difficulty": 3,
   "rawQuestion": "Incrementally tailing a remote HTTP file without re-",
   "lesson": "web-api-design",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-3023",
@@ -38023,7 +38120,8 @@
   "difficulty": 3,
   "rawQuestion": "Processing a huge JSON file without loading it entirely",
   "lesson": "web-api-design",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-3030",
@@ -39183,7 +39281,8 @@
   "difficulty": 1,
   "rawQuestion": "What is the purpose of importing RequestDispatcher?",
   "lesson": "web-api-design",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-3126",
@@ -39195,7 +39294,8 @@
   "difficulty": 1,
   "rawQuestion": "Which classes/interfaces are mandatory for handling HTTP-specific",
   "lesson": "web-api-design",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-3127",

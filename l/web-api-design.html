@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Versioning and pagination · SpringBootJavaInterviewPrep</title>
+<meta name="description" content="REST API versioning and pagination in Spring Boot 4: Spring Framework 7 built-in API versioning with header, query, path or media type resolvers, fixed and baseline versions, required and default versions, deprecation with Deprecation and Sunset headers, and offset versus keyset pagination with Pageable, Page, Slice and Window.">
+<link rel="canonical" href="https://springbootjavainterviewprep.vercel.app/l/web-api-design">
+<meta name="theme-color" content="#f7f8fa">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231d5fd1'/%3E%3Ctext x='16' y='22' font-size='16' text-anchor='middle' fill='white' font-family='monospace'%3E%7B%7D%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="/assets/style.css">
+<script type="module" src="/assets/app.js"></script>
+</head>
+<body>
+<a class="skip" href="#app">Skip to content</a>
+<header class="top">
+  <a class="brand" href="/"><span class="logo" aria-hidden="true">{}</span> SpringBootJavaInterviewPrep</a>
+  <div id="stats" class="stats"></div>
+</header>
+<main id="app" tabindex="-1">
+<!--ssr-->
+<p><a href="/c/web-rest">8. Web and REST</a></p>
+<h1>Versioning and pagination</h1>
+<h2>Say it first</h2>
+<blockquote>For versioning I prefer a header or media type over the path, and in Spring Boot 4 I use the built-in API versioning from Spring Framework 7: I configure where the version comes from, then map methods with version = &quot;1.1&quot;, or a baseline like &quot;1.2+&quot; that also serves later versions, so I only add a method when an endpoint really changes. A missing or unsupported version is a 400 unless I configure a default. When retiring a version I send Deprecation and Sunset headers and watch traffic per version before removing it. For pagination, offset with Pageable is fine for small, admin-style lists, and I return a Slice if no one needs the total. For large or fast-changing feeds I use keyset pagination with an opaque cursor, which costs the same on every page and does not skip or repeat items.</blockquote>
+<h2>Code</h2>
+<h3>Versioning</h3><pre><code>@RestController @RequestMapping(&quot;/v1/accounts&quot;) class AccountControllerV1 { ... }
+@RestController @RequestMapping(&quot;/v2/accounts&quot;) class AccountControllerV2 { ... }   // everything duplicated</code></pre><pre><code>@Configuration
+class ApiVersions implements WebMvcConfigurer {
+    @Override
+    public void configureApiVersioning(ApiVersionConfigurer c) {
+        c.useRequestHeader(&quot;API-Version&quot;)
+         .addSupportedVersions(&quot;1.0&quot;, &quot;1.1&quot;, &quot;2.0&quot;)
+         .setDefaultVersion(&quot;1.0&quot;);
+    }
+}
+
+@GetMapping(path = &quot;/accounts/{id}&quot;, version = &quot;2.0+&quot;)
+AccountV2 get(@PathVariable long id) { ... }      // only the endpoints that changed</code></pre>
+<h3>Pages</h3><pre><code>@GetMapping(&quot;/orders&quot;)
+Page&lt;Order&gt; list(Pageable p) { return orders.findAll(p); }   // entity + unstable JSON shape</code></pre><pre><code>@EnableSpringDataWebSupport(pageSerializationMode = VIA_DTO)
+@Configuration class WebConfig {}
+
+@GetMapping(&quot;/orders&quot;)
+Page&lt;OrderDto&gt; list(@PageableDefault(size = 20) Pageable p) {
+    return orders.findAll(p).map(OrderDto::from);   // serialised as content + page metadata
+}</code></pre>
+<h3>Choosing</h3><pre><code>                 Offset (page, size)        Keyset (cursor)
+Jump to page N   yes                        no
+Total count      yes (Page), extra query    no
+Deep pages       slower and slower          constant cost
+Data changes     duplicates or gaps         stable
+Needs            any sort                   unique indexed sort key
+Fits             admin tables, small lists  feeds, exports, infinite scroll</code></pre>
+<h2>Things candidates get wrong</h2>
+<ol><li><p><strong>Myth:</strong> Every release needs a new API version.</p><p><strong>Correction:</strong> Only breaking changes do. Adding optional fields or endpoints is backward compatible.</p></li><li><p><strong>Myth:</strong> Versioning in the path is the only correct way.</p><p><strong>Correction:</strong> Path, header, query and media type all work. The path is visible and cache friendly; headers keep URLs stable. Be consistent.</p></li><li><p><strong>Myth:</strong> Page and Slice cost the same.</p><p><strong>Correction:</strong> Page runs an extra count query for the total; Slice fetches one extra row to know whether a next page exists.</p></li><li><p><strong>Myth:</strong> Offset pagination is always fine with an index.</p><p><strong>Correction:</strong> The database still walks past every skipped row, so deep pages get slower, and results shift when rows are inserted.</p></li><li><p><strong>Myth:</strong> A client can send size=1000000 safely.</p><p><strong>Correction:</strong> Spring Data caps the page size (2000 by default); set a lower limit that fits your API.</p></li></ol>
+<h2>Follow-up questions</h2>
+<details><summary>What counts as a breaking change?</summary><p>Removing or renaming a field, changing a type or meaning, making an optional field required, changing status codes or error shapes clients rely on, and tightening validation.</p></details>
+<details><summary>How do you evolve without versioning at all?</summary><p>Only add, never remove or change meaning; make clients ignore unknown fields; and use expand-and-contract migrations where both shapes exist for a while.</p></details>
+<details><summary>Why does keyset pagination need a tie breaker?</summary><p>If many rows share the same sort value, a cursor on that value alone can skip or repeat rows. Adding the unique id makes the order total.</p></details>
+<details><summary>What are Spring Data&#39;s pageable defaults?</summary><p>Page 0, size 20 when nothing is given, and a maximum size of 2000. Both can be changed with spring.data.web.pageable properties.</p></details>
+<details><summary>How do REST clients send the version?</summary><p>Spring&#39;s RestClient and WebClient can be configured with an API version inserter that adds it to every request as a header, query parameter or path segment.</p></details>
+<p>The interactive demo and scored review load with JavaScript.</p>
+<!--/ssr-->
+</main>
+<noscript><p class="wrap">The interactive demos need JavaScript. The lesson text above still works without it.</p></noscript>
+<footer class="foot"><p>Java 25 LTS · Spring Boot 4.x · Progress stays in your browser.</p></footer>
+</body>
+</html>

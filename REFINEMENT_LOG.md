@@ -166,3 +166,6 @@
 
 ## 2026-11-30 — Global exception handling
 - Added the global exception handling lesson: resolver chain, @RestControllerAdvice with ProblemDetail, @ResponseStatus, handler precedence, /error fallback, leaks, and filter exceptions.
+
+## 2026-11-30 — Versioning and pagination
+- Added the versioning and pagination lesson: Spring Framework 7 API versioning (resolvers, baseline versions, defaults, deprecation headers) and offset vs keyset pagination.

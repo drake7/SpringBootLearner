@@ -20,6 +20,11 @@ const ROUTES = ['/', '/progress', ...CHAPTERS.map((c) => `/c/${c.id}`),
 
 // Per-lesson flow checks: open a scenario tab, jump to the end, expect the computed outcome.
 const DEMO_CHECKS = {
+  'web-api-design': [
+    { scenario: 'missing', outcome: '400 without a version' },
+    { scenario: 'offset', outcome: 'Slow deep pages, shifting results' },
+    { scenario: 'keyset', outcome: 'Constant cost, stable pages' },
+  ],
   'web-exception-handling': [
     { scenario: 'nohandler', outcome: '500 from Boot\'s /error' },
     { scenario: 'leak', outcome: 'Internal details leaked' },
