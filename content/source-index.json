@@ -5127,7 +5127,8 @@
   "difficulty": 2,
   "rawQuestion": "How do you test exception handling in Spring Boot REST APIs?",
   "lesson": "web-exception-handling",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0416",
@@ -6295,7 +6296,8 @@
   "difficulty": 1,
   "rawQuestion": "How do you handle exceptions in Java web applications?",
   "lesson": "web-exception-handling",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0511",
@@ -6432,7 +6434,8 @@
   "difficulty": 3,
   "rawQuestion": "How can you handle errors in a RESTful service using Spring?",
   "lesson": "web-exception-handling",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0522",
@@ -7260,7 +7263,8 @@
   "difficulty": 3,
   "rawQuestion": "How do you design error handling for REST APIs?",
   "lesson": "web-exception-handling",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0587",
@@ -7862,7 +7866,8 @@
   "difficulty": 1,
   "rawQuestion": "JAX-RS Exception Handling",
   "lesson": "web-exception-handling",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0635",
@@ -15740,7 +15745,8 @@
   "difficulty": 3,
   "rawQuestion": "How do you handle exceptions globally in Spring Boot?",
   "lesson": "web-exception-handling",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-1256",
@@ -21821,7 +21827,8 @@
   "difficulty": 2,
   "rawQuestion": "Centralized Exception Handling",
   "lesson": "web-exception-handling",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-1727",
@@ -21934,7 +21941,8 @@
   "difficulty": 2,
   "rawQuestion": "Global Exception Handling with Custom Messages",
   "lesson": "web-exception-handling",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-1736",
@@ -22331,7 +22339,8 @@
   "difficulty": 2,
   "rawQuestion": "Exception Translation in Repositories",
   "lesson": "web-exception-handling",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-1767",
@@ -22447,7 +22456,8 @@
   "difficulty": 2,
   "rawQuestion": "Global Error Payload (Problem+JSON)",
   "lesson": "web-exception-handling",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-1776",
@@ -22652,7 +22662,8 @@
   "difficulty": 2,
   "rawQuestion": "@ControllerAdvice +",
   "lesson": "web-exception-handling",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-1792",
@@ -22792,7 +22803,8 @@
   "difficulty": 2,
   "rawQuestion": "Custom ErrorController for HTML Error Page",
   "lesson": "web-exception-handling",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-1803",

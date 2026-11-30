@@ -163,3 +163,6 @@
 
 ## 2026-11-30 — Idempotency
 - Added the idempotency review lesson: retries and double charges, Idempotency-Key with stored responses, concurrent retries (409), key reuse (422), expiry, and consumer deduplication.
+
+## 2026-11-30 — Global exception handling
+- Added the global exception handling lesson: resolver chain, @RestControllerAdvice with ProblemDetail, @ResponseStatus, handler precedence, /error fallback, leaks, and filter exceptions.

@@ -362,7 +362,7 @@
  "web-exception-handling": {
   "total": 12,
   "unique": 12,
-  "covered": 0
+  "covered": 12
  },
  "web-idempotency": {
   "total": 2,

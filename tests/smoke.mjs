@@ -20,6 +20,11 @@ const ROUTES = ['/', '/progress', ...CHAPTERS.map((c) => `/c/${c.id}`),
 
 // Per-lesson flow checks: open a scenario tab, jump to the end, expect the computed outcome.
 const DEMO_CHECKS = {
+  'web-exception-handling': [
+    { scenario: 'nohandler', outcome: '500 from Boot\'s /error' },
+    { scenario: 'leak', outcome: 'Internal details leaked' },
+    { scenario: 'filter', outcome: 'Advice never sees filter errors' },
+  ],
   'web-idempotency': [
     { scenario: 'retry', outcome: 'Customer charged twice' },
     { scenario: 'concurrent', outcome: 'Second request gets 409 while in flight' },

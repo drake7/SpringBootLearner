@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Global exception handling · SpringBootJavaInterviewPrep</title>
+<meta name="description" content="Spring Boot global exception handling explained: @RestControllerAdvice and @ExceptionHandler, ProblemDetail and RFC 9457, the HandlerExceptionResolver chain, @ResponseStatus and ResponseStatusException, which handler wins, Boot&#39;s /error and BasicErrorController, not leaking internals, and why advice never sees exceptions from filters.">
+<link rel="canonical" href="https://springbootjavainterviewprep.vercel.app/l/web-exception-handling">
+<meta name="theme-color" content="#f7f8fa">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231d5fd1'/%3E%3Ctext x='16' y='22' font-size='16' text-anchor='middle' fill='white' font-family='monospace'%3E%7B%7D%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="/assets/style.css">
+<script type="module" src="/assets/app.js"></script>
+</head>
+<body>
+<a class="skip" href="#app">Skip to content</a>
+<header class="top">
+  <a class="brand" href="/"><span class="logo" aria-hidden="true">{}</span> SpringBootJavaInterviewPrep</a>
+  <div id="stats" class="stats"></div>
+</header>
+<main id="app" tabindex="-1">
+<!--ssr-->
+<p><a href="/c/web-rest">8. Web and REST</a></p>
+<h1>Global exception handling</h1>
+<h2>Say it first</h2>
+<blockquote>I handle exceptions centrally with a @RestControllerAdvice that extends ResponseEntityExceptionHandler, so both my own exceptions and Spring MVC&#39;s built-in ones come back as RFC 9457 ProblemDetail with application/problem+json. When a controller throws, DispatcherServlet runs its resolver chain: @ExceptionHandler methods first, with handlers in the controller before advice and the closest exception type winning, then @ResponseStatus, then the defaults for standard MVC exceptions. Anything left falls through to Spring Boot&#39;s /error page, which hides the message by default. For unexpected errors I return a generic message with a trace id and log the stack trace, so nothing internal leaks. And I remember that advice only covers controllers; exceptions thrown in filters never reach it.</blockquote>
+<h2>Code</h2>
+<h3>Handler</h3><pre><code>@GetMapping(&quot;/{id}&quot;)
+ResponseEntity&lt;?&gt; get(@PathVariable long id) {
+    try {
+        return ResponseEntity.ok(service.find(id));
+    } catch (Exception e) {
+        return ResponseEntity.status(500).body(e.getMessage());   // leaks, inconsistent
+    }
+}</code></pre><pre><code>@GetMapping(&quot;/{id}&quot;)
+OrderDto get(@PathVariable long id) {
+    return service.find(id);                // throws OrderNotFoundException
+}
+
+@ExceptionHandler
+ProblemDetail notFound(OrderNotFoundException e) {
+    return ProblemDetail.forStatusAndDetail(HttpStatus.NOT_FOUND, &quot;Order &quot; + e.id() + &quot; does not exist&quot;);
+}</code></pre>
+<h3>Own exception type</h3><pre><code>class QuotaExceededException extends ErrorResponseException {
+    QuotaExceededException(int limit) {
+        super(HttpStatus.TOO_MANY_REQUESTS, problem(limit), null);
+    }
+    private static ProblemDetail problem(int limit) {
+        ProblemDetail pd = ProblemDetail.forStatus(HttpStatus.TOO_MANY_REQUESTS);
+        pd.setType(URI.create(&quot;https://api.example.com/problems/quota&quot;));
+        pd.setTitle(&quot;Quota exceeded&quot;);
+        pd.setProperty(&quot;limit&quot;, limit);
+        return pd;
+    }
+}</code></pre>
+<h3>Settings</h3><pre><code>spring:
+  mvc:
+    problemdetails:
+      enabled: true          # Spring MVC exceptions as ProblemDetail without a custom advice
+server:
+  error:
+    include-message: never   # defaults: keep internals out of /error responses
+    include-stacktrace: never</code></pre>
+<h2>Things candidates get wrong</h2>
+<ol><li><p><strong>Myth:</strong> @ControllerAdvice catches every exception in the application.</p><p><strong>Correction:</strong> It handles exceptions from controller methods dispatched by DispatcherServlet. Filters, async threads and scheduled jobs are outside it.</p></li><li><p><strong>Myth:</strong> The first matching @ExceptionHandler in the file wins.</p><p><strong>Correction:</strong> Handlers in the controller come first; within advice the closest exception type wins, and advice beans are ordered with @Order.</p></li><li><p><strong>Myth:</strong> Returning e.getMessage() is harmless.</p><p><strong>Correction:</strong> Messages from drivers and libraries often contain SQL, paths or data. Return a generic detail and log the rest.</p></li><li><p><strong>Myth:</strong> Every error should be 500 or 400.</p><p><strong>Correction:</strong> Use the status that tells the client what to do: 404, 409, 422, 429 and 503 each mean something different.</p></li><li><p><strong>Myth:</strong> ProblemDetail requires a library.</p><p><strong>Correction:</strong> It is part of Spring Framework since 6.0 and implements RFC 9457, which replaced RFC 7807.</p></li></ol>
+<h2>Follow-up questions</h2>
+<details><summary>What goes in the &quot;type&quot; field of a ProblemDetail?</summary><p>A URI that identifies the kind of problem, ideally a page documenting it. Clients branch on type, not on the human-readable title. The default is about:blank.</p></details>
+<details><summary>How do you localise error messages?</summary><p>Spring resolves ProblemDetail title and detail through a MessageSource using message codes, so you can provide translations in resource bundles.</p></details>
+<details><summary>How do you test exception handling?</summary><p>With MockMvc (or MockMvcTester) in a @WebMvcTest slice: trigger the exception, then assert the status, content type and JSON fields.</p></details>
+<details><summary>What happens to exceptions in @Async methods?</summary><p>A void @Async method&#39;s exception goes to an AsyncUncaughtExceptionHandler; a CompletableFuture result carries it. No HTTP advice is involved.</p></details>
+<details><summary>Should you return 422 or 400 for validation errors?</summary><p>Spring uses 400 by default. Some teams use 422 for well-formed but semantically invalid input. Pick one and document it.</p></details>
+<p>The interactive demo and scored review load with JavaScript.</p>
+<!--/ssr-->
+</main>
+<noscript><p class="wrap">The interactive demos need JavaScript. The lesson text above still works without it.</p></noscript>
+<footer class="foot"><p>Java 25 LTS · Spring Boot 4.x · Progress stays in your browser.</p></footer>
+</body>
+</html>
