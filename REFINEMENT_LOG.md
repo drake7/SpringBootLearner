@@ -139,3 +139,6 @@
 
 ## 2026-11-30 — Volatile and the memory model
 - Added the volatile and Java memory model lesson: stale flags, happens-before, safe publication, double-checked locking, final fields, plus predict and quiz. Stop-flag and volatile counter behavior checked on a JDK.
+
+## 2026-11-30 — Synchronizers
+- Added the synchronizers lesson: CountDownLatch and the never-opening latch, Semaphore, CyclicBarrier, bounded BlockingQueue backpressure, plus a quiz.

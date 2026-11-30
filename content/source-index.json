@@ -26335,7 +26335,8 @@
   "difficulty": 2,
   "rawQuestion": "How does CountDownLatch work in Java concurrency?",
   "lesson": "cc-sync-utilities",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2095",
@@ -26360,7 +26361,8 @@
   "difficulty": 3,
   "rawQuestion": "What is CyclicBarrier, and when should it be used?",
   "lesson": "cc-sync-utilities",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2097",
@@ -26549,7 +26551,8 @@
   "difficulty": 2,
   "rawQuestion": "How does the Semaphore class work in Java concurrency?",
   "lesson": "cc-sync-utilities",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2112",
@@ -26561,7 +26564,8 @@
   "difficulty": 2,
   "rawQuestion": "Explain CyclicBarrier with an example.",
   "lesson": "cc-sync-utilities",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2113",
@@ -26573,7 +26577,8 @@
   "difficulty": 2,
   "rawQuestion": "What is BlockingQueue, and how is it useful?",
   "lesson": "cc-sync-utilities",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2114",
@@ -26597,7 +26602,8 @@
   "difficulty": 3,
   "rawQuestion": "What is the Phaser class, and when should it be used?",
   "lesson": "cc-sync-utilities",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2116",
@@ -26609,7 +26615,8 @@
   "difficulty": 3,
   "rawQuestion": "What is Exchanger in Java, and how does it work?",
   "lesson": "cc-sync-utilities",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2117",
@@ -26745,7 +26752,8 @@
   "difficulty": 1,
   "rawQuestion": "What is the Phaser class in Java, and how does it improve",
   "lesson": "cc-sync-utilities",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2128",
@@ -26874,7 +26882,8 @@
   "difficulty": 2,
   "rawQuestion": "Difference between Semaphore and CountDownLatch. When",
   "lesson": "cc-sync-utilities",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2138",
@@ -26950,7 +26959,8 @@
   "difficulty": 2,
   "rawQuestion": "When would you use a BlockingQueue vs. an Exchanger?",
   "lesson": "cc-sync-utilities",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2144",
@@ -26962,7 +26972,8 @@
   "difficulty": 3,
   "rawQuestion": "How does DelayQueue work, and where is it useful?",
   "lesson": "cc-sync-utilities",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2145",
@@ -26974,7 +26985,8 @@
   "difficulty": 3,
   "rawQuestion": "What is PriorityBlockingQueue, and how does it order elements?",
   "lesson": "cc-sync-utilities",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2146",
@@ -27048,7 +27060,8 @@
   "difficulty": 3,
   "rawQuestion": "Explain a real-world case where Phaser is more suitable than",
   "lesson": "cc-sync-utilities",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2152",
@@ -27452,7 +27465,8 @@
   "difficulty": 3,
   "rawQuestion": "Multi-phase work where everyone must rendezvous",
   "lesson": "cc-sync-utilities",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2184",
@@ -27607,7 +27621,8 @@
   "difficulty": 3,
   "rawQuestion": "Multi-phase workers that must rendezvous at each step",
   "lesson": "cc-sync-utilities",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2196",
@@ -27730,7 +27745,8 @@
   "difficulty": 3,
   "rawQuestion": "Dynamic team size across phases (CyclicBarrier won’t fit)",
   "lesson": "cc-sync-utilities",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2206",
@@ -27980,7 +27996,8 @@
   "difficulty": 3,
   "rawQuestion": "Double-buffer handoff between two threads (Exchanger)",
   "lesson": "cc-sync-utilities",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2226",
@@ -31216,7 +31233,8 @@
   "difficulty": 3,
   "rawQuestion": "What is BlockingQueue, and how is it used in producer-",
   "lesson": "cc-sync-utilities",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2492",
@@ -31734,7 +31752,8 @@
   "difficulty": 3,
   "rawQuestion": "What is PriorityBlockingQueue, and where is it useful?",
   "lesson": "cc-sync-utilities",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2533",
@@ -31746,7 +31765,8 @@
   "difficulty": 3,
   "rawQuestion": "What is DelayQueue, and how does it work?",
   "lesson": "cc-sync-utilities",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2534",
@@ -32840,7 +32860,8 @@
   "difficulty": 3,
   "rawQuestion": "Zero-buffer handoff between threads (rendezvous)",
   "lesson": "cc-sync-utilities",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2624",

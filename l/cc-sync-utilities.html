@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Latches, barriers, semaphores, queues · SpringBootJavaInterviewPrep</title>
+<meta name="description" content="Java synchronizers explained: CountDownLatch, Semaphore, CyclicBarrier, Phaser, Exchanger and BlockingQueue, with examples of waiting for startup tasks, limiting concurrent calls, running in rounds, backpressure, and why every wait needs a timeout.">
+<link rel="canonical" href="https://springbootjavainterviewprep.vercel.app/l/cc-sync-utilities">
+<meta name="theme-color" content="#f7f8fa">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231d5fd1'/%3E%3Ctext x='16' y='22' font-size='16' text-anchor='middle' fill='white' font-family='monospace'%3E%7B%7D%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="/assets/style.css">
+<script type="module" src="/assets/app.js"></script>
+</head>
+<body>
+<a class="skip" href="#app">Skip to content</a>
+<header class="top">
+  <a class="brand" href="/"><span class="logo" aria-hidden="true">{}</span> SpringBootJavaInterviewPrep</a>
+  <div id="stats" class="stats"></div>
+</header>
+<main id="app" tabindex="-1">
+<!--ssr-->
+<p><a href="/c/concurrency">3. Concurrency</a></p>
+<h1>Latches, barriers, semaphores, queues</h1>
+<h2>Say it first</h2>
+<blockquote>For coordination I use the java.util.concurrent synchronizers instead of wait and notify. A CountDownLatch waits until N tasks are done and is single-use; a Semaphore limits how many threads can do something at once, which is how I cap calls to a fragile dependency; a CyclicBarrier makes a fixed group wait for each other each round and resets; and a bounded BlockingQueue connects producers and consumers with built-in backpressure. Two rules: release or count down in finally, because a missed signal leaves others waiting forever, and always wait with a timeout so a bug becomes an error instead of a hang.</blockquote>
+<h2>Code</h2>
+<h3>Signals in finally</h3><pre><code>executor.submit(() -&gt; {
+    warm(cache);
+    latch.countDown();       // skipped if warm() throws
+});</code></pre><pre><code>executor.submit(() -&gt; {
+    try {
+        warm(cache);
+    } finally {
+        latch.countDown();
+    }
+});</code></pre>
+<h3>Queues</h3><pre><code>BlockingQueue&lt;Event&gt; q = new LinkedBlockingQueue&lt;&gt;();   // capacity Integer.MAX_VALUE</code></pre><pre><code>BlockingQueue&lt;Event&gt; q = new ArrayBlockingQueue&lt;&gt;(10_000);
+if (!q.offer(event, 100, TimeUnit.MILLISECONDS)) {
+    dropped.increment();     // or reject upstream
+}</code></pre>
+<h3>Choosing</h3><pre><code>Wait until N tasks finish, once         CountDownLatch
+Allow at most N at the same time        Semaphore
+N threads meet every round              CyclicBarrier
+Parties join and leave between rounds   Phaser
+Hand work from producers to consumers   BlockingQueue (bounded)
+Wait for results of N tasks             ExecutorService.invokeAll / CompletableFuture.allOf</code></pre>
+<h2>Things candidates get wrong</h2>
+<ol><li><p><strong>Myth:</strong> A CountDownLatch can be reset and reused.</p><p><strong>Correction:</strong> It is one-shot. Use CyclicBarrier or Phaser for repeated rounds.</p></li><li><p><strong>Myth:</strong> A Semaphore permit belongs to the thread that acquired it.</p><p><strong>Correction:</strong> Permits are just a count. Any thread can release, which is why releasing without acquiring silently adds permits.</p></li><li><p><strong>Myth:</strong> A Semaphore limits requests per second.</p><p><strong>Correction:</strong> It limits how many run at the same time. Rate limiting needs a different tool, such as a token bucket.</p></li><li><p><strong>Myth:</strong> LinkedBlockingQueue is bounded.</p><p><strong>Correction:</strong> Without a capacity argument it is effectively unbounded (Integer.MAX_VALUE).</p></li><li><p><strong>Myth:</strong> await() without a timeout is fine if the code is correct.</p><p><strong>Correction:</strong> Bugs, exceptions and lost signals happen. A timeout turns a silent hang into a visible error.</p></li></ol>
+<h2>Follow-up questions</h2>
+<details><summary>CountDownLatch or CompletableFuture.allOf?</summary><p>If the tasks return results or may fail, CompletableFuture.allOf (or invokeAll) is better, because it carries results and exceptions. A latch only counts, so failures must be tracked separately.</p></details>
+<details><summary>How do you implement a bulkhead with plain Java?</summary><p>A Semaphore with N permits around the call, tryAcquire with a short timeout, and release in finally. It works the same with platform and virtual threads.</p></details>
+<details><summary>What is the difference between CyclicBarrier and Phaser?</summary><p>A CyclicBarrier has a fixed number of parties. A Phaser lets parties register and deregister between phases, and supports tiering for large numbers of parties.</p></details>
+<details><summary>What does a SynchronousQueue do?</summary><p>It has no capacity: each put waits for a matching take. Executors.newCachedThreadPool uses it, so every new task either goes straight to an idle thread or creates a new one.</p></details>
+<details><summary>What memory guarantees do these give?</summary><p>Actions before countDown happen-before await returns; actions before release happen-before a later acquire succeeds; putting into a BlockingQueue happens-before the element is taken.</p></details>
+<p>The interactive demo and scored review load with JavaScript.</p>
+<!--/ssr-->
+</main>
+<noscript><p class="wrap">The interactive demos need JavaScript. The lesson text above still works without it.</p></noscript>
+<footer class="foot"><p>Java 25 LTS · Spring Boot 4.x · Progress stays in your browser.</p></footer>
+</body>
+</html>

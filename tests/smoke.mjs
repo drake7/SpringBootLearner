@@ -20,6 +20,11 @@ const ROUTES = ['/', '/progress', ...CHAPTERS.map((c) => `/c/${c.id}`),
 
 // Per-lesson flow checks: open a scenario tab, jump to the end, expect the computed outcome.
 const DEMO_CHECKS = {
+  'cc-sync-utilities': [
+    { scenario: 'hang', outcome: 'await() hangs forever' },
+    { scenario: 'semaphore', outcome: 'At most 5 calls at once' },
+    { scenario: 'queue', outcome: 'Producer slowed to consumer speed' },
+  ],
   'cc-volatile-jmm': [
     { scenario: 'flag', outcome: 'Worker never sees the stop flag' },
     { scenario: 'publish', outcome: 'Reader sees the full config' },

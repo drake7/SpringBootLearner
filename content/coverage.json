@@ -42,7 +42,7 @@
  "cc-sync-utilities": {
   "total": 21,
   "unique": 21,
-  "covered": 0
+  "covered": 21
  },
  "cc-thread-lifecycle": {
   "total": 61,
