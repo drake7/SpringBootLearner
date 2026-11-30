@@ -356,7 +356,7 @@ export const CHAPTERS = [
         kind: "quiz",
         predict: false,
         tier: "free",
-        ready: false
+        ready: true
       },
       {
         id: "spring-scopes",

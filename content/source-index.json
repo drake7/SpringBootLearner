@@ -2409,7 +2409,8 @@
   "difficulty": 3,
   "rawQuestion": "Implementing dependency injection via custom",
   "lesson": "spring-ioc-di",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0202",
@@ -6132,7 +6133,8 @@
   "difficulty": 3,
   "rawQuestion": "Explain the concept of dependency injection in Spring.",
   "lesson": "spring-ioc-di",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0512",
@@ -6289,7 +6291,8 @@
   "difficulty": 3,
   "rawQuestion": "Explain @Scheduled in Spring and how it is used.",
   "lesson": "spring-ioc-di",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0525",
@@ -6398,7 +6401,8 @@
   "difficulty": 2,
   "rawQuestion": "What is the difference between @Component, @Service, and",
   "lesson": "spring-ioc-di",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0534",
@@ -9350,7 +9354,8 @@
   "difficulty": 2,
   "rawQuestion": "How does Dependency Injection (DI) relate to the Dependency",
   "lesson": "spring-ioc-di",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0780",
@@ -9362,7 +9367,8 @@
   "difficulty": 2,
   "rawQuestion": "What are the different types of Dependency Injection in Java?",
   "lesson": "spring-ioc-di",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0781",
@@ -9578,7 +9584,8 @@
   "difficulty": 2,
   "rawQuestion": "What is Dependency Injection in Spring, and how is it",
   "lesson": "spring-ioc-di",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0799",
@@ -10562,7 +10569,8 @@
   "difficulty": 2,
   "rawQuestion": "Dependency Injection vs Service Locator — refactor",
   "lesson": "spring-ioc-di",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0881",
@@ -14390,7 +14398,8 @@
   "difficulty": 1,
   "rawQuestion": "Spring Core Concepts",
   "lesson": "spring-ioc-di",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-1200",
@@ -14560,7 +14569,8 @@
   "difficulty": 1,
   "rawQuestion": "What is @Service in Spring, and how does it differ from",
   "lesson": "spring-ioc-di",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-1214",
@@ -15401,7 +15411,8 @@
   "difficulty": 2,
   "rawQuestion": "What is ApplicationEventPublisher in Spring, and how are events",
   "lesson": "spring-ioc-di",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-1284",
@@ -15437,7 +15448,8 @@
   "difficulty": 2,
   "rawQuestion": "What is the difference between @Configuration and @Component",
   "lesson": "spring-ioc-di",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-1287",
@@ -15473,7 +15485,8 @@
   "difficulty": 3,
   "rawQuestion": "How does Spring resolve bean ambiguity when multiple candidates",
   "lesson": "spring-ioc-di",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-1290",
@@ -15509,7 +15522,8 @@
   "difficulty": 2,
   "rawQuestion": "What is @Lazy in Spring, and when should it be used?",
   "lesson": "spring-ioc-di",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-1293",
@@ -15593,7 +15607,8 @@
   "difficulty": 2,
   "rawQuestion": "What are Application Events in Spring?",
   "lesson": "spring-ioc-di",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-1300",
@@ -15749,7 +15764,8 @@
   "difficulty": 2,
   "rawQuestion": "How do you add custom initialization logic in a Spring Bean?",
   "lesson": "spring-ioc-di",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-1313",
@@ -15761,7 +15777,8 @@
   "difficulty": 2,
   "rawQuestion": "How do you handle bean destruction in Spring?",
   "lesson": "spring-ioc-di",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-1314",
@@ -15821,7 +15838,8 @@
   "difficulty": 1,
   "rawQuestion": "What is Dependency Injection in Spring?",
   "lesson": "spring-ioc-di",
-  "dupOf": "src-0798"
+  "dupOf": "src-0798",
+  "covered": true
  },
  {
   "id": "src-1319",
@@ -15833,7 +15851,8 @@
   "difficulty": 2,
   "rawQuestion": "Types of Dependency Injection in Spring",
   "lesson": "spring-ioc-di",
-  "dupOf": "src-0798"
+  "dupOf": "src-0798",
+  "covered": true
  },
  {
   "id": "src-1320",
@@ -15845,7 +15864,8 @@
   "difficulty": 2,
   "rawQuestion": "How Spring Performs Injection Internally",
   "lesson": "spring-ioc-di",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-1321",
@@ -15869,7 +15889,8 @@
   "difficulty": 3,
   "rawQuestion": "Best Practices to Mention in Interviews",
   "lesson": "spring-ioc-di",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-1323",
@@ -15881,7 +15902,8 @@
   "difficulty": 3,
   "rawQuestion": "What happens when Spring finds multiple beans of the same type?",
   "lesson": "spring-ioc-di",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-1324",
@@ -16469,7 +16491,8 @@
   "difficulty": 3,
   "rawQuestion": "How do you implement audit trails and make logs tamper-evident?",
   "lesson": "spring-ioc-di",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-1373",
@@ -18989,7 +19012,8 @@
   "difficulty": 2,
   "rawQuestion": "What is the difference between dynamic-update and dynamic-",
   "lesson": "spring-ioc-di",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-1583",
@@ -19337,7 +19361,8 @@
   "difficulty": 2,
   "rawQuestion": "What is the difference between Session.save() and",
   "lesson": "spring-ioc-di",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-1612",
@@ -19542,7 +19567,8 @@
   "difficulty": 2,
   "rawQuestion": "What is the difference between save(), persist(), and",
   "lesson": "spring-ioc-di",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-1629",
@@ -19830,7 +19856,8 @@
   "difficulty": 3,
   "rawQuestion": "What is the purpose of",
   "lesson": "spring-ioc-di",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-1653",
@@ -20094,7 +20121,8 @@
   "difficulty": 2,
   "rawQuestion": "What is the difference between getSingleResult() and",
   "lesson": "spring-ioc-di",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-1675",
@@ -20154,7 +20182,8 @@
   "difficulty": 2,
   "rawQuestion": "What is the difference between save(), persist(), and",
   "lesson": "spring-ioc-di",
-  "dupOf": "src-1628"
+  "dupOf": "src-1628",
+  "covered": true
  },
  {
   "id": "src-1680",
@@ -20238,7 +20267,8 @@
   "difficulty": 2,
   "rawQuestion": "What is the difference between save(), persist(), and",
   "lesson": "spring-ioc-di",
-  "dupOf": "src-1628"
+  "dupOf": "src-1628",
+  "covered": true
  },
  {
   "id": "src-1687",
@@ -20370,7 +20400,8 @@
   "difficulty": 2,
   "rawQuestion": "What is the difference between session.createQuery() and",
   "lesson": "spring-ioc-di",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-1698",
@@ -20394,7 +20425,8 @@
   "difficulty": 1,
   "rawQuestion": "What is the difference between session.save() and",
   "lesson": "spring-ioc-di",
-  "dupOf": "src-1611"
+  "dupOf": "src-1611",
+  "covered": true
  },
  {
   "id": "src-1700",
@@ -20526,7 +20558,8 @@
   "difficulty": 1,
   "rawQuestion": "What is the difference between session.save() and",
   "lesson": "spring-ioc-di",
-  "dupOf": "src-1611"
+  "dupOf": "src-1611",
+  "covered": true
  },
  {
   "id": "src-1711",
@@ -20538,7 +20571,8 @@
   "difficulty": 2,
   "rawQuestion": "What is the difference between session.update() and",
   "lesson": "spring-ioc-di",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-1712",
@@ -20574,7 +20608,8 @@
   "difficulty": 2,
   "rawQuestion": "What is the difference between session.close() and",
   "lesson": "spring-ioc-di",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-1715",
@@ -20634,7 +20669,8 @@
   "difficulty": 2,
   "rawQuestion": "Using Dependency Injection in a Spring Application",
   "lesson": "spring-ioc-di",
-  "dupOf": "src-0798"
+  "dupOf": "src-0798",
+  "covered": true
  },
  {
   "id": "src-1720",
@@ -20743,7 +20779,8 @@
   "difficulty": 2,
   "rawQuestion": "Using @Component for Bean Creation",
   "lesson": "spring-ioc-di",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-1729",
@@ -20755,7 +20792,8 @@
   "difficulty": 2,
   "rawQuestion": "Using @Service for Business Logic",
   "lesson": "spring-ioc-di",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-1730",
@@ -20767,7 +20805,8 @@
   "difficulty": 2,
   "rawQuestion": "Autowiring Beans in Spring",
   "lesson": "spring-ioc-di",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-1731",
@@ -20779,7 +20818,8 @@
   "difficulty": 2,
   "rawQuestion": "Creating Custom Bean Definitions",
   "lesson": "spring-ioc-di",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-1732",
@@ -20839,7 +20879,8 @@
   "difficulty": 2,
   "rawQuestion": "Defining Relationships Between Entities",
   "lesson": "spring-ioc-di",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-1737",
@@ -21043,7 +21084,8 @@
   "difficulty": 2,
   "rawQuestion": "Tweaking Bean Definitions Before Instantiation",
   "lesson": "spring-ioc-di",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-1754",
@@ -21067,7 +21109,8 @@
   "difficulty": 2,
   "rawQuestion": "Choosing Between Multiple Bean Candidates",
   "lesson": "spring-ioc-di",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-1756",
@@ -21127,7 +21170,8 @@
   "difficulty": 2,
   "rawQuestion": "Using SpEL for Configuration",
   "lesson": "spring-ioc-di",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-1761",
@@ -21151,7 +21195,8 @@
   "difficulty": 2,
   "rawQuestion": "Global Type Conversion",
   "lesson": "spring-ioc-di",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-1763",
@@ -21405,7 +21450,8 @@
   "difficulty": 2,
   "rawQuestion": "Enabling GZIP Compression",
   "lesson": "spring-ioc-di",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-1784",
@@ -22113,7 +22159,8 @@
   "difficulty": 2,
   "rawQuestion": "Temporal & Time Zones (Store UTC, display in user",
   "lesson": "spring-ioc-di",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-1843",
@@ -22125,7 +22172,8 @@
   "difficulty": 2,
   "rawQuestion": "Soft Deletes (logical delete + transparent reads)",
   "lesson": "spring-ioc-di",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-1844",
@@ -22149,7 +22197,8 @@
   "difficulty": 2,
   "rawQuestion": "Dynamic Updates (update only changed columns)",
   "lesson": "spring-ioc-di",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-1846",
@@ -22161,7 +22210,8 @@
   "difficulty": 2,
   "rawQuestion": "Select-Before-Update (avoid overwriting with stale",
   "lesson": "spring-ioc-di",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-1847",
@@ -22425,7 +22475,8 @@
   "difficulty": 2,
   "rawQuestion": "@Subselect / Read-Only Views (map a DB view as an",
   "lesson": "spring-ioc-di",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-1869",
@@ -22485,7 +22536,8 @@
   "difficulty": 2,
   "rawQuestion": "Detach/Clear & Re-load (guarantee a fresh read after",
   "lesson": "spring-ioc-di",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-1874",
@@ -22654,7 +22706,8 @@
   "difficulty": 2,
   "rawQuestion": "Chunk-Oriented Processing (read 1M CSV rows in",
   "lesson": "spring-ioc-di",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-1888",
@@ -22678,7 +22731,8 @@
   "difficulty": 2,
   "rawQuestion": "Restartability (resume a failed job where it left off)",
   "lesson": "spring-ioc-di",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-1890",
@@ -22702,7 +22756,8 @@
   "difficulty": 2,
   "rawQuestion": "JobParameters and Uniqueness (rerun the job with",
   "lesson": "spring-ioc-di",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-1892",
@@ -22726,7 +22781,8 @@
   "difficulty": 3,
   "rawQuestion": "Scheduling Batch Jobs (run payroll at midnight on",
   "lesson": "spring-ioc-di",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-1894",
@@ -22810,7 +22866,8 @@
   "difficulty": 3,
   "rawQuestion": "Message Ordering (guarantee per-customer order)",
   "lesson": "spring-ioc-di",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-1901",
@@ -24166,7 +24223,8 @@
   "difficulty": 2,
   "rawQuestion": "Dependency Injection, UserService depends on",
   "lesson": "spring-ioc-di",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2014",
@@ -24886,7 +24944,8 @@
   "difficulty": 3,
   "rawQuestion": "What is Dependency Injection, and how is it related to OOP?",
   "lesson": "spring-ioc-di",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2074",

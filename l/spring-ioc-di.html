@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>IoC and dependency injection · SpringBootJavaInterviewPrep</title>
+<meta name="description" content="Spring IoC and dependency injection: how the container resolves a dependency, constructor vs field injection, @Primary vs @Qualifier, and the startup errors you will meet.">
+<link rel="canonical" href="https://springbootjavainterviewprep.vercel.app/l/spring-ioc-di">
+<meta name="theme-color" content="#f7f8fa">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231d5fd1'/%3E%3Ctext x='16' y='22' font-size='16' text-anchor='middle' fill='white' font-family='monospace'%3E%7B%7D%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="/assets/style.css">
+<script type="module" src="/assets/app.js"></script>
+</head>
+<body>
+<a class="skip" href="#app">Skip to content</a>
+<header class="top">
+  <a class="brand" href="/"><span class="logo" aria-hidden="true">{}</span> SpringBootJavaInterviewPrep</a>
+  <div id="stats" class="stats"></div>
+</header>
+<main id="app" tabindex="-1">
+<!--ssr-->
+<p><a href="/c/spring-core">6. Spring core</a></p>
+<h1>IoC and dependency injection</h1>
+<h2>Say it first</h2>
+<blockquote>With IoC, the Spring container creates my objects and wires them together, instead of each class calling new on its dependencies. I use constructor injection: dependencies are final, the object is complete once it exists, and it is easy to test without Spring. When several beans share a type, Spring narrows them by @Qualifier, then @Primary, then the parameter name, and fails at startup if it still has zero or several candidates.</blockquote>
+<h2>Code</h2>
+<h3>Field vs constructor</h3><pre><code>@Service
+class OrderService {
+  @Autowired
+  private PaymentClient payments;   // not final
+
+  @Autowired
+  private AuditService audit;
+
+  // A unit test must use reflection or
+  // a Spring context just to set these.
+}</code></pre><pre><code>@Service
+class OrderService {
+  private final PaymentClient payments;
+  private final AuditService audit;
+
+  OrderService(PaymentClient payments,
+               AuditService audit) {
+    this.payments = payments;
+    this.audit = audit;
+  }
+}
+// Test: new OrderService(fakePay, fakeAudit)</code></pre>
+<h3>@Configuration vs lite @Bean</h3><pre><code>@Configuration   // proxyBeanMethods = true (default)
+class AppConfig {
+  @Bean Clock clock() { return Clock.systemUTC(); }
+
+  @Bean Scheduler scheduler() {
+    // Goes through the CGLIB proxy: returns the
+    // SAME clock bean, not a new Clock.
+    return new Scheduler(clock());
+  }
+}
+
+@Component   // &quot;lite&quot; mode: no proxy
+class LiteConfig {
+  @Bean Clock clock2() { return Clock.systemUTC(); }
+
+  @Bean Scheduler scheduler2() {
+    // Plain Java call: a NEW Clock every time.
+    // Prefer a method parameter instead:
+    return new Scheduler(clock2());
+  }
+}</code></pre>
+<h3>Optional and lazy</h3><pre><code>@Service
+class Notifier {
+  private final ObjectProvider&lt;SmsClient&gt; sms;
+
+  Notifier(ObjectProvider&lt;SmsClient&gt; sms) {
+    this.sms = sms;   // nothing resolved yet
+  }
+
+  void send(String msg) {
+    // Resolved on use; skipped if no bean exists.
+    sms.ifAvailable(c -&gt; c.send(msg));
+  }
+}</code></pre>
+<h2>Things candidates get wrong</h2>
+<ol><li><p><strong>Myth:</strong> You must put @Autowired on the constructor.</p><p><strong>Correction:</strong> Since Spring 4.3, a class with a single constructor has it used automatically. You only need @Autowired to choose one constructor when there are several.</p></li><li><p><strong>Myth:</strong> Field injection is fine because it is shorter.</p><p><strong>Correction:</strong> Fields cannot be final, the dependencies are invisible from outside, a unit test needs reflection or a Spring context, and a class with 12 dependencies looks harmless. Constructor injection makes all of that obvious.</p></li><li><p><strong>Myth:</strong> @Primary always wins.</p><p><strong>Correction:</strong> A @Qualifier at the injection point filters the candidates first. @Primary only breaks a tie among the candidates that are left.</p></li><li><p><strong>Myth:</strong> @Service and @Repository behave the same as @Component.</p><p><strong>Correction:</strong> All three are found by scanning. @Repository also opts the bean into persistence exception translation, so vendor exceptions become Spring DataAccessException subclasses. @Service is purely a label for readers and tools.</p></li><li><p><strong>Myth:</strong> Calling a @Bean method from another @Bean method creates a new object.</p><p><strong>Correction:</strong> In a @Configuration class (proxyBeanMethods = true, the default) the call goes through a CGLIB subclass and returns the existing singleton. In a @Component class, or with proxyBeanMethods = false, it is a plain Java call and you do get a new object.</p></li></ol>
+<h2>Follow-up questions</h2>
+<details><summary>How does Spring choose between two beans of the same type?</summary><p>It first filters by any @Qualifier on the injection point. If several are left it takes the one marked @Primary, ignores beans marked @Fallback (Spring 6.2+), then looks at @Priority, and finally matches the parameter or field name against bean names. If none of that gives exactly one, it throws NoUniqueBeanDefinitionException.</p></details>
+<details><summary>What is the difference between BeanFactory and ApplicationContext?</summary><p>BeanFactory is the basic container: definitions and lazy bean creation. ApplicationContext extends it with eager singleton creation at startup, events, message sources, environment and property resolution, and automatic registration of post-processors. In practice you always use an ApplicationContext.</p></details>
+<details><summary>Why does matching by parameter name sometimes fail?</summary><p>Spring needs the real parameter names in the bytecode. Since Spring Framework 6.1 it only reads them from code compiled with the -parameters flag. Spring Boot&#39;s Maven and Gradle plugins set it, but a plain javac or IDE build might not, and then name matching quietly stops working.</p></details>
+<details><summary>How do you inject something optional?</summary><p>Use ObjectProvider&lt;T&gt; (resolved lazily, with ifAvailable and getIfUnique), Optional&lt;T&gt;, or @Autowired(required = false) on a setter. ObjectProvider is the most flexible, and it also defers creation until first use.</p></details>
+<details><summary>Is DI the same as the Service Locator pattern?</summary><p>No. With a service locator the class asks a registry for what it needs (context.getBean(X.class)), so it depends on the registry and hides its dependencies. With DI the class just declares them in its constructor and has no idea a container exists. Calling getBean in business code is a code smell.</p></details>
+<details><summary>When is a bean actually created?</summary><p>Singletons are created eagerly while the context starts, so wiring errors appear at startup. @Lazy delays creation until first use, and spring.main.lazy-initialization=true makes that the default for every bean. That speeds up startup but moves errors to the first request.</p></details>
+<p>The interactive demo and scored review load with JavaScript.</p>
+<!--/ssr-->
+</main>
+<noscript><p class="wrap">The interactive demos need JavaScript. The lesson text above still works without it.</p></noscript>
+<footer class="foot"><p>Java 25 LTS · Spring Boot 4.x · Progress stays in your browser.</p></footer>
+</body>
+</html>

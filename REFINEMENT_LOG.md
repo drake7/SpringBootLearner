@@ -28,3 +28,7 @@
 ## 2026-11-30 — Horizontal flow + Basics first
 - Flow chart is horizontal at ≥640px wide: the call chain runs left to right, and the transaction manager is a full-width bar below it with arrows dropping to it. Hops that skip nodes arc over the row. Phones keep the vertical layout.
 - New "Basics first" section (kit.js `lesson.basics`) gives a definition, how it works, key terms, the smallest example and official Spring doc links. @Transactional is the first lesson to have it, and the links were checked and load.
+
+## 2026-11-30 — Spring core: IoC and DI
+- New lesson spring-ioc-di. It has Basics first, 6 flow scenarios (one candidate, two candidates, @Primary, @Qualifier over @Primary, missing bean, List injection), 3 code tabs, 5 gotchas, 6 follow-ups and a 6-question quiz.
+- New shared simple-flow.js for scripted flow demos. The smoke test now reads its routes from the registry. New mark-covered.mjs refreshes coverage (52/52 source items for this lesson).

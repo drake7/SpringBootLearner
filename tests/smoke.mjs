@@ -5,7 +5,7 @@
 import http from 'node:http';
 import { readFile, stat } from 'node:fs/promises';
 import path from 'node:path';
-import { fileURLToPath } from 'node:url';
+import { fileURLToPath, pathToFileURL } from 'node:url';
 import { createRequire } from 'node:module';
 // Playwright is resolved like require() so a globally installed copy works without a package.json.
 const { chromium } = createRequire(import.meta.url)('playwright');
@@ -13,16 +13,19 @@ const { chromium } = createRequire(import.meta.url)('playwright');
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 
 // Every route must be listed here. Lesson routes get the full interaction check.
-const ROUTES = [
-  '/',
-  '/progress',
-  '/c/java-core', '/c/collections', '/c/concurrency', '/c/jvm', '/c/modern-java', '/c/spring-core',
-  '/c/spring-boot', '/c/web-rest', '/c/data', '/c/security', '/c/testing', '/c/microservices', '/c/incidents',
-  '/l/data-transactional',
-];
+// Built from the registry: every chapter, plus every lesson marked ready.
+const { CHAPTERS } = await import(pathToFileURL(path.join(ROOT, 'assets/lessons.js')).href);
+const ROUTES = ['/', '/progress', ...CHAPTERS.map((c) => `/c/${c.id}`),
+  ...CHAPTERS.flatMap((c) => c.lessons.filter((l) => l.ready).map((l) => `/l/${l.id}`))];
 
 // Per-lesson flow checks: open a scenario tab, jump to the end, expect the computed outcome.
 const DEMO_CHECKS = {
+  'spring-ioc-di': [
+    { scenario: 'one', outcome: 'Context starts' },
+    { scenario: 'two', outcome: 'NoUniqueBeanDefinitionException' },
+    { scenario: 'qualifier', outcome: 'Context starts' },
+    { scenario: 'missing', outcome: 'NoSuchBeanDefinitionException' },
+  ],
   'data-transactional': [
     { scenario: 'happy', outcome: '200 OK', table: { orders: '✓ Committed', audit_log: '✓ Committed' } },
     { scenario: 'self', outcome: 'IllegalStateException', table: { orders: '✓ Committed' } },

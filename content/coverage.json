@@ -182,7 +182,7 @@
  "data-transactional": {
   "total": 14,
   "unique": 13,
-  "covered": 14
+  "covered": 13
  },
  "jvm-classloading": {
   "total": 24,
@@ -322,7 +322,7 @@
  "spring-ioc-di": {
   "total": 59,
   "unique": 52,
-  "covered": 0
+  "covered": 52
  },
  "spring-lifecycle": {
   "total": 18,
