@@ -10407,7 +10407,8 @@
   "difficulty": 1,
   "rawQuestion": "What is the Iterator Pattern, and how is it implemented in Java",
   "lesson": "col-iterators",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0813",
@@ -11160,7 +11161,8 @@
   "difficulty": 2,
   "rawQuestion": "Iterator — lazy PagedCollection over an API",
   "lesson": "col-iterators",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0871",
@@ -31689,7 +31691,8 @@
   "difficulty": 2,
   "rawQuestion": "Iterators and Comparators",
   "lesson": "col-iterators",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2466",
@@ -31714,7 +31717,8 @@
   "difficulty": 2,
   "rawQuestion": "How is ListIterator different from Iterator?",
   "lesson": "col-iterators",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2468",
@@ -31955,7 +31959,8 @@
   "difficulty": 2,
   "rawQuestion": "Explain the difference between Iterator’s remove() method and",
   "lesson": "col-iterators",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2487",
@@ -32394,7 +32399,8 @@
   "difficulty": 3,
   "rawQuestion": "What is the difference between Iterator and Spliterator in Java?",
   "lesson": "col-iterators",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2521",
@@ -32458,7 +32464,8 @@
   "difficulty": 2,
   "rawQuestion": "What is the difference between a Stream and an Iterator in",
   "lesson": "col-iterators",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2526",
@@ -32574,7 +32581,8 @@
   "difficulty": 3,
   "rawQuestion": "What is the difference between fail-fast and fail-safe iterators?",
   "lesson": "col-iterators",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2535",
@@ -39710,7 +39718,8 @@
   "difficulty": 1,
   "rawQuestion": "What is the difference between Iterator and ListIterator?",
   "lesson": "col-iterators",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-3094",

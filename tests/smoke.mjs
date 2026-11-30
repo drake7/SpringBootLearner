@@ -20,6 +20,11 @@ const ROUTES = ['/', '/progress', ...CHAPTERS.map((c) => `/c/${c.id}`),
 
 // Per-lesson flow checks: open a scenario tab, jump to the end, expect the computed outcome.
 const DEMO_CHECKS = {
+  'col-iterators': [
+    { scenario: 'foreach', outcome: 'ConcurrentModificationException' },
+    { scenario: 'secondlast', outcome: 'No exception, element skipped' },
+    { scenario: 'snapshot', outcome: 'Iterates the snapshot' },
+  ],
   'col-list-costs': [
     { scenario: 'getindex', outcome: 'Quadratic loop' },
     { scenario: 'remove', outcome: 'Adjacent items skipped' },

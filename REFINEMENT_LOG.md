@@ -208,3 +208,6 @@
 
 ## 2026-11-30 — ArrayList vs LinkedList
 - Added the list costs lesson: indexed access, front inserts, growth, ArrayDeque, removeIf, CopyOnWriteArrayList, sequenced collections.
+
+## 2026-11-30 — Fail-fast vs fail-safe iterators
+- Added the iterators lesson: modCount and CME, the second-to-last case, Iterator.remove, threads, snapshots, weak consistency, plus predict and quiz.

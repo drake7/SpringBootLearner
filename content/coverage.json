@@ -77,7 +77,7 @@
  "col-iterators": {
   "total": 9,
   "unique": 9,
-  "covered": 0
+  "covered": 9
  },
  "col-list-costs": {
   "total": 94,

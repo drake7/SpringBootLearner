@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fail-fast vs fail-safe iterators · SpringBootJavaInterviewPrep</title>
+<meta name="description" content="Fail-fast versus fail-safe iterators in Java explained: modCount and ConcurrentModificationException, the second-to-last element case, Iterator.remove and removeIf, why fail-fast is not thread safety, copy-on-write snapshots, and weakly consistent concurrent iterators.">
+<link rel="canonical" href="https://springbootjavainterviewprep.vercel.app/l/col-iterators">
+<meta name="theme-color" content="#f7f8fa">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231d5fd1'/%3E%3Ctext x='16' y='22' font-size='16' text-anchor='middle' fill='white' font-family='monospace'%3E%7B%7D%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="/assets/style.css">
+<script type="module" src="/assets/app.js"></script>
+</head>
+<body>
+<a class="skip" href="#app">Skip to content</a>
+<header class="top">
+  <a class="brand" href="/"><span class="logo" aria-hidden="true">{}</span> SpringBootJavaInterviewPrep</a>
+  <div id="stats" class="stats"></div>
+</header>
+<main id="app" tabindex="-1">
+<!--ssr-->
+<p><a href="/c/collections">2. Collections internals</a></p>
+<h1>Fail-fast vs fail-safe iterators</h1>
+<h2>Say it first</h2>
+<blockquote>Most java.util collections have fail-fast iterators. The collection counts structural changes in modCount; the iterator remembers the value and checks it in next(), throwing ConcurrentModificationException if something other than the iterator changed the collection. That happens even in one thread, for example removing inside a for-each loop. The check is best effort: removing the second-to-last element ends the loop silently and skips the last one, so I never rely on the exception. To remove while iterating I use Iterator.remove or removeIf. Fail-fast is not thread safety; across threads I use concurrent collections. CopyOnWriteArrayList iterates a snapshot and never sees later changes, while ConcurrentHashMap iterators are weakly consistent: they never throw and may or may not reflect concurrent updates.</blockquote>
+<h2>Code</h2>
+<h3>Changing while looping</h3><pre><code>for (String key : map.keySet()) {
+    if (expired(key)) map.remove(key);          // ConcurrentModificationException
+}</code></pre><pre><code>map.keySet().removeIf(this::expired);
+map.entrySet().removeIf(e -&gt; e.getValue() == 0);
+map.replaceAll((k, v) -&gt; v * 2);</code></pre>
+<h3>Adding while looping</h3><pre><code>List&lt;Task&gt; followUps = new ArrayList&lt;&gt;();
+for (Task t : tasks) {
+    if (t.needsReview()) followUps.add(t.reviewTask());
+}
+tasks.addAll(followUps);
+
+// or with an index-free ListIterator
+for (ListIterator&lt;Task&gt; it = tasks.listIterator(); it.hasNext(); ) {
+    Task t = it.next();
+    if (t.needsReview()) it.add(t.reviewTask());   // inserted after t, not visited
+}</code></pre>
+<h3>Iterator kinds</h3><pre><code>Fail-fast         ArrayList, HashMap, HashSet, TreeMap ...
+                  throws CME (best effort), it.remove() allowed
+Snapshot          CopyOnWriteArrayList, CopyOnWriteArraySet
+                  iterates a copy, never throws, it.remove() unsupported
+Weakly consistent ConcurrentHashMap, ConcurrentLinkedQueue, ConcurrentSkipListMap
+                  live, never throws, each element at most once</code></pre>
+<h2>Things candidates get wrong</h2>
+<ol><li><p><strong>Myth:</strong> ConcurrentModificationException only happens with multiple threads.</p><p><strong>Correction:</strong> Most often it is one thread modifying a collection inside its own for-each loop.</p></li><li><p><strong>Myth:</strong> Fail-fast iterators always detect modifications.</p><p><strong>Correction:</strong> Detection is best effort; removing the second-to-last element, or changes from other threads, can go unnoticed.</p></li><li><p><strong>Myth:</strong> Catching ConcurrentModificationException is a valid fix.</p><p><strong>Correction:</strong> It signals a bug. Change how the collection is modified instead.</p></li><li><p><strong>Myth:</strong> set(i, value) during iteration throws CME.</p><p><strong>Correction:</strong> Replacing an element is not a structural change, so it does not change modCount.</p></li><li><p><strong>Myth:</strong> Fail-safe iterators show the latest data.</p><p><strong>Correction:</strong> Snapshot iterators show the collection as it was when the iterator was created.</p></li></ol>
+<h2>Follow-up questions</h2>
+<details><summary>Why is it called ConcurrentModificationException if one thread causes it?</summary><p>&quot;Concurrent&quot; means the modification happened during the iteration, not necessarily from another thread.</p></details>
+<details><summary>Does a stream detect modification of its source?</summary><p>Streams over standard collections check modCount at the end of traversal and throw ConcurrentModificationException if the source changed. Never modify the source in a stream pipeline.</p></details>
+<details><summary>How does Collections.synchronizedList handle iteration?</summary><p>Each method is synchronised, but iteration is not. You must hold the list&#39;s lock for the whole loop: synchronized (list) { for (...) }.</p></details>
+<details><summary>What does ListIterator add over Iterator?</summary><p>Moving backwards, getting indexes, and set and add at the current position.</p></details>
+<details><summary>What is a Spliterator?</summary><p>An iterator that can split itself for parallel processing and report characteristics like SIZED or ORDERED. Streams are built on it.</p></details>
+<p>The interactive demo and scored review load with JavaScript.</p>
+<!--/ssr-->
+</main>
+<noscript><p class="wrap">The interactive demos need JavaScript. The lesson text above still works without it.</p></noscript>
+<footer class="foot"><p>Java 25 LTS · Spring Boot 4.x · Progress stays in your browser.</p></footer>
+</body>
+</html>
