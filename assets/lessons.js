@@ -370,9 +370,9 @@ export const CHAPTERS = [
         id: "spring-lifecycle",
         title: "Bean lifecycle and BeanPostProcessor",
         kind: "quiz",
-        predict: false,
+        predict: true,
         tier: "free",
-        ready: false
+        ready: true
       },
       {
         id: "spring-circular",

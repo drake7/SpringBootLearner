@@ -35,3 +35,6 @@
 
 ## 2026-11-30 — Spring core: Bean scopes
 - New lesson spring-scopes. It has Basics, 6 flow scenarios (singleton, prototype, prototype in a singleton, ObjectProvider fix, @RequestScope proxy, outside a request), 3 code tabs, 5 gotchas, 5 follow-ups, 3 predict items and a 5-question quiz. Covers 11/11 source items.
+
+## 2026-11-30 — Spring core: Lifecycle and BeanPostProcessor
+- New lesson spring-lifecycle. It has Basics, 5 phase-by-phase flows (full lifecycle, field used in the constructor, @Transactional inside @PostConstruct, a BPP proxy, a BPP with early dependencies), 3 code tabs, 2 predict items and a 5-question quiz. Covers 14/14 source items.

@@ -327,7 +327,7 @@
  "spring-lifecycle": {
   "total": 18,
   "unique": 14,
-  "covered": 0
+  "covered": 14
  },
  "spring-proxies": {
   "total": 23,

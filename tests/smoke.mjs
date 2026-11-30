@@ -20,6 +20,11 @@ const ROUTES = ['/', '/progress', ...CHAPTERS.map((c) => `/c/${c.id}`),
 
 // Per-lesson flow checks: open a scenario tab, jump to the end, expect the computed outcome.
 const DEMO_CHECKS = {
+  'spring-lifecycle': [
+    { scenario: 'full', outcome: 'Bean ready, then cleanly destroyed' },
+    { scenario: 'npe', outcome: 'BeanCreationException (NullPointerException)' },
+    { scenario: 'tx', outcome: 'Seed runs without a transaction' },
+  ],
   'spring-scopes': [
     { scenario: 'trap', outcome: 'Everyone shares cart #1' },
     { scenario: 'provider', outcome: 'New cart per call' },

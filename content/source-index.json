@@ -7254,7 +7254,8 @@
   "difficulty": 3,
   "rawQuestion": "Category-aware dynamic filters for a multi-category",
   "lesson": "spring-lifecycle",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0605",
@@ -7590,7 +7591,8 @@
   "difficulty": 2,
   "rawQuestion": "Servlet Lifecycle & Thread Safety",
   "lesson": "spring-lifecycle",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0633",
@@ -9102,7 +9104,8 @@
   "difficulty": 3,
   "rawQuestion": "People directory – locale-aware, case/diacritic-",
   "lesson": "spring-lifecycle",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0759",
@@ -10487,7 +10490,8 @@
   "difficulty": 3,
   "rawQuestion": "State — payment lifecycle (Initialized → Authorized →",
   "lesson": "spring-lifecycle",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0874",
@@ -12300,7 +12304,8 @@
   "difficulty": 2,
   "rawQuestion": "Hardening Session Lifecycle",
   "lesson": "spring-lifecycle",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-1025",
@@ -15389,7 +15394,8 @@
   "difficulty": 2,
   "rawQuestion": "What is the lifecycle of a Spring Bean?",
   "lesson": "spring-lifecycle",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-1282",
@@ -15587,7 +15593,8 @@
   "difficulty": 2,
   "rawQuestion": "Explain the lifecycle of a Spring Boot application.",
   "lesson": "spring-lifecycle",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-1298",
@@ -15756,7 +15763,8 @@
   "difficulty": 2,
   "rawQuestion": "What is the Bean Lifecycle in Spring?",
   "lesson": "spring-lifecycle",
-  "dupOf": "src-1281"
+  "dupOf": "src-1281",
+  "covered": true
  },
  {
   "id": "src-1312",
@@ -15794,7 +15802,8 @@
   "difficulty": 3,
   "rawQuestion": "What is a BeanPostProcessor and why is it important?",
   "lesson": "spring-lifecycle",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-1315",
@@ -15948,7 +15957,8 @@
   "difficulty": 2,
   "rawQuestion": "Explain the Bean Lifecycle in Spring",
   "lesson": "spring-lifecycle",
-  "dupOf": "src-1281"
+  "dupOf": "src-1281",
+  "covered": true
  },
  {
   "id": "src-1327",
@@ -15960,7 +15970,8 @@
   "difficulty": 2,
   "rawQuestion": "What is a BeanPostProcessor in Spring, and how does it affect the",
   "lesson": "spring-lifecycle",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-1328",
@@ -15972,7 +15983,8 @@
   "difficulty": 1,
   "rawQuestion": "What is the difference between BeanFactoryPostProcessor and",
   "lesson": "spring-lifecycle",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-1329",
@@ -16753,7 +16765,8 @@
   "difficulty": 2,
   "rawQuestion": "What are the entity lifecycle states in Hibernate?",
   "lesson": "spring-lifecycle",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-1394",
@@ -17377,7 +17390,8 @@
   "difficulty": 2,
   "rawQuestion": "What are the Entity Lifecycle States in Hibernate?",
   "lesson": "spring-lifecycle",
-  "dupOf": "src-1393"
+  "dupOf": "src-1393",
+  "covered": true
  },
  {
   "id": "src-1446",
@@ -19178,7 +19192,8 @@
   "difficulty": 2,
   "rawQuestion": "What is entity lifecycle in Hibernate?",
   "lesson": "spring-lifecycle",
-  "dupOf": "src-1393"
+  "dupOf": "src-1393",
+  "covered": true
  },
  {
   "id": "src-1596",
@@ -21082,7 +21097,8 @@
   "difficulty": 2,
   "rawQuestion": "Bean Lifecycle Callbacks",
   "lesson": "spring-lifecycle",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-1753",
@@ -25125,7 +25141,8 @@
   "difficulty": 1,
   "rawQuestion": "Threads and Lifecycle",
   "lesson": "spring-lifecycle",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2088",
@@ -25965,7 +25982,8 @@
   "difficulty": 1,
   "rawQuestion": "Thread lifecycle in action",
   "lesson": "spring-lifecycle",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2158",

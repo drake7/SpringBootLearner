@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bean lifecycle and BeanPostProcessor · SpringBootJavaInterviewPrep</title>
+<meta name="description" content="Spring bean lifecycle: constructor, injection, Aware callbacks, @PostConstruct, afterPropertiesSet, BeanPostProcessor proxies, shutdown order, and the traps each phase creates.">
+<link rel="canonical" href="https://springbootjavainterviewprep.vercel.app/l/spring-lifecycle">
+<meta name="theme-color" content="#f7f8fa">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231d5fd1'/%3E%3Ctext x='16' y='22' font-size='16' text-anchor='middle' fill='white' font-family='monospace'%3E%7B%7D%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="/assets/style.css">
+<script type="module" src="/assets/app.js"></script>
+</head>
+<body>
+<a class="skip" href="#app">Skip to content</a>
+<header class="top">
+  <a class="brand" href="/"><span class="logo" aria-hidden="true">{}</span> SpringBootJavaInterviewPrep</a>
+  <div id="stats" class="stats"></div>
+</header>
+<main id="app" tabindex="-1">
+<!--ssr-->
+<p><a href="/c/spring-core">6. Spring core</a></p>
+<h1>Bean lifecycle and BeanPostProcessor</h1>
+<h2>Say it first</h2>
+<blockquote>Spring creates a bean, injects it, runs the Aware callbacks and the BeanPostProcessor before-hooks, which include @PostConstruct, then afterPropertiesSet and any init method, then the after-hooks. The after-hook is where proxies for @Transactional or @Async are created, so @PostConstruct always runs on the raw object without them. On shutdown it calls @PreDestroy, then destroy(), then the destroy method, and it never destroys prototype beans.</blockquote>
+<h2>Code</h2>
+<h3>Init in constructor</h3><pre><code>@Service
+class ReportService {
+  @Autowired
+  private TemplateStore templates;
+
+  ReportService() {
+    templates.load(&quot;daily&quot;); // NPE
+  }
+}</code></pre><pre><code>@Service
+class ReportService {
+  private final TemplateStore templates;
+
+  ReportService(TemplateStore templates) {
+    this.templates = templates;
+    templates.load(&quot;daily&quot;); // safe
+  }
+}</code></pre>
+<h3>@Bean init and destroy</h3><pre><code>@Configuration
+class ClientConfig {
+  // For third-party classes you can&#39;t annotate.
+  @Bean(initMethod = &quot;start&quot;, destroyMethod = &quot;stop&quot;)
+  FtpClient ftp() {
+    return new FtpClient(&quot;ftp.example.com&quot;);
+  }
+  // destroyMethod defaults to &quot;(inferred)&quot;: a public
+  // close() or shutdown() method is called for you.
+}</code></pre>
+<h3>Run after startup</h3><pre><code>@Component
+class StartupTasks implements ApplicationRunner {
+  private final CacheLoader loader;   // a proxied bean
+
+  StartupTasks(CacheLoader loader) { this.loader = loader; }
+
+  // Runs once the context is fully started:
+  // every proxy exists and the app can take traffic
+  // right after ApplicationReadyEvent.
+  @Override
+  public void run(ApplicationArguments args) {
+    loader.preload();
+  }
+}</code></pre>
+<h2>Things candidates get wrong</h2>
+<ol><li><p><strong>Myth:</strong> @PostConstruct runs before dependencies are injected.</p><p><strong>Correction:</strong> It runs after the constructor and after all field and setter injection, so every dependency is available. That is the reason it exists.</p></li><li><p><strong>Myth:</strong> @Transactional and @Async work inside @PostConstruct.</p><p><strong>Correction:</strong> Proxies are created in postProcessAfterInitialization, after @PostConstruct. The init method runs on the raw object, so those annotations have no effect there. Use ApplicationReadyEvent or an ApplicationRunner that calls the bean through its proxy.</p></li><li><p><strong>Myth:</strong> A BeanPostProcessor processes bean definitions.</p><p><strong>Correction:</strong> That is a BeanFactoryPostProcessor. A BeanPostProcessor works on bean instances, before and after their initialization, and may replace them with another object.</p></li><li><p><strong>Myth:</strong> Spring calls @PreDestroy on every bean at shutdown.</p><p><strong>Correction:</strong> Only on beans it still manages: singletons, and scoped beans when their scope ends. Prototype beans are handed over and never destroyed by the container.</p></li><li><p><strong>Myth:</strong> The order of init callbacks does not matter.</p><p><strong>Correction:</strong> It is fixed: @PostConstruct, then afterPropertiesSet(), then the custom init method. Destroy follows the same pattern: @PreDestroy, then destroy(), then the custom destroy method.</p></li></ol>
+<h2>Follow-up questions</h2>
+<details><summary>Why should a @Bean method that returns a BeanPostProcessor be static?</summary><p>Post-processors are created before ordinary beans. If the method is not static, Spring has to create the whole @Configuration instance first, and anything it injects is created too early, before all post-processors are registered. Those beans can miss auto-proxying, and Spring logs a &quot;not eligible for getting processed by all BeanPostProcessors&quot; message.</p></details>
+<details><summary>What is the difference between @PostConstruct and an ApplicationRunner?</summary><p>@PostConstruct runs while the context is still starting, once that one bean is injected, and on the raw object. An ApplicationRunner (or CommandLineRunner) runs once, after the whole context has started and every proxy exists. Long or transactional startup work belongs in a runner or an ApplicationReadyEvent listener.</p></details>
+<details><summary>How does Spring decide the shutdown order?</summary><p>It destroys beans in reverse order of their dependencies: if A depends on B, A is destroyed first, so B is still usable in A&#39;s @PreDestroy. @DependsOn adds extra ordering. SmartLifecycle beans are stopped by phase before destruction starts.</p></details>
+<details><summary>What is SmartInitializingSingleton for?</summary><p>Its afterSingletonsInstantiated() runs once, after every non-lazy singleton has been created. It is useful for setup that needs other beans to be fully ready, without waiting for the whole context refresh to finish.</p></details>
+<details><summary>What happens to @PreDestroy if the JVM is killed?</summary><p>Spring Boot registers a JVM shutdown hook, so SIGTERM or System.exit runs the context close and the destroy callbacks. kill -9 or a crash skips them, so never rely on @PreDestroy for anything that must happen, such as saving data.</p></details>
+<p>The interactive demo and scored review load with JavaScript.</p>
+<!--/ssr-->
+</main>
+<noscript><p class="wrap">The interactive demos need JavaScript. The lesson text above still works without it.</p></noscript>
+<footer class="foot"><p>Java 25 LTS · Spring Boot 4.x · Progress stays in your browser.</p></footer>
+</body>
+</html>
