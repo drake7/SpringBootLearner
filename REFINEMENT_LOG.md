@@ -256,3 +256,6 @@
 
 ## 2026-11-30 — Connection pool exhausted
 - Added the pool exhausted incident: remote calls in transactions, open-in-view, pool budget, leak detection, Hikari alerts.
+
+## 2026-11-30 — Kafka consumer lag growing
+- Added the Kafka lag incident: poll interval loops, partitions vs consumers, poison records and DLT, hot keys, lag alerts.

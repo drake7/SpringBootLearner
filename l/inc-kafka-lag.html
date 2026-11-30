@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kafka consumer lag growing · SpringBootJavaInterviewPrep</title>
+<meta name="description" content="Production incident: Kafka consumer lag growing in a Spring Boot payments pipeline. max.poll.interval.ms and max.poll.records, rebalance loops, scaling beyond partitions, poison records with DefaultErrorHandler and dead-letter topics, hot partitions from skewed keys, and lag alerts.">
+<link rel="canonical" href="https://springbootjavainterviewprep.vercel.app/l/inc-kafka-lag">
+<meta name="theme-color" content="#f7f8fa">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231d5fd1'/%3E%3Ctext x='16' y='22' font-size='16' text-anchor='middle' fill='white' font-family='monospace'%3E%7B%7D%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="/assets/style.css">
+<script type="module" src="/assets/app.js"></script>
+</head>
+<body>
+<a class="skip" href="#app">Skip to content</a>
+<header class="top">
+  <a class="brand" href="/"><span class="logo" aria-hidden="true">{}</span> SpringBootJavaInterviewPrep</a>
+  <div id="stats" class="stats"></div>
+</header>
+<main id="app" tabindex="-1">
+<!--ssr-->
+<p><a href="/c/incidents">14. Production incidents (capstone)</a></p>
+<h1>Kafka consumer lag growing</h1>
+<h2>Say it first</h2>
+<blockquote>When lag grows I first check whether consumers are making progress at all. A classic loop is processing time per poll exceeding max.poll.interval.ms: the consumer is evicted, its commit fails, the partition moves, and the next consumer repeats the same batch, so I lower max.poll.records and bound every external call with a timeout. Next I check parallelism: a group can only use as many consumers as there are partitions, so adding pods past that does nothing. Then per-partition lag: if one partition dominates, the key is skewed. For records that always fail, I use DefaultErrorHandler with a short back-off and a dead-letter topic so one bad message does not block a partition. Consumers are idempotent because redelivery is normal, and I alert on lag trend and the age of the oldest unprocessed event.</blockquote>
+<h2>Code</h2>
+<h3>External calls in listeners</h3><pre><code>@KafkaListener(topics = &quot;payment-events&quot;)
+void on(PaymentEvent e) {
+    riskClient.score(e);                 // no timeout; risk API p99 = 4 s
+}</code></pre><pre><code>@KafkaListener(topics = &quot;payment-events&quot;)
+void on(PaymentEvent e) {
+    if (processed.alreadyHandled(e.id())) return;
+    riskClient.score(e);                 // 1 s timeout, circuit breaker; fails into DLT path
+}
+// spring.kafka.consumer.max-poll-records: 50</code></pre>
+<h3>Triage checklist</h3><pre><code>1. Is the group stable? look for &quot;leaving the group&quot;, CommitFailedException
+2. Lag per partition: all partitions, or one hot one?
+3. Consumers vs partitions: are some consumers idle?
+4. Processing time per record: which call got slower?
+5. Stuck offset? a poison record retried forever
+6. After fixing: watch lag drain, check downstream for duplicates</code></pre>
+<h2>Things candidates get wrong</h2>
+<ol><li><p><strong>Myth:</strong> More pods always drain lag faster.</p><p><strong>Correction:</strong> Only up to the number of partitions in the topic.</p></li><li><p><strong>Myth:</strong> Raising max.poll.interval.ms fixes slow consumers.</p><p><strong>Correction:</strong> It hides stuck consumers for longer. Bound the work per poll instead.</p></li><li><p><strong>Myth:</strong> A failing record is skipped immediately.</p><p><strong>Correction:</strong> It is retried first (10 attempts by default), and with unlimited retries it blocks the partition.</p></li><li><p><strong>Myth:</strong> Lag means Kafka is slow.</p><p><strong>Correction:</strong> Lag is almost always about the consumer: slow processing, too few partitions, or no progress.</p></li></ol>
+<h2>Follow-up questions</h2>
+<details><summary>How do you add partitions safely?</summary><p>Adding partitions changes which partition a key maps to, so per-key ordering breaks during the change. Plan it, or create a new topic and migrate.</p></details>
+<details><summary>Blocking retries or non-blocking retry topics?</summary><p>Blocking keeps order but stalls the partition. @RetryableTopic moves failures to delayed retry topics and keeps the main partition moving, at the cost of ordering.</p></details>
+<details><summary>When should you use batch listeners?</summary><p>When the work benefits from batching, such as bulk database inserts. Error handling and dead letters are more complex.</p></details>
+<details><summary>What happens to lag during a deploy?</summary><p>Each restart triggers a rebalance. Cooperative rebalancing and static membership reduce the pause.</p></details>
+<p>The interactive demo and scored review load with JavaScript.</p>
+<!--/ssr-->
+</main>
+<noscript><p class="wrap">The interactive demos need JavaScript. The lesson text above still works without it.</p></noscript>
+<footer class="foot"><p>Java 25 LTS · Spring Boot 4.x · Progress stays in your browser.</p></footer>
+</body>
+</html>
