@@ -1,0 +1,825 @@
+[
+ {
+  "slug": "01-tools",
+  "title": "Tools and environments",
+  "desc": "The setup everything else runs on.",
+  "topics": [
+   {
+    "title": "CLI, editor and IDE",
+    "cls": "10-oct",
+    "minute": 27,
+    "notes": "/chapters/01-tools/setup/"
+   },
+   {
+    "title": "Python versions and virtual environments",
+    "cls": "10-oct",
+    "minute": 54,
+    "notes": "/chapters/01-tools/setup/"
+   },
+   {
+    "title": "Installing and using uv",
+    "cls": "10-oct",
+    "minute": 56,
+    "notes": "/chapters/01-tools/setup/"
+   },
+   {
+    "title": "Local and global environments",
+    "cls": "10-oct",
+    "minute": 79,
+    "notes": "/chapters/01-tools/setup/"
+   },
+   {
+    "title": "Notebooks and kernels",
+    "cls": "10-oct",
+    "minute": 134,
+    "notes": "/chapters/01-tools/notebooks/"
+   },
+   {
+    "title": "Google Colab",
+    "cls": "10-oct",
+    "minute": 148,
+    "notes": "/chapters/01-tools/notebooks/"
+   }
+  ]
+ },
+ {
+  "slug": "02-python-core",
+  "title": "Python core",
+  "desc": "The language basics everything else builds on.",
+  "topics": [
+   {
+    "title": "Names, types and memory",
+    "cls": "11-oct",
+    "minute": 18,
+    "notes": "/chapters/02-python-core/names-and-types/"
+   },
+   {
+    "title": "Operators",
+    "cls": "11-oct",
+    "minute": 67,
+    "notes": "/chapters/02-python-core/operators/"
+   },
+   {
+    "title": "Lists, tuples and sets",
+    "cls": "11-oct",
+    "minute": 145,
+    "notes": "/chapters/02-python-core/collections/"
+   },
+   {
+    "title": "Uses of sets",
+    "cls": "17-oct",
+    "minute": 20,
+    "notes": "/chapters/02-python-core/dictionaries/"
+   },
+   {
+    "title": "Dictionaries",
+    "cls": "17-oct",
+    "minute": 29,
+    "notes": "/chapters/02-python-core/dictionaries/"
+   },
+   {
+    "title": "Type casting",
+    "cls": "17-oct",
+    "minute": 53,
+    "notes": "/chapters/02-python-core/dictionaries/"
+   },
+   {
+    "title": "Output and input",
+    "cls": "17-oct",
+    "minute": 74,
+    "notes": "/chapters/02-python-core/dictionaries/"
+   },
+   {
+    "title": "References, shallow and deep copy",
+    "cls": "17-oct",
+    "minute": 88,
+    "notes": "/chapters/02-python-core/copying/"
+   },
+   {
+    "title": "Strings: indexing and slicing",
+    "cls": "17-oct",
+    "minute": 135,
+    "notes": "/chapters/02-python-core/strings/"
+   },
+   {
+    "title": "String methods",
+    "cls": "17-oct",
+    "minute": 151,
+    "notes": "/chapters/02-python-core/strings/"
+   },
+   {
+    "title": "Formatting with f-strings",
+    "cls": "17-oct",
+    "minute": 178,
+    "notes": "/chapters/02-python-core/strings/"
+   },
+   {
+    "title": "Conditions and truthiness",
+    "cls": "18-oct",
+    "minute": 22,
+    "notes": "/chapters/02-python-core/control-flow/"
+   },
+   {
+    "title": "For loops, range, break and continue",
+    "cls": "18-oct",
+    "minute": 44,
+    "notes": "/chapters/02-python-core/control-flow/"
+   },
+   {
+    "title": "While loops",
+    "cls": "18-oct",
+    "minute": 79,
+    "notes": "/chapters/02-python-core/control-flow/"
+   },
+   {
+    "title": "enumerate and unpacking",
+    "cls": "18-oct",
+    "minute": 91,
+    "notes": "/chapters/02-python-core/control-flow/"
+   },
+   {
+    "title": "Functions, parameters and return",
+    "cls": "18-oct",
+    "minute": 115,
+    "notes": "/chapters/02-python-core/functions/"
+   },
+   {
+    "title": "*args and **kwargs",
+    "cls": "18-oct",
+    "minute": 152,
+    "notes": "/chapters/02-python-core/functions/"
+   },
+   {
+    "title": "Scope",
+    "cls": "18-oct",
+    "minute": 168,
+    "notes": "/chapters/02-python-core/functions/"
+   }
+  ]
+ },
+ {
+  "slug": "03-python-in-practice",
+  "title": "Python in practice",
+  "desc": "What you need once code talks to files, networks and big data.",
+  "topics": [
+   {
+    "title": "URLs, HTTP and HTTPS",
+    "cls": "24-oct",
+    "minute": 18,
+    "notes": "/chapters/03-python-in-practice/http/"
+   },
+   {
+    "title": "Calling APIs with requests",
+    "cls": "24-oct",
+    "minute": 55,
+    "notes": "/chapters/03-python-in-practice/http/"
+   },
+   {
+    "title": "Memory and garbage collection",
+    "cls": "24-oct",
+    "minute": 105,
+    "notes": "/chapters/03-python-in-practice/generators/"
+   },
+   {
+    "title": "Iterators and generators",
+    "cls": "24-oct",
+    "minute": 138,
+    "notes": "/chapters/03-python-in-practice/generators/"
+   },
+   {
+    "title": "Reading large PDFs page by page",
+    "cls": "24-oct",
+    "minute": 151,
+    "notes": "/chapters/03-python-in-practice/generators/"
+   },
+   {
+    "title": "Streaming downloads",
+    "cls": "24-oct",
+    "minute": 183,
+    "notes": "/chapters/03-python-in-practice/generators/"
+   },
+   {
+    "title": "Exceptions",
+    "cls": "25-oct",
+    "minute": 13,
+    "notes": "/chapters/03-python-in-practice/exceptions/"
+   },
+   {
+    "title": "Custom exceptions",
+    "cls": "25-oct",
+    "minute": 59,
+    "notes": "/chapters/03-python-in-practice/exceptions/"
+   },
+   {
+    "title": "Files, modes and context managers",
+    "cls": "25-oct",
+    "minute": 66,
+    "notes": "/chapters/03-python-in-practice/files/"
+   }
+  ]
+ },
+ {
+  "slug": "04-oop",
+  "title": "Object-oriented Python",
+  "desc": "Classes and the four pillars.",
+  "topics": [
+   {
+    "title": "Classes, objects and self",
+    "cls": "31-oct",
+    "minute": 31,
+    "notes": "/chapters/04-oop/classes/"
+   },
+   {
+    "title": "init and instance variables",
+    "cls": "31-oct",
+    "minute": 36,
+    "notes": "/chapters/04-oop/classes/"
+   },
+   {
+    "title": "Inheritance and the diamond problem",
+    "cls": "31-oct",
+    "minute": 75,
+    "notes": "/chapters/04-oop/inheritance/"
+   },
+   {
+    "title": "Composition",
+    "cls": "31-oct",
+    "minute": 101,
+    "notes": "/chapters/04-oop/inheritance/"
+   },
+   {
+    "title": "Abstraction and encapsulation",
+    "cls": "31-oct",
+    "minute": 125,
+    "notes": "/chapters/04-oop/pillars/"
+   },
+   {
+    "title": "Name mangling",
+    "cls": "31-oct",
+    "minute": 143,
+    "notes": "/chapters/04-oop/pillars/"
+   },
+   {
+    "title": "Polymorphism",
+    "cls": "31-oct",
+    "minute": 152,
+    "notes": "/chapters/04-oop/pillars/"
+   },
+   {
+    "title": "Abstract classes",
+    "cls": "31-oct",
+    "minute": 174,
+    "notes": "/chapters/04-oop/pillars/"
+   }
+  ]
+ },
+ {
+  "slug": "05-concurrency",
+  "title": "Concurrency",
+  "desc": "Threads, processes and asyncio, and how to pick one.",
+  "topics": [
+   {
+    "title": "Cores, threads and context switching",
+    "cls": "31-oct",
+    "minute": 198,
+    "notes": "/chapters/05-concurrency/choosing/"
+   },
+   {
+    "title": "Processes, threads and the GIL",
+    "cls": "01-nov",
+    "minute": 15,
+    "notes": "/chapters/05-concurrency/choosing/"
+   },
+   {
+    "title": "Threads for I/O-bound work",
+    "cls": "01-nov",
+    "minute": 37,
+    "notes": "/chapters/05-concurrency/threads/"
+   },
+   {
+    "title": "Race conditions and locks",
+    "cls": "01-nov",
+    "minute": 83,
+    "notes": "/chapters/05-concurrency/threads/"
+   },
+   {
+    "title": "Multiprocessing and queues",
+    "cls": "01-nov",
+    "minute": 123,
+    "notes": "/chapters/05-concurrency/pools/"
+   },
+   {
+    "title": "Thread and process pools",
+    "cls": "01-nov",
+    "minute": 175,
+    "notes": "/chapters/05-concurrency/pools/"
+   },
+   {
+    "title": "Futures",
+    "cls": "14-nov",
+    "minute": 10,
+    "notes": "/chapters/05-concurrency/pools/"
+   },
+   {
+    "title": "Event loop, async and await",
+    "cls": "14-nov",
+    "minute": 51,
+    "notes": "/chapters/05-concurrency/asyncio/"
+   },
+   {
+    "title": "gather and tasks",
+    "cls": "14-nov",
+    "minute": 136,
+    "notes": "/chapters/05-concurrency/asyncio/"
+   },
+   {
+    "title": "Cancelling tasks and timeouts",
+    "cls": "14-nov",
+    "minute": 169,
+    "notes": "/chapters/05-concurrency/asyncio/"
+   },
+   {
+    "title": "Async HTTP with httpx",
+    "cls": "14-nov",
+    "minute": 185,
+    "notes": "/chapters/05-concurrency/asyncio/"
+   },
+   {
+    "title": "Mixing asyncio with threads and pools",
+    "cls": "15-nov",
+    "minute": 16,
+    "notes": "/chapters/05-concurrency/mixing/"
+   }
+  ]
+ },
+ {
+  "slug": "06-linux",
+  "title": "Linux for engineers",
+  "desc": "The commands you need on a server.",
+  "topics": [
+   {
+    "title": "Ubuntu with Multipass",
+    "cls": "15-nov",
+    "minute": 73,
+    "notes": "/chapters/06-linux/files-and-users/"
+   },
+   {
+    "title": "File system and paths",
+    "cls": "15-nov",
+    "minute": 112,
+    "notes": "/chapters/06-linux/files-and-users/"
+   },
+   {
+    "title": "Users and groups",
+    "cls": "15-nov",
+    "minute": 136,
+    "notes": "/chapters/06-linux/files-and-users/"
+   },
+   {
+    "title": "Permissions and ownership",
+    "cls": "15-nov",
+    "minute": 153,
+    "notes": "/chapters/06-linux/files-and-users/"
+   },
+   {
+    "title": "Processes and ports",
+    "cls": "15-nov",
+    "minute": 188,
+    "notes": "/chapters/06-linux/processes/"
+   },
+   {
+    "title": "Foreground and background jobs",
+    "cls": "21-nov",
+    "minute": 14,
+    "notes": "/chapters/06-linux/processes/"
+   },
+   {
+    "title": "Signals and clean shutdown",
+    "cls": "21-nov",
+    "minute": 30,
+    "notes": "/chapters/06-linux/processes/"
+   },
+   {
+    "title": "Redirecting output",
+    "cls": "21-nov",
+    "minute": 62,
+    "notes": "/chapters/06-linux/shell/"
+   },
+   {
+    "title": "Shell scripts",
+    "cls": "21-nov",
+    "minute": 72,
+    "notes": "/chapters/06-linux/shell/"
+   },
+   {
+    "title": "Environment variables",
+    "cls": "21-nov",
+    "minute": 105,
+    "notes": "/chapters/06-linux/shell/"
+   }
+  ]
+ },
+ {
+  "slug": "07-apis-fastapi",
+  "title": "APIs with FastAPI",
+  "desc": "Designing and building REST services.",
+  "topics": [
+   {
+    "title": "REST and HTTP methods",
+    "cls": "21-nov",
+    "minute": 142,
+    "notes": "/chapters/07-apis-fastapi/rest/"
+   },
+   {
+    "title": "First FastAPI app",
+    "cls": "21-nov",
+    "minute": 163,
+    "notes": "/chapters/07-apis-fastapi/first-app/"
+   },
+   {
+    "title": "Path parameters and validation",
+    "cls": "22-nov",
+    "minute": 33,
+    "notes": "/chapters/07-apis-fastapi/first-app/"
+   },
+   {
+    "title": "Query parameters",
+    "cls": "22-nov",
+    "minute": 56,
+    "notes": "/chapters/07-apis-fastapi/first-app/"
+   },
+   {
+    "title": "Request bodies with Pydantic",
+    "cls": "22-nov",
+    "minute": 108,
+    "notes": "/chapters/07-apis-fastapi/first-app/"
+   },
+   {
+    "title": "PUT, PATCH and DELETE",
+    "cls": "22-nov",
+    "minute": 130,
+    "notes": "/chapters/07-apis-fastapi/first-app/"
+   },
+   {
+    "title": "Dependency injection",
+    "cls": "22-nov",
+    "minute": 162,
+    "notes": "/chapters/07-apis-fastapi/dependencies/"
+   },
+   {
+    "title": "Pagination and headers",
+    "cls": "22-nov",
+    "minute": 189,
+    "notes": "/chapters/07-apis-fastapi/dependencies/"
+   },
+   {
+    "title": "Versioning",
+    "cls": "28-nov",
+    "minute": 12,
+    "notes": "/chapters/07-apis-fastapi/growing/"
+   },
+   {
+    "title": "CORS and middleware",
+    "cls": "28-nov",
+    "minute": 45,
+    "notes": "/chapters/07-apis-fastapi/growing/"
+   },
+   {
+    "title": "Splitting an app with routers",
+    "cls": "28-nov",
+    "minute": 77,
+    "notes": "/chapters/07-apis-fastapi/growing/"
+   }
+  ]
+ },
+ {
+  "slug": "08-graphql",
+  "title": "GraphQL",
+  "desc": "An alternative to REST, built with Strawberry.",
+  "topics": [
+   {
+    "title": "GraphQL and REST compared",
+    "cls": "28-nov",
+    "minute": 135,
+    "notes": "/chapters/08-graphql/basics/"
+   },
+   {
+    "title": "Schema and queries with Strawberry",
+    "cls": "28-nov",
+    "minute": 151,
+    "notes": "/chapters/08-graphql/basics/"
+   },
+   {
+    "title": "Nested types and resolvers",
+    "cls": "29-nov",
+    "minute": 19,
+    "notes": "/chapters/08-graphql/relations-and-mutations/"
+   },
+   {
+    "title": "Mutations",
+    "cls": "29-nov",
+    "minute": 62,
+    "notes": "/chapters/08-graphql/relations-and-mutations/"
+   },
+   {
+    "title": "The N+1 problem",
+    "cls": "29-nov",
+    "minute": 127,
+    "notes": "/chapters/08-graphql/n-plus-one/"
+   },
+   {
+    "title": "Batching with a DataLoader",
+    "cls": "29-nov",
+    "minute": 148,
+    "notes": "/chapters/08-graphql/n-plus-one/"
+   }
+  ]
+ },
+ {
+  "slug": "09-testing-debugging",
+  "title": "Testing and debugging",
+  "desc": "Proving code works, and finding out why it doesn't.",
+  "topics": [
+   {
+    "title": "Why test, and unit tests",
+    "cls": "05-dec",
+    "minute": 19,
+    "notes": "/chapters/09-testing-debugging/pytest/"
+   },
+   {
+    "title": "Writing pytest tests",
+    "cls": "05-dec",
+    "minute": 37,
+    "notes": "/chapters/09-testing-debugging/pytest/"
+   },
+   {
+    "title": "Fixtures",
+    "cls": "05-dec",
+    "minute": 65,
+    "notes": "/chapters/09-testing-debugging/pytest/"
+   },
+   {
+    "title": "Mocking",
+    "cls": "05-dec",
+    "minute": 109,
+    "notes": "/chapters/09-testing-debugging/mocking/"
+   },
+   {
+    "title": "Monkey patching",
+    "cls": "05-dec",
+    "minute": 128,
+    "notes": "/chapters/09-testing-debugging/mocking/"
+   },
+   {
+    "title": "Print and logging",
+    "cls": "06-dec",
+    "minute": 10,
+    "notes": "/chapters/09-testing-debugging/debugging/"
+   },
+   {
+    "title": "The VS Code debugger",
+    "cls": "06-dec",
+    "minute": 13,
+    "notes": "/chapters/09-testing-debugging/debugging/"
+   },
+   {
+    "title": "Breakpoints and stepping",
+    "cls": "06-dec",
+    "minute": 48,
+    "notes": "/chapters/09-testing-debugging/debugging/"
+   }
+  ]
+ },
+ {
+  "slug": "10-aws-foundations",
+  "title": "AWS foundations",
+  "desc": "Accounts, access and your first server.",
+  "topics": [
+   {
+    "title": "Accounts and budgets",
+    "cls": "12-dec",
+    "minute": 33,
+    "notes": "/chapters/10-aws-foundations/accounts-and-iam/"
+   },
+   {
+    "title": "IAM users, groups and policies",
+    "cls": "12-dec",
+    "minute": 43,
+    "notes": "/chapters/10-aws-foundations/accounts-and-iam/"
+   },
+   {
+    "title": "What a server is",
+    "cls": "12-dec",
+    "minute": 59,
+    "notes": "/chapters/10-aws-foundations/ec2-and-ssh/"
+   },
+   {
+    "title": "MFA",
+    "cls": "12-dec",
+    "minute": 87,
+    "notes": "/chapters/10-aws-foundations/accounts-and-iam/"
+   },
+   {
+    "title": "AWS CLI setup",
+    "cls": "12-dec",
+    "minute": 96,
+    "notes": "/chapters/10-aws-foundations/accounts-and-iam/"
+   },
+   {
+    "title": "EC2 and SSH",
+    "cls": "12-dec",
+    "minute": 149,
+    "notes": "/chapters/10-aws-foundations/ec2-and-ssh/"
+   }
+  ]
+ },
+ {
+  "slug": "11-aws-services",
+  "title": "AWS storage, databases and serverless",
+  "desc": "S3, RDS and Lambda.",
+  "topics": [
+   {
+    "title": "S3 objects and storage classes",
+    "cls": "13-dec",
+    "minute": 8,
+    "notes": "/chapters/11-aws-services/s3/"
+   },
+   {
+    "title": "Buckets and lifecycle rules",
+    "cls": "13-dec",
+    "minute": 36,
+    "notes": "/chapters/11-aws-services/s3/"
+   },
+   {
+    "title": "S3 from the CLI",
+    "cls": "13-dec",
+    "minute": 64,
+    "notes": "/chapters/11-aws-services/s3/"
+   },
+   {
+    "title": "RDS and Multi-AZ",
+    "cls": "13-dec",
+    "minute": 110,
+    "notes": "/chapters/11-aws-services/rds/"
+   },
+   {
+    "title": "Connecting to Postgres",
+    "cls": "13-dec",
+    "minute": 142,
+    "notes": "/chapters/11-aws-services/rds/"
+   },
+   {
+    "title": "Lambda and events",
+    "cls": "19-dec",
+    "minute": 11,
+    "notes": "/chapters/11-aws-services/lambda/"
+   },
+   {
+    "title": "S3 triggers and CloudWatch logs",
+    "cls": "19-dec",
+    "minute": 34,
+    "notes": "/chapters/11-aws-services/lambda/"
+   },
+   {
+    "title": "API Gateway",
+    "cls": "19-dec",
+    "minute": 72,
+    "notes": "/chapters/11-aws-services/lambda/"
+   },
+   {
+    "title": "Streamlit front end for Lambda",
+    "cls": "19-dec",
+    "minute": 70,
+    "notes": "/chapters/11-aws-services/lambda/"
+   },
+   {
+    "title": "Lambda from a container image",
+    "cls": "19-dec",
+    "minute": 109,
+    "notes": "/chapters/11-aws-services/lambda/"
+   }
+  ]
+ },
+ {
+  "slug": "12-aws-networking",
+  "title": "AWS networking",
+  "desc": "How traffic reaches your services, and how to stop it.",
+  "topics": [
+   {
+    "title": "Private, public and Elastic IPs",
+    "cls": "19-dec",
+    "minute": 150,
+    "notes": "/chapters/12-aws-networking/addresses/"
+   },
+   {
+    "title": "Ports, VPCs and subnets: the building analogy",
+    "cls": "19-dec",
+    "minute": 186,
+    "notes": "/chapters/12-aws-networking/vpc/"
+   },
+   {
+    "title": "Routers, firewalls and gateways",
+    "cls": "20-dec",
+    "minute": 10,
+    "notes": "/chapters/12-aws-networking/vpc/"
+   },
+   {
+    "title": "VPCs, regions and zones",
+    "cls": "20-dec",
+    "minute": 29,
+    "notes": "/chapters/12-aws-networking/vpc/"
+   },
+   {
+    "title": "CIDR ranges",
+    "cls": "20-dec",
+    "minute": 60,
+    "notes": "/chapters/12-aws-networking/addresses/"
+   },
+   {
+    "title": "Subnets",
+    "cls": "20-dec",
+    "minute": 136,
+    "notes": "/chapters/12-aws-networking/vpc/"
+   },
+   {
+    "title": "Internet gateway and route tables",
+    "cls": "20-dec",
+    "minute": 160,
+    "notes": "/chapters/12-aws-networking/vpc/"
+   },
+   {
+    "title": "Inbound and outbound traffic",
+    "cls": "26-dec",
+    "minute": 8,
+    "notes": "/chapters/12-aws-networking/vpc/"
+   },
+   {
+    "title": "NAT gateway",
+    "cls": "26-dec",
+    "minute": 45,
+    "notes": "/chapters/12-aws-networking/private-subnets/"
+   },
+   {
+    "title": "Private EC2 and IAM roles",
+    "cls": "26-dec",
+    "minute": 122,
+    "notes": "/chapters/12-aws-networking/private-subnets/"
+   },
+   {
+    "title": "Session Manager instead of SSH",
+    "cls": "26-dec",
+    "minute": 120,
+    "notes": "/chapters/12-aws-networking/private-subnets/"
+   }
+  ]
+ },
+ {
+  "slug": "13-governance",
+  "title": "Standards and AI governance",
+  "desc": "What clients ask about before they sign.",
+  "topics": [
+   {
+    "title": "What ISO is",
+    "cls": "25-oct",
+    "minute": 122,
+    "notes": "/chapters/13-governance/iso/"
+   },
+   {
+    "title": "ISO 9001 and software quality",
+    "cls": "25-oct",
+    "minute": 139,
+    "notes": "/chapters/13-governance/iso/"
+   },
+   {
+    "title": "ISO 27001 security",
+    "cls": "25-oct",
+    "minute": 150,
+    "notes": "/chapters/13-governance/iso/"
+   },
+   {
+    "title": "ISO 26262 for automotive",
+    "cls": "25-oct",
+    "minute": 151,
+    "notes": "/chapters/13-governance/iso/"
+   },
+   {
+    "title": "Answering a client's evidence request",
+    "cls": "25-oct",
+    "minute": 158,
+    "notes": "/chapters/13-governance/iso/"
+   },
+   {
+    "title": "NIST AI Risk Management Framework",
+    "cls": "01-nov",
+    "minute": 217,
+    "notes": "/chapters/13-governance/nist-ai-rmf/"
+   },
+   {
+    "title": "Govern, map, measure, manage",
+    "cls": "01-nov",
+    "minute": 225,
+    "notes": "/chapters/13-governance/nist-ai-rmf/"
+   }
+  ]
+ }
+]

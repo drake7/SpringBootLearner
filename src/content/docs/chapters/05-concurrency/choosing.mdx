@@ -1,0 +1,70 @@
+---
+title: Processes, threads and asyncio
+description: What each one is, what the GIL does, and how to choose.
+sidebar: { order: 1 }
+---
+import ConcurrencyFigure from '../../../../components/ConcurrencyFigure.astro';
+
+## The words
+
+- A **core** can run one thing at a time.
+- A **process** is a running program with its own memory.
+- A **thread** is a line of execution inside a process. Threads in one process share its memory.
+- **Concurrency** means several tasks are in progress. **Parallelism** means several run at the same instant.
+
+A laptop with 8 cores can have thousands of threads because most of them are waiting. The operating system gives each ready thread a short turn, then moves on. That's **time slicing**, and each change of thread is a **context switch**.
+
+## Waiting or working?
+
+Everything depends on what your task spends its time doing.
+
+- **I/O-bound**: waiting for a network, disk or database. Example: calling a weather API.
+- **CPU-bound**: calculating. Example: counting primes or resizing images.
+
+<ConcurrencyFigure />
+
+## The GIL
+
+Standard CPython has a **global interpreter lock**. Only one thread in a process runs Python code at a time.
+
+- For I/O-bound work this hardly matters. A thread releases the lock while it waits, so others can run.
+- For CPU-bound work, threads take turns and you gain nothing.
+- Separate processes each have their own interpreter and lock, so they run in parallel.
+
+:::note[Added: the GIL is becoming optional]
+Python also ships a **free-threaded** build without the GIL, officially supported since 3.14. The normal build still has it, so the advice here holds unless you've chosen the other one. Libraries such as NumPy already release the lock during heavy calculations.
+:::
+
+## How to choose
+
+| Work | Use | Why |
+| --- | --- | --- |
+| Many network calls, libraries support async | `asyncio` | Thousands of waits on one thread |
+| Network or disk, ordinary blocking libraries | Thread pool | Works with the code you have |
+| Heavy calculation | Process pool | Uses several cores |
+| Mostly async, with one blocking call | `asyncio.to_thread` | Keeps the event loop free |
+
+| | Threads | Processes | asyncio |
+| --- | --- | --- | --- |
+| Memory | Shared | Separate | Shared, one thread |
+| Who switches | Operating system, at any moment | Operating system | Your code, at `await` |
+| Startup cost | Small | Large | Tiny |
+| Main risk | Race conditions | Cost of copying data | One blocking call stalls everything |
+
+**Coming from Java:** Java threads run in parallel, so a thread pool speeds up calculations there. In Python it usually doesn't.
+
+## Interview questions
+
+<details>
+<summary>If the GIL allows one thread at a time, why use threads at all?</summary>
+
+Because a waiting thread gives up the lock. Ten threads each waiting two seconds on a network call finish in about two seconds, not twenty.
+
+</details>
+
+<details>
+<summary>Does the GIL make code thread-safe?</summary>
+
+No. It protects the interpreter. `counter += 1` is several steps, and a switch can happen between them.
+
+</details>

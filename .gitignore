@@ -1,0 +1,9 @@
+node_modules
+dist
+.astro
+.env
+
+# Paid course transcripts and other students' names: never publish these
+/transcripts/
+/src/content/docs/classes/
+*.vtt

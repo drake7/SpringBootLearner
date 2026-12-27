@@ -1,0 +1,168 @@
+---
+title: Operators
+description: Arithmetic, comparison, logic, identity, bitwise and precedence.
+sidebar: { order: 2 }
+---
+import Time from '../../../../components/Time.astro';
+
+An operator is a symbol or keyword that performs an operation on values or variables.
+
+## Arithmetic and assignment
+
+<Time at="1:10:30" />
+
+| Operator | Meaning | Example | Result |
+| --- | --- | --- | --- |
+| `+` `-` `*` | Add, subtract, multiply | `10 * 3` | `30` |
+| `/` | True division | `10 / 3` | `3.3333333333333335` |
+| `//` | Floor division | `10 // 3` | `3` |
+| `%` | Remainder | `10 % 3` | `1` |
+| `**` | Power | `2 ** 3` | `8` |
+
+A single `=` assigns. Adding an operator in front updates the existing value, so `x += 5` means `x = x + 5`. The same works for `-=`, `*=`, `/=`, `//=`, `%=` and `**=`. <Time at="1:22:59" />
+
+```python
+x = 10
+x += 5   # 15
+x -= 2   # 13
+```
+
+:::note[Added: negatives round down]
+`//` rounds towards negative infinity. It doesn't just drop the decimals, so it differs from Java:
+
+| | Python | Java |
+| --- | --- | --- |
+| -10 divided by 3 | `-10 // 3` is `-4` | `-10 / 3` is `-3` |
+| Remainder | `-10 % 3` is `2` | `-10 % 3` is `-1` |
+
+Also, `/` on two integers gives a `float` in Python: `10 / 5` is `2.0`.
+:::
+
+
+## Comparison and logic
+
+Comparison operators always return `True` or `False`: `==`, `!=`, `>`, `<`, `>=`, `<=`. <Time at="1:17:35" />
+
+`10 <= 10` is `True`, because only one half of "less than or equal" has to hold.
+
+Logical operators combine those results: <Time at="1:27:14" />
+
+| A | B | `A and B` | `A or B` |
+| --- | --- | --- | --- |
+| False | False | False | False |
+| False | True | False | True |
+| True | False | False | True |
+| True | True | True | True |
+
+`not` takes one value and flips it.
+
+This example checks whether someone can enter a club: <Time at="1:33:15" />
+
+```python
+age = 25
+has_id = True
+
+can_enter = (age > 18) and has_id
+print(can_enter)   # True
+```
+
+Drop the age to 17 and the result is `False`, even with ID.
+
+:::note[Added]
+`age > 18` turns away an 18-year-old. If 18 is allowed, write `age >= 18`. Boundaries like this are worth a test.
+
+`and` and `or` stop as soon as the answer is known, so `user is not None and user.active` is safe when `user` is `None`. They also return one of the operands rather than always a boolean: `"" or "guest"` gives `"guest"`.
+:::
+
+
+## Identity: is and ==
+
+`is` asks whether two names refer to the same object. `is not` asks the opposite. `==` asks whether the values are equal. <Time at="1:55:44" />
+
+```python
+a = [1, 2]
+b = [1, 2]
+c = a
+
+a == b   # True: equal values
+a is b   # False: two separate lists
+a is c   # True: one list, two names
+```
+
+:::caution[Small integers can fool you]
+After `a = 10` and `c = 10`, `a is c` is `True`. That's a detail of the standard interpreter, CPython, which keeps one shared copy of the integers from -5 to 256. It doesn't hold for larger numbers:
+
+```python
+a = int("257")
+c = int("257")
+a == c   # True
+a is c   # False
+```
+
+Use `==` for values. Keep `is` for `None`, as in `if result is None`.
+:::
+
+**Coming from Java:** the names are swapped. Python's `==` is closest to `.equals()`, and Python's `is` is Java's `==` on objects. The small-integer trap is the same one as Java's `Integer` cache.
+
+
+## Bitwise operators
+
+These work on the binary digits of integers. They're rare in everyday code and mostly used for flags and optimisation. <Time at="2:00:12" />
+
+To write a number in 4 bits, choose which of 8, 4, 2 and 1 add up to it:
+
+| Number | 8 | 4 | 2 | 1 |
+| --- | --- | --- | --- | --- |
+| 12 | 1 | 1 | 0 | 0 |
+| 4 | 0 | 1 | 0 | 0 |
+| 3 | 0 | 0 | 1 | 1 |
+
+Four bits reach 15 at most, and five bits reach 31.
+
+| Operator | Meaning | Example | Result |
+| --- | --- | --- | --- |
+| `&` | AND: 1 if both bits are 1 | `12 & 4` | `4` |
+| `\|` | OR: 1 if either bit is 1 | `12 \| 4` | `12` |
+| `~` | NOT: flips every bit | `~12` | `-13` |
+| `<<` | Shift left | `5 << 1` | `10` |
+| `>>` | Shift right | `5 >> 1` | `2` |
+
+:::caution[Python integers aren't 4 bits wide]
+Working by hand in 4 bits can give a different answer from Python:
+
+- Flipping `1100` by hand gives `0011`, which is 3 <Time at="2:13:21" />. But `~12` is `-13`, because `~x` always equals `-x - 1`.
+- Shifting `1111` left by hand drops the top bit and gives 14 <Time at="2:15:43" />. But `15 << 1` is `30`, because the number just gets wider.
+
+To get 4-bit behaviour, mask the result: `(15 << 1) & 0b1111` is `14`, and `~12 & 0b1111` is `3`.
+:::
+
+
+## Precedence
+
+```python
+2 + 3 * 4     # 14
+(2 + 3) * 4   # 20
+```
+
+From first to last: <Time at="2:19:55" />
+
+1. `( )` brackets
+2. `**` power
+3. `+x`, `-x`, `~x`
+4. `*`, `/`, `//`, `%`
+5. `+`, `-`
+6. `<<`, `>>`
+7. `&`, then `^`, then `|`
+8. Comparisons, including `is` and `in`
+9. `not`
+10. `and`
+11. `or`
+
+:::note[Added: does division come before multiplication?]
+BODMAS makes it look that way, but no. `*`, `/`, `//` and `%` share one level and run left to right, so `8 / 4 * 2` is `4.0`.
+
+`**` binds tighter than a minus sign on its left, so `-2 ** 2` is `-4`.
+
+`~` is a high-priority unary operator, but `not` runs after comparisons: `not 1 == 2` means `not (1 == 2)`.
+:::
+
