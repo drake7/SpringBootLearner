@@ -57,10 +57,6 @@ a   # {102: {'dept': 'ME'}}: the name is gone
 ```
 :::
 
-:::note[Added: membership]
-`in` tests lists, tuples, strings, sets and dictionaries. On a dictionary it checks keys. On a set or dictionary it stays fast at any size.
-:::
-
 ## Converting types
 
 ```python

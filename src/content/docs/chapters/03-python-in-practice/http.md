@@ -39,15 +39,7 @@ HTTP/3 always uses encryption, but you still write `https://`. The server advert
 
 ## Calling an API
 
-Most HTTP APIs use a **method** for the action:
-
-| Method | Purpose |
-| --- | --- |
-| GET | Read |
-| POST | Create |
-| PUT | Replace the whole thing |
-| PATCH | Change part of it |
-| DELETE | Remove |
+Most HTTP APIs use a **method** for the action, such as GET to read and POST to create. [REST](/chapters/07-apis-fastapi/rest/) lists them all.
 
 ```py
 import requests

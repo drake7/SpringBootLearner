@@ -103,10 +103,6 @@ with requests.get(url, stream=True, timeout=30) as r:
 
 LLM replies that appear word by word are streamed this way too.
 
-:::note[Added: embeddings]
-Models work on numbers, so text is turned into a list of numbers called an **embedding**. Similar text gives similar numbers, which is what makes search by meaning work. Thousands of embeddings take real memory, so batch and stream them like any other large data.
-:::
-
 :::note[Added: generator expressions]
 `sum(len(line) for line in f)` streams a file. Swap the round brackets for square ones and the whole list is built first.
 :::

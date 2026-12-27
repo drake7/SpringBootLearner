@@ -22,4 +22,4 @@ Needs Node.js 22.23.4 or newer.
 
 A push to `main` builds and deploys the site to GitHub Pages. In the repository settings, under **Pages**, the source must be set to **GitHub Actions**.
 
-`transcripts/` and `src/content/docs/classes/` are ignored by Git on purpose. They hold paid course content and other people's names. If they're on your computer, your local site links to them. The published site never does.
+`transcripts/` and `src/content/docs/classes/` are private and ignored by Git.

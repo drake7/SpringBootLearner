@@ -144,22 +144,8 @@ Both keep order and allow duplicates. A list is mutable and a tuple isn't. That 
 </details>
 
 <details>
-<summary>What is the difference between <code>is</code> and <code>==</code>?</summary>
-
-`==` compares values and `is` checks for the same object. Use `is` for `None`. Small integers can make `is` look correct for numbers, but that's an implementation detail.
-
-</details>
-
-<details>
 <summary>How would you remove duplicates from a list?</summary>
 
 `list(set(items))` if order doesn't matter. `list(dict.fromkeys(items))` if it does. Both need hashable items.
-
-</details>
-
-<details>
-<summary>What happens when you pass a list to a function and change it there?</summary>
-
-The caller sees the change, because both names refer to the same list. Assigning a new list to the parameter inside the function doesn't affect the caller.
 
 </details>

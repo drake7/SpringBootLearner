@@ -43,8 +43,6 @@ Also, `/` on two integers gives a `float` in Python: `10 / 5` is `2.0`.
 
 Comparison operators always return `True` or `False`: `==`, `!=`, `>`, `<`, `>=`, `<=`. <Time at="1:17:35" />
 
-`10 <= 10` is `True`, because only one half of "less than or equal" has to hold.
-
 Logical operators combine those results: <Time at="1:27:14" />
 
 | A | B | `A and B` | `A or B` |
@@ -166,3 +164,12 @@ BODMAS makes it look that way, but no. `*`, `/`, `//` and `%` share one level an
 `~` is a high-priority unary operator, but `not` runs after comparisons: `not 1 == 2` means `not (1 == 2)`.
 :::
 
+
+## Interview question
+
+<details>
+<summary>What is the difference between <code>is</code> and <code>==</code>?</summary>
+
+`==` compares values and `is` checks for the same object. Use `is` for `None`. Small integers can make `is` look correct for numbers, but that's an implementation detail.
+
+</details>
