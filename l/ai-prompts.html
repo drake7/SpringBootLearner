@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Prompts as part of your code · SpringBootJavaInterviewPrep</title>
+<meta name="description" content="Write clear prompts and manage them like code: purpose, rules with reasons, examples, separated data, versioning, review, tests in the build and gradual release.">
+<link rel="canonical" href="https://javaspringinterviewprep.vercel.app/l/ai-prompts">
+<meta name="theme-color" content="#f7f8fa">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231d5fd1'/%3E%3Ctext x='16' y='22' font-size='16' text-anchor='middle' fill='white' font-family='monospace'%3E%7B%7D%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="/assets/style.css">
+<script type="module" src="/assets/app.js"></script>
+</head>
+<body>
+<a class="skip" href="#app">Skip to content</a>
+<header class="top">
+  <a class="brand" href="/"><span class="logo" aria-hidden="true">{}</span> SpringBootJavaInterviewPrep</a>
+  <div id="stats" class="stats"></div>
+</header>
+<main id="app" tabindex="-1">
+<!--ssr-->
+<p><a href="/c/ai">16. AI engineering with Claude</a></p>
+<h1>Prompts as part of your code</h1>
+<h2>Say it first</h2>
+<blockquote>I write a prompt like a brief for a new colleague: the purpose, the rules with their reasons, a couple of examples, and the data clearly marked. Then I treat it as production code. It lives in Git, it has a version, a colleague reviews it, and the build runs it against a set of real examples. We log the prompt version and the model with every call, so we can explain an old answer and roll back with one setting. Most prompt accidents come from a quick edit that looked better in one example.</blockquote>
+<h2>Code</h2>
+<h3>Load a versioned prompt</h3><pre><code>record Prompt(String name, String version, String text) {}
+
+@Component
+class PromptStore {
+    private final String version;
+
+    PromptStore(@Value(&quot;${prompts.complaint-reply}&quot;) String version) {
+        this.version = version;                      // for example v8
+    }
+
+    Prompt complaintReply() throws IOException {
+        var file = new ClassPathResource(&quot;prompts/complaint-reply.&quot; + version + &quot;.txt&quot;);
+        return new Prompt(&quot;complaint-reply&quot;, version,
+                file.getContentAsString(StandardCharsets.UTF_8));
+    }
+}</code></pre>
+<h3>Rules with reasons</h3><pre><code>NEVER EVER mention refunds!!!
+You are the world&#39;s best banking expert.
+IMPORTANT: be brief. CRITICAL: be complete.</code></pre><pre><code>Do not promise a refund, because only the disputes
+team can approve one. You may explain how to ask for it.
+
+Aim for 120 words. If you must choose, keep the sentence
+about complaint rights and shorten the rest.</code></pre>
+<h2>Things candidates get wrong</h2>
+<ol><li><p><strong>Myth:</strong> Prompt engineering is a list of secret phrases.</p><p><strong>Correction:</strong> Clear purpose, rules, examples and data do most of the work. Old tricks often do nothing on current models.</p></li><li><p><strong>Myth:</strong> Capital letters make a rule safe.</p><p><strong>Correction:</strong> A prompt can only make something likely. If it must never happen, enforce it in code.</p></li><li><p><strong>Myth:</strong> It worked in five tries, so it is ready.</p><p><strong>Correction:</strong> Five tries say little. Use a test set with normal, rare and difficult cases.</p></li><li><p><strong>Myth:</strong> A prompt that works will work on the next model.</p><p><strong>Correction:</strong> Models differ. Run the test set again before you switch.</p></li></ol>
+<h2>Follow-up questions</h2>
+<details><summary>Should business people be able to edit prompts?</summary><p>Yes, they often know the domain best. Give them the same path as code: a change request, the test set and a gradual release.</p></details>
+<details><summary>How long should a prompt be?</summary><p>As long as it needs to be clear. If it grows by one rule per incident, clean it up: remove rules that conflict and check that the results stay the same.</p></details>
+<details><summary>Do you store prompts in a database or in Git?</summary><p>Git is my default, because review and history come for free. A database makes sense if non-engineers change them daily, but then you must rebuild review, history and rollback.</p></details>
+<p>The interactive demo and scored review load with JavaScript.</p>
+<!--/ssr-->
+</main>
+<noscript><p class="wrap">The interactive demos need JavaScript. The lesson text above still works without it.</p></noscript>
+<footer class="foot"><p>Progress stays in your browser.</p></footer>
+</body>
+</html>

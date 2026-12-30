@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Regulation, audit and human review · SpringBootJavaInterviewPrep</title>
+<meta name="description" content="AI rules a fintech staff engineer should know: risk levels, OSFI E-23, SR 26-2, the EU AI Act, credit refusal reasons, audit records and real human review.">
+<link rel="canonical" href="https://javaspringinterviewprep.vercel.app/l/ai-governance">
+<meta name="theme-color" content="#f7f8fa">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231d5fd1'/%3E%3Ctext x='16' y='22' font-size='16' text-anchor='middle' fill='white' font-family='monospace'%3E%7B%7D%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="/assets/style.css">
+<script type="module" src="/assets/app.js"></script>
+</head>
+<body>
+<a class="skip" href="#app">Skip to content</a>
+<header class="top">
+  <a class="brand" href="/"><span class="logo" aria-hidden="true">{}</span> SpringBootJavaInterviewPrep</a>
+  <div id="stats" class="stats"></div>
+</header>
+<main id="app" tabindex="-1">
+<!--ssr-->
+<p><a href="/c/ai">16. AI engineering with Claude</a></p>
+<h1>Regulation, audit and human review</h1>
+<h2>Say it first</h2>
+<blockquote>I sort AI uses by who is hurt if they are wrong. Low-risk ones follow general rules. High-risk ones, such as credit decisions, involve risk and legal before we build. Every use has an owner and an entry in one list. For each decision we store the facts, the model and prompt version, the output and the person who decided, because we cannot replay a model years later. Reasons for a refusal come from the rules or the score, never from text that a language model made up. And I measure the human review: if people approve 99.8% in nine seconds, nobody is reviewing.</blockquote>
+<h2>Code</h2>
+<h3>Audit record</h3><pre><code>record AiDecisionRecord(
+        UUID id,
+        String useCase,              // &quot;dispute-draft&quot;
+        String caseId,
+        List&lt;String&gt; sourceIds,      // facts and documents that were used
+        String modelId,
+        String promptVersion,
+        String output,               // or a link to an encrypted store
+        String requestId,            // from the API response
+        String decidedBy,            // the person
+        Verdict verdict,             // ACCEPTED, CHANGED, REJECTED
+        String changeNote,
+        Instant decidedAt) {}</code></pre>
+<h3>Is anyone reviewing?</h3><pre><code>SELECT decided_by,
+       count(*)                                         AS cases,
+       percentile_cont(0.5) WITHIN GROUP (ORDER BY seconds_open)
+                                                        AS median_seconds,
+       avg(CASE WHEN verdict = &#39;ACCEPTED&#39; THEN 0.0 ELSE 1.0 END)
+                                                        AS changed_share
+FROM   ai_review
+WHERE  decided_at &gt;= now() - interval &#39;30 days&#39;
+GROUP  BY decided_by
+ORDER  BY changed_share;</code></pre>
+<h3>Reasons for a refusal</h3><pre><code>Prompt: &quot;Write a reason why this application was refused.&quot;
+
+It will always find one. Nobody knows if it is true.</code></pre><pre><code>Reasons from the decision engine:
+  R12  debt payments are 52% of income (limit 40%)
+  R31  account opened less than 6 months ago
+
+Prompt: &quot;Put these two reasons into clear words.
+         Do not add a reason.&quot;
+Check:  both reasons are present, and nothing else.</code></pre>
+<h2>Things candidates get wrong</h2>
+<ol><li><p><strong>Myth:</strong> The AI provider is responsible for wrong answers.</p><p><strong>Correction:</strong> Your company is responsible to its customers and its regulator, also for bought models.</p></li><li><p><strong>Myth:</strong> There are no rules yet for generative AI in banks.</p><p><strong>Correction:</strong> Existing law still applies: privacy, fair lending, consumer protection, outsourcing. A new tool does not remove them.</p></li><li><p><strong>Myth:</strong> A person clicks approve, so it is not an automated decision.</p><p><strong>Correction:</strong> If the person cannot or does not really judge, regulators may treat it as automated.</p></li><li><p><strong>Myth:</strong> We can ask the model why it decided that.</p><p><strong>Correction:</strong> The explanation is new text. It may not match what led to the output.</p></li></ol>
+<h2>Follow-up questions</h2>
+<details><summary>How do you avoid a review process that stops all work?</summary><p>Define a fast path. Low-risk uses that follow a standard pattern are approved by the team itself and go on the list. The committee only sees the high-risk ones.</p></details>
+<details><summary>What do you do when the provider retires a model?</summary><p>Treat it as a planned change: run the test set on the new model, get the approval for the risk level, release to a small share and update the list. Know the retirement dates in advance.</p></details>
+<details><summary>How do you check for unfair results?</summary><p>Compare the results between groups with help from legal, because the data for this is sensitive. Also look for fields that stand in for a protected one, such as a postcode.</p></details>
+<p>The interactive demo and scored review load with JavaScript.</p>
+<!--/ssr-->
+</main>
+<noscript><p class="wrap">The interactive demos need JavaScript. The lesson text above still works without it.</p></noscript>
+<footer class="foot"><p>Progress stays in your browser.</p></footer>
+</body>
+</html>

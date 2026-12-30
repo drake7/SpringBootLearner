@@ -38,7 +38,7 @@ function bar(value, max, label) {
     h('span', { style: `width:${max ? (100 * value) / max : 0}%` }));
 }
 function setTitle(t, desc) {
-  document.title = t ? `${t} · ${SITE.name}` : 'Interview prep: Java, DSA and FDE';
+  document.title = t ? `${t} · ${SITE.name}` : 'Interview prep: Java, AI, DSA and FDE';
   const m = document.querySelector('meta[name="description"]');
   if (m && desc) m.setAttribute('content', desc);
 }

@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Your first Claude call in Java · SpringBootJavaInterviewPrep</title>
+<meta name="description" content="Call the Claude API from Java and Spring Boot: the request and response, stop reasons, streaming, timeouts, and why a model call must never sit inside a database transaction.">
+<link rel="canonical" href="https://javaspringinterviewprep.vercel.app/l/ai-first-call">
+<meta name="theme-color" content="#f7f8fa">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231d5fd1'/%3E%3Ctext x='16' y='22' font-size='16' text-anchor='middle' fill='white' font-family='monospace'%3E%7B%7D%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="/assets/style.css">
+<script type="module" src="/assets/app.js"></script>
+</head>
+<body>
+<a class="skip" href="#app">Skip to content</a>
+<header class="top">
+  <a class="brand" href="/"><span class="logo" aria-hidden="true">{}</span> SpringBootJavaInterviewPrep</a>
+  <div id="stats" class="stats"></div>
+</header>
+<main id="app" tabindex="-1">
+<!--ssr-->
+<p><a href="/c/ai">16. AI engineering with Claude</a></p>
+<h1>Your first Claude call in Java</h1>
+<h2>Say it first</h2>
+<blockquote>I treat the model as a slow external dependency. One shared client with a timeout and a small number of retries. I check the stop reason before I use the text, because a cut-off answer also returns HTTP 200. I stream when a person is waiting. And I never call the model inside a database transaction: read the data, commit, call the model, then write the result in a new transaction. Otherwise ten slow answers can empty the connection pool.</blockquote>
+<h2>Code</h2>
+<h3>First call (SDK)</h3><pre><code>MessageCreateParams params = MessageCreateParams.builder()
+        .model(&quot;claude-opus-5-6&quot;)
+        .maxTokens(16000L)
+        .outputConfig(OutputConfig.builder()
+                .effort(OutputConfig.Effort.LOW)
+                .build())
+        .system(&quot;You explain card payments in plain words. Use three sentences or fewer.&quot;)
+        .addUserMessage(prompt)
+        .build();
+
+Message reply = claude.messages().create(params);
+
+StopReason stop = reply.stopReason().orElse(null);
+if (!StopReason.END_TURN.equals(stop)) {
+    throw new UnusableAnswerException(stop);
+}
+String text = reply.content().stream()
+        .flatMap(block -&gt; block.text().stream())
+        .map(TextBlock::text)
+        .collect(Collectors.joining());</code></pre>
+<h3>Outside the transaction</h3><pre><code>@Transactional
+public void explain(String paymentId) {
+    Payment p = payments.get(paymentId);
+    String text = claudeHelper.explain(p);   // 9 seconds
+    p.setExplanation(text);
+}</code></pre><pre><code>public void explain(String paymentId) {
+    Payment p = paymentReader.read(paymentId);     // short transaction
+    String text = claudeHelper.explain(p);         // no transaction
+    paymentWriter.saveExplanation(paymentId, text); // short transaction
+}</code></pre>
+<h3>Same call (Spring AI)</h3><pre><code>@Service
+class PaymentHelpService {
+    private final ChatClient chat;
+
+    PaymentHelpService(ChatClient.Builder builder) {
+        this.chat = builder
+                .defaultSystem(&quot;You explain card payments in plain words.&quot;)
+                .build();
+    }
+
+    String explain(String prompt) {
+        return chat.prompt().user(prompt).call().content();
+    }
+}</code></pre>
+<h2>Things candidates get wrong</h2>
+<ol><li><p><strong>Myth:</strong> HTTP 200 means the answer is good.</p><p><strong>Correction:</strong> It means that the request was processed. The stop reason tells you if the answer was finished, cut off or refused.</p></li><li><p><strong>Myth:</strong> A low max_tokens is the way to get short answers.</p><p><strong>Correction:</strong> It cuts the answer off. Ask for a short answer in the prompt, and keep the limit as a safety net.</p></li><li><p><strong>Myth:</strong> Streaming makes the model faster.</p><p><strong>Correction:</strong> The total time is the same. The user just sees the first words sooner.</p></li><li><p><strong>Myth:</strong> The API key can go into the mobile app or the web page.</p><p><strong>Correction:</strong> Anyone can read it there and spend your money. Calls go through your backend.</p></li></ol>
+<h2>Follow-up questions</h2>
+<details><summary>SDK or Spring AI?</summary><p>Spring AI fits when the team wants Spring beans, observability and the option to change provider. The SDK fits when you need the newest API features at once. Both can live in one project.</p></details>
+<details><summary>How many retries?</summary><p>The SDK already retries connection errors, timeouts, 429 and server errors, twice by default. Do not add another retry layer around it, or attempts multiply.</p></details>
+<details><summary>Do virtual threads help?</summary><p>Yes, a waiting call then does not block a platform thread. You still need a limit on calls in progress, because rate limits and cost have not changed.</p></details>
+<p>The interactive demo and scored review load with JavaScript.</p>
+<!--/ssr-->
+</main>
+<noscript><p class="wrap">The interactive demos need JavaScript. The lesson text above still works without it.</p></noscript>
+<footer class="foot"><p>Progress stays in your browser.</p></footer>
+</body>
+</html>

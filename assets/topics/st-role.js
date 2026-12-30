@@ -88,7 +88,7 @@ export const lesson = {
   description: 'What staff engineer means, the four common types, and how interview rounds in Canada test for the level.',
   versions: ['Staff skills', 'Checked December 2026'],
   codeTitle: 'Templates',
-  related: [{ href: '/canada', title: 'Company guide: 50 Canadian employers' }, 'st-design-doc', 'st-stories', 'sd-requirements'],
+  related: [{ href: '/canada', title: 'Company guide: 50 Canadian employers' }, 'st-design-doc', 'st-stories', 'ai-lead', 'sd-requirements'],
   basics: {
     what: [
       'A senior engineer makes a team successful. A staff engineer makes several teams successful, usually without being anyone\'s manager.',

@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tool use: let the model call your code · SpringBootJavaInterviewPrep</title>
+<meta name="description" content="Give Claude tools in Java without giving it the keys: the tool loop, identity from the session, proposals and approvals for money, idempotency and useful errors.">
+<link rel="canonical" href="https://javaspringinterviewprep.vercel.app/l/ai-tools">
+<meta name="theme-color" content="#f7f8fa">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231d5fd1'/%3E%3Ctext x='16' y='22' font-size='16' text-anchor='middle' fill='white' font-family='monospace'%3E%7B%7D%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="/assets/style.css">
+<script type="module" src="/assets/app.js"></script>
+</head>
+<body>
+<a class="skip" href="#app">Skip to content</a>
+<header class="top">
+  <a class="brand" href="/"><span class="logo" aria-hidden="true">{}</span> SpringBootJavaInterviewPrep</a>
+  <div id="stats" class="stats"></div>
+</header>
+<main id="app" tabindex="-1">
+<!--ssr-->
+<p><a href="/c/ai">16. AI engineering with Claude</a></p>
+<h1>Tool use: let the model call your code</h1>
+<h2>Say it first</h2>
+<blockquote>With tool use the model asks and my code acts. I treat each tool call as untrusted input. The customer id comes from the login session and is never a parameter that the model can fill. Reading tools run directly, with the same permission checks as our API. Tools that move money only create a proposal, and a person approves it after seeing the data from the ledger. Actions have an idempotency key, because a model will retry after an error just like any client. And the loop has a maximum number of rounds.</blockquote>
+<h2>Code</h2>
+<h3>Identity from the session</h3><pre><code>@Tool(description = &quot;Find payments of a customer&quot;)
+List&lt;PaymentView&gt; findPayments(String customerId, String text) {
+    return payments.search(customerId, text, 10);
+}</code></pre><pre><code>String answer = chat.prompt()
+        .user(question)
+        .tools(paymentTools)
+        .toolContext(Map.of(&quot;customerId&quot;, session.customerId()))
+        .call()
+        .content();
+// The model never sees customerId and cannot change it.</code></pre>
+<h3>Propose, do not pay</h3><pre><code>@Tool(description = &quot;&quot;&quot;
+        Propose a full refund for one payment of the signed-in customer.
+        This does not pay anything. A colleague reviews every proposal.&quot;&quot;&quot;)
+String proposeRefund(String paymentId, String reason, ToolContext context) {
+    var customerId = (String) context.getContext().get(&quot;customerId&quot;);
+    Payment p = payments.findForCustomer(paymentId, customerId).orElse(null);
+    if (p == null) return &quot;No such payment for this customer.&quot;;
+    if (p.refunded()) return &quot;This payment is already refunded.&quot;;
+
+    proposals.insertIfAbsent(p.id(), p.amount(), reason);   // unique (payment_id)
+    return &quot;Proposal saved. It is waiting for approval. Do not promise a refund.&quot;;
+}</code></pre>
+<h3>The loop (SDK)</h3><pre><code>for (int round = 0; round &lt; 6; round++) {
+    Message reply = claude.messages().create(base.toBuilder()
+            .messages(history).build());
+    history.add(reply.toParam());
+
+    if (!StopReason.TOOL_USE.equals(reply.stopReason().orElse(null))) {
+        return reply;                        // finished, or needs handling
+    }
+    List&lt;ContentBlockParam&gt; results = reply.content().stream()
+            .flatMap(block -&gt; block.toolUse().stream())
+            .map(call -&gt; ContentBlockParam.ofToolResult(
+                    ToolResultBlockParam.builder()
+                            .toolUseId(call.id())
+                            .content(tools.run(call, customerId))
+                            .build()))
+            .toList();
+    history.add(MessageParam.ofUserOfContentBlockParams(results));
+}
+throw new TooManyRoundsException();</code></pre>
+<h2>Things candidates get wrong</h2>
+<ol><li><p><strong>Myth:</strong> The model calls our API.</p><p><strong>Correction:</strong> It returns a request. Your code makes the call, so your code is responsible for it.</p></li><li><p><strong>Myth:</strong> The system prompt says &quot;only show the user&#39;s own data&quot;, so we are safe.</p><p><strong>Correction:</strong> A prompt is not access control. Leave the choice of customer out of the model&#39;s hands.</p></li><li><p><strong>Myth:</strong> One general tool, run_sql, is flexible and saves work.</p><p><strong>Correction:</strong> It gives the model, and anyone who can influence it, the whole database. Write small tools for specific tasks.</p></li><li><p><strong>Myth:</strong> If a tool fails, throw an exception and stop.</p><p><strong>Correction:</strong> Return a short, clear error. The model can then correct the input or tell the user.</p></li></ol>
+<h2>Follow-up questions</h2>
+<details><summary>When can a tool act without approval?</summary><p>When the action is small, easy to undo and within a limit that the business has agreed to. Freezing a card at the customer&#39;s own request is an example. Raising the limits later is a decision based on measured results.</p></details>
+<details><summary>Approvers click &quot;yes&quot; on everything. What now?</summary><p>Then approval is only for show. Show fewer cases, put the important facts first, mix in known bad cases, and track how often people disagree.</p></details>
+<details><summary>How many tools are too many?</summary><p>It depends on how similar they are. If two tools have overlapping descriptions, the model picks the wrong one. Merge or rename them, and test tool choice with examples.</p></details>
+<p>The interactive demo and scored review load with JavaScript.</p>
+<!--/ssr-->
+</main>
+<noscript><p class="wrap">The interactive demos need JavaScript. The lesson text above still works without it.</p></noscript>
+<footer class="foot"><p>Progress stays in your browser.</p></footer>
+</body>
+</html>

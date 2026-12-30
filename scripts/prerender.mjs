@@ -16,7 +16,7 @@ const template = (await readFile(path.join(ROOT, 'index.html'), 'utf8')).replace
 if (!template.includes('<!--ssr-->') || !template.includes('<!--/ssr-->')) throw new Error('index.html is missing <!--ssr--> markers');
 
 function page({ title, description, urlPath, body }) {
-  const fullTitle = title ? `${esc(title)} · ${SITE.name}` : 'Interview prep: Java, DSA and FDE';
+  const fullTitle = title ? `${esc(title)} · ${SITE.name}` : 'Interview prep: Java, AI, DSA and FDE';
   return template
     .replace(/<title>[\s\S]*?<\/title>/, `<title>${fullTitle}</title>`)
     .replace(/<meta name="description" content="[^"]*">/, `<meta name="description" content="${esc(description)}">\n<link rel="canonical" href="${SITE_URL}${urlPath}">`)
@@ -24,8 +24,8 @@ function page({ title, description, urlPath, body }) {
 }
 
 const hubBody = `<h1>Interview prep</h1>
-<p>Three courses in one place.</p>
-<ul><li><a href="/java">Java and Spring</a></li><li><a href="/dsa">DSA Daily</a></li><li><a href="/fde">FDE Notes</a></li></ul>`;
+<p>Four courses in one place.</p>
+<ul><li><a href="/java">Java and Spring</a></li><li><a href="/c/ai">AI engineering with Claude</a></li><li><a href="/dsa">DSA Daily</a></li><li><a href="/fde">FDE Notes</a></li></ul>`;
 
 const homeBody = () => `<h1>Interview-grade Java and Spring, learned by breaking things</h1>
 <p>${esc(SITE.tagline)}</p>
