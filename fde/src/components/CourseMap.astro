@@ -1,0 +1,45 @@
+---
+import chapters from '../data/chapters.json';
+import { url } from '../data/local.js';
+---
+<div class="map not-content">
+  <section id="revise" hidden><h2>Revise next</h2><ul></ul></section>
+  <h2>Chapters</h2>
+  <ol>
+    {chapters.map((c, n) => (
+        <li data-slug={c.slug} data-n={c.topics.length}>
+          <span class="n">{n + 1}</span>
+          <div><a href={url(`/chapters/${c.slug}/`)}>{c.title}</a><small>{c.desc}</small></div>
+          <span class="count"><span class="known">0 of {c.topics.length} known</span></span>
+        </li>
+    ))}
+  </ol>
+</div>
+<script id="topic-data" type="application/json" set:html={JSON.stringify(Object.fromEntries(chapters.flatMap((c) => c.topics.map((t, i) => [`${c.slug}/${i}`, [t.title, url(t.notes)]]))))} />
+<style>
+  h2 { font-size: var(--sl-text-xl); color: var(--sl-color-white); margin: 2rem 0 .75rem; }
+  ol, ul { list-style: none; padding: 0; margin: 0; }
+  a, #revise ul :global(a) { color: var(--sl-color-text-accent); }
+  ol li { display: flex; gap: 1rem; align-items: baseline; padding: .8rem 0; border-top: 1px solid var(--sl-color-gray-5); }
+  ol li div { flex: 1; }
+  .n { font-family: var(--sl-font-mono); color: var(--sl-color-gray-3); width: 1.5rem; }
+  small { display: block; color: var(--sl-color-gray-2); }
+  .count { font-size: var(--sl-text-sm); text-align: right; white-space: nowrap; }
+  #revise ul :global(li) { padding: .25rem 0; }
+</style>
+<script>
+  import { load } from '../data/progress.js';
+  const state = load();
+  const topics = JSON.parse(document.getElementById('topic-data')!.textContent!);
+  document.querySelectorAll<HTMLElement>('[data-slug]').forEach((li) => {
+    const k = Object.keys(state).filter((id) => id.startsWith(li.dataset.slug + '/') && state[id] === 'done').length;
+    li.querySelector('.known')!.textContent = `${k} of ${li.dataset.n} known`;
+  });
+  const todo = Object.keys(topics).filter((id) => state[id] === 'revise');
+  const box = document.getElementById('revise')!;
+  box.hidden = !todo.length;
+  todo.forEach((id) => {
+    const li = document.createElement('li'), a = document.createElement('a');
+    [a.textContent, a.href] = topics[id]; li.append(a); box.querySelector('ul')!.append(li);
+  });
+</script>

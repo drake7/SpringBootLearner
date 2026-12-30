@@ -1,0 +1,94 @@
+---
+title: VPCs, subnets and routing
+description: Build a network, and see what really makes a subnet public.
+sidebar: { order: 2 }
+---
+import VpcFigure from '../../../../components/VpcFigure.astro';
+
+A **VPC** (virtual private cloud) is your own isolated network inside AWS.
+
+Think of an office building:
+
+| Building | AWS |
+| --- | --- |
+| The building | VPC |
+| A floor | Subnet |
+| A room on that floor | An instance's private IP |
+| The entrance from the street | Internet gateway |
+| Signs telling you which way to go | Route table |
+| The guard who checks who may enter a room | Security group |
+
+<VpcFigure />
+
+## Where things live
+
+- A **region** is a location, such as `us-east-1`.
+- An **Availability Zone** is one or more separate data centres in it, such as `us-east-1a`.
+- A **VPC** belongs to one region and covers all its zones.
+- A **subnet** sits in exactly one zone. To survive a zone failing, use subnets in at least two.
+
+Every region starts with a **default VPC**, `172.31.0.0/16`, whose subnets are public. It's handy for a quick test. Build your own for real work.
+
+## What makes a subnet public
+
+Nothing about the subnet itself. The console won't ask you "public or private?" The answer is in its **route table**:
+
+- **Public**: it has a route from `0.0.0.0/0` to an internet gateway.
+- **Private**: it doesn't.
+
+To be reached from the internet, a machine needs all three of these:
+
+1. A subnet that routes to an internet gateway.
+2. A public IP address.
+3. A security group that allows the traffic.
+
+Miss one and it can't be reached. A machine in a public subnet with no public IP can't be reached from outside, and it can't reach out through the internet gateway either.
+
+## Build it
+
+1. **Create the VPC**: `10.0.0.0/16`.
+2. **Create two subnets**: `10.0.1.0/24` called public, `10.0.2.0/24` called private. The names are only labels.
+3. **Create an internet gateway and attach it to the VPC.** It attaches to the VPC, not to a subnet.
+4. **Create a route table** and add `0.0.0.0/0` → the internet gateway.
+5. **Associate** that route table with the public subnet.
+
+| Destination | Target |
+| --- | --- |
+| `10.0.0.0/16` | local |
+| `0.0.0.0/0` | internet gateway |
+
+The `local` route is always there, so every subnet in a VPC can reach the others. The most specific match wins: traffic for `10.0.2.8` stays inside.
+
+A subnet with no explicit association uses the VPC's **main** route table. Leave that one private, so a forgotten subnet isn't exposed.
+
+## Firewalls
+
+| | Security group | Network ACL |
+| --- | --- | --- |
+| Protects | An instance or database | A whole subnet |
+| Rules | Allow only | Allow and deny |
+| Remembers connections | Yes: replies are let through | No: you must allow both directions |
+
+Use security groups for nearly everything. By default they allow nothing in and everything out.
+
+**Inbound** and **outbound** describe who starts the conversation. A server downloading a patch is outbound, even though data comes in.
+
+## Connecting VPCs
+
+**Peering** links two VPCs so they can use private addresses. AWS refuses if their ranges overlap. If every team picks `10.0.0.0/16`, none can be joined later, so plan ranges early. Peering also doesn't pass through: if A is linked to B and B to C, A still can't reach C.
+
+## Interview questions
+
+<details>
+<summary>What is the difference between a public and a private subnet?</summary>
+
+Only the route table. A public subnet has a default route to an internet gateway.
+
+</details>
+
+<details>
+<summary>What is the difference between a security group and a network ACL?</summary>
+
+A security group protects a resource, only has allow rules, and lets replies through automatically. A network ACL covers a subnet, can deny, and doesn't track connections, so return traffic needs its own rule.
+
+</details>

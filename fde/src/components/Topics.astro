@@ -1,0 +1,44 @@
+---
+import chapters from '../data/chapters.json';
+import classes from '../data/classes.json';
+import Time from './Time.astro';
+import { hasTranscripts, url } from '../data/local.js';
+const { slug } = Astro.props;
+const ch = chapters.find((c) => c.slug === slug)!;
+const date = (id) => classes.find((c) => c.id === id)!.date.replace(' 2026', '');
+---
+<ul class="topics not-content">
+  {ch.topics.map((t, i) => (
+    <li data-track={`${slug}/${i}`}>
+      <div>
+        <a href={url(t.notes)}>{t.title}</a>
+        {hasTranscripts && <small>{date(t.cls)} at <Time c={t.cls} minute={t.minute} /></small>}
+      </div>
+      <button class="ctl" data-value="done" aria-pressed="false">Known</button>
+      <button class="ctl" data-value="revise" aria-pressed="false">Revise</button>
+    </li>
+  ))}
+</ul>
+<style>
+  ul { list-style: none; padding: 0; }
+  li { display: flex; gap: .5rem; align-items: center; padding: .7rem 0; border-top: 1px solid var(--sl-color-gray-5); }
+  li div { flex: 1; min-width: 0; }
+  li a { color: var(--sl-color-text-accent); }
+  small { display: block; color: var(--sl-color-gray-2); }
+  [data-value='done'][aria-pressed='true'] { border-color: var(--good); color: var(--good); }
+  [data-value='revise'][aria-pressed='true'] { border-color: var(--warn); color: var(--warn); }
+</style>
+<script>
+  import { load, save } from '../data/progress.js';
+  document.querySelectorAll('[data-track]').forEach((row) => {
+    const id = row.getAttribute('data-track')!;
+    const buttons = row.querySelectorAll('button');
+    const paint = () => buttons.forEach((b) => b.setAttribute('aria-pressed', String(load()[id] === b.dataset.value)));
+    buttons.forEach((b) => b.addEventListener('click', () => {
+      const all = load();
+      if (all[id] === b.dataset.value) delete all[id]; else all[id] = b.dataset.value;
+      save(all); paint();
+    }));
+    paint();
+  });
+</script>

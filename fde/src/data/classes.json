@@ -1,0 +1,112 @@
+[
+ {
+  "id": "orientation",
+  "title": "Orientation",
+  "date": "4 Oct 2026"
+ },
+ {
+  "id": "10-oct",
+  "title": "Tools and installation",
+  "date": "10 Oct 2026"
+ },
+ {
+  "id": "11-oct",
+  "title": "Python recap 1",
+  "date": "11 Oct 2026"
+ },
+ {
+  "id": "17-oct",
+  "title": "Python recap 2",
+  "date": "17 Oct 2026"
+ },
+ {
+  "id": "18-oct",
+  "title": "Python recap 3",
+  "date": "18 Oct 2026"
+ },
+ {
+  "id": "24-oct",
+  "title": "Python for FDE 1",
+  "date": "24 Oct 2026"
+ },
+ {
+  "id": "25-oct",
+  "title": "Python for FDE 2 and ISO",
+  "date": "25 Oct 2026"
+ },
+ {
+  "id": "31-oct",
+  "title": "OOP, threads and processes",
+  "date": "31 Oct 2026"
+ },
+ {
+  "id": "01-nov",
+  "title": "Threads, processes and NIST AI RMF",
+  "date": "1 Nov 2026"
+ },
+ {
+  "id": "14-nov",
+  "title": "Asyncio 1",
+  "date": "14 Nov 2026"
+ },
+ {
+  "id": "15-nov",
+  "title": "Asyncio 2 and Linux 1",
+  "date": "15 Nov 2026"
+ },
+ {
+  "id": "21-nov",
+  "title": "Linux 2 and FastAPI 1",
+  "date": "21 Nov 2026"
+ },
+ {
+  "id": "22-nov",
+  "title": "FastAPI 2",
+  "date": "22 Nov 2026"
+ },
+ {
+  "id": "28-nov",
+  "title": "APIs 3 and GraphQL",
+  "date": "28 Nov 2026"
+ },
+ {
+  "id": "29-nov",
+  "title": "GraphQL 2",
+  "date": "29 Nov 2026"
+ },
+ {
+  "id": "05-dec",
+  "title": "Pytest",
+  "date": "5 Dec 2026"
+ },
+ {
+  "id": "06-dec",
+  "title": "Debugging",
+  "date": "6 Dec 2026"
+ },
+ {
+  "id": "12-dec",
+  "title": "AWS 1",
+  "date": "12 Dec 2026"
+ },
+ {
+  "id": "13-dec",
+  "title": "AWS 2",
+  "date": "13 Dec 2026"
+ },
+ {
+  "id": "19-dec",
+  "title": "AWS 3",
+  "date": "19 Dec 2026"
+ },
+ {
+  "id": "20-dec",
+  "title": "AWS 4",
+  "date": "20 Dec 2026"
+ },
+ {
+  "id": "26-dec",
+  "title": "AWS 5",
+  "date": "26 Dec 2026"
+ }
+]

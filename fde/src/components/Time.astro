@@ -1,0 +1,12 @@
+---
+// Links to the matching minute of a class transcript: <Time at="18:16" /> or <Time c="17-oct" at="1:46" />
+import { hasTranscripts, url } from '../data/local.js';
+const { at, c = '11-oct', minute } = Astro.props;
+const p = (at ?? '').split(':').map(Number);
+const m = minute ?? (p.length === 3 ? p[0] * 60 + p[1] : p[0]);
+const label = at ?? `${Math.floor(m / 60)}:${String(m % 60).padStart(2, '0')}`;
+---
+{hasTranscripts && <a class="time" href={url(`/classes/${c}/#t-${m}`)} title="Open this point in the transcript">{label}</a>}
+<style>
+  .time { font-family: var(--sl-font-mono); font-size: .8em; white-space: nowrap; }
+</style>

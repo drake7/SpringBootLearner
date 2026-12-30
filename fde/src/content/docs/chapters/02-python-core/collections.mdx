@@ -1,0 +1,151 @@
+---
+title: Collections
+description: Lists, tuples and sets, and how to choose between them.
+sidebar: { order: 3 }
+---
+import Time from '../../../../components/Time.astro';
+
+A collection stores many values under one name, so a million users don't need a million variables. <Time at="2:26:28" />
+
+| | Written as | Keeps order | Mutable | Duplicates |
+| --- | --- | --- | --- | --- |
+| `list` | `[1, 2]` | Yes | Yes | Yes |
+| `tuple` | `(1, 2)` | Yes | No | Yes |
+| `set` | `{1, 2}` | No | Yes | No |
+| `dict` | `{"a": 1}` | Yes, insertion order | Yes | Keys must be unique |
+
+**Coming from Java:** think `ArrayList`, an unmodifiable `List`, `HashSet` and `LinkedHashMap`.
+
+## Lists
+
+```python
+numbers = [10, 20, 30, 10]
+```
+
+### Indexing
+
+An index is a position, and positions start at 0. <Time at="2:38:20" />
+
+| Index | 0 | 1 | 2 | 3 |
+| --- | --- | --- | --- | --- |
+| Value | 10 | 20 | 30 | 10 |
+
+```python
+numbers[2]        # 30
+numbers[2] = 99   # replaces the value; the list keeps its id
+```
+
+### Methods
+
+| Call | Takes | What it does |
+| --- | --- | --- |
+| `append(x)` | Value | Adds `x` at the end |
+| `insert(i, x)` | Index, value | Puts `x` at index `i` and shifts the rest right |
+| `remove(x)` | Value | Removes the first match only |
+| `pop(i)` | Index | Removes the item at `i` and returns it |
+| `index(x)` | Value | Returns the index of the first match |
+| `count(x)` | Value | Counts matches |
+| `sort()` | Nothing | Sorts the list in place |
+| `reverse()` | Nothing | Flips the current order |
+
+`remove` works by value and `pop` works by index. <Time at="2:44:22" />
+
+`len(numbers)` gives the number of items. It's a function, not a list method. <Time at="2:53:42" />
+
+`sort()` needs values that can be compared with each other. `[1, "a"].sort()` raises a `TypeError`. <Time at="2:50:58" />
+
+:::note[Added]
+- `pop()` with no index removes the last item.
+- `remove(x)` and `index(x)` raise `ValueError` if `x` isn't there.
+- `sort()` returns `None`, so `nums = nums.sort()` loses your list. Use `sorted(nums)` to get a new one.
+- `reverse()` doesn't sort. For descending order use `sort(reverse=True)`.
+:::
+
+:::caution[Searching for True can find a 1]
+`True == 1`, and `index` returns the first item that's equal: <Time at="2:47:10" />
+
+```python
+[1, "Akshay", True].index(True)   # 0, because 1 == True
+["Akshay", True].index(True)      # 1, found normally
+```
+
+`bool` is a subclass of `int`, so `True` equals 1 and `False` equals 0 everywhere.
+:::
+
+
+## Tuples
+
+A tuple is an ordered collection that can't be changed. Use one for values that should stay fixed. Days of the week are a good example. <Time at="2:56:28" />
+
+```python
+days = ("Mon", "Tue", "Wed")
+days[1]         # 'Tue'
+days.index("Wed")   # 2
+days.count("Mon")   # 1
+days[0] = "Sun"     # TypeError
+```
+
+The comma makes the tuple, not the brackets: <Time at="3:00:37" />
+
+```python
+type(("Monday"))    # str
+type(("Monday",))   # tuple
+```
+
+**List or tuple?** A course's weekdays are fixed, so they suit a tuple. The topics covered keep growing, so they suit a list. <Time at="3:03:29" />
+
+:::note[Added]
+A tuple is only fixed at the top level. A list inside it can still change:
+
+```python
+row = (1, [2])
+row[1].append(3)
+row   # (1, [2, 3])
+```
+:::
+
+
+## Sets
+
+A set holds unique values with no guaranteed order. <Time at="3:05:03" />
+
+```python
+numbers = {1, 1, 2, 3, 6, 6}
+numbers              # {1, 2, 3, 6}
+
+numbers.add(400)
+numbers.discard(400)  # takes the value, not an index
+numbers[0]            # TypeError: sets have no positions
+```
+
+Create an empty set with `set()`. <Time at="3:06:19" />
+
+:::caution[Not every collection has an index]
+Only sequences do: `str`, `list`, `tuple` and `range`. A set has no positions, and a dictionary is looked up by key. <Time at="2:37:33" />
+
+`len()` isn't limited to sequences either. It works on sets and dictionaries too.
+:::
+
+:::note[Added]
+- `{}` creates an empty dictionary, not a set.
+- `discard(x)` does nothing if `x` is missing. `remove(x)` raises `KeyError`.
+- Items must be hashable, so a list can't go in a set but a tuple of numbers can.
+- `x in my_set` stays fast as the set grows. `x in my_list` checks items one by one. This is the usual reason to pick a set.
+:::
+
+
+## Interview questions
+
+<details>
+<summary>What is the difference between a list and a tuple?</summary>
+
+Both keep order and allow duplicates. A list is mutable and a tuple isn't. That makes a tuple of hashable values usable as a dictionary key or set item, and signals that the data is fixed.
+
+</details>
+
+<details>
+<summary>How would you remove duplicates from a list?</summary>
+
+`list(set(items))` if order doesn't matter. `list(dict.fromkeys(items))` if it does. Both need hashable items.
+
+</details>

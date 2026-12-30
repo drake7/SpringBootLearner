@@ -1,0 +1,17 @@
+<figure class="fig-wrap not-content">
+<svg class="fig" viewBox="0 0 720 210" role="img" aria-label="A shallow copy makes a new outer list whose items still point at the same inner lists. A deep copy makes new inner lists too." fill="none" stroke="currentColor" font-family="var(--sl-font-mono)" font-size="15">
+  <defs><marker id="ac" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="currentColor" stroke="none"/></marker></defs>
+  <g fill="currentColor" stroke="none">
+    <text x="10" y="22" font-weight="700">Shallow copy</text><text x="390" y="22" font-weight="700">Deep copy</text>
+    <text x="65" y="80" text-anchor="middle">original</text><text x="65" y="160" text-anchor="middle">copy</text>
+    <text x="270" y="120" text-anchor="middle">[1, 2]</text>
+    <text x="445" y="80" text-anchor="middle">original</text><text x="445" y="160" text-anchor="middle">copy</text>
+    <text x="650" y="80" text-anchor="middle">[1, 2]</text><text x="650" y="160" text-anchor="middle">[1, 2]</text>
+  </g>
+  <rect x="15" y="56" width="100" height="38" rx="6"/><rect x="15" y="136" width="100" height="38" rx="6"/><rect x="220" y="96" width="100" height="38" rx="6"/>
+  <rect x="395" y="56" width="100" height="38" rx="6"/><rect x="395" y="136" width="100" height="38" rx="6"/><rect x="600" y="56" width="100" height="38" rx="6"/><rect x="600" y="136" width="100" height="38" rx="6"/>
+  <g stroke-width="2"><path d="M117 78L216 108" marker-end="url(#ac)"/><path d="M117 152L216 122" marker-end="url(#ac)"/><path d="M497 75H596" marker-end="url(#ac)"/><path d="M497 155H596" marker-end="url(#ac)"/></g>
+  <path d="M355 10V200" opacity=".3"/>
+</svg>
+<figcaption>After a shallow copy, both outer lists share the same inner list. A deep copy shares nothing.</figcaption>
+</figure>

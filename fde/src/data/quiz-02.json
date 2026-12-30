@@ -1,0 +1,14 @@
+[
+ {"q":"After this runs, what is a?","code":"a = [1]\nb = a\nb.append(2)","options":["[1]","[1, 2]","[2]","An error"],"answer":1,"why":"b = a doesn't copy. Both names refer to one list, so the change is visible through a."},
+ {"q":"Which of these can change in place?","options":["str","tuple","int","set"],"answer":3,"why":"Sets are mutable, along with lists and dictionaries. The other three are immutable."},
+ {"q":"What does -10 // 3 give?","options":["-4","-3","-3.33","3"],"answer":0,"why":"Floor division rounds down towards negative infinity. Java's integer division would give -3."},
+ {"q":"What does type((\"Monday\")) return?","options":["tuple","list","str","An error"],"answer":2,"why":"Brackets alone only group. A one-item tuple needs a comma: (\"Monday\",)."},
+ {"q":"What does this print?","code":"items = [1, \"x\", True]\nprint(items.index(True))","options":["2","1","ValueError","0"],"answer":3,"why":"True == 1, so the first equal item is at index 0."},
+ {"q":"Which check should you use for a missing value?","options":["if result is None","if result == 0","if result is \"\"","if type(result) == None"],"answer":0,"why":"There is only one None object, so an identity check is correct and is the convention."},
+ {"q":"What does numbers.remove(10) do if 10 appears three times?","options":["Removes all three","Removes the first one","Removes the last one","Removes the item at index 10"],"answer":1,"why":"remove deletes only the first match. Use pop to remove by index."},
+ {"q":"What is 15 << 1 in Python?","options":["14","7","30","15"],"answer":2,"why":"Python integers have no fixed width, so no bit falls off. You'd get 14 only after masking to 4 bits."},
+ {"q":"How do you create an empty set?","options":["set()","{}","[]","()"],"answer":0,"why":"{} creates an empty dictionary."},
+ {"q":"What does this print?","code":"nums = [3, 1, 2]\nnums = nums.sort()\nprint(nums)","options":["[1, 2, 3]","[3, 1, 2]","[3, 2, 1]","None"],"answer":3,"why":"sort() changes the list in place and returns None. Use sorted(nums) for a new list."},
+ {"q":"What is 8 / 4 * 2?","options":["1.0","4.0","4","1"],"answer":1,"why":"Division and multiplication share one level and run left to right. / always gives a float."},
+ {"q":"You need to check millions of IDs against a large collection of blocked IDs. What should hold the blocked IDs?","options":["A list","A tuple","A set","A string"],"answer":2,"why":"A membership check on a set takes about the same time however large it gets. A list or tuple is scanned item by item."}
+]

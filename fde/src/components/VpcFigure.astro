@@ -1,0 +1,30 @@
+<figure class="fig-wrap not-content">
+<svg class="fig" viewBox="0 0 720 390" role="img" aria-label="A VPC with a public subnet holding a NAT gateway and load balancer, and a private subnet holding the app and database. The internet gateway connects the public subnet to the internet." fill="none" stroke="currentColor" font-family="var(--sl-font)" font-size="14">
+  <defs><marker id="av" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="currentColor" stroke="none"/></marker></defs>
+  <rect x="10" y="85" width="700" height="295" rx="10" opacity=".6"/>
+  <rect x="30" y="150" width="315" height="210" rx="8" stroke-dasharray="6 5"/>
+  <rect x="375" y="150" width="315" height="210" rx="8" stroke-dasharray="6 5"/>
+  <g fill="currentColor" stroke="none">
+    <text x="690" y="112" text-anchor="end" font-weight="700">VPC 10.0.0.0/16</text>
+    <text x="187" y="347" text-anchor="middle" font-weight="700">Public subnet 10.0.1.0/24</text>
+    <text x="532" y="347" text-anchor="middle" font-weight="700">Private subnet 10.0.2.0/24</text>
+    <text x="187" y="26" text-anchor="middle">Internet</text>
+    <text x="187" y="225" text-anchor="middle">Load balancer</text>
+    <text x="187" y="307" text-anchor="middle">NAT gateway</text>
+    <text x="532" y="225" text-anchor="middle">App server</text>
+    <text x="532" y="307" text-anchor="middle">Database</text>
+    <text x="360" y="210" text-anchor="middle" font-size="13" paint-order="stroke" style="stroke:var(--sl-color-bg);stroke-width:8px">requests</text>
+    <text x="395" y="286" text-anchor="middle" font-size="13" paint-order="stroke" style="stroke:var(--sl-color-bg);stroke-width:8px">updates</text>
+  </g>
+  <rect x="112" y="6" width="150" height="30" rx="15"/>
+  <rect x="112" y="76" width="150" height="34" rx="6" fill="var(--sl-color-bg)"/><text x="187" y="98" text-anchor="middle" fill="currentColor" stroke="none">Internet gateway</text>
+  <rect x="112" y="202" width="150" height="36" rx="6"/><rect x="112" y="284" width="150" height="36" rx="6"/>
+  <rect x="457" y="202" width="150" height="36" rx="6"/><rect x="457" y="284" width="150" height="36" rx="6"/>
+  <g stroke-width="2" marker-end="url(#av)">
+    <path d="M170 38V74"/><path d="M170 112V200"/><path d="M264 220H455"/><path d="M532 240V282"/>
+    <path d="M457 232L264 296"/><path d="M112 302H70V93H110" />
+  </g>
+  <path d="M204 74V38" stroke-width="2" marker-end="url(#av)"/>
+</svg>
+<figcaption>Visitors reach the app only through the load balancer. The app can start connections out through the NAT gateway, but nothing outside can start one in.</figcaption>
+</figure>
