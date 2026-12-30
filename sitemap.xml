@@ -16,6 +16,7 @@
   <url><loc>https://javaspringinterviewprep.vercel.app/c/microservices</loc><lastmod>2026-12-30</lastmod></url>
   <url><loc>https://javaspringinterviewprep.vercel.app/c/batch-files</loc><lastmod>2026-12-30</lastmod></url>
   <url><loc>https://javaspringinterviewprep.vercel.app/c/incidents</loc><lastmod>2026-12-30</lastmod></url>
+  <url><loc>https://javaspringinterviewprep.vercel.app/c/system-design</loc><lastmod>2026-12-30</lastmod></url>
   <url><loc>https://javaspringinterviewprep.vercel.app/l/core-equals-hashcode</loc><lastmod>2026-12-30</lastmod></url>
   <url><loc>https://javaspringinterviewprep.vercel.app/l/core-immutability</loc><lastmod>2026-12-30</lastmod></url>
   <url><loc>https://javaspringinterviewprep.vercel.app/l/core-strings</loc><lastmod>2026-12-30</lastmod></url>
@@ -105,6 +106,21 @@
   <url><loc>https://javaspringinterviewprep.vercel.app/l/inc-oom-every-6h</loc><lastmod>2026-12-30</lastmod></url>
   <url><loc>https://javaspringinterviewprep.vercel.app/l/inc-tx-not-rolling-back</loc><lastmod>2026-12-30</lastmod></url>
   <url><loc>https://javaspringinterviewprep.vercel.app/l/inc-kafka-lag</loc><lastmod>2026-12-30</lastmod></url>
+  <url><loc>https://javaspringinterviewprep.vercel.app/l/sd-requirements</loc><lastmod>2026-12-30</lastmod></url>
+  <url><loc>https://javaspringinterviewprep.vercel.app/l/sd-quality</loc><lastmod>2026-12-30</lastmod></url>
+  <url><loc>https://javaspringinterviewprep.vercel.app/l/sd-apis</loc><lastmod>2026-12-30</lastmod></url>
+  <url><loc>https://javaspringinterviewprep.vercel.app/l/sd-edge</loc><lastmod>2026-12-30</lastmod></url>
+  <url><loc>https://javaspringinterviewprep.vercel.app/l/sd-architecture</loc><lastmod>2026-12-30</lastmod></url>
+  <url><loc>https://javaspringinterviewprep.vercel.app/l/sd-databases</loc><lastmod>2026-12-30</lastmod></url>
+  <url><loc>https://javaspringinterviewprep.vercel.app/l/sd-scale-data</loc><lastmod>2026-12-30</lastmod></url>
+  <url><loc>https://javaspringinterviewprep.vercel.app/l/sd-big-data</loc><lastmod>2026-12-30</lastmod></url>
+  <url><loc>https://javaspringinterviewprep.vercel.app/l/sd-forum</loc><lastmod>2026-12-30</lastmod></url>
+  <url><loc>https://javaspringinterviewprep.vercel.app/l/sd-marketplace</loc><lastmod>2026-12-30</lastmod></url>
+  <url><loc>https://javaspringinterviewprep.vercel.app/l/sd-image-sharing</loc><lastmod>2026-12-30</lastmod></url>
+  <url><loc>https://javaspringinterviewprep.vercel.app/l/sd-video</loc><lastmod>2026-12-30</lastmod></url>
+  <url><loc>https://javaspringinterviewprep.vercel.app/l/sd-chat</loc><lastmod>2026-12-30</lastmod></url>
+  <url><loc>https://javaspringinterviewprep.vercel.app/l/sd-typeahead</loc><lastmod>2026-12-30</lastmod></url>
+  <url><loc>https://javaspringinterviewprep.vercel.app/l/sd-ride-sharing</loc><lastmod>2026-12-30</lastmod></url>
   <url><loc>https://javaspringinterviewprep.vercel.app/dsa</loc><lastmod>2026-12-30</lastmod></url>
   <url><loc>https://javaspringinterviewprep.vercel.app/fde/</loc><lastmod>2026-12-30</lastmod></url>
 </urlset>

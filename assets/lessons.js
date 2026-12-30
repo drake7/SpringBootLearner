@@ -845,6 +845,134 @@ export const CHAPTERS = [
         ready: true
       }
     ]
+  },
+  {
+    id: "system-design",
+    n: 15,
+    title: "System design",
+    blurb: "The building blocks of large systems, then seven case studies from requirements to failure.",
+    lessons: [
+      {
+        id: "sd-requirements",
+        title: "Requirements: from vague to clear",
+        kind: "quiz",
+        predict: false,
+        tier: "free",
+        ready: true
+      },
+      {
+        id: "sd-quality",
+        title: "Speed, scale and uptime",
+        kind: "quiz",
+        predict: false,
+        tier: "free",
+        ready: true
+      },
+      {
+        id: "sd-apis",
+        title: "Choosing an API style",
+        kind: "quiz",
+        predict: false,
+        tier: "free",
+        ready: true
+      },
+      {
+        id: "sd-edge",
+        title: "CDN, load balancer and gateway",
+        kind: "quiz",
+        predict: false,
+        tier: "free",
+        ready: true
+      },
+      {
+        id: "sd-architecture",
+        title: "Monolith, services and events",
+        kind: "quiz",
+        predict: false,
+        tier: "free",
+        ready: true
+      },
+      {
+        id: "sd-databases",
+        title: "Choosing a database",
+        kind: "quiz",
+        predict: false,
+        tier: "free",
+        ready: true
+      },
+      {
+        id: "sd-scale-data",
+        title: "Indexes, replicas, shards and CAP",
+        kind: "review",
+        predict: false,
+        tier: "free",
+        ready: true
+      },
+      {
+        id: "sd-big-data",
+        title: "Batch and stream processing",
+        kind: "quiz",
+        predict: false,
+        tier: "free",
+        ready: true
+      },
+      {
+        id: "sd-forum",
+        title: "Case: discussion forum",
+        kind: "review",
+        predict: false,
+        tier: "free",
+        ready: true
+      },
+      {
+        id: "sd-marketplace",
+        title: "Case: online marketplace",
+        kind: "review",
+        predict: false,
+        tier: "free",
+        ready: true
+      },
+      {
+        id: "sd-image-sharing",
+        title: "Case: image sharing network",
+        kind: "review",
+        predict: false,
+        tier: "free",
+        ready: true
+      },
+      {
+        id: "sd-video",
+        title: "Case: video streaming",
+        kind: "review",
+        predict: false,
+        tier: "free",
+        ready: true
+      },
+      {
+        id: "sd-chat",
+        title: "Case: instant messaging",
+        kind: "review",
+        predict: false,
+        tier: "free",
+        ready: true
+      },
+      {
+        id: "sd-typeahead",
+        title: "Case: search suggestions",
+        kind: "review",
+        predict: false,
+        tier: "free",
+        ready: true
+      },
+      {
+        id: "sd-ride-sharing",
+        title: "Case: ride sharing",
+        kind: "review",
+        predict: false,
+        tier: "free",
+        ready: true
+      }
+    ]
   }
 ];
 

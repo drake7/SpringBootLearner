@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Case: search suggestions · SpringBootJavaInterviewPrep</title>
+<meta name="description" content="System design case study: typeahead search suggestions. Precomputed top results per prefix, the counting pipeline, trending phrases, caching, privacy and client behaviour.">
+<link rel="canonical" href="https://javaspringinterviewprep.vercel.app/l/sd-typeahead">
+<meta name="theme-color" content="#f7f8fa">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231d5fd1'/%3E%3Ctext x='16' y='22' font-size='16' text-anchor='middle' fill='white' font-family='monospace'%3E%7B%7D%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="/assets/style.css">
+<script type="module" src="/assets/app.js"></script>
+</head>
+<body>
+<a class="skip" href="#app">Skip to content</a>
+<header class="top">
+  <a class="brand" href="/"><span class="logo" aria-hidden="true">{}</span> SpringBootJavaInterviewPrep</a>
+  <div id="stats" class="stats"></div>
+</header>
+<main id="app" tabindex="-1">
+<!--ssr-->
+<p><a href="/c/system-design">15. System design</a></p>
+<h1>Case: search suggestions</h1>
+<h2>Say it first</h2>
+<blockquote>People notice anything slower than about 100 milliseconds while typing, so I do no work at request time. A nightly job counts searches from the last 30 days, removes rare and unwanted phrases, and stores the best ten for each prefix. The service keeps that table in memory, and a request is one lookup. A small stream job adds phrases that are rising right now. The table is split by prefix if it does not fit on one machine, and short prefixes are cached in the CDN. The client waits for a short pause, and ignores answers that no longer match the text. If the service is down, search itself still works.</blockquote>
+<h2>Code</h2>
+<h3>Build the best 10 per prefix</h3><pre><code>Map&lt;String, List&lt;String&gt;&gt; build(List&lt;Phrase&gt; phrases) {     // Phrase(text, count)
+    Map&lt;String, List&lt;String&gt;&gt; table = new HashMap&lt;&gt;();
+    phrases.stream()
+        .sorted(Comparator.comparingLong(Phrase::count).reversed())
+        .forEach(p -&gt; {
+            int max = Math.min(20, p.text().length());
+            for (int i = 1; i &lt;= max; i++) {
+                var best = table.computeIfAbsent(p.text().substring(0, i), k -&gt; new ArrayList&lt;&gt;());
+                if (best.size() &lt; 10) best.add(p.text());   // most popular come first
+            }
+        });
+    return table;
+}</code></pre>
+<h3>Client: only the latest answer</h3><pre><code>input.oninput = async () =&gt; {
+  const r = await fetch(&#39;/suggest?q=&#39; + encodeURIComponent(input.value));
+  show(await r.json());
+};</code></pre><pre><code>let timer, request;
+input.oninput = () =&gt; {
+  clearTimeout(timer);
+  timer = setTimeout(async () =&gt; {
+    request?.abort();
+    request = new AbortController();
+    try {
+      const r = await fetch(&#39;/suggest?q=&#39; + encodeURIComponent(input.value),
+        { signal: request.signal });
+      show(await r.json());
+    } catch { /* cancelled or failed: keep the box usable */ }
+  }, 100);
+};</code></pre>
+<h3>Size estimate</h3><pre><code>5,000,000 phrases kept after filtering
+x about 8 new prefixes each      = 40,000,000 prefixes
+x 10 ids of 4 bytes, plus the key = about 60 bytes
+                                 = about 2.4 GB: fits in memory</code></pre>
+<h2>Things candidates get wrong</h2>
+<ol><li><p><strong>Myth:</strong> You must use a trie.</p><p><strong>Correction:</strong> A trie saves memory. A plain map from prefix to list is simpler, just as quick, and easy to split over machines.</p></li><li><p><strong>Myth:</strong> Suggestions must include searches from one second ago.</p><p><strong>Correction:</strong> A nightly table plus a small trending list is enough for almost everyone.</p></li><li><p><strong>Myth:</strong> Every search can become a suggestion.</p><p><strong>Correction:</strong> People type private things into search boxes. Only suggest phrases that many different users searched for.</p></li><li><p><strong>Myth:</strong> If suggestions fail, show an error.</p><p><strong>Correction:</strong> Show nothing. The user can still type and search.</p></li></ol>
+<h2>Follow-up questions</h2>
+<details><summary>How do you split the table over several machines?</summary><p>By a hash of the prefix, so that the load is even. Splitting by first letter gives very uneven parts. The busiest short prefixes are cached anyway.</p></details>
+<details><summary>How do you handle typing mistakes?</summary><p>Offer corrections from a separate step when a prefix has few results. Allowing one wrong letter makes the search much larger, so do it only when needed.</p></details>
+<details><summary>How would you make it personal?</summary><p>Keep the last searches of a user on the device, and show matching ones above the common list. The server then needs no personal data for this.</p></details>
+<details><summary>How do you remove an offensive suggestion at once?</summary><p>Keep a block list that the service checks on every answer. The nightly job then leaves the phrase out for good.</p></details>
+<p>The interactive demo and scored review load with JavaScript.</p>
+<!--/ssr-->
+</main>
+<noscript><p class="wrap">The interactive demos need JavaScript. The lesson text above still works without it.</p></noscript>
+<footer class="foot"><p>Progress stays in your browser.</p></footer>
+</body>
+</html>

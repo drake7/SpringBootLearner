@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Monolith, services and events · SpringBootJavaInterviewPrep</title>
+<meta name="description" content="System design architecture styles: three-tier, microservices and event-driven. When to split a monolith, why each service owns its data, and when to use events instead of calls.">
+<link rel="canonical" href="https://javaspringinterviewprep.vercel.app/l/sd-architecture">
+<meta name="theme-color" content="#f7f8fa">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231d5fd1'/%3E%3Ctext x='16' y='22' font-size='16' text-anchor='middle' fill='white' font-family='monospace'%3E%7B%7D%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="/assets/style.css">
+<script type="module" src="/assets/app.js"></script>
+</head>
+<body>
+<a class="skip" href="#app">Skip to content</a>
+<header class="top">
+  <a class="brand" href="/"><span class="logo" aria-hidden="true">{}</span> SpringBootJavaInterviewPrep</a>
+  <div id="stats" class="stats"></div>
+</header>
+<main id="app" tabindex="-1">
+<!--ssr-->
+<p><a href="/c/system-design">15. System design</a></p>
+<h1>Monolith, services and events</h1>
+<h2>Say it first</h2>
+<blockquote>I start with a three-tier application with clear modules, because one deploy and one transaction are hard to beat for a small team. I split out a service when teams block each other or when one part needs very different scaling, and I cut along business areas. Each service owns its tables, otherwise we get a distributed monolith. Between services I use a call when I need an answer to continue, and an event through a broker when others only need to know. Events keep an email outage away from payments, but consumers have to be idempotent and the rest of the system is briefly behind.</blockquote>
+<h2>Code</h2>
+<h3>Call vs event</h3><pre><code>Payment pay(PayRequest r) {
+    Payment p = payments.save(r);
+    ledger.post(p);
+    loyalty.addPoints(p);        // slow
+    email.sendReceipt(p);        // down: the user sees an error
+    return p;
+}</code></pre><pre><code>@Transactional
+Payment pay(PayRequest r) {
+    Payment p = payments.save(r);
+    ledger.post(p);                               // same database
+    outbox.save(new PaymentCompleted(p.id()));    // same transaction
+    return p;
+}
+// a relay publishes outbox rows to the broker</code></pre>
+<h3>A consumer that handles repeats</h3><pre><code>@KafkaListener(topics = &quot;payment-completed&quot;, groupId = &quot;loyalty&quot;)
+@Transactional
+void on(PaymentCompleted event) {
+    if (!processed.insertIfAbsent(event.paymentId())) return;  // seen before
+    points.add(event.paymentId());
+}</code></pre>
+<h2>Things candidates get wrong</h2>
+<ol><li><p><strong>Myth:</strong> Microservices are needed to scale.</p><p><strong>Correction:</strong> A stateless monolith scales by adding copies. Services mostly help many teams work at the same time.</p></li><li><p><strong>Myth:</strong> Smaller services are better.</p><p><strong>Correction:</strong> If two services always change together, they are one service with a network in the middle.</p></li><li><p><strong>Myth:</strong> Events remove coupling.</p><p><strong>Correction:</strong> They remove waiting. Consumers still depend on the event&#39;s fields and meaning.</p></li><li><p><strong>Myth:</strong> A transaction can span services as before.</p><p><strong>Correction:</strong> Each service commits alone. Use a saga with steps that undo earlier ones.</p></li></ol>
+<h2>Follow-up questions</h2>
+<details><summary>How do you split a monolith safely?</summary><p>One area at a time. Put a facade in front, move one capability behind it with its data, send traffic there, then delete the old code. This is often called the strangler pattern.</p></details>
+<details><summary>What is a saga?</summary><p>A chain of local transactions, one per service. If a later step fails, earlier ones are undone by compensating actions, such as a refund.</p></details>
+<details><summary>How do you debug an event-driven flow?</summary><p>Put a correlation id in every event and log it, use distributed tracing, and send messages that keep failing to a dead-letter queue with an alert.</p></details>
+<details><summary>What if I need data from another service for a list page?</summary><p>Combine it in an API layer, or keep a small read copy that is updated from events. Do not read the other service&#39;s tables.</p></details>
+<p>The interactive demo and scored review load with JavaScript.</p>
+<!--/ssr-->
+</main>
+<noscript><p class="wrap">The interactive demos need JavaScript. The lesson text above still works without it.</p></noscript>
+<footer class="foot"><p>Progress stays in your browser.</p></footer>
+</body>
+</html>

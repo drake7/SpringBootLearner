@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Indexes, replicas, shards and CAP · SpringBootJavaInterviewPrep</title>
+<meta name="description" content="System design: scaling a database step by step with indexes, read replicas and sharding. Replication lag, choosing a shard key, hot shards, quorums and the CAP theorem in plain words.">
+<link rel="canonical" href="https://javaspringinterviewprep.vercel.app/l/sd-scale-data">
+<meta name="theme-color" content="#f7f8fa">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231d5fd1'/%3E%3Ctext x='16' y='22' font-size='16' text-anchor='middle' fill='white' font-family='monospace'%3E%7B%7D%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="/assets/style.css">
+<script type="module" src="/assets/app.js"></script>
+</head>
+<body>
+<a class="skip" href="#app">Skip to content</a>
+<header class="top">
+  <a class="brand" href="/"><span class="logo" aria-hidden="true">{}</span> SpringBootJavaInterviewPrep</a>
+  <div id="stats" class="stats"></div>
+</header>
+<main id="app" tabindex="-1">
+<!--ssr-->
+<p><a href="/c/system-design">15. System design</a></p>
+<h1>Indexes, replicas, shards and CAP</h1>
+<h2>Say it first</h2>
+<blockquote>I climb a ladder. First I look at the slow queries and add the right index. Then I cache what is read often. If reads are still the problem I add replicas, and I send a user&#39;s own fresh data to the primary because replicas lag. Only when writes or data size are beyond one machine do I shard, with a key that has many values, spreads load evenly and appears in most queries, such as the account id. When the network splits I choose per kind of data: balances refuse writes to stay correct, while counters keep working and are merged later.</blockquote>
+<h2>Code</h2>
+<h3>Index column order</h3><pre><code>CREATE INDEX ON transfer (created_at, account_id);
+
+SELECT * FROM transfer
+WHERE account_id = 7
+ORDER BY created_at DESC LIMIT 20;
+-- walks newest rows of every account until it finds 20</code></pre><pre><code>CREATE INDEX ON transfer (account_id, created_at DESC);
+
+SELECT * FROM transfer
+WHERE account_id = 7
+ORDER BY created_at DESC LIMIT 20;
+-- jumps to account 7, reads 20 entries</code></pre>
+<h3>Read your own writes</h3><pre><code>Profile profile(long userId) {
+    boolean justWrote = recentWrites.contains(userId);   // entry expires after 5 s
+    return (justWrote ? primary : replica).findProfile(userId);
+}</code></pre>
+<h3>Pick the shard</h3><pre><code>int bucket = Math.floorMod(Long.hashCode(accountId), 1024);  // fixed forever
+String shard = bucketMap.get(bucket);                        // may change
+
+// To add a shard, copy some buckets over and update the map.</code></pre>
+<h2>Things candidates get wrong</h2>
+<ol><li><p><strong>Myth:</strong> Replicas help with a heavy write load.</p><p><strong>Correction:</strong> Every replica applies every write. They only share the reads.</p></li><li><p><strong>Myth:</strong> CAP means picking two of three for the whole system.</p><p><strong>Correction:</strong> Partitions happen whether you like it or not. The choice is what each kind of data does during one.</p></li><li><p><strong>Myth:</strong> Shard early to be ready.</p><p><strong>Correction:</strong> It makes joins, transactions and reports harder from the first day. Use the cheaper steps first.</p></li><li><p><strong>Myth:</strong> A replica is a backup.</p><p><strong>Correction:</strong> A wrong DELETE is copied within a second. You still need backups that go back in time.</p></li></ol>
+<h2>Follow-up questions</h2>
+<details><summary>Synchronous or asynchronous replication?</summary><p>Asynchronous is quicker, but a crash can lose the last writes. Synchronous waits for a replica on each commit. For money, many teams use one synchronous replica nearby and asynchronous ones further away.</p></details>
+<details><summary>What if one customer is too large for a shard?</summary><p>Give them their own shard, or add a second part to the key, such as customer plus month. Reads for that customer then have to combine several places.</p></details>
+<details><summary>What does W + R &gt; N give you?</summary><p>With 3 copies, writing to 2 and reading from 2 always overlaps in at least one copy that has the latest acknowledged write.</p></details>
+<details><summary>Is there a cost when the network is healthy?</summary><p>Yes. Strong consistency across regions means waiting for the other region on each write. The PACELC idea describes this trade between latency and consistency.</p></details>
+<p>The interactive demo and scored review load with JavaScript.</p>
+<!--/ssr-->
+</main>
+<noscript><p class="wrap">The interactive demos need JavaScript. The lesson text above still works without it.</p></noscript>
+<footer class="foot"><p>Progress stays in your browser.</p></footer>
+</body>
+</html>

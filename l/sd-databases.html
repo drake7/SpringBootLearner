@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Choosing a database · SpringBootJavaInterviewPrep</title>
+<meta name="description" content="System design: choosing a database. Relational, key-value, document, wide-column and object storage, matched to access patterns, with ACID, common mistakes and interview answers.">
+<link rel="canonical" href="https://javaspringinterviewprep.vercel.app/l/sd-databases">
+<meta name="theme-color" content="#f7f8fa">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231d5fd1'/%3E%3Ctext x='16' y='22' font-size='16' text-anchor='middle' fill='white' font-family='monospace'%3E%7B%7D%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="/assets/style.css">
+<script type="module" src="/assets/app.js"></script>
+</head>
+<body>
+<a class="skip" href="#app">Skip to content</a>
+<header class="top">
+  <a class="brand" href="/"><span class="logo" aria-hidden="true">{}</span> SpringBootJavaInterviewPrep</a>
+  <div id="stats" class="stats"></div>
+</header>
+<main id="app" tabindex="-1">
+<!--ssr-->
+<p><a href="/c/system-design">15. System design</a></p>
+<h1>Choosing a database</h1>
+<h2>Say it first</h2>
+<blockquote>I choose storage from the access pattern. For accounts, payments and orders I use a relational database, because several rows change together and the business keeps asking new questions. I add a key-value store for sessions and hot lookups, and a wide-column store only when the write volume is beyond one primary and I know the queries in advance. Files go to object storage, with their details in the database, and clients upload directly with presigned URLs. One store is the source of truth, and caches and search indexes are copies I can rebuild.</blockquote>
+<h2>Code</h2>
+<h3>Relational: a safe transfer</h3><pre><code>BEGIN;
+UPDATE account SET balance = balance - 5000
+ WHERE id = 1 AND balance &gt;= 5000;      -- 0 rows updated? ROLLBACK
+UPDATE account SET balance = balance + 5000
+ WHERE id = 2;
+COMMIT;</code></pre>
+<h3>Wide-column: table per query</h3><pre><code>CREATE TABLE events_by_card (
+  card_id  uuid,
+  at       timestamp,
+  event_id uuid,
+  amount   bigint,
+  PRIMARY KEY ((card_id), at, event_id)
+) WITH CLUSTERING ORDER BY (at DESC, event_id ASC);
+
+SELECT * FROM events_by_card WHERE card_id = ? LIMIT 50;</code></pre>
+<h3>Files: where the bytes go</h3><pre><code>CREATE TABLE document (
+  id      bigint PRIMARY KEY,
+  content bytea          -- 5 MB per row
+);</code></pre><pre><code>CREATE TABLE document (
+  id         bigint PRIMARY KEY,
+  owner_id   bigint NOT NULL,
+  object_key text   NOT NULL,   -- kyc/2026/12/9f3c.jpg
+  status     text   NOT NULL    -- UPLOADING, READY
+);</code></pre>
+<h2>Things candidates get wrong</h2>
+<ol><li><p><strong>Myth:</strong> SQL databases do not scale.</p><p><strong>Correction:</strong> One well-indexed primary with read replicas handles thousands of transactions per second. Most systems never need more.</p></li><li><p><strong>Myth:</strong> NoSQL means no schema to think about.</p><p><strong>Correction:</strong> You have to know your queries earlier, because the layout decides which ones are possible.</p></li><li><p><strong>Myth:</strong> NoSQL databases have no transactions.</p><p><strong>Correction:</strong> Several do, for example MongoDB and DynamoDB, with limits. Check what the product offers.</p></li><li><p><strong>Myth:</strong> More kinds of database make a better design.</p><p><strong>Correction:</strong> Each one needs backups, monitoring and somebody who knows it. Add one only for a reason you can name.</p></li></ol>
+<h2>Follow-up questions</h2>
+<details><summary>How do you keep a search index in step with the database?</summary><p>Write to the database only, then update the index from change events or an outbox. It will be slightly behind, and you can rebuild it from the source of truth.</p></details>
+<details><summary>What do the letters in ACID mean in practice?</summary><p>Atomic: all or nothing. Consistent: constraints hold. Isolated: parallel transactions do not disturb each other, up to the isolation level. Durable: committed data survives a crash.</p></details>
+<details><summary>When is a document database a good choice?</summary><p>When you read and write one whole thing at a time and its fields vary, such as a product catalogue or a form definition.</p></details>
+<details><summary>What if an upload is started but never finished?</summary><p>Save the row as UPLOADING first, mark it READY when storage confirms the file, and clean up old unfinished ones with a job or a lifecycle rule.</p></details>
+<p>The interactive demo and scored review load with JavaScript.</p>
+<!--/ssr-->
+</main>
+<noscript><p class="wrap">The interactive demos need JavaScript. The lesson text above still works without it.</p></noscript>
+<footer class="foot"><p>Progress stays in your browser.</p></footer>
+</body>
+</html>
