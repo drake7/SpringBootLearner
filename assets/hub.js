@@ -1,12 +1,16 @@
 // The shared home page and the "Back up or move progress" page.
 import { h } from './lib/dom.js';
-import { allLessons } from './lessons.js';
+import { allLessons, findChapter } from './lessons.js';
 import { getProgress } from './lib/store.js';
 import { COURSES, readCourse, makeBackup, parseBackup, applyBackup } from './lib/backup.js';
 
 export const HUB = [
   { href: '/java', title: 'Java and Spring', blurb: 'Java 25 and Spring Boot 4 lessons, plus system design, with flow diagrams, traps and scored checks.', status() {
-    const ready = allLessons().filter((l) => l.ready), done = ready.filter((l) => getProgress().lessons[l.id]?.done).length;
+    const ready = allLessons().filter((l) => l.ready && l.chapter.id !== 'ai'), done = ready.filter((l) => getProgress().lessons[l.id]?.done).length;
+    return `${done} of ${ready.length} lessons done`;
+  } },
+  { href: '/c/ai', title: 'AI engineering with Claude', blurb: 'Build AI features you can trust in Java: tools, retrieval, tests, cost, security and fintech cases.', status() {
+    const ready = findChapter('ai').lessons.filter((l) => l.ready), done = ready.filter((l) => getProgress().lessons[l.id]?.done).length;
     return `${done} of ${ready.length} lessons done`;
   } },
   { href: '/dsa', title: 'DSA Daily', blurb: 'A 12-week coding interview course, about an hour a day. Runs Python here.', status() {
@@ -22,7 +26,7 @@ export const HUB = [
 export function hubPage() {
   return h('div', { class: 'home' },
     h('h1', { tabindex: '-1' }, 'Interview prep'),
-    h('p', null, 'Three courses in one place. Pick one to carry on.'),
+    h('p', null, 'Four courses in one place. Pick one to carry on.'),
     h('ul', { class: 'grid hub' }, HUB.map((c) => h('li', { class: 'card' },
       h('h2', null, h('a', { href: c.href, class: 'card-link' }, c.title)),
       h('p', null, c.blurb),

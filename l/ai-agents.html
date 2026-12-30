@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Workflows and agents · SpringBootJavaInterviewPrep</title>
+<meta name="description" content="Choose between one model call, a workflow controlled by code, and an agent that chooses its own steps. With limits, logs, error rates and fintech examples.">
+<link rel="canonical" href="https://javaspringinterviewprep.vercel.app/l/ai-agents">
+<meta name="theme-color" content="#f7f8fa">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231d5fd1'/%3E%3Ctext x='16' y='22' font-size='16' text-anchor='middle' fill='white' font-family='monospace'%3E%7B%7D%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="/assets/style.css">
+<script type="module" src="/assets/app.js"></script>
+</head>
+<body>
+<a class="skip" href="#app">Skip to content</a>
+<header class="top">
+  <a class="brand" href="/"><span class="logo" aria-hidden="true">{}</span> SpringBootJavaInterviewPrep</a>
+  <div id="stats" class="stats"></div>
+</header>
+<main id="app" tabindex="-1">
+<!--ssr-->
+<p><a href="/c/ai">16. AI engineering with Claude</a></p>
+<h1>Workflows and agents</h1>
+<h2>Say it first</h2>
+<blockquote>I start with one call and add freedom only when I have to. If I can write down the steps, it is a workflow: Java controls the order, saves the state after each step, and uses the model for sorting and writing. I choose an agent when the path is unknown and the result can be checked, such as investigating a mismatch in settlement data. Then I give it read-only tools, a step limit, a cost limit and a full log. Required checks, such as identity, are never the choice of a model.</blockquote>
+<h2>Code</h2>
+<h3>Workflow in plain Java</h3><pre><code>void advance(DisputeCase c) {
+    switch (c.state()) {
+        case NEW -&gt; {
+            Triage t = triage.classify(c.message());
+            cases.save(c.withCategory(t.category(), State.SORTED));
+        }
+        case SORTED -&gt; {
+            Evidence e = evidence.collect(c.paymentId());   // no model
+            cases.save(c.withEvidence(e, State.READY));
+        }
+        case READY -&gt; {
+            String draft = writer.draft(c);
+            cases.save(c.withDraft(draft, State.WAITING_FOR_PERSON));
+        }
+        default -&gt; { }                                       // a person acts
+    }
+}</code></pre>
+<h3>Limits for an agent</h3><pre><code>record Limits(int maxRounds, Duration maxTime, long maxTokens) {}
+
+void check(Limits limits, Run run) {
+    if (run.rounds() &gt;= limits.maxRounds()
+            || run.elapsed().compareTo(limits.maxTime()) &gt; 0
+            || run.tokens() &gt;= limits.maxTokens()) {
+        throw new LimitReachedException(run.summary());
+    }
+}
+// Call it before each round. When a limit is reached,
+// a person gets the case with the notes so far.</code></pre>
+<h2>Things candidates get wrong</h2>
+<ol><li><p><strong>Myth:</strong> Agents are the modern way, workflows are old.</p><p><strong>Correction:</strong> They solve different problems. Known steps belong in code, where they are cheap and testable.</p></li><li><p><strong>Myth:</strong> More agents working together give better results.</p><p><strong>Correction:</strong> Each one adds cost, delay and handovers that can go wrong. Prove with a test set that one is not enough.</p></li><li><p><strong>Myth:</strong> An agent can run without limits, because it stops when it is done.</p><p><strong>Correction:</strong> It can go in circles. Limit the rounds, the time and the money.</p></li><li><p><strong>Myth:</strong> Each step is 95% right, so the result is 95% right.</p><p><strong>Correction:</strong> Errors add up. Ten such steps in a row give about 60%, unless something checks and corrects them.</p></li></ol>
+<h2>Follow-up questions</h2>
+<details><summary>How do you test an agent?</summary><p>Check the end result against a known answer, for example the right cause of a mismatch. Also check limits: which tools it used, how many rounds and what it cost. Do not demand one exact path.</p></details>
+<details><summary>What happens when it crashes halfway?</summary><p>Save the messages and tool results after each round and continue from there. Actions need idempotency keys, as in any workflow.</p></details>
+<details><summary>Do you build the loop yourself?</summary><p>Only if I need control over each step, such as approvals. Otherwise I use the tool runner in the SDK, Spring AI, or a hosted agent service.</p></details>
+<p>The interactive demo and scored review load with JavaScript.</p>
+<!--/ssr-->
+</main>
+<noscript><p class="wrap">The interactive demos need JavaScript. The lesson text above still works without it.</p></noscript>
+<footer class="foot"><p>Progress stays in your browser.</p></footer>
+</body>
+</html>

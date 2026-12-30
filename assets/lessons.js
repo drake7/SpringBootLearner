@@ -975,6 +975,150 @@ export const CHAPTERS = [
     ]
   },
   {
+    id: "ai",
+    n: 16,
+    title: "AI engineering with Claude",
+    blurb: "Build AI features you can trust, with Java and fintech examples: from the first call to evaluations, security, cost and leading the work.",
+    lessons: [
+      {
+        id: "ai-llm",
+        title: "How language models work",
+        kind: "quiz",
+        predict: false,
+        tier: "free",
+        ready: true
+      },
+      {
+        id: "ai-first-call",
+        title: "Your first Claude call in Java",
+        kind: "quiz",
+        predict: false,
+        tier: "free",
+        ready: true
+      },
+      {
+        id: "ai-prompts",
+        title: "Prompts as part of your code",
+        kind: "quiz",
+        predict: false,
+        tier: "free",
+        ready: true
+      },
+      {
+        id: "ai-structured",
+        title: "Structured output you can trust",
+        kind: "review",
+        predict: false,
+        tier: "free",
+        ready: true
+      },
+      {
+        id: "ai-tools",
+        title: "Tool use: let the model call your code",
+        kind: "review",
+        predict: false,
+        tier: "free",
+        ready: true
+      },
+      {
+        id: "ai-rag",
+        title: "Retrieval: answers from your documents",
+        kind: "review",
+        predict: false,
+        tier: "free",
+        ready: true
+      },
+      {
+        id: "ai-agents",
+        title: "Workflows and agents",
+        kind: "quiz",
+        predict: false,
+        tier: "free",
+        ready: true
+      },
+      {
+        id: "ai-mcp",
+        title: "MCP: share tools between teams",
+        kind: "quiz",
+        predict: false,
+        tier: "free",
+        ready: true
+      },
+      {
+        id: "ai-evals",
+        title: "Evaluations: prove that it works",
+        kind: "review",
+        predict: false,
+        tier: "free",
+        ready: true
+      },
+      {
+        id: "ai-cost",
+        title: "Cost and speed",
+        kind: "quiz",
+        predict: false,
+        tier: "free",
+        ready: true
+      },
+      {
+        id: "ai-reliability",
+        title: "When the model is slow, down or wrong",
+        kind: "review",
+        predict: false,
+        tier: "free",
+        ready: true
+      },
+      {
+        id: "ai-security",
+        title: "Prompt injection and data leaks",
+        kind: "review",
+        predict: false,
+        tier: "free",
+        ready: true
+      },
+      {
+        id: "ai-when-not",
+        title: "When not to use AI",
+        kind: "quiz",
+        predict: false,
+        tier: "free",
+        ready: true
+      },
+      {
+        id: "ai-governance",
+        title: "Regulation, audit and human review",
+        kind: "quiz",
+        predict: false,
+        tier: "free",
+        ready: true
+      },
+      {
+        id: "ai-case-disputes",
+        title: "Case: an assistant for card disputes",
+        kind: "review",
+        predict: false,
+        tier: "free",
+        ready: true
+      },
+      {
+        id: "ai-case-alerts",
+        title: "Case: fraud alerts",
+        kind: "review",
+        predict: false,
+        tier: "free",
+        ready: true
+      },
+      {
+        id: "ai-lead",
+        title: "Leading AI work as a staff engineer",
+        kind: "quiz",
+        predict: false,
+        tier: "free",
+        ready: true
+      }
+    ]
+  },
+  {
     id: "distributed-systems",
     n: 19,
     title: "Distributed systems",

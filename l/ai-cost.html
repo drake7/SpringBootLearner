@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cost and speed · SpringBootJavaInterviewPrep</title>
+<meta name="description" content="Estimate and reduce the cost of an AI feature: tokens, prompt caching with worked numbers, batches, effort, model choice and response time.">
+<link rel="canonical" href="https://javaspringinterviewprep.vercel.app/l/ai-cost">
+<meta name="theme-color" content="#f7f8fa">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231d5fd1'/%3E%3Ctext x='16' y='22' font-size='16' text-anchor='middle' fill='white' font-family='monospace'%3E%7B%7D%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="/assets/style.css">
+<script type="module" src="/assets/app.js"></script>
+</head>
+<body>
+<a class="skip" href="#app">Skip to content</a>
+<header class="top">
+  <a class="brand" href="/"><span class="logo" aria-hidden="true">{}</span> SpringBootJavaInterviewPrep</a>
+  <div id="stats" class="stats"></div>
+</header>
+<main id="app" tabindex="-1">
+<!--ssr-->
+<p><a href="/c/ai">16. AI engineering with Claude</a></p>
+<h1>Cost and speed</h1>
+<h2>Say it first</h2>
+<blockquote>I estimate requests times tokens times price, and find the biggest part. Usually it is the same long instructions sent again and again, so prompt caching comes first: stable text at the start, changing text at the end. In our example that cuts the bill by about 78% with the same answers. Work that nobody waits for goes to the batch API at half price. Only then do I lower the effort or try a smaller model, and the test set decides. The number I report is cost per solved case, because a cheap answer that a person has to redo is expensive.</blockquote>
+<h2>Code</h2>
+<h3>Make the cache work</h3><pre><code>String system = &quot;Now: &quot; + Instant.now() + &quot;\n&quot; + POLICY;
+// Each request starts with different text, so nothing is reused.</code></pre><pre><code>MessageCreateParams params = MessageCreateParams.builder()
+        .model(&quot;claude-opus-5-6&quot;)
+        .maxTokens(16000L)
+        .systemOfTextBlockParams(List.of(
+                TextBlockParam.builder()
+                        .text(POLICY)                  // the same for everyone
+                        .cacheControl(CacheControlEphemeral.builder().build())
+                        .build()))
+        .addUserMessage(&quot;Today is &quot; + LocalDate.now() + &quot;. &quot; + question)
+        .build();</code></pre>
+<h3>Measure each call</h3><pre><code>void record(String feature, Usage u) {
+    count(feature, &quot;input&quot;, u.inputTokens());
+    count(feature, &quot;cache_read&quot;, u.cacheReadInputTokens().orElse(0L));
+    count(feature, &quot;cache_write&quot;, u.cacheCreationInputTokens().orElse(0L));
+    count(feature, &quot;output&quot;, u.outputTokens());
+}
+
+void count(String feature, String kind, long tokens) {
+    meters.counter(&quot;ai.tokens&quot;, &quot;feature&quot;, feature, &quot;kind&quot;, kind)
+            .increment(tokens);
+}</code></pre>
+<h3>Nightly batch</h3><pre><code>BatchCreateParams.Builder batch = BatchCreateParams.builder();
+for (Report r : reports) {
+    batch.addRequest(BatchCreateParams.Request.builder()
+            .customId(r.id())
+            .params(BatchCreateParams.Request.Params.builder()
+                    .model(&quot;claude-opus-5-6&quot;)
+                    .maxTokens(16000L)
+                    .addUserMessage(promptFor(r))
+                    .build())
+            .build());
+}
+MessageBatch created = claude.messages().batches().create(batch.build());</code></pre>
+<h2>Things candidates get wrong</h2>
+<ol><li><p><strong>Myth:</strong> The smallest model is always the cheapest choice.</p><p><strong>Correction:</strong> Not if it needs retries or a person has to fix the result. Compare the cost per solved case.</p></li><li><p><strong>Myth:</strong> Prompt caching returns old answers.</p><p><strong>Correction:</strong> It reuses the reading of the prompt. The answer is written new each time.</p></li><li><p><strong>Myth:</strong> Input is cheap, so long prompts do not matter.</p><p><strong>Correction:</strong> In the example the repeated input was more than 80% of the bill.</p></li><li><p><strong>Myth:</strong> A faster model fixes a slow feature.</p><p><strong>Correction:</strong> Measure first. The time may be spent in your own lookups, in a long answer, or in calls that could run in parallel.</p></li></ol>
+<h2>Follow-up questions</h2>
+<details><summary>How do you stop one feature from using the whole budget?</summary><p>Give each feature its own workspace or key with a spend limit, count tokens per feature, and alert at 50% and 80%. Decide in advance what happens at 100%.</p></details>
+<details><summary>When does caching not pay off?</summary><p>When the text is used only once in the cache time, or is shorter than the minimum size. A write costs 1.25 times the input price, so one read within five minutes already pays it back.</p></details>
+<details><summary>How do you argue for the cost to management?</summary><p>Compare it with today: minutes per case times the cost of an hour, and the error rate. Then show the cost per solved case with the feature, including the review by people.</p></details>
+<p>The interactive demo and scored review load with JavaScript.</p>
+<!--/ssr-->
+</main>
+<noscript><p class="wrap">The interactive demos need JavaScript. The lesson text above still works without it.</p></noscript>
+<footer class="foot"><p>Progress stays in your browser.</p></footer>
+</body>
+</html>

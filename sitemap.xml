@@ -17,6 +17,7 @@
   <url><loc>https://javaspringinterviewprep.vercel.app/c/batch-files</loc><lastmod>2026-12-30</lastmod></url>
   <url><loc>https://javaspringinterviewprep.vercel.app/c/incidents</loc><lastmod>2026-12-30</lastmod></url>
   <url><loc>https://javaspringinterviewprep.vercel.app/c/system-design</loc><lastmod>2026-12-30</lastmod></url>
+  <url><loc>https://javaspringinterviewprep.vercel.app/c/ai</loc><lastmod>2026-12-30</lastmod></url>
   <url><loc>https://javaspringinterviewprep.vercel.app/c/distributed-systems</loc><lastmod>2026-12-30</lastmod></url>
   <url><loc>https://javaspringinterviewprep.vercel.app/c/claude-code-tdd</loc><lastmod>2026-12-30</lastmod></url>
   <url><loc>https://javaspringinterviewprep.vercel.app/l/core-equals-hashcode</loc><lastmod>2026-12-30</lastmod></url>
@@ -123,6 +124,23 @@
   <url><loc>https://javaspringinterviewprep.vercel.app/l/sd-chat</loc><lastmod>2026-12-30</lastmod></url>
   <url><loc>https://javaspringinterviewprep.vercel.app/l/sd-typeahead</loc><lastmod>2026-12-30</lastmod></url>
   <url><loc>https://javaspringinterviewprep.vercel.app/l/sd-ride-sharing</loc><lastmod>2026-12-30</lastmod></url>
+  <url><loc>https://javaspringinterviewprep.vercel.app/l/ai-llm</loc><lastmod>2026-12-30</lastmod></url>
+  <url><loc>https://javaspringinterviewprep.vercel.app/l/ai-first-call</loc><lastmod>2026-12-30</lastmod></url>
+  <url><loc>https://javaspringinterviewprep.vercel.app/l/ai-prompts</loc><lastmod>2026-12-30</lastmod></url>
+  <url><loc>https://javaspringinterviewprep.vercel.app/l/ai-structured</loc><lastmod>2026-12-30</lastmod></url>
+  <url><loc>https://javaspringinterviewprep.vercel.app/l/ai-tools</loc><lastmod>2026-12-30</lastmod></url>
+  <url><loc>https://javaspringinterviewprep.vercel.app/l/ai-rag</loc><lastmod>2026-12-30</lastmod></url>
+  <url><loc>https://javaspringinterviewprep.vercel.app/l/ai-agents</loc><lastmod>2026-12-30</lastmod></url>
+  <url><loc>https://javaspringinterviewprep.vercel.app/l/ai-mcp</loc><lastmod>2026-12-30</lastmod></url>
+  <url><loc>https://javaspringinterviewprep.vercel.app/l/ai-evals</loc><lastmod>2026-12-30</lastmod></url>
+  <url><loc>https://javaspringinterviewprep.vercel.app/l/ai-cost</loc><lastmod>2026-12-30</lastmod></url>
+  <url><loc>https://javaspringinterviewprep.vercel.app/l/ai-reliability</loc><lastmod>2026-12-30</lastmod></url>
+  <url><loc>https://javaspringinterviewprep.vercel.app/l/ai-security</loc><lastmod>2026-12-30</lastmod></url>
+  <url><loc>https://javaspringinterviewprep.vercel.app/l/ai-when-not</loc><lastmod>2026-12-30</lastmod></url>
+  <url><loc>https://javaspringinterviewprep.vercel.app/l/ai-governance</loc><lastmod>2026-12-30</lastmod></url>
+  <url><loc>https://javaspringinterviewprep.vercel.app/l/ai-case-disputes</loc><lastmod>2026-12-30</lastmod></url>
+  <url><loc>https://javaspringinterviewprep.vercel.app/l/ai-case-alerts</loc><lastmod>2026-12-30</lastmod></url>
+  <url><loc>https://javaspringinterviewprep.vercel.app/l/ai-lead</loc><lastmod>2026-12-30</lastmod></url>
   <url><loc>https://javaspringinterviewprep.vercel.app/l/ds-leader-election</loc><lastmod>2026-12-30</lastmod></url>
   <url><loc>https://javaspringinterviewprep.vercel.app/l/ds-service-discovery</loc><lastmod>2026-12-30</lastmod></url>
   <url><loc>https://javaspringinterviewprep.vercel.app/l/ds-wire-formats</loc><lastmod>2026-12-30</lastmod></url>
