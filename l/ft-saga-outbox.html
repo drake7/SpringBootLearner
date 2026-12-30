@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sagas and the outbox for money · SpringBootJavaInterviewPrep</title>
+<meta name="description" content="Sagas and the outbox pattern for payments: lost events, at-least-once delivery, compensation and the point of no return.">
+<link rel="canonical" href="https://javaspringinterviewprep.vercel.app/l/ft-saga-outbox">
+<meta name="theme-color" content="#f7f8fa">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231d5fd1'/%3E%3Ctext x='16' y='22' font-size='16' text-anchor='middle' fill='white' font-family='monospace'%3E%7B%7D%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="/assets/style.css">
+<script type="module" src="/assets/app.js"></script>
+</head>
+<body>
+<a class="skip" href="#app">Skip to content</a>
+<header class="top">
+  <a class="brand" href="/"><span class="logo" aria-hidden="true">{}</span> SpringBootJavaInterviewPrep</a>
+  <div id="stats" class="stats"></div>
+</header>
+<main id="app" tabindex="-1">
+<!--ssr-->
+<p><a href="/c/fintech">17. Fintech engineering</a></p>
+<h1>Sagas and the outbox for money</h1>
+<h2>Say it first</h2>
+<blockquote>I do not try to make one transaction span services and banks. I use an orchestrated saga with a stored state, so a restart knows where it was. Each step is a local transaction that is safe to repeat, and it writes its event to an outbox in the same commit, which removes the dual write problem. The relay delivers at least once, so consumers store event ids and skip repeats. I order the steps so everything that can refuse, such as balance and fraud checks, comes before the pivot, which is sending the money. Before the pivot I compensate with new journals. After it I only move forward and retry, and I alert on transfers that stay in one state too long.</blockquote>
+<h2>Code</h2>
+<h3>Outbox</h3><pre><code>@Transactional
+void debit(Transfer t) {
+    ledger.reserve(t);
+    kafka.send(&quot;transfers&quot;, event(t));  // sent even if the commit fails later
+}</code></pre><pre><code>@Transactional
+void debit(Transfer t) {
+    ledger.reserve(t);
+    outbox.add(event(t));               // same commit
+}
+
+@Scheduled(fixedDelay = 500)
+@Transactional
+void relay() {
+    // SELECT ... WHERE sent_at IS NULL ORDER BY created_at
+    // LIMIT 100 FOR UPDATE SKIP LOCKED
+    for (OutboxRow row : outbox.lockNextBatch(100)) {
+        kafka.send(&quot;transfers&quot;, row.aggregateId(), row.payload()).join();
+        outbox.markSent(row.id());
+    }
+}</code></pre>
+<h3>Orchestrator</h3><pre><code>void advance(Transfer t) {              // called again until the state is final
+    switch (t.state()) {
+        case CREATED      -&gt; { ledger.reserve(t);  t.to(RESERVED); }
+        case RESERVED     -&gt; t.to(fraud.check(t).passed() ? READY : COMPENSATING);
+        case READY        -&gt; {
+            switch (bank.send(t).status()) {    // same transfer id each time
+                case ACCEPTED -&gt; t.to(SENT);            // pivot: no way back
+                case REJECTED -&gt; t.to(COMPENSATING);
+                case UNKNOWN  -&gt; inquiries.schedule(t); // stay in READY
+            }
+        }
+        case SENT         -&gt; { ledger.complete(t); t.to(DONE); }
+        case COMPENSATING -&gt; { ledger.release(t);  t.to(FAILED); }
+        case DONE, FAILED -&gt; { }
+    }
+}</code></pre>
+<h2>Things candidates get wrong</h2>
+<ol><li><p><strong>Myth:</strong> kafka.send inside @Transactional is atomic with the database.</p><p><strong>Correction:</strong> The message can leave before the commit, and the commit can still fail.</p></li><li><p><strong>Myth:</strong> An outbox gives exactly-once delivery.</p><p><strong>Correction:</strong> It gives at-least-once. The consumer makes repeats harmless.</p></li><li><p><strong>Myth:</strong> Compensation is a rollback.</p><p><strong>Correction:</strong> The first step was visible to others. Compensation is a new action, and both stay in the history.</p></li><li><p><strong>Myth:</strong> Every step can be undone.</p><p><strong>Correction:</strong> A final payment cannot. Put it last among the steps that can fail.</p></li></ol>
+<h2>Follow-up questions</h2>
+<details><summary>Orchestration or choreography?</summary><p>For money I prefer orchestration, because one place shows the state of every transfer. Choreography fits side effects such as emails.</p></details>
+<details><summary>What if compensation keeps failing?</summary><p>Retry with growing waits, then alert a person. The money stays in the in-transit account, so nothing is lost while we look.</p></details>
+<details><summary>Why not two-phase commit?</summary><p>Outside banks do not take part in it, and a failed coordinator can leave locks open in every service.</p></details>
+<details><summary>How do you clean the outbox?</summary><p>Delete or archive sent rows after some days, in small batches. Partitioning by day makes this one quick command.</p></details>
+<h2>Related lessons</h2>
+<ul><li><a href="/l/mp-kafka-delivery">Kafka delivery: commits, retries, DLT, exactly-once</a></li><li><a href="/l/web-idempotency">Idempotency</a></li><li><a href="/l/data-transactional">@Transactional deep dive</a></li><li><a href="/l/inc-duplicate-payments">Duplicate payments after retry</a></li></ul>
+<p>The interactive demo and scored review load with JavaScript.</p>
+<!--/ssr-->
+</main>
+<noscript><p class="wrap">The interactive demos need JavaScript. The lesson text above still works without it.</p></noscript>
+<footer class="foot"><p>Progress stays in your browser.</p></footer>
+</body>
+</html>

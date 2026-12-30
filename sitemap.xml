@@ -2,6 +2,7 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://javaspringinterviewprep.vercel.app/</loc><lastmod>2026-12-30</lastmod></url>
   <url><loc>https://javaspringinterviewprep.vercel.app/java</loc><lastmod>2026-12-30</lastmod></url>
+  <url><loc>https://javaspringinterviewprep.vercel.app/canada</loc><lastmod>2026-12-30</lastmod></url>
   <url><loc>https://javaspringinterviewprep.vercel.app/c/java-core</loc><lastmod>2026-12-30</lastmod></url>
   <url><loc>https://javaspringinterviewprep.vercel.app/c/collections</loc><lastmod>2026-12-30</lastmod></url>
   <url><loc>https://javaspringinterviewprep.vercel.app/c/concurrency</loc><lastmod>2026-12-30</lastmod></url>
@@ -16,6 +17,8 @@
   <url><loc>https://javaspringinterviewprep.vercel.app/c/microservices</loc><lastmod>2026-12-30</lastmod></url>
   <url><loc>https://javaspringinterviewprep.vercel.app/c/batch-files</loc><lastmod>2026-12-30</lastmod></url>
   <url><loc>https://javaspringinterviewprep.vercel.app/c/incidents</loc><lastmod>2026-12-30</lastmod></url>
+  <url><loc>https://javaspringinterviewprep.vercel.app/c/fintech</loc><lastmod>2026-12-30</lastmod></url>
+  <url><loc>https://javaspringinterviewprep.vercel.app/c/staff</loc><lastmod>2026-12-30</lastmod></url>
   <url><loc>https://javaspringinterviewprep.vercel.app/l/core-equals-hashcode</loc><lastmod>2026-12-30</lastmod></url>
   <url><loc>https://javaspringinterviewprep.vercel.app/l/core-immutability</loc><lastmod>2026-12-30</lastmod></url>
   <url><loc>https://javaspringinterviewprep.vercel.app/l/core-strings</loc><lastmod>2026-12-30</lastmod></url>
@@ -105,6 +108,17 @@
   <url><loc>https://javaspringinterviewprep.vercel.app/l/inc-oom-every-6h</loc><lastmod>2026-12-30</lastmod></url>
   <url><loc>https://javaspringinterviewprep.vercel.app/l/inc-tx-not-rolling-back</loc><lastmod>2026-12-30</lastmod></url>
   <url><loc>https://javaspringinterviewprep.vercel.app/l/inc-kafka-lag</loc><lastmod>2026-12-30</lastmod></url>
+  <url><loc>https://javaspringinterviewprep.vercel.app/l/ft-ledger</loc><lastmod>2026-12-30</lastmod></url>
+  <url><loc>https://javaspringinterviewprep.vercel.app/l/ft-payment-flows</loc><lastmod>2026-12-30</lastmod></url>
+  <url><loc>https://javaspringinterviewprep.vercel.app/l/ft-canada-rails</loc><lastmod>2026-12-30</lastmod></url>
+  <url><loc>https://javaspringinterviewprep.vercel.app/l/ft-saga-outbox</loc><lastmod>2026-12-30</lastmod></url>
+  <url><loc>https://javaspringinterviewprep.vercel.app/l/ft-reconciliation</loc><lastmod>2026-12-30</lastmod></url>
+  <url><loc>https://javaspringinterviewprep.vercel.app/l/ft-risk-compliance</loc><lastmod>2026-12-30</lastmod></url>
+  <url><loc>https://javaspringinterviewprep.vercel.app/l/ft-reliability</loc><lastmod>2026-12-30</lastmod></url>
+  <url><loc>https://javaspringinterviewprep.vercel.app/l/st-role</loc><lastmod>2026-12-30</lastmod></url>
+  <url><loc>https://javaspringinterviewprep.vercel.app/l/st-design-doc</loc><lastmod>2026-12-30</lastmod></url>
+  <url><loc>https://javaspringinterviewprep.vercel.app/l/st-migration</loc><lastmod>2026-12-30</lastmod></url>
+  <url><loc>https://javaspringinterviewprep.vercel.app/l/st-stories</loc><lastmod>2026-12-30</lastmod></url>
   <url><loc>https://javaspringinterviewprep.vercel.app/dsa</loc><lastmod>2026-12-30</lastmod></url>
   <url><loc>https://javaspringinterviewprep.vercel.app/fde/</loc><lastmod>2026-12-30</lastmod></url>
 </urlset>

@@ -845,6 +845,110 @@ export const CHAPTERS = [
         ready: true
       }
     ]
+  },
+  {
+    id: "fintech",
+    n: 17,
+    title: "Fintech engineering",
+    blurb: "Ledgers, payment flows, Canadian rails, sagas, reconciliation, compliance and reliability.",
+    lessons: [
+      {
+        id: "ft-ledger",
+        title: "Double-entry ledgers and money amounts",
+        kind: "review",
+        predict: false,
+        tier: "free",
+        ready: true
+      },
+      {
+        id: "ft-payment-flows",
+        title: "Card payments: authorize, capture, refund, chargeback",
+        kind: "quiz",
+        predict: false,
+        tier: "free",
+        ready: true
+      },
+      {
+        id: "ft-canada-rails",
+        title: "Canadian payment rails: EFT, Lynx, Interac and RTR",
+        kind: "quiz",
+        predict: false,
+        tier: "free",
+        ready: true
+      },
+      {
+        id: "ft-saga-outbox",
+        title: "Sagas and the outbox for money",
+        kind: "review",
+        predict: false,
+        tier: "free",
+        ready: true
+      },
+      {
+        id: "ft-reconciliation",
+        title: "Reconciliation and audit trails",
+        kind: "review",
+        predict: false,
+        tier: "free",
+        ready: true
+      },
+      {
+        id: "ft-risk-compliance",
+        title: "Fraud, KYC, AML and PCI scope",
+        kind: "quiz",
+        predict: false,
+        tier: "free",
+        ready: true
+      },
+      {
+        id: "ft-reliability",
+        title: "SLOs and disaster recovery for payments",
+        kind: "review",
+        predict: false,
+        tier: "free",
+        ready: true
+      }
+    ]
+  },
+  {
+    id: "staff",
+    n: 18,
+    title: "Staff engineer skills",
+    blurb: "The role and its interview rounds, design docs, migrations across teams, and leadership stories.",
+    lessons: [
+      {
+        id: "st-role",
+        title: "What staff means and how interviews test it",
+        kind: "quiz",
+        predict: false,
+        tier: "free",
+        ready: true
+      },
+      {
+        id: "st-design-doc",
+        title: "Design docs and defending trade-offs",
+        kind: "review",
+        predict: false,
+        tier: "free",
+        ready: true
+      },
+      {
+        id: "st-migration",
+        title: "Leading a migration across teams",
+        kind: "review",
+        predict: false,
+        tier: "free",
+        ready: true
+      },
+      {
+        id: "st-stories",
+        title: "Stories that show leadership",
+        kind: "quiz",
+        predict: false,
+        tier: "free",
+        ready: true
+      }
+    ]
   }
 ];
 

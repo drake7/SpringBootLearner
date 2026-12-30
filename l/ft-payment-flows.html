@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Card payments: authorize, capture, refund, chargeback · SpringBootJavaInterviewPrep</title>
+<meta name="description" content="How card payments work for engineers: authorization, capture, clearing, settlement, refunds, chargebacks, and the state machine behind them.">
+<link rel="canonical" href="https://javaspringinterviewprep.vercel.app/l/ft-payment-flows">
+<meta name="theme-color" content="#f7f8fa">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231d5fd1'/%3E%3Ctext x='16' y='22' font-size='16' text-anchor='middle' fill='white' font-family='monospace'%3E%7B%7D%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="/assets/style.css">
+<script type="module" src="/assets/app.js"></script>
+</head>
+<body>
+<a class="skip" href="#app">Skip to content</a>
+<header class="top">
+  <a class="brand" href="/"><span class="logo" aria-hidden="true">{}</span> SpringBootJavaInterviewPrep</a>
+  <div id="stats" class="stats"></div>
+</header>
+<main id="app" tabindex="-1">
+<!--ssr-->
+<p><a href="/c/fintech">17. Fintech engineering</a></p>
+<h1>Card payments: authorize, capture, refund, chargeback</h1>
+<h2>Say it first</h2>
+<blockquote>I separate promise, claim and money. Authorization is the issuer&#39;s promise and only holds the funds. Capture claims them, usually at shipping, and must happen before the hold expires, often about seven days for online cards. Settlement is when the money arrives in bulk, minus fees, and we match it line by line. I model this as a state machine with allowed transitions, an idempotency key on every call, and an UNKNOWN state for timeouts. Webhooks can repeat or arrive out of order, so they only trigger a transition that is allowed. Refunds are their own records, limited to what was captured, and a dispute blocks refunds so we never pay the customer twice.</blockquote>
+<h2>Code</h2>
+<h3>Webhooks</h3><pre><code>void onWebhook(Event e) {
+    payment.setStatus(e.status());   // a late &quot;authorized&quot; overwrites &quot;captured&quot;
+    repo.save(payment);
+}</code></pre><pre><code>@Transactional
+void onWebhook(String body, String signature) {
+    Event e = verifier.verify(body, signature);          // reject forged calls
+    if (!events.insertIfAbsent(e.id())) return;          // seen before
+    Payment p = repo.lockByReference(e.reference());
+    if (p.status().canMoveTo(e.status())) p.moveTo(e.status());
+    else log.info(&quot;ignored {} -&gt; {} for {}&quot;, p.status(), e.status(), p.id());
+}</code></pre>
+<h3>State machine</h3><pre><code>enum Status {
+    CREATED, UNKNOWN, AUTHORIZED, DECLINED, CAPTURED, CANCELED, EXPIRED, SETTLED, DISPUTED, WON, LOST;
+
+    boolean canMoveTo(Status next) {
+        return switch (this) {
+            case CREATED    -&gt; next == AUTHORIZED || next == DECLINED || next == UNKNOWN;
+            case UNKNOWN    -&gt; next == AUTHORIZED || next == DECLINED;
+            case AUTHORIZED -&gt; next == CAPTURED || next == CANCELED || next == EXPIRED;
+            case CAPTURED   -&gt; next == SETTLED;
+            case SETTLED    -&gt; next == DISPUTED;
+            case DISPUTED   -&gt; next == WON || next == LOST;
+            default         -&gt; false;
+        };
+    }
+}</code></pre>
+<h2>Things candidates get wrong</h2>
+<ol><li><p><strong>Myth:</strong> Once authorized, the money is ours.</p><p><strong>Correction:</strong> It is only held. Without a capture before the expiry, it goes back.</p></li><li><p><strong>Myth:</strong> A refund cancels the original payment.</p><p><strong>Correction:</strong> It is a new movement. Both stay in the ledger, and the original fee is often not returned.</p></li><li><p><strong>Myth:</strong> Webhooks arrive once and in order.</p><p><strong>Correction:</strong> Expect repeats, delays and any order. Deduplicate and check the transition.</p></li><li><p><strong>Myth:</strong> The bank deposit equals the day&#39;s sales.</p><p><strong>Correction:</strong> It is sales minus fees, refunds and disputes, often for a different day.</p></li></ol>
+<h2>Follow-up questions</h2>
+<details><summary>When do you authorize for a pre-order?</summary><p>Not months ahead, because the hold expires. Save the card with the customer&#39;s consent and authorize close to shipping.</p></details>
+<details><summary>What if capture times out?</summary><p>The result is unknown. Ask the provider by our reference, or repeat with the same idempotency key. Never capture with a new key.</p></details>
+<details><summary>How do you support a second provider?</summary><p>Put an interface with our own states in front of both, store which provider holds each payment, and send later steps to that one. Only new payments can be routed freely.</p></details>
+<details><summary>How is a debit payment different?</summary><p>It depends on the network. Debit usually takes the money from the account quickly and has different dispute rules, so do not assume card-style holds.</p></details>
+<h2>Related lessons</h2>
+<ul><li><a href="/l/inc-duplicate-payments">Duplicate payments after retry</a></li><li><a href="/l/web-idempotency">Idempotency</a></li><li><a href="/l/mp-timeouts-retries">Timeouts, retries, backoff, bulkheads</a></li></ul>
+<p>The interactive demo and scored review load with JavaScript.</p>
+<!--/ssr-->
+</main>
+<noscript><p class="wrap">The interactive demos need JavaScript. The lesson text above still works without it.</p></noscript>
+<footer class="foot"><p>Progress stays in your browser.</p></footer>
+</body>
+</html>

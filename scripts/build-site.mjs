@@ -11,7 +11,7 @@ await rm(OUT, { recursive: true, force: true });
 await mkdir(OUT);
 
 // Java: the static files as they are. Nothing else in the repo is published.
-for (const f of ['assets', 'c', 'l', 'index.html', 'java.html', 'progress.html', 'backup.html', 'robots.txt', 'sitemap.xml']) {
+for (const f of ['assets', 'c', 'l', 'index.html', 'java.html', 'canada.html', 'progress.html', 'backup.html', 'robots.txt', 'sitemap.xml']) {
   await cp(path.join(ROOT, f), path.join(OUT, f), { recursive: true });
 }
 

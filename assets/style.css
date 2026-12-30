@@ -269,3 +269,25 @@ main :is(p, li, dd, td, h1, h2, h3, summary, label) { overflow-wrap: anywhere; }
 .bk-row { display: flex; flex-wrap: wrap; gap: .5rem; }
 .bk-text, #bk-file { display: block; width: 100%; margin-top: .3rem; font: inherit; }
 .bk-text { font-family: var(--mono); font-size: .8rem; border: 1px solid var(--line); border-radius: 8px; padding: .6rem; }
+
+/* ---------- company guide ---------- */
+.promo { margin: 0 0 1.2rem; border-left: 4px solid var(--brand); }
+.related { margin: 0; padding-left: 1.1rem; display: grid; gap: .5rem; }
+.co { background: var(--surface); border: 1px solid var(--line); border-radius: 8px; margin: 0 0 .5rem; }
+.co summary { padding: .7rem .85rem; cursor: pointer; display: grid; gap: .15rem; list-style: none; }
+.co summary::-webkit-details-marker { display: none; }
+.co-name { font-weight: 700; }
+.co-name::after { content: " +"; color: var(--brand); }
+.co[open] .co-name::after { content: " −"; }
+.co-where { color: var(--muted); font-size: .85rem; }
+.co dl { margin: 0; padding: 0 .85rem .85rem; display: grid; gap: .6rem; }
+.co dt { font-weight: 600; font-size: .85rem; }
+.co dd { margin: 0; overflow-wrap: anywhere; }
+.co-src { display: flex; flex-wrap: wrap; gap: .3rem .9rem; }
+.co-prep, .co-facts, .co-order { margin: 0; padding-left: 1.2rem; display: grid; gap: .4rem; }
+.co-order ul { padding-left: 1.1rem; margin: .25rem 0; }
+.co-group { scroll-margin-top: 64px; margin-top: 1.4rem; }
+.co-how summary { font-weight: 700; cursor: pointer; }
+.co-how p { margin-top: .6rem; }
+.co-filter { display: inline-flex; align-items: center; min-height: 44px; gap: .5rem; }
+.co-filter input { width: 20px; height: 20px; }

@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Double-entry ledgers and money amounts · SpringBootJavaInterviewPrep</title>
+<meta name="description" content="Double-entry ledgers for fintech interviews: whole-cent amounts, balanced journals, rounding, reversals instead of edits, and busy accounts.">
+<link rel="canonical" href="https://javaspringinterviewprep.vercel.app/l/ft-ledger">
+<meta name="theme-color" content="#f7f8fa">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231d5fd1'/%3E%3Ctext x='16' y='22' font-size='16' text-anchor='middle' fill='white' font-family='monospace'%3E%7B%7D%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="/assets/style.css">
+<script type="module" src="/assets/app.js"></script>
+</head>
+<body>
+<a class="skip" href="#app">Skip to content</a>
+<header class="top">
+  <a class="brand" href="/"><span class="logo" aria-hidden="true">{}</span> SpringBootJavaInterviewPrep</a>
+  <div id="stats" class="stats"></div>
+</header>
+<main id="app" tabindex="-1">
+<!--ssr-->
+<p><a href="/c/fintech">17. Fintech engineering</a></p>
+<h1>Double-entry ledgers and money amounts</h1>
+<h2>Say it first</h2>
+<blockquote>I model money as an append-only, double-entry ledger. Each business event is one journal whose entries add up to zero per currency, written in a single transaction with a unique request key so a retry cannot post twice. Amounts are whole minor units with a currency, never double. I never edit entries: a mistake gets a reversing journal, so old reports stay reproducible. For reads I keep a balance row updated in the same transaction, and a job checks that it equals the sum of the entries. When customers spend, I lock or conditionally update their balance. For accounts nobody spends from, such as fees, I only insert and roll up later.</blockquote>
+<h2>Code</h2>
+<h3>Spending safely</h3><pre><code>long balance = accounts.balance(id);
+if (balance &gt;= amount) {
+    accounts.setBalance(id, balance - amount);  // another payment may have run
+}</code></pre><pre><code>@Transactional
+void post(Journal j) {                 // j.requestKey() is unique
+    journals.insert(j);
+    int rows = jdbc.sql(&quot;&quot;&quot;
+            update account set balance = balance - ?
+            where id = ? and balance &gt;= ?&quot;&quot;&quot;)
+        .params(j.amount(), j.from(), j.amount()).update();
+    if (rows == 0) throw new InsufficientFundsException(j.from());
+    accounts.add(j.to(), j.amount());
+    entries.insert(j.id(), j.from(), -j.amount());
+    entries.insert(j.id(), j.to(), j.amount());
+}</code></pre>
+<h3>Money type</h3><pre><code>record Money(long minor, Currency currency) {
+
+    Money plus(Money other) {
+        if (!currency.equals(other.currency))
+            throw new IllegalArgumentException(&quot;currency mismatch&quot;);
+        return new Money(Math.addExact(minor, other.minor), currency);
+    }
+
+    /** Splits into n parts that add up exactly. Assumes minor &gt;= 0. */
+    List&lt;Money&gt; split(int n) {
+        long base = minor / n, rest = minor % n;
+        return IntStream.range(0, n)
+            .mapToObj(i -&gt; new Money(base + (i &lt; rest ? 1 : 0), currency))
+            .toList();
+    }
+}</code></pre>
+<h2>Things candidates get wrong</h2>
+<ol><li><p><strong>Myth:</strong> A balance column is enough.</p><p><strong>Correction:</strong> It tells you the number but not why. The entries are the evidence, and the balance is a shortcut.</p></li><li><p><strong>Myth:</strong> double is fine if I round at the end.</p><p><strong>Correction:</strong> double cannot store 0.10 exactly, so sums drift. Use whole minor units or BigDecimal.</p></li><li><p><strong>Myth:</strong> A wrong entry should be updated.</p><p><strong>Correction:</strong> Reverse it with a new journal. Reports already sent must stay reproducible.</p></li><li><p><strong>Myth:</strong> Every currency has two decimals.</p><p><strong>Correction:</strong> JPY has zero and KWD has three. Take the number from the currency.</p></li></ol>
+<h2>Follow-up questions</h2>
+<details><summary>How do you handle currency exchange?</summary><p>Each currency balances on its own. A CAD to USD exchange goes through our own CAD and USD accounts, and the journal stores the rate used.</p></details>
+<details><summary>How do you show a balance as of last month?</summary><p>Sum the entries up to that date, starting from a stored daily snapshot so you do not read the full history.</p></details>
+<details><summary>Posted or available balance?</summary><p>Posted is what has settled. Available also subtracts holds such as card authorizations. Spending checks use available.</p></details>
+<details><summary>How would you shard a ledger?</summary><p>By account. A transfer between shards goes through an in-transit account, with one balanced journal on each side, and an alert when money stays in transit too long.</p></details>
+<h2>Related lessons</h2>
+<ul><li><a href="/l/data-locking">Optimistic vs pessimistic locking</a></li><li><a href="/l/data-isolation">Isolation levels and anomalies</a></li><li><a href="/l/web-idempotency">Idempotency</a></li><li><a href="/l/inc-duplicate-payments">Duplicate payments after retry</a></li></ul>
+<p>The interactive demo and scored review load with JavaScript.</p>
+<!--/ssr-->
+</main>
+<noscript><p class="wrap">The interactive demos need JavaScript. The lesson text above still works without it.</p></noscript>
+<footer class="foot"><p>Progress stays in your browser.</p></footer>
+</body>
+</html>
