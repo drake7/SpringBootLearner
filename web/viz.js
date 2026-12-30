@@ -408,10 +408,15 @@ const Viz = (() => {
     }
     const form = E("form", "v-form"), fields = {};
     for (const k in v.fields) { const inp = E("input"); inp.value = v.fields[k][1]; inp.name = k; fields[k] = inp; form.append(E("label", "", v.fields[k][0], inp)); }
-    const load = () => { try { run = v.build(Object.fromEntries(Object.entries(fields).map(([k, e]) => [k, e.value]))); err.textContent = ""; answered.clear(); range.max = run.frames.length - 1; if (timer) stop(); go(0); } catch (e) { err.textContent = e.message; } };
+    const load = () => { try { run = v.build(Object.fromEntries(Object.entries(fields).map(([k, e]) => [k, e.value]))); err.textContent = ""; answered.clear(); range.max = run.frames.length - 1; if (timer) stop(); go(0); settle(); } catch (e) { err.textContent = e.message; } };
     if (Object.keys(fields).length) { form.append(btn("Use my values", null)); form.lastChild.type = "submit"; form.onsubmit = e => { e.preventDefault(); load(); }; }
-    root.append(E("h2", "", v.title), form, err, E("div", "v-main", E("div", "v-left", board, note, ask), E("div", "v-right", pick, code)), E("div", "v-ctl", btn("Back", () => { stop(); go(i - 1); }), play, btn("Next", () => { stop(); next(); }), range, pos, sp));
-    load();
+    root.append(E("h2", "", v.title), form, err, E("div", "v-main", E("div", "v-left", board, note, E("div", "v-ctl", btn("Back", () => { stop(); go(i - 1); }), play, btn("Next", () => { stop(); next(); }), sp, range, pos), ask), E("div", "v-right", pick, code)));
+    code.tabIndex = 0; code.setAttribute("role", "region"); code.setAttribute("aria-label", "Code for this step"); note.setAttribute("aria-live", "polite");
+    root.addEventListener("keydown", e => { if (/^(INPUT|SELECT|TEXTAREA)$/.test(e.target.tagName) || e.target === code) return; if (e.key === "ArrowRight") { e.preventDefault(); stop(); next(); } if (e.key === "ArrowLeft") { e.preventDefault(); stop(); go(i - 1); } });
+    /* reserve room for the tallest step, so the buttons stay put */
+    const settle = () => { if (!root.isConnected || !run) return; board.style.minHeight = note.style.minHeight = ""; let b = 0, n = 0; const keep = i; for (const f of run.frames) { board.replaceChildren(...f.parts.map(p => draw[p.t](p))); note.textContent = f.note; b = Math.max(b, board.offsetHeight); n = Math.max(n, note.offsetHeight); } board.style.minHeight = b + "px"; note.style.minHeight = n + "px"; i = keep; show(); };
+    root.settle = settle; let w = 0; new ResizeObserver(() => { if (Math.abs(root.offsetWidth - w) > 4) { w = root.offsetWidth; settle(); } }).observe(root); document.fonts?.ready.then(settle);
+    load(); root.setAttribute("aria-label", "Step-by-step visual: " + v.title);
     return root;
   }
   const api = { mount, all: V, java: JAVA, lang: k => { lang = k; } };

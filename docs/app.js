@@ -21,7 +21,11 @@ const P = id => S.problems.find(p => p.id === id);
 const shuffle = a => a.map(x => [Math.random(), x]).sort((x, y) => x[0] - y[0]).map(x => x[1]);
 const disk = { get(k) { try { return JSON.parse(localStorage.getItem(k)); } catch { return null; } }, set(k, v) { try { v == null ? localStorage.removeItem(k) : localStorage.setItem(k, JSON.stringify(v)); } catch {} } };
 const plural = (n, w) => `${n} ${w}${n === 1 ? "" : "s"}`;
-let tt; function toast(m) { const t = document.getElementById("toast"); t.textContent = m; t.className = "on"; clearTimeout(tt); tt = setTimeout(() => t.className = "", 3800); }
+let tt; function toast(m, label, act) { const t = document.getElementById("toast"), hide = () => { t.className = ""; }; t.replaceChildren(m, label ? btn(label, () => { act(); hide(); }, "btn small") : ""); t.className = "on"; clearTimeout(tt); tt = setTimeout(hide, label ? 8000 : 3800); }
+const onPhone = () => matchMedia("(max-width:900px)").matches;
+/* the code editor is the heaviest file, so it only loads when a problem opens */
+let editor; const loadEditor = () => editor ||= new Promise((ok, no) => { document.head.prepend(h("link", { rel: "stylesheet", href: "vendor/codemirror.css" }));      // first, so our own styles win
+    const s = h("script", { src: "vendor/codemirror.js" }); s.onload = ok; s.onerror = () => { editor = null; no(Error("The code editor didn't load. Check your connection and refresh.")); }; document.head.append(s); });
 async function api(name, body) {
   if (window.DSA_STATIC) return window.DSA_STATIC(name, body);
   let r; try { r = await fetch("/api/" + name, body ? { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) } : {}); }
@@ -40,15 +44,16 @@ function choice(q, options, answer, why, done) {
 
 /* ---------- shell ---------- */
 function shell(active, wide, ...kids) {
-  const nav = [["", "Today"], ["plan", "Plan"], ["companies", "Companies"], ["progress", "Progress"], ["profile", "Profile"]];
-  $app.replaceChildren(h("header", { class: "top" }, h("a", { class: "brand", href: "#/" }, h("img", { src: "icon.svg", alt: "" }), "DSA Daily"),
-    h("nav", { "aria-label": "Main" }, nav.map(([k, t]) => link(t, "#/" + k, active === k ? "on" : ""))), h("span", { class: "soft" }, S.user.name)),
-    h("main", { class: wide ? "wide" : "" }, ...kids));
+  const nav = [["", "Today"], ["plan", "Plan"], ["companies", "Companies"], ["progress", "Progress"]];
+  $app.replaceChildren(btn("Skip to content", () => $app.querySelector("main").focus(), "skip"), h("header", { class: "top" }, h("a", { class: "brand", href: "#/" }, h("img", { src: "icon.svg", alt: "" }), "DSA Daily"),
+    h("nav", { "aria-label": "Main" }, nav.map(([k, t]) => h("a", { href: "#/" + k, class: active === k ? "on" : null, "aria-current": active === k ? "page" : null }, t))), h("a", { href: "#/profile", class: "me" + (active === "profile" ? " on" : ""), "aria-current": active === "profile" ? "page" : null }, h("i", { "aria-hidden": "true" }, [...S.user.name][0].toUpperCase()), h("span", {}, S.user.name), h("span", { class: "sr" }, ", your profile"))),
+    h("main", { class: wide ? "wide" : "", tabindex: "-1" }, ...kids));
+  document.title = ($app.querySelector("main h1")?.textContent || "") + " | DSA Daily";
 }
 const level = p => h("span", { class: "lvl " + p.level }, p.level);
 function problemRow(p, extra) {
   const pr = S.progress[p.id];
-  return h("li", { class: p.open ? "" : "locked" }, p.open ? link(p.title, "#/p/" + p.id) : h("span", {}, p.title), extra, h("span", { class: "soft" }, pr?.solved_on ? "Solved" : p.open ? "" : `Opens day ${p.opens}`), level(p));
+  return h("li", { class: "prow" + (p.open ? "" : " locked") }, h("span", { class: "tick" + (pr?.solved_on ? " on" : ""), role: "img", "aria-label": pr?.solved_on ? "Solved" : "Not solved yet" }, pr?.solved_on ? "✓" : ""), p.open ? link(p.title, "#/p/" + p.id, "stretch") : h("span", { class: "stretch-off" }, p.title), h("span", { class: "meta" }, extra, !p.open && h("span", { class: "soft" }, `Day ${p.opens}`), level(p)));
 }
 
 /* ---------- sign in ---------- */
@@ -64,7 +69,7 @@ function auth() {
       h("div", { class: "row" }, h("button", { class: "btn primary" }, up ? "Create profile" : "Sign in"), (S.names.length || !up) && btn(up ? "I have a profile" : "Create a new profile", () => { mode = up ? "login" : "signup"; draw(); })), web && h("p", { style: "margin:1.2rem 0 0" }, btn("Look around as a guest", safe(async () => { const g = S.names.includes("Guest"); await api(g ? "login" : "signup", { name: "Guest", lang: "python", pace: "open" }); await load(); location.hash = "#/"; route(); })))));
   };
   draw();
-  $app.replaceChildren(h("div", { class: "auth" }, h("div", {}, h("h1", {}, "Get good at coding interviews, one hour a day"), h("p", {}, "Twelve weeks, one new day at a time. See each pattern move, solve a problem that uses it, then meet it again before you forget it."), h("p", { class: "soft" }, S.env.web ? "Your profile and progress are saved in this browser only. Python runs here. To solve in Java, use the version on your laptop." : "Everything stays on this computer. Each person gets their own profile and progress.")), box));
+  $app.replaceChildren(h("main", { class: "auth" }, h("div", {}, h("h1", {}, "Get good at coding interviews, one hour a day"), h("p", {}, "Twelve weeks, one new day at a time. See each pattern move, solve a problem that uses it, then meet it again before you forget it."), h("p", { class: "soft" }, S.env.web ? "Your profile and progress are saved in this browser only. Python runs here. To solve in Java, use the version on your laptop." : "Everything stays on this computer. Each person gets their own profile and progress.")), box));
 }
 
 /* ---------- today ---------- */
@@ -79,7 +84,7 @@ function taskInfo(t) {
 function today() {
   const T = S.today, start = (T.week - 1) * 7, left = T.tasks.filter(t => !t.done), first = left[0];
   const all = Object.keys(T.completed).length === 84;
-  const week = Array.from({ length: 7 }, (_, i) => { const d = start + i + 1, done = T.completed[d], now = d === T.day; return h("div", { class: "slot " + (done ? "done" : now ? "now" : "later") }, h("b", {}, d), done ? "Done" : S.static.plan[d - 1].tasks.map(t => TASKS[t.type]).filter((x, n, a) => a.indexOf(x) === n).join(", ")); });
+  const week = Array.from({ length: 7 }, (_, i) => { const d = start + i + 1, done = T.completed[d], now = d === T.day; return h("div", { class: "slot " + (done ? "done" : now ? "now" : "later") }, h("b", {}, d), h("span", { class: "long" }, done ? "Done" : S.static.plan[d - 1].tasks.map(t => TASKS[t.type]).filter((x, n, a) => a.indexOf(x) === n).join(", ")), h("span", { class: "brief" }, done ? "✓" : { lesson: "Learn", quiz: "Recap", mock: "Mock" }[S.static.plan[d - 1].tasks[(d - 1) % 7 === 0 ? 0 : S.static.plan[d - 1].tasks.length > 1 && S.static.plan[d - 1].tasks[0].type === "lesson" ? 1 : 0].type] || "Solve")); });
   shell("", false,
     h("h1", {}, all ? "You finished all 84 days" : T.finished ? `Day ${T.day} is done` : `Day ${T.day}: ${S.static.lessons[T.week - 1].title}`),
     h("p", { class: "soft" }, all ? "Keep your reviews going, and take company problems as mocks." : T.finished ? `Day ${T.day + 1} opens tomorrow. Stopping here is part of the plan: spacing is what makes it stick.` : `Week ${T.week} of 12. About ${T.tasks.filter(t => !t.done).reduce((a, t) => a + minutes(t), 0)} minutes left today.`),
@@ -87,14 +92,14 @@ function today() {
     h("div", { class: "ptrs", "aria-hidden": "true" }, week.map((_, i) => i === T.day - 1 - start ? h("span", {}, "today") : h("i"))),
     h("div", { class: "split" }, h("section", { class: "panel" }, h("h2", {}, "Today's hour"), h("ul", { class: "tasks" }, T.tasks.map(t => { const [txt, href, act] = taskInfo(t); return h("li", {}, h("span", { class: "box" + (t.done ? " on" : ""), role: "img", "aria-label": t.done ? "Done" : "To do" }, t.done ? "✓" : ""), h("div", { class: "t" }, h("b", {}, TASKS[t.type]), txt, h("span", { class: "soft" }, `, ${minutes(t)} min`)), href && link(t.done ? "Open again" : act, href, "btn small" + (t === first ? " primary" : ""))); }))),
       h("aside", {}, h("h2", {}, S.streak ? `${plural(S.streak, "day")} in a row` : "Start a streak today"), h("p", { class: "soft" }, "Missed a day? The plan waits for you. Nothing gets skipped."),
-        h("h3", {}, "Today's reviews"), T.reviews.length ? h("ul", { class: "list" }, T.reviews.map(x => h("li", {}, link(P(x.problem).title, "#/review/" + x.problem), h("span", { class: "soft" }, x.done ? "Done" : "")))) : h("p", { class: "soft" }, "None today. Problems come back here after you solve them, never more than three a day."))));
+        h("h3", {}, "Today's reviews"), T.reviews.length ? h("ul", { class: "list" }, T.reviews.map(x => h("li", { class: "prow" }, h("span", { class: "tick" + (x.done ? " on" : ""), role: "img", "aria-label": x.done ? "Done" : "To do" }, x.done ? "✓" : ""), link(P(x.problem).title, "#/review/" + x.problem, "stretch")))) : h("p", { class: "soft" }, "None today. Problems come back here after you solve them, never more than three a day."))));
 }
 
 /* ---------- lesson ---------- */
 function codeTabs(o) {
   const pre = h("pre", { class: "code" }), b = [["java", "Java"], ["py", "Python"]].map(([k, t]) => h("button", { type: "button", onclick: () => { codeLang = k === "py" ? "python" : "java"; Viz.lang(codeLang); pick(k); } }, t));
   const pick = k => { pre.textContent = o[k]; b.forEach((x, i) => x.className = ["java", "py"][i] === k ? "on" : ""); }; pick(codeLang === "python" ? "py" : "java");
-  return h("div", {}, h("div", { class: "tabs" }, b), pre);
+  return h("div", {}, h("div", { class: "tabs" }, b), Object.assign(pre, { tabIndex: 0 }));
 }
 function lesson(id) {
   const L = LEARN(id); if (!L) return location.replace("#/plan");
@@ -104,10 +109,11 @@ function lesson(id) {
   const right = new Set(), count = () => { const n = L.check.length - right.size; finish.disabled = n > 0; left.textContent = n ? `Answer ${n === L.check.length ? "these" : plural(n, "more question")} to finish the lesson.` : "All right. You're ready for the problem."; };
   const checks = L.check.map(([q, o, a, why], i) => { const slot = h("div"); const ask = () => slot.replaceChildren(choice(`${i + 1}. ${q}`, shuffle(o), o[a], why, ok => { if (ok) { right.add(i); count(); } else slot.append(btn("Try again", ask, "btn small")); })); ask(); return slot; });
   count();
-  shell("plan", false, h("p", { class: "soft" }, `Week ${L.week}` + (idea ? ", an idea for one problem" : "")), h("h1", {}, L.title), L.idea.map(p => h("p", {}, p)), Viz.mount(L.viz, k => { codeLang = k; }),
-    L.work && h("section", { class: "work" }, h("h2", {}, "Work through one from scratch"), h("ol", {}, L.work.map(x => typeof x === "string" ? h("li", {}, rich(x)) : h("li", {}, rich(x.text), codeTabs(x))))),
-    h("div", { class: "lesson" }, h("div", {}, h("h2", {}, "The shape to learn"), codeTabs(L), L.tools && h("details", {}, h("summary", {}, "Library calls you'll need"), codeTabs(L.tools))), h("div", {}, L.spot && [h("h2", {}, "Spot it when you see"), h("ul", {}, L.spot.map(x => h("li", {}, x)))], h("h2", {}, "Common mistakes"), h("ul", {}, L.traps.map(x => h("li", {}, x))), h("h2", {}, "Say it like this"), h("p", { class: "say" }, L.say))),
-    h("section", { class: "panel" }, h("h2", {}, "Check yourself"), checks, todo && h("div", {}, left, finish)),
+  shell("plan", false, h("p", { class: "soft" }, `Week ${L.week}` + (idea ? ", an idea for one problem" : "")), h("h1", {}, L.title), h("div", { class: "jump", role: "group", "aria-label": "Jump to a part of this lesson" }, [["see", "See it"], L.work && ["work", "Work it out"], ["code", "Code"], ["check", "Check"]].filter(Boolean).map(([k, t]) => btn(t, () => document.getElementById("part-" + k).scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion:reduce)").matches ? "auto" : "smooth" }), ""))),
+    L.idea.map(p => h("p", {}, p)), h("div", { id: "part-see" }, Viz.mount(L.viz, k => { codeLang = k; })),
+    L.work && h("section", { class: "work", id: "part-work" }, h("h2", {}, "Work through one from scratch"), h("ol", {}, L.work.map(x => typeof x === "string" ? h("li", {}, rich(x)) : h("li", {}, rich(x.text), codeTabs(x))))),
+    h("div", { class: "lesson", id: "part-code" }, h("div", {}, h("h2", {}, "The shape to learn"), codeTabs(L), L.tools && h("details", {}, h("summary", {}, "Library calls you'll need"), codeTabs(L.tools))), h("div", {}, L.spot && [h("h2", {}, "Spot it when you see"), h("ul", {}, L.spot.map(x => h("li", {}, x)))], h("h2", {}, "Common mistakes"), h("ul", {}, L.traps.map(x => h("li", {}, x))), h("h2", {}, "Say it like this"), h("p", { class: "say" }, L.say))),
+    h("section", { class: "panel", id: "part-check" }, h("h2", {}, "Check yourself"), checks, todo && h("div", {}, left, finish)),
     h("h2", { style: "margin-top:2rem" }, idea ? "The problem that uses it" : "Problems for this pattern"), h("ul", { class: "list" }, probs.map(p => problemRow(p))));
 }
 
@@ -120,7 +126,7 @@ function example(p, e) {
 async function problem(id, mode) {
   const me = view, meta = P(id); if (!meta) return location.replace("#/plan");
   if (!meta.open) return shell("plan", false, h("h1", {}, meta.title), h("p", {}, `This problem opens on day ${meta.opens}. You're on day ${S.today.day}.`), h("p", {}, "To open everything now, change your pace under ", link("Profile", "#/profile"), "."));
-  const p = await api("problem", { id }); if (me !== view) return;
+  const [p] = await Promise.all([api("problem", { id }), loadEditor()]); if (me !== view) return;
   const mock = mode === "mock", review = mode === "review", blank = mock || review;
   const slot = `dsa-mock:${S.user.name}:${id}`, kept = mock ? disk.get(slot) : null, resume = kept && Date.now() - kept.t0 < 3 * 3600e3 ? kept : null;
   let lang = resume?.lang || S.user.lang, codes = { ...p.starter, ...(blank ? {} : p.drafts), ...resume?.codes }, saveT, busy = false, passed = false;
@@ -130,7 +136,7 @@ async function problem(id, mode) {
   const side = h("div"), tabs = h("div", { class: "tabs", role: "tablist" });
   const steps = h("details", { open: mock }, h("summary", {}, "How to work through it out loud"), h("ol", { class: "steps" }, STEPS.map(s => h("li", {}, s))));
   const panes = {
-    Problem: () => [p.idea && !mock && h("p", { class: "note" }, "Read first: ", link(p.idea.title, "#/lesson/" + p.idea.id)), p.taught && !mock && h("p", { class: "note" }, "The lesson worked through this idea. Now write it without looking back."), pages(p.text), p.examples.map((e, i) => [h("h3", {}, `Example ${i + 1}`), h("div", { class: "ex" }, example(p, e))]), p.cmp === "deep" && h("p", { class: "soft" }, "Results can be in any order."), steps],
+    Problem: () => [p.idea && !mock && h("p", { class: "note" }, "Read first: ", link(p.idea.title, "#/lesson/" + p.idea.id)), p.taught && !mock && h("p", { class: "note" }, "The lesson worked through this idea. Now write it without looking back."), pages(p.text), p.examples.map((e, i) => [h("h2", { class: "small" }, `Example ${i + 1}`), h("div", { class: "ex" }, example(p, e))]), p.cmp === "deep" && h("p", { class: "soft" }, "Results can be in any order."), steps],
     Hints: () => { const box = h("div"), draw = () => { box.replaceChildren(h("p", { class: "soft" }, "Try for 15 minutes first. Then open one hint at a time."), h("ol", { class: "steps" }, p.hints.map(x => h("li", {}, rich(x)))), p.hints.length < p.hint_count && btn(`Show hint ${p.hints.length + 1} of ${p.hint_count}`, safe(async () => { p.hints = (await api("hint", { id })).hints; draw(); })) || ""); }; draw(); return box; },
     Notes: () => h("label", { class: "f" }, "What would you tell yourself next time?", h("textarea", { rows: 9, maxlength: 5000, value: p.note, oninput: e => { p.note = e.target.value; clearTimeout(panes.nt); panes.nt = setTimeout(safe(() => api("note", { id, note: p.note })), 600); } })),
     Answer: () => { const box = h("div"); const open = safe(async () => { const s = await api("solution", { id }); box.replaceChildren(h("h2", {}, "Why it works"), ...pages(s.why), h("p", {}, h("b", {}, "Cost: "), s.cost), codeTabs(s)); });
@@ -172,15 +178,18 @@ async function problem(id, mode) {
     if (r.passed && r.submit) {
       passed = true; p.solved = p.solved || S.today.date;
       if (mock) kids.push(h("div", { class: "good" }, h("p", {}, `Solved in ${plural(mins(), "minute")}. Before you finish, explain your answer out loud as if someone were listening.`), cost(r), btn("Finish mock", finish, "btn primary")));
-      else { const c = cost(r); if (c) kids.push(c); const box = h("div", { class: "good" }, h("p", {}, h("b", {}, "How hard was that?"), " Your answer decides when it comes back."), h("div", { class: "row" }, [["again", "I needed the answer"], ["hard", "Hard"], ["good", "Okay"], ["easy", "Easy"]].map(([k, t]) => btn(t, safe(async () => { const x = await api("rate", { id, rating: k }); await load(); box.replaceChildren(h("p", {}, `You'll see it again on ${niceDate(x.due)}. `, S.today.finished ? `Day ${S.today.day} is done.` : ""), h("div", { class: "row" }, link("Back to today", "#/", "btn primary small"), btn("Compare with the model answer", () => pick("Answer"), "btn small"))); }), "btn small")))); kids.push(box); }
+      else { const c = cost(r); if (c) kids.push(c); const box = h("div", { class: "good" }, h("p", {}, h("b", {}, "How hard was that?"), " Your answer decides when it comes back."), h("div", { class: "row" }, [["again", "I needed the answer"], ["hard", "Hard"], ["good", "Okay"], ["easy", "Easy"]].map(([k, t]) => btn(t, safe(async () => { const x = await api("rate", { id, rating: k }); await load(); box.replaceChildren(h("p", {}, `You'll see it again on ${niceDate(x.due)}. `, S.today.finished ? `Day ${S.today.day} is done.` : ""), h("div", { class: "row" }, link("Back to today", "#/", "btn primary small"), btn("Compare with the model answer", () => { pick("Answer"); pane("read"); scrollTo(0, 0); }, "btn small"))); }), "btn small")))); kids.push(box); }
     }
-    out.replaceChildren(...kids);
+    out.replaceChildren(...kids); if (out.getBoundingClientRect().top > innerHeight - 160) out.scrollIntoView({ block: "center" });
   }
-  const touch = h("div", { class: "keys", "aria-label": "Quick keys" }, [["Tab", "    "], ...":()[]=;{}<>+-\"_.".split("").map(c => [c, c])].map(([t, c]) => h("button", { type: "button", "aria-label": t === "Tab" ? "Indent" : t, onmousedown: e => e.preventDefault(), onclick: () => { cm.replaceSelection(c); cm.focus(); } }, t)));
-  shell(mock || review ? "" : "plan", true, h("div", { class: "row", style: "margin-bottom:1rem" }, h("h1", { style: "margin:0" }, p.title), level(p), h("span", { class: "soft" }, mock ? "Mock interview" : TOPIC[p.topic]), mock && timer, mock && btn("Finish mock", finish, "btn small"), review && h("span", { class: "soft" }, "Review: write it from a blank page")),
-    h("div", { class: "bench" }, h("section", { class: "panel" }, tabs, side, !mock && p.companies.length > 0 && h("p", { class: "soft", style: "margin-top:1rem" }, "In the practice sets for " + p.companies.join(", ") + ".")),
-      h("section", {}, h("div", { class: "ed-top" }, langs, btn("Start over", () => { if (confirm("Replace your code with the blank starter?")) cm.setValue(p.starter[lang]); }, "btn small"), h("span", { class: "gap" }), runB, subB), noJava, host, touch, out)));
-  pick("Problem");
+  const touch = h("div", { class: "keys", "aria-label": "Quick keys" }, [["Tab", "    "], ...":()[]=;{}<>+-\"_.".split("").map(c => [c, c])].map(([t, c]) => h("button", { type: "button", "aria-label": t === "Tab" ? "Tab, indent" : t, onmousedown: e => e.preventDefault(), onclick: () => { cm.replaceSelection(c); cm.focus(); } }, t)));
+  /* on a phone, reading and coding are two panes instead of one long page */
+  let bench; const pane = k => { bench.dataset.pane = k; [...seg.querySelectorAll("button")].forEach(b => { b.classList.toggle("on", b.dataset.k === k); b.setAttribute("aria-pressed", b.dataset.k === k); }); if (k === "code") cm.refresh(); };
+  const seg = h("div", { class: "seg" }, [["read", "Read"], ["code", "Code"]].map(([k, t]) => h("button", { type: "button", "data-k": k, onclick: () => { pane(k); if (seg.getBoundingClientRect().top < 1) seg.scrollIntoView(); } }, t)), mock && onPhone() && timer);
+  shell(mock || review ? "" : "plan", true, h("div", { class: "row", style: "margin-bottom:1rem" }, h("h1", { style: "margin:0" }, p.title), level(p), h("span", { class: "soft" }, mock ? "Mock interview" : TOPIC[p.topic]), mock && !onPhone() && timer, mock && btn("Finish mock", finish, "btn small"), review && h("span", { class: "soft" }, "Review: write it from a blank page")),
+    seg, bench = h("div", { class: "bench", "data-pane": "read" }, h("section", { class: "panel" }, tabs, side, !mock && p.companies.length > 0 && h("p", { class: "soft", style: "margin-top:1rem" }, "In the practice sets for " + p.companies.join(", ") + ".")),
+      h("section", {}, h("div", { class: "ed-top" }, langs, btn("Start over", () => { const was = cm.getValue(), l = lang; if (was === p.starter[lang]) return; cm.setValue(p.starter[lang]); toast("Cleared your code.", "Undo", () => { if (l === lang) cm.setValue(was); else codes[l] = was; }); }, "btn small"), h("span", { class: "gap" }), runB, subB), noJava, touch, host, out)));
+  pick("Problem"); pane("read");
   const cm = CodeMirror(host, { value: codes[lang], mode: lang === "java" ? "text/x-java" : "python", lineNumbers: true, indentUnit: 4, matchBrackets: true, autoCloseBrackets: true, screenReaderLabel: "Code editor",
     extraKeys: { Tab: c => c.somethingSelected() ? c.indentSelection("add") : c.replaceSelection("    "), "Shift-Tab": "indentLess", Esc: c => c.getInputField().blur(), "Cmd-Enter": () => go(false), "Ctrl-Enter": () => go(false), "Cmd-/": "toggleComment", "Ctrl-/": "toggleComment" } });
   const save = () => mock ? (finished || disk.set(slot, { t0, lang, codes: { ...codes, [lang]: cm.getValue() } })) : review ? null : api("draft", { id, lang, code: cm.getValue() });
@@ -207,7 +216,9 @@ async function quiz() {
 /* ---------- plan, companies, progress, profile ---------- */
 function planPage() {
   shell("plan", false, h("h1", {}, "The 12-week plan"), h("p", {}, "Every week starts with one pattern, then builds on it with four problems, reviews, recaps and a timed mock on a problem you haven't seen."),
-    S.static.lessons.map(L => { const open = S.today.week >= L.week || S.user.pace === "open"; return h("section", { class: "weekrow" }, h("div", {}, h("h2", {}, `Week ${L.week}`), h("p", { class: "soft" }, `Days ${L.week * 7 - 6} to ${L.week * 7}`)), h("div", {}, h("h2", {}, link(L.title, "#/lesson/" + L.week)), S.static.ideas.filter(i => i.week === L.week).map(i => h("p", {}, "Also: ", link(i.title, "#/lesson/" + i.id))), h("ul", { class: "list" }, S.problems.filter(p => p.week === L.week).map(p => problemRow(p, p.extra && h("span", { class: "soft" }, "Mock")))))); }));
+    S.static.lessons.map(L => { const ps = S.problems.filter(p => p.week === L.week), n = ps.filter(p => S.progress[p.id]?.solved_on).length, now = S.today.week === L.week;
+      return h("details", { class: "weekrow" + (now ? " now" : ""), open: now }, h("summary", {}, h("span", { class: "wk" }, `Week ${L.week}`), h("span", { class: "nm" }, L.title), h("span", { class: "soft" }, now ? `You're here, ${n} of ${ps.length} solved` : n ? `${n} of ${ps.length} solved` : `Days ${L.week * 7 - 6} to ${L.week * 7}`)),
+        h("ul", { class: "list" }, [{ id: L.week, title: L.title }, ...S.static.ideas.filter(i => i.week === L.week)].map(x => h("li", { class: "prow" }, h("span", { class: "tick book", "aria-hidden": "true" }), link(x.title, "#/lesson/" + x.id, "stretch"), h("span", { class: "meta soft" }, "Lesson"))), ps.map(p => problemRow(p, p.extra && h("span", { class: "soft" }, "Mock"))))); }));
 }
 function companies() {
   shell("companies", false, h("h1", {}, "20 companies to prepare for"), h("p", {}, "Nobody can tell you the exact questions you'll get. These sets use the topics and formats candidates have reported in public, rewritten as original problems. Half of the companies have reports behind them so far. For the rest, the set is a best guess, and the company page says so."), h("p", { class: "soft" }, "Researched December 2026. Check the job posting and ask your recruiter about the format."),
@@ -217,7 +228,7 @@ function company(id) {
   const c = S.static.companies.find(c => c.id === id); if (!c) return location.replace("#/companies");
   const ext = (t, u) => h("a", { href: u, target: "_blank", rel: "noopener noreferrer" }, t);
   shell("companies", false, h("p", {}, link("All companies", "#/companies")), h("h1", {}, c.name), h("p", {}, c.presence, " ", ext("Source", c.src)), h("h2", {}, "What candidates report"), h("p", {}, c.rounds, " ", c.rsrc && ext("Source", c.rsrc)),
-    c.evidence === "some" && h("p", { class: "soft" }, "These reports are few, or not recent, so treat them as a rough guide."), h("h2", {}, "Practise these"), h("ul", { class: "list" }, c.focus.map(id => { const p = P(id); return problemRow(p, p.open && link("As a mock", "#/mock/" + id)); })));
+    c.evidence === "some" && h("p", { class: "soft" }, "These reports are few, or not recent, so treat them as a rough guide."), h("h2", {}, "Practise these"), h("ul", { class: "list" }, c.focus.map(id => { const p = P(id); return problemRow(p, p.open && link("As a mock", "#/mock/" + id, "over")); })));
 }
 function progressPage() {
   const T = S.today, solved = S.problems.filter(p => S.progress[p.id]?.solved_on).length;
@@ -228,9 +239,9 @@ function progressPage() {
   const cal = h("div", { class: "cal", role: "img", "aria-label": `${Object.keys(T.completed).length} of 84 days done` });
   for (let w = 0; w < 12; w++) { cal.append(h("span", {}, `Week ${w + 1}`)); for (let d = 1; d <= 7; d++) { const n = w * 7 + d; cal.append(h("i", { class: T.completed[n] ? "done" : n === T.day ? "now" : "" }, T.completed[n] ? "✓" : "")); } }
   shell("progress", false, h("h1", {}, `${solved} of ${S.problems.length} problems solved`), h("p", { class: "soft" }, `${Object.keys(T.completed).length} of 84 days done. ${S.streak ? plural(S.streak, "day") + " in a row." : ""}`),
-    h("div", { class: "split", style: "grid-template-columns:minmax(0,1fr) auto" }, h("section", {}, h("h2", {}, "Problems solved by pattern"), topics.map(x => h("div", { class: "skill" }, h("span", {}, TOPIC[x.t]), h("div", { class: "bar" }, h("i", { style: `width:${100 * x.solved / x.n}%` })), h("span", { class: "soft" }, `${x.solved} of ${x.n}`))),
-      h("h2", { style: "margin-top:2rem" }, "Weak spots"), weak.length ? h("ul", { class: "list" }, weak.map(x => h("li", {}, h("span", {}, TOPIC[x.t]), link("Redo the lesson", "#/lesson/" + (S.static.lessons.find(l => l.topic === x.t)?.week || S.problems.find(p => p.topic === x.t).week))))) : h("p", { class: "soft" }, "None yet. Patterns show up here when you need hints, several attempts or the answer."),
-      h("h2", { style: "margin-top:2rem" }, "Mock interviews"), S.mocks.length ? h("ul", { class: "list" }, S.mocks.slice().reverse().map(m => h("li", {}, h("span", {}, P(m.problem).title), h("span", { class: "soft" }, niceDate(m.date)), h("span", {}, m.passed ? `Solved in ${m.minutes} min` : `Not solved, ${m.minutes} min`)))) : h("p", { class: "soft" }, "Your first mock is on day 6.")), h("section", {}, h("h2", {}, "Your 84 days"), cal)));
+    h("div", { class: "split fit" }, h("section", {}, h("h2", {}, "Problems solved by pattern"), topics.map(x => h("div", { class: "skill" }, h("span", {}, TOPIC[x.t]), h("div", { class: "bar" }, h("i", { style: `width:${100 * x.solved / x.n}%` })), h("span", { class: "soft" }, `${x.solved} of ${x.n}`))),
+      h("h2", { style: "margin-top:2rem" }, "Weak spots"), weak.length ? h("ul", { class: "list" }, weak.map(x => h("li", {}, h("span", {}, TOPIC[x.t]), link("Redo the lesson", "#/lesson/" + (S.static.lessons.find(l => l.topic === x.t)?.week || S.problems.find(p => p.topic === x.t).week), "over")))) : h("p", { class: "soft" }, "None yet. Patterns show up here when you need hints, several attempts or the answer."),
+      h("h2", { style: "margin-top:2rem" }, "Mock interviews"), S.mocks.length ? h("ul", { class: "list" }, S.mocks.slice().reverse().map(m => h("li", {}, h("span", {}, P(m.problem).title), h("span", { class: "soft" }, niceDate(m.date)), h("span", {}, m.passed ? `Solved in ${m.minutes} min` : `Not solved, ${m.minutes} min`)))) : h("p", { class: "soft" }, "Your first mock is on day 6.")), h("section", {}, h("h2", {}, "Your 84 days"), cal, h("p", { class: "soft key" }, h("i", { class: "k done" }), "done ", h("i", { class: "k now" }), "today"))));
 }
 function profile() {
   const u = S.user, set = (k, v) => safe(async () => { await api("settings", { [k]: v }); await load(); toast("Saved"); })();
@@ -244,12 +255,13 @@ function profile() {
 }
 
 /* ---------- routes ---------- */
+let moved = false;      // after the first page, a new page takes keyboard and screen reader focus
 async function route() {
   view++; if (view > 1 && !/^#\/(p|mock|review)\//.test(location.hash)) document.getElementById("toast").className = ""; if (leave) { const f = leave; leave = null; f(); }
   const me = view; if (!S) return; if (S.user) { await load(); if (me !== view) return; } if (!S.user) return auth();
   const [a, b] = location.hash.replace(/^#\/?/, "").split("/");
   const go = { "": today, lesson: () => lesson(b), p: () => problem(b), review: () => problem(b, "review"), mock: () => problem(b, "mock"), quiz, plan: planPage, companies, company: () => company(b), progress: progressPage, profile }[a] || today;
-  await go(); if (me === view) window.scrollTo(0, 0);
+  await go(); if (me !== view) return; window.scrollTo(0, 0); if (moved) $app.querySelector("main")?.focus({ preventScroll: true }); moved = true;
 }
 addEventListener("hashchange", safe(route));
 load().then(route).catch(e => $app.replaceChildren(h("main", {}, h("h1", {}, "The site couldn't load"), h("p", {}, e.message))));
