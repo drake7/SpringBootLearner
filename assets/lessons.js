@@ -973,6 +973,110 @@ export const CHAPTERS = [
         ready: true
       }
     ]
+  },
+  {
+    id: "distributed-systems",
+    n: 19,
+    title: "Distributed systems",
+    blurb: "How many servers work together: choosing a leader, finding each other, sharing data and surviving a region failure.",
+    lessons: [
+      {
+        id: "ds-leader-election",
+        title: "Leader election and fencing",
+        kind: "quiz",
+        predict: false,
+        tier: "free",
+        ready: true
+      },
+      {
+        id: "ds-service-discovery",
+        title: "Service discovery and health checks",
+        kind: "quiz",
+        predict: false,
+        tier: "free",
+        ready: true
+      },
+      {
+        id: "ds-wire-formats",
+        title: "JSON, Protobuf and safe changes",
+        kind: "quiz",
+        predict: false,
+        tier: "free",
+        ready: true
+      },
+      {
+        id: "ds-document-search",
+        title: "Distributed document search",
+        kind: "quiz",
+        predict: false,
+        tier: "free",
+        ready: true
+      },
+      {
+        id: "ds-consistent-hashing",
+        title: "Consistent hashing",
+        kind: "quiz",
+        predict: false,
+        tier: "free",
+        ready: true
+      },
+      {
+        id: "ds-cloud-regions",
+        title: "Zones, regions and failover",
+        kind: "quiz",
+        predict: false,
+        tier: "free",
+        ready: true
+      }
+    ]
+  },
+  {
+    id: "claude-code-tdd",
+    n: 20,
+    title: "Spring Boot with Claude Code",
+    blurb: "Build with an AI agent and stay in control: spec first, tests before code, a well prepared project, careful review.",
+    lessons: [
+      {
+        id: "cc-spec-first",
+        title: "Spec first: rules and examples",
+        kind: "quiz",
+        predict: false,
+        tier: "free",
+        ready: true
+      },
+      {
+        id: "cc-acceptance-tests",
+        title: "Acceptance tests, ports and adapters",
+        kind: "quiz",
+        predict: false,
+        tier: "free",
+        ready: true
+      },
+      {
+        id: "cc-tdd-loop",
+        title: "The TDD loop with an agent",
+        kind: "quiz",
+        predict: false,
+        tier: "free",
+        ready: true
+      },
+      {
+        id: "cc-project-setup",
+        title: "CLAUDE.md, skills and hooks",
+        kind: "quiz",
+        predict: false,
+        tier: "free",
+        ready: true
+      },
+      {
+        id: "cc-review",
+        title: "Reviewing AI-written code",
+        kind: "review",
+        predict: false,
+        tier: "free",
+        ready: true
+      }
+    ]
   }
 ];
 

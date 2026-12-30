@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Acceptance tests, ports and adapters · SpringBootJavaInterviewPrep</title>
+<meta name="description" content="Acceptance tests from a spec for Spring Boot 4 and AI agents: fixed examples as the definition of done, tests that do not mirror the code, and ports and adapters (hexagonal architecture).">
+<link rel="canonical" href="https://javaspringinterviewprep.vercel.app/l/cc-acceptance-tests">
+<meta name="theme-color" content="#f7f8fa">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231d5fd1'/%3E%3Ctext x='16' y='22' font-size='16' text-anchor='middle' fill='white' font-family='monospace'%3E%7B%7D%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="/assets/style.css">
+<script type="module" src="/assets/app.js"></script>
+</head>
+<body>
+<a class="skip" href="#app">Skip to content</a>
+<header class="top">
+  <a class="brand" href="/"><span class="logo" aria-hidden="true">{}</span> SpringBootJavaInterviewPrep</a>
+  <div id="stats" class="stats"></div>
+</header>
+<main id="app" tabindex="-1">
+<!--ssr-->
+<p><a href="/c/claude-code-tdd">20. Spring Boot with Claude Code</a></p>
+<h1>Acceptance tests, ports and adapters</h1>
+<h2>Say it first</h2>
+<blockquote>I turn the key examples of the spec into acceptance tests before there is any code. They call the API like a client and compare with fixed numbers from the spec. I never calculate the expected value with the same formula, because then the test repeats the bug. With an AI agent this gives a goal it can check by itself, but did not define itself. Inside, I use ports and adapters: the rules are plain Java, the controller and the database are adapters around them. So most edge cases are unit tests that run in milliseconds, and only a few tests start the whole application.</blockquote>
+<h2>Code</h2>
+<h3>Acceptance test</h3><pre><code>@SpringBootTest(webEnvironment = WebEnvironment.RANDOM_PORT)
+@AutoConfigureRestTestClient
+class InstantFeeIT {
+
+    @Autowired RestTestClient client;
+    @Autowired TransferFixtures transfers;
+
+    @Test
+    void fourthInstantTransferOfTheMonthCostsOnePercent() {
+        transfers.completed(&quot;acc-7&quot;, 3);
+
+        client.get().uri(&quot;/accounts/acc-7/instant-fee?amount=40.00&quot;)
+            .exchange()
+            .expectStatus().isOk()
+            .expectBody().jsonPath(&quot;$.fee&quot;).isEqualTo(&quot;0.40&quot;);
+    }
+}</code></pre>
+<h3>Fixed numbers</h3><pre><code>var amount = new BigDecimal(&quot;5000.00&quot;);
+var expected = amount.multiply(new BigDecimal(&quot;0.01&quot;));
+
+assertThat(policy.feeFor(amount, 3)).isEqualByComparingTo(expected);
+// 50.00 = 50.00: green, and wrong</code></pre><pre><code>@ParameterizedTest
+@CsvSource({
+    // used, amount,  fee
+    &quot;2,   40.00,   0.00&quot;,
+    &quot;3,   40.00,   0.40&quot;,
+    &quot;3,   10.00,   0.25&quot;,
+    &quot;3, 5000.00,  10.00&quot;,
+})
+void feeFollowsTheSpec(int used, BigDecimal amount, BigDecimal fee) {
+    assertThat(policy.feeFor(amount, used)).isEqualByComparingTo(fee);
+}</code></pre>
+<h3>A port and its fake</h3><pre><code>// application: says what it needs, not how it is stored
+public interface TransferHistory {
+    int instantTransfersIn(YearMonth month, String accountId);
+}
+
+// unit test: no database
+TransferHistory history = (month, accountId) -&gt; 3;
+var service = new QuoteFeeService(history, new FeePolicy(), clock);</code></pre>
+<h2>Things candidates get wrong</h2>
+<ol><li><p><strong>Myth:</strong> Every rule needs a test through the API.</p><p><strong>Correction:</strong> Use a few from outside to show that everything is connected. Edge cases belong in unit tests.</p></li><li><p><strong>Myth:</strong> If the agent writes many tests, quality is high.</p><p><strong>Correction:</strong> The number says little. Ask where the expected values come from.</p></li><li><p><strong>Myth:</strong> Ports and adapters are needed for every small service.</p><p><strong>Correction:</strong> If a service only stores and returns data, three layers are enough. It pays off when there are real rules.</p></li><li><p><strong>Myth:</strong> A failing test is enough to start.</p><p><strong>Correction:</strong> It must fail for the right reason. A wrong URL also gives a red test.</p></li></ol>
+<h2>Follow-up questions</h2>
+<details><summary>May the agent write the acceptance tests?</summary><p>Yes, from the spec. Read them carefully before any code is written, because everything after this depends on them.</p></details>
+<details><summary>What if the agent changes a test to make it pass?</summary><p>Say that acceptance tests may not be changed while building, and enforce it with a hook. In review, look at the changes in tests first.</p></details>
+<details><summary>What does contract-first mean?</summary><p>You agree on the OpenAPI description before the code. Clients can start at once, and tests can check that the service keeps to it.</p></details>
+<details><summary>H2 or a real database for these tests?</summary><p>A real one in a container where you can, because H2 behaves differently for locks, types and some SQL.</p></details>
+<p>The interactive demo and scored review load with JavaScript.</p>
+<!--/ssr-->
+</main>
+<noscript><p class="wrap">The interactive demos need JavaScript. The lesson text above still works without it.</p></noscript>
+<footer class="foot"><p>Progress stays in your browser.</p></footer>
+</body>
+</html>

@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Reviewing AI-written code · SpringBootJavaInterviewPrep</title>
+<meta name="description" content="How to review AI-written Spring Boot code: start with the spec, read test changes first, use a fresh reviewer, check tests with mutation testing, and look for missing permission checks.">
+<link rel="canonical" href="https://javaspringinterviewprep.vercel.app/l/cc-review">
+<meta name="theme-color" content="#f7f8fa">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231d5fd1'/%3E%3Ctext x='16' y='22' font-size='16' text-anchor='middle' fill='white' font-family='monospace'%3E%7B%7D%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="/assets/style.css">
+<script type="module" src="/assets/app.js"></script>
+</head>
+<body>
+<a class="skip" href="#app">Skip to content</a>
+<header class="top">
+  <a class="brand" href="/"><span class="logo" aria-hidden="true">{}</span> SpringBootJavaInterviewPrep</a>
+  <div id="stats" class="stats"></div>
+</header>
+<main id="app" tabindex="-1">
+<!--ssr-->
+<p><a href="/c/claude-code-tdd">20. Spring Boot with Claude Code</a></p>
+<h1>Reviewing AI-written code</h1>
+<h2>Say it first</h2>
+<blockquote>I review AI-written code in a fixed order. First the spec: is each rule covered by a test, and is there anything nobody asked for? Then the test changes, because weakened tests hide everything else. Then I slowly read the risky lines about money, permissions, transactions and queries. I also let a fresh agent compare the diff with the spec, since the one that wrote the code tends to agree with itself. For important rules I run mutation tests, because coverage only shows that a line ran. And I ask what is missing, such as a test with the wrong user. In the end I merge only what I can explain myself.</blockquote>
+<h2>Code</h2>
+<h3>Whose account is it?</h3><pre><code>@GetMapping(&quot;/accounts/{id}/instant-fee&quot;)
+FeeQuote quote(@PathVariable String id, @RequestParam BigDecimal amount) {
+    return quoteFee.quote(id, amount);
+}</code></pre><pre><code>@PreAuthorize(&quot;@accountAccess.isOwner(#id, authentication)&quot;)
+@GetMapping(&quot;/accounts/{id}/instant-fee&quot;)
+FeeQuote quote(@PathVariable String id, @RequestParam BigDecimal amount) {
+    return quoteFee.quote(id, amount);
+}
+// needs @EnableMethodSecurity, and a test that expects 403</code></pre>
+<h3>Mutation testing with PIT</h3><pre><code>./mvnw test-compile org.pitest:pitest-maven:mutationCoverage \
+  -DtargetClasses=&#39;com.example.fees.domain.*&#39;
+
+&gt; changed conditional boundary (&lt; to &lt;=)   SURVIVED
+&gt; replaced return value with null          KILLED</code></pre>
+<h3>Checklist</h3><pre><code>[ ] Every rule in the spec has a test with a fixed number
+[ ] No test removed, disabled or weakened
+[ ] Money: BigDecimal, rounding as agreed
+[ ] Wrong user gets 403, not logged in gets 401
+[ ] Transactions: no remote calls inside, rollback is right
+[ ] Queries: parameters, an index, no N+1
+[ ] No new dependency without a reason
+[ ] I can explain each part myself</code></pre>
+<h2>Things candidates get wrong</h2>
+<ol><li><p><strong>Myth:</strong> 100% coverage means that the tests are good.</p><p><strong>Correction:</strong> Tests without checks also give 100%. Mutation testing shows whether a mistake would be noticed.</p></li><li><p><strong>Myth:</strong> If an AI has reviewed it, a person does not need to.</p><p><strong>Correction:</strong> It finds many mistakes, but it does not know your business and carries no responsibility.</p></li><li><p><strong>Myth:</strong> Every review finding must be fixed.</p><p><strong>Correction:</strong> A reviewer always finds something. Fix what makes the result wrong or unsafe.</p></li><li><p><strong>Myth:</strong> Code that is easy to read is correct.</p><p><strong>Correction:</strong> Agents write convincing code, including when it is wrong. Check behaviour, not looks.</p></li></ol>
+<h2>Follow-up questions</h2>
+<details><summary>What mistakes are typical for AI-written code?</summary><p>Missing permission checks, methods or settings that do not exist in your version, too much code for a small task, errors that are caught and hidden, and tests that repeat the code.</p></details>
+<details><summary>How do you check a library that the agent added?</summary><p>Make sure that it is the real, maintained one and that you need it at all. Invented or similar names can lead to a harmful package.</p></details>
+<details><summary>How large may a pull request be?</summary><p>As large as you can read with full attention, often a few hundred lines. If it is more, ask the agent to split it by rule.</p></details>
+<details><summary>What do you say in an interview about using AI?</summary><p>Be concrete: you own the spec and the review, the agent does the typing in small tested steps, and CI checks every change. Give one example of a mistake that you caught.</p></details>
+<p>The interactive demo and scored review load with JavaScript.</p>
+<!--/ssr-->
+</main>
+<noscript><p class="wrap">The interactive demos need JavaScript. The lesson text above still works without it.</p></noscript>
+<footer class="foot"><p>Progress stays in your browser.</p></footer>
+</body>
+</html>

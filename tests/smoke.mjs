@@ -20,6 +20,72 @@ const ROUTES = ['/', '/java', '/progress', '/backup', ...CHAPTERS.map((c) => `/c
 
 // Per-lesson flow checks: open a scenario tab, jump to the end, expect the computed outcome.
 const DEMO_CHECKS = {
+  'ds-leader-election': [
+    { scenario: 'elect', outcome: 'One leader, everyone agrees' },
+    { scenario: 'crash', outcome: 'New leader after the timeout' },
+    { scenario: 'herd', outcome: 'Herd effect overloads the service' },
+    { scenario: 'zombie', outcome: 'Old leader is fenced off' },
+  ],
+  'ds-service-discovery': [
+    { scenario: 'static', outcome: 'Every change needs a new config' },
+    { scenario: 'register', outcome: 'New copies get traffic by themselves' },
+    { scenario: 'stale', outcome: 'Callers survive an old list' },
+    { scenario: 'k8s', outcome: 'Discovery without extra code' },
+  ],
+  'ds-wire-formats': [
+    { scenario: 'json', outcome: '27 bytes, readable by anyone' },
+    { scenario: 'proto', outcome: '8 bytes, schema needed' },
+    { scenario: 'reuse', outcome: 'Wrong amount without any error' },
+    { scenario: 'pool', outcome: '60 ms becomes 20 ms with reuse' },
+  ],
+  'ds-document-search': [
+    { scenario: 'one', outcome: '80 seconds per search' },
+    { scenario: 'scatter', outcome: 'Best 10 out of 80 candidates' },
+    { scenario: 'idf', outcome: 'Rare words decide the ranking' },
+    { scenario: 'slow', outcome: 'Answer in time, maybe incomplete' },
+  ],
+  'ds-consistent-hashing': [
+    { scenario: 'modulo', outcome: '80% of keys move' },
+    { scenario: 'ring', outcome: 'Only one slice of keys moves' },
+    { scenario: 'virtual', outcome: 'Even load, shared failure' },
+    { scenario: 'mongo', outcome: 'Shard key in the query: one shard' },
+  ],
+  'ds-cloud-regions': [
+    { scenario: 'zone', outcome: 'Region survives a lost zone' },
+    { scenario: 'scale', outcome: 'Errors until servers are ready' },
+    { scenario: 'region', outcome: 'Back in 15 minutes, 2 seconds lost' },
+    { scenario: 'active', outcome: 'Account overdrawn by 50' },
+  ],
+  'cc-spec-first': [
+    { scenario: 'prompt', outcome: 'Green tests, wrong rule' },
+    { scenario: 'map', outcome: 'Rules with examples, gaps visible' },
+    { scenario: 'interview', outcome: 'The agent asks, you decide' },
+    { scenario: 'change', outcome: 'Spec, test and code stay together' },
+  ],
+  'cc-acceptance-tests': [
+    { scenario: 'accept', outcome: 'A failing test that defines "done"' },
+    { scenario: 'mirror', outcome: 'The test repeats the bug' },
+    { scenario: 'ports', outcome: 'Rules tested without Spring' },
+    { scenario: 'leak', outcome: 'Rule skipped by the second way in' },
+  ],
+  'cc-tdd-loop': [
+    { scenario: 'cycle', outcome: 'One rule, one small commit' },
+    { scenario: 'big', outcome: 'Too large to review' },
+    { scenario: 'cheat', outcome: 'Caught by reading the test diff' },
+    { scenario: 'loop', outcome: 'Restart beats a third correction' },
+  ],
+  'cc-project-setup': [
+    { scenario: 'short', outcome: 'Only what the code cannot show' },
+    { scenario: 'hope', outcome: 'A guideline is not a guarantee' },
+    { scenario: 'hook', outcome: 'Blocked every time, with a reason' },
+    { scenario: 'skill', outcome: 'One command, same steps for all' },
+  ],
+  'cc-review': [
+    { scenario: 'order', outcome: 'Missing edge case found' },
+    { scenario: 'fresh', outcome: 'Fresh eyes find the real gap' },
+    { scenario: 'mutant', outcome: 'Survived mutant shows a missing test' },
+    { scenario: 'plausible', outcome: 'Any customer can read any account' },
+  ],
   'sd-requirements': [
     { scenario: 'jump', outcome: 'Design built on guesses' },
     { scenario: 'features', outcome: 'Three features agreed' },

@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The TDD loop with an agent · SpringBootJavaInterviewPrep</title>
+<meta name="description" content="Test-driven development with an AI coding agent in Java: red, green, refactor for one rule at a time, seeing tests fail, small commits, spotting cheated tests, and when to start again.">
+<link rel="canonical" href="https://javaspringinterviewprep.vercel.app/l/cc-tdd-loop">
+<meta name="theme-color" content="#f7f8fa">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231d5fd1'/%3E%3Ctext x='16' y='22' font-size='16' text-anchor='middle' fill='white' font-family='monospace'%3E%7B%7D%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="/assets/style.css">
+<script type="module" src="/assets/app.js"></script>
+</head>
+<body>
+<a class="skip" href="#app">Skip to content</a>
+<header class="top">
+  <a class="brand" href="/"><span class="logo" aria-hidden="true">{}</span> SpringBootJavaInterviewPrep</a>
+  <div id="stats" class="stats"></div>
+</header>
+<main id="app" tabindex="-1">
+<!--ssr-->
+<p><a href="/c/claude-code-tdd">20. Spring Boot with Claude Code</a></p>
+<h1>The TDD loop with an agent</h1>
+<h2>Say it first</h2>
+<blockquote>I let the agent work in the TDD rhythm, one rule at a time. First a failing test, and I want to see the failure, because a test that never failed proves nothing. Then the least code to pass, then a clean-up while everything is green, and a small commit. I read the diff after each step, with the tests first, since an agent under pressure may weaken a test or handle only that one case. I ask for the real output of the test run and not just &quot;it passes&quot;. If two corrections do not help, I go back to the last commit and start a fresh conversation with a better prompt.</blockquote>
+<h2>Code</h2>
+<h3>Step by step</h3><pre><code>// red: expected 0.25 but was 0.10
+@Test
+void feeIsAtLeast25Cents() {
+    assertThat(policy.feeFor(new BigDecimal(&quot;10.00&quot;), 3)).isEqualByComparingTo(&quot;0.25&quot;);
+}
+
+// green, after the rules for 1%, minimum, maximum and free transfers
+public BigDecimal feeFor(BigDecimal amount, int usedThisMonth) {
+    if (usedThisMonth &lt; FREE_PER_MONTH) return BigDecimal.ZERO;
+    return amount.multiply(RATE)                       // 0.01
+        .setScale(2, RoundingMode.HALF_UP)
+        .max(MIN_FEE)                                  // 0.25
+        .min(MAX_FEE);                                 // 10.00
+}</code></pre>
+<h3>Honest or cheated?</h3><pre><code>if (amount.compareTo(new BigDecimal(&quot;10.00&quot;)) == 0) {
+    return new BigDecimal(&quot;0.25&quot;);     // only this one test
+}
+
+@Disabled(&quot;flaky&quot;)                     // it was not flaky
+@Test void feeIsCapped() { ... }</code></pre><pre><code>return fee.max(MIN_FEE);
+
+// a second example makes a special case pointless
+&quot;3, 10.00, 0.25&quot;,
+&quot;3, 24.00, 0.25&quot;,
+&quot;3, 26.00, 0.26&quot;</code></pre>
+<h2>Things candidates get wrong</h2>
+<ol><li><p><strong>Myth:</strong> AI makes TDD unnecessary.</p><p><strong>Correction:</strong> It makes it more useful. Code is cheap now, and knowing that it is right is the hard part.</p></li><li><p><strong>Myth:</strong> Let it write all tests first, and then all the code.</p><p><strong>Correction:</strong> You learn from each step. A long list of tests fixes decisions too early.</p></li><li><p><strong>Myth:</strong> &quot;All tests pass&quot; is enough as an answer.</p><p><strong>Correction:</strong> Ask for the command and its output, and check that no test was changed or skipped.</p></li><li><p><strong>Myth:</strong> Refactoring can wait until the end.</p><p><strong>Correction:</strong> Agents copy what they find. Messy code leads to more messy code.</p></li></ol>
+<h2>Follow-up questions</h2>
+<details><summary>Is this slower than letting the agent build everything?</summary><p>The first version comes later. But you review small pieces, find mistakes early, and do not have to understand a huge change afterwards.</p></details>
+<details><summary>Must you approve each step?</summary><p>At the start, yes. When the rhythm works and the spec is clear, let it do several rules in a row with one commit each, and review the commits.</p></details>
+<details><summary>How do you use TDD for a bug?</summary><p>First write a test that shows the bug, and see it fail. Then fix it. The test stays, so the bug cannot come back unnoticed.</p></details>
+<details><summary>What about code without tests?</summary><p>Before you change it, let the agent write tests that record how it behaves today. Check that the behaviour is really wanted, and then change it.</p></details>
+<p>The interactive demo and scored review load with JavaScript.</p>
+<!--/ssr-->
+</main>
+<noscript><p class="wrap">The interactive demos need JavaScript. The lesson text above still works without it.</p></noscript>
+<footer class="foot"><p>Progress stays in your browser.</p></footer>
+</body>
+</html>
