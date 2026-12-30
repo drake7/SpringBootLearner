@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>When not to use AI · SpringBootJavaInterviewPrep</title>
+<meta name="description" content="Decide between plain code, classic machine learning and a language model. Questions to ask, with limits, fraud scoring and complaint letters as examples.">
+<link rel="canonical" href="https://javaspringinterviewprep.vercel.app/l/ai-when-not">
+<meta name="theme-color" content="#f7f8fa">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231d5fd1'/%3E%3Ctext x='16' y='22' font-size='16' text-anchor='middle' fill='white' font-family='monospace'%3E%7B%7D%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="/assets/style.css">
+<script type="module" src="/assets/app.js"></script>
+</head>
+<body>
+<a class="skip" href="#app">Skip to content</a>
+<header class="top">
+  <a class="brand" href="/"><span class="logo" aria-hidden="true">{}</span> SpringBootJavaInterviewPrep</a>
+  <div id="stats" class="stats"></div>
+</header>
+<main id="app" tabindex="-1">
+<!--ssr-->
+<p><a href="/c/ai">16. AI engineering with Claude</a></p>
+<h1>When not to use AI</h1>
+<h2>Say it first</h2>
+<blockquote>I start with the problem. If I can write the rule, I write code: limits, fees and balances must be exact and testable. If it is a prediction from numbers with labelled history, such as card fraud, a trained classic model is faster, cheaper and easier to tune. A language model fits when the input or the output is language and nobody can write the rule. Then I ask what a mistake costs, and if checking is quicker than doing. Often the answer is a mix: code blocks, a trained model scores, the LLM summarises and a person decides.</blockquote>
+<h2>Code</h2>
+<h3>Keep money in code</h3><pre><code>String answer = chat.prompt()
+        .user(&quot;Balance 1204.17, payments &quot; + payments
+                + &quot;. Is a transfer of 800 allowed? Limit 1000 a day.&quot;)
+        .call()
+        .content();</code></pre><pre><code>BigDecimal today = transfers.sumFor(accountId, LocalDate.now(zone));
+boolean allowed = today.add(amount).compareTo(dailyLimit) &lt;= 0;
+
+if (!allowed) {
+    // Fixed text is enough. An LLM would add cost and risk, not value.
+    throw new LimitExceeded(dailyLimit.subtract(today));
+}</code></pre>
+<h3>Rules first, model for the rest</h3><pre><code>Category categorise(String message) {
+    return rules.match(message)                 // exact phrases, form fields
+            .orElseGet(() -&gt; llm.classify(message));
+}</code></pre>
+<h3>A short decision note</h3><pre><code>Problem      Staff spend 5 minutes per complaint letter on sorting
+Option A     Keywords: 66% right on 200 letters
+Option B     LLM + review: 95% right, 20 seconds per letter
+Option C     Own trained model: too few labelled letters today
+Mistake      A letter goes to the wrong team, one day lost
+Decision     B. Look at C again when we have 20,000 labels
+Stop if      staff correct more than 10% after one month</code></pre>
+<h2>Things candidates get wrong</h2>
+<ol><li><p><strong>Myth:</strong> An LLM can do it, so we should use one.</p><p><strong>Correction:</strong> It may do it slower, at a higher price and less exactly than ten lines of code.</p></li><li><p><strong>Myth:</strong> Classic machine learning is out of date.</p><p><strong>Correction:</strong> For scoring table data at high volume it is often still the best choice.</p></li><li><p><strong>Myth:</strong> A person in the loop makes any use safe.</p><p><strong>Correction:</strong> Only if the person has the time, the facts and the power to disagree. Otherwise it is a rubber stamp.</p></li><li><p><strong>Myth:</strong> Saying no to AI makes you look behind.</p><p><strong>Correction:</strong> A clear reason and a better option make you look like someone to ask first.</p></li></ol>
+<h2>Follow-up questions</h2>
+<details><summary>Your director wants AI in the product this quarter. What do you do?</summary><p>Collect the tasks where staff or customers handle messy text, and rank them by time saved and cost of a mistake. Offer the best one as a four-week trial with a clear measure. That is more useful than a no.</p></details>
+<details><summary>When does it pay to replace an LLM by your own trained model?</summary><p>When the task is narrow and stable, the volume is high and you have many checked labels. The reviewed output of the first version often gives you those labels. Check the provider&#39;s terms before you train on its output.</p></details>
+<details><summary>Can an LLM explain why a trained model refused a customer?</summary><p>It can put given reasons into clear words. The reasons have to come from the scoring model. If the LLM makes them up, they sound right and are false.</p></details>
+<p>The interactive demo and scored review load with JavaScript.</p>
+<!--/ssr-->
+</main>
+<noscript><p class="wrap">The interactive demos need JavaScript. The lesson text above still works without it.</p></noscript>
+<footer class="foot"><p>Progress stays in your browser.</p></footer>
+</body>
+</html>

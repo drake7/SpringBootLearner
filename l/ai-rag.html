@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Retrieval: answers from your documents · SpringBootJavaInterviewPrep</title>
+<meta name="description" content="Retrieval-augmented generation for a bank: chunking policies, search by words and meaning, valid dates and permissions as filters, sources, and measuring retrieval on its own.">
+<link rel="canonical" href="https://javaspringinterviewprep.vercel.app/l/ai-rag">
+<meta name="theme-color" content="#f7f8fa">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231d5fd1'/%3E%3Ctext x='16' y='22' font-size='16' text-anchor='middle' fill='white' font-family='monospace'%3E%7B%7D%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="/assets/style.css">
+<script type="module" src="/assets/app.js"></script>
+</head>
+<body>
+<a class="skip" href="#app">Skip to content</a>
+<header class="top">
+  <a class="brand" href="/"><span class="logo" aria-hidden="true">{}</span> SpringBootJavaInterviewPrep</a>
+  <div id="stats" class="stats"></div>
+</header>
+<main id="app" tabindex="-1">
+<!--ssr-->
+<p><a href="/c/ai">16. AI engineering with Claude</a></p>
+<h1>Retrieval: answers from your documents</h1>
+<h2>Say it first</h2>
+<blockquote>I use retrieval when the answer is in our documents and they change. First I filter by hard facts: who is asking, which country, which version is valid today. Then I search by words and by meaning, send the best few pieces, and ask for an answer with sources. When an answer is wrong I look at the search first. If the right piece was not in the request, no prompt can fix it. So I measure two things separately: did we find the right piece, and did the answer stay true to it?</blockquote>
+<h2>Code</h2>
+<h3>Search with filters</h3><pre><code>List&lt;Document&gt; hits = store.similaritySearch(question);</code></pre><pre><code>var b = new FilterExpressionBuilder();
+var allowed = b.and(
+        b.eq(&quot;country&quot;, user.country()),
+        b.and(b.eq(&quot;current&quot;, true),
+              b.in(&quot;access&quot;, user.groups().toArray())));
+
+List&lt;Document&gt; hits = store.similaritySearch(SearchRequest.builder()
+        .query(question)
+        .topK(6)
+        .filterExpression(allowed.build())
+        .build());
+if (hits.isEmpty()) return Answer.notFound();</code></pre>
+<h3>Measure the search</h3><pre><code>double recallAt(int k, List&lt;Example&gt; examples) {
+    long found = examples.stream()
+            .filter(e -&gt; search(e.question(), k).stream()
+                    .anyMatch(d -&gt; d.getId().equals(e.rightPieceId())))
+            .count();
+    return (double) found / examples.size();
+}
+// recall@6 = 0.71 means: 29 of 100 answers cannot be right.
+// Fix the search before you touch the prompt.</code></pre>
+<h3>One table can be enough</h3><pre><code>CREATE TABLE policy_piece (
+  id          text PRIMARY KEY,          -- policy-14#3
+  body        text NOT NULL,
+  country     text NOT NULL,
+  valid_from  date NOT NULL,
+  valid_to    date,
+  access      text NOT NULL,             -- group that may read it
+  embedding   vector(1024) NOT NULL      -- size of your embedding model
+);</code></pre>
+<h2>Things candidates get wrong</h2>
+<ol><li><p><strong>Myth:</strong> RAG stops hallucinations.</p><p><strong>Correction:</strong> It makes them rarer. The model can still misread a source, and the search can return the wrong one.</p></li><li><p><strong>Myth:</strong> We need a special vector database.</p><p><strong>Correction:</strong> For many company data sets PostgreSQL with pgvector is enough. Begin with what your team already runs.</p></li><li><p><strong>Myth:</strong> Search by meaning is always better than search by words.</p><p><strong>Correction:</strong> It is weak on exact terms such as error codes, product names and &quot;section 675&quot;. Use both.</p></li><li><p><strong>Myth:</strong> More pieces in the request give better answers.</p><p><strong>Correction:</strong> Extra pieces cost tokens and can mislead. Find the smallest number that keeps recall high.</p></li></ol>
+<h2>Follow-up questions</h2>
+<details><summary>When do you not need retrieval?</summary><p>When everything fits in the request. A few documents can simply be sent each time, and prompt caching makes this cheap. It is also simpler to debug.</p></details>
+<details><summary>How do you keep the index fresh?</summary><p>Update it from the event that publishes a policy, and compare the index with the source each night. Alert on pieces whose document no longer exists.</p></details>
+<details><summary>What about questions such as &quot;how many disputes last month&quot;?</summary><p>That is a query over data, not a search in text. Give the model a tool that calls a reporting endpoint.</p></details>
+<p>The interactive demo and scored review load with JavaScript.</p>
+<!--/ssr-->
+</main>
+<noscript><p class="wrap">The interactive demos need JavaScript. The lesson text above still works without it.</p></noscript>
+<footer class="foot"><p>Progress stays in your browser.</p></footer>
+</body>
+</html>
