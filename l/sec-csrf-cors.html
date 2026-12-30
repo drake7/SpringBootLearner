@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CSRF and CORS · SpringBootJavaInterviewPrep</title>
+<meta name="description" content="CSRF and CORS in Spring Security 7 for Spring Boot 4: how cross-site request forgery works, CSRF tokens and the default protection, SPAs with csrf.spa(), when disabling CSRF is safe, SameSite cookies, CORS preflights, CorsConfigurationSource, and dangerous wildcard origins.">
+<link rel="canonical" href="https://javaspringinterviewprep.vercel.app/l/sec-csrf-cors">
+<meta name="theme-color" content="#f7f8fa">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231d5fd1'/%3E%3Ctext x='16' y='22' font-size='16' text-anchor='middle' fill='white' font-family='monospace'%3E%7B%7D%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="/assets/style.css">
+<script type="module" src="/assets/app.js"></script>
+</head>
+<body>
+<a class="skip" href="#app">Skip to content</a>
+<header class="top">
+  <a class="brand" href="/"><span class="logo" aria-hidden="true">{}</span> SpringBootJavaInterviewPrep</a>
+  <div id="stats" class="stats"></div>
+</header>
+<main id="app" tabindex="-1">
+<!--ssr-->
+<p><a href="/c/security">10. Security</a></p>
+<h1>CSRF and CORS</h1>
+<h2>Say it first</h2>
+<blockquote>CSRF exploits the browser sending cookies automatically: another site triggers a request and the user&#39;s session authenticates it. Spring Security blocks that by default by requiring a token on unsafe methods that other sites cannot read; for SPAs I use csrf.spa(), which puts the token in a cookie the app reads and returns as a header. I disable CSRF only on stateless chains that authenticate with bearer tokens, since browsers never add those automatically, and I set SameSite on session cookies as extra defence. CORS is the opposite direction: it lets chosen origins read our responses. I configure a CorsConfigurationSource with exact origins and enable http.cors so preflights are answered before authentication. Never combine credentials with a wildcard origin, because then any website can read a customer&#39;s data.</blockquote>
+<h2>Code</h2>
+<h3>Disabling CSRF</h3><pre><code>http.csrf(csrf -&gt; csrf.disable());   // also covers the cookie-based web UI</code></pre><pre><code>// API chain: bearer tokens, stateless
+http.securityMatcher(&quot;/api/**&quot;).csrf(csrf -&gt; csrf.disable());
+// Web chain: session cookies, keep protection
+http.csrf(csrf -&gt; csrf.spa());</code></pre>
+<h3>Session cookie hardening</h3><pre><code>server:
+  servlet:
+    session:
+      cookie:
+        secure: true
+        http-only: true
+        same-site: lax</code></pre>
+<h3>CSRF vs CORS</h3><pre><code>                CSRF                              CORS
+Threat          other site triggers an action     other site reads a response
+Who enforces    your server (token check)         the browser (headers you send)
+Default         protection on                     cross-origin reads blocked
+Mistake         disabling it for cookie apps      &quot;*&quot; with credentials</code></pre>
+<h2>Things candidates get wrong</h2>
+<ol><li><p><strong>Myth:</strong> CORS protects my API from other sites.</p><p><strong>Correction:</strong> CORS only tells browsers who may read responses. Forms and server-side clients ignore it; CSRF and authentication protect the server.</p></li><li><p><strong>Myth:</strong> REST APIs never need CSRF protection.</p><p><strong>Correction:</strong> They do if they authenticate with cookies. They do not if they only accept bearer tokens in headers.</p></li><li><p><strong>Myth:</strong> Putting the CSRF token in a cookie is enough.</p><p><strong>Correction:</strong> The browser sends cookies automatically. The token must also come back in a header or form field.</p></li><li><p><strong>Myth:</strong> GET requests need CSRF tokens.</p><p><strong>Correction:</strong> Safe methods should not change state, so they are not checked. Never change data on GET.</p></li></ol>
+<h2>Follow-up questions</h2>
+<details><summary>How do you test endpoints with CSRF enabled?</summary><p>In MockMvc add .with(csrf()) from spring-security-test; a test without it should expect 403.</p></details>
+<details><summary>Why is XSS worse than CSRF?</summary><p>XSS runs on your own origin, so it can read CSRF tokens and act fully as the user. CSRF protection assumes no XSS.</p></details>
+<details><summary>What is BREACH protection on CSRF tokens?</summary><p>Spring Security masks the token with fresh randomness on each request so compressed HTTPS responses do not leak it.</p></details>
+<details><summary>Which other headers matter for a banking web app?</summary><p>HSTS, a strict Content-Security-Policy, X-Content-Type-Options and frame-ancestors to prevent clickjacking.</p></details>
+<p>The interactive demo and scored review load with JavaScript.</p>
+<!--/ssr-->
+</main>
+<noscript><p class="wrap">The interactive demos need JavaScript. The lesson text above still works without it.</p></noscript>
+<footer class="foot"><p>Progress stays in your browser.</p></footer>
+</body>
+</html>

@@ -232,3 +232,66 @@
 
 ## 2026-11-30 — Securing SFTP
 - Added the SFTP security lesson: host keys, key auth, mounted secrets, session limits, key rotation. Batch and file transfer chapter complete.
+
+## 2026-11-30 — Authentication vs authorization
+- Added the authn vs authz lesson: 401 vs 403, SecurityContext, password hashing, ROLE_ prefix, rule order, ownership (IDOR) checks.
+
+## 2026-11-30 — JWT and OAuth2
+- Added the JWT and OAuth2 review lesson: resource server validation, audience, expiry, revocation lag, PKCE, key rotation, browser token storage.
+
+## 2026-11-30 — Method security
+- Added the method security lesson: @PreAuthorize with ownership beans, self-invocation, @PostAuthorize with transactions, meta-annotations, masking.
+
+## 2026-11-30 — CSRF and CORS
+- Added the CSRF and CORS lesson: forged transfers, tokens, csrf.spa(), bearer APIs, preflights, wildcard origins with credentials.
+
+## 2026-11-30 — Security filter chain
+- Added the filter chain lesson: FilterChainProxy, chain order, custom filters registered twice, API-key filter, ignoring vs permitAll, TRACE logs. Security chapter complete.
+
+## 2026-11-30 — Duplicate payments after retry
+- Added the duplicate payments incident: timeouts as unknown outcomes, idempotency keys end to end, reconciliation, safe retries, idempotent consumers.
+
+## 2026-11-30 — @Transactional not rolling back
+- Added the rollback incident: checked exceptions, rollbackOn ALL_EXCEPTIONS, self-invocation, swallowed errors, rollback-only, after-commit events.
+
+## 2026-11-30 — Connection pool exhausted
+- Added the pool exhausted incident: remote calls in transactions, open-in-view, pool budget, leak detection, Hikari alerts.
+
+## 2026-11-30 — Kafka consumer lag growing
+- Added the Kafka lag incident: poll interval loops, partitions vs consumers, poison records and DLT, hot keys, lag alerts.
+
+## 2026-11-30 — Testcontainers
+- Added the Testcontainers lesson: @ServiceConnection, shared containers, container beans and the context cache, Kafka listener tests, local dev, CI pitfalls.
+
+## 2026-11-30 — Unit vs slice vs integration tests
+- Added the test slices lesson: unit vs slice vs full tests, @WebMvcTest, @MockitoBean, real DB slices, flushing, RANDOM_PORT, context caching.
+
+## 2026-11-30 — Mockito pitfalls
+- Added the Mockito pitfalls lesson: strict stubs, matchers, BigDecimal stubs, spies, over-mocking, captors. Testing chapter complete.
+
+## 2026-11-30 — OutOfMemoryError types
+- Added the OutOfMemoryError lesson: heap, metaspace, native threads, direct buffers, OOMKilled pods, heap dumps on OOM.
+
+## 2026-11-30 — Finding memory leaks
+- Added the memory leaks lesson: rising floor after GC, static caches, ThreadLocals, listeners, bounded caches, GC root paths.
+
+## 2026-11-30 — Reading thread and heap dumps
+- Added the dumps lesson: taking thread dumps, blocked threads, deadlocks, hot CPU loops, virtual threads, reading heap dumps.
+
+## 2026-11-30 — Heap, stack, metaspace, JIT
+- Added the JVM memory lesson: eden and TLABs, promotion, stacks, metaspace, escape analysis, tiered JIT.
+
+## 2026-11-30 — Class loading
+- Added the class loading lesson: delegation, link and init phases, static init failures, version conflicts, loader leaks, Boot fat JARs.
+
+## 2026-11-30 — GC generations
+- Added the GC lesson: roots and reachability, young collections, stop-the-world pauses, premature promotion, System.gc, collector choice.
+
+## 2026-11-30 — G1, ZGC and choosing a collector
+- Added the G1 and ZGC lesson: regions and pause goal, mixed collections, humongous objects, generational ZGC, allocation stalls, small pods. JVM chapter complete.
+
+## 2026-11-30 — OOM every six hours
+- Added the OOM every six hours incident: rising live set, class histograms, metric tag cardinality, MeterFilter limits.
+
+## 2026-11-30 — API p99 jumped after deploy
+- Added the p99 after deploy incident: tail vs median, slow vs fast traces, N+1 from a mapper, rollback first, warm-up spikes.

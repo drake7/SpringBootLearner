@@ -2,11 +2,16 @@
   "name": "springbootjavainterviewprep",
   "private": true,
   "type": "module",
-  "description": "Static, no-build interview prep site. These scripts are dev tools only; the site itself needs no install.",
+  "description": "Interview prep: Java, DSA and FDE courses served as one site.",
   "scripts": {
+    "setup": "npm ci --prefix fde",
+    "build": "node scripts/build-site.mjs",
     "prerender": "node scripts/prerender.mjs",
-    "test": "node tests/tx-model.mjs && node tests/smoke.mjs",
+    "test": "node tests/tx-model.mjs && node tests/backup.mjs && node tests/smoke.mjs && node tests/combined.mjs",
     "smoke": "node tests/smoke.mjs",
     "serve": "node scripts/serve.mjs"
+  },
+  "engines": {
+    "node": "24.x"
   }
 }

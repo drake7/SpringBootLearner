@@ -1,0 +1,68 @@
+---
+title: Copying lists and dictionaries
+description: Assignment, shallow copies and deep copies.
+sidebar: { order: 5 }
+---
+import CopyFigure from '../../../../components/CopyFigure.astro';
+
+There are three ways to "copy" a list, and they share different amounts.
+
+```python
+import copy
+
+original = [[1, 2], [3, 4]]
+
+same    = original                  # another name for the same list
+shallow = original.copy()           # new outer list, shared inner lists
+deep    = copy.deepcopy(original)   # everything new
+
+original[0].append(99)
+
+same[0]      # [1, 2, 99]
+shallow[0]   # [1, 2, 99]: inner list is shared
+deep[0]      # [1, 2]
+```
+
+<CopyFigure />
+
+The shallow copy does protect the outer list:
+
+```python
+original.append([5, 6])
+len(shallow)   # 2: unaffected
+```
+
+`list(x)`, `x[:]`, `dict(d)` and `d.copy()` are all shallow.
+
+## Which one to use
+
+- **Flat data** such as `[1, 2, 3]`: a shallow copy is enough.
+- **Nested data you'll change**: use `copy.deepcopy`, or build a new structure.
+- **Nested data you'll only read**: don't copy at all. Deep copies of big structures are slow.
+
+:::note[Added: the default argument trap]
+A default value is created once, when the function is defined. A mutable default is therefore shared by every call:
+
+```python
+def add_wrong(item, items=[]):
+    items.append(item)
+    return items
+
+add_wrong("a")
+add_wrong("b")   # ['a', 'b']
+
+def add_right(item, items=None):
+    items = [] if items is None else items
+    items.append(item)
+    return items
+```
+:::
+
+## Interview question
+
+<details>
+<summary>What is the difference between a shallow and a deep copy?</summary>
+
+A shallow copy makes a new container holding references to the same items. A deep copy also copies the items, all the way down. The difference only matters when the items are mutable.
+
+</details>

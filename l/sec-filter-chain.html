@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Security filter chain · SpringBootJavaInterviewPrep</title>
+<meta name="description" content="The Spring Security filter chain in Spring Boot 4: DelegatingFilterProxy, FilterChainProxy, multiple SecurityFilterChain beans with securityMatcher and @Order, the order of built-in filters, adding custom filters, filters registered twice, web.ignoring() vs permitAll, and debugging with TRACE logs.">
+<link rel="canonical" href="https://javaspringinterviewprep.vercel.app/l/sec-filter-chain">
+<meta name="theme-color" content="#f7f8fa">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231d5fd1'/%3E%3Ctext x='16' y='22' font-size='16' text-anchor='middle' fill='white' font-family='monospace'%3E%7B%7D%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="/assets/style.css">
+<script type="module" src="/assets/app.js"></script>
+</head>
+<body>
+<a class="skip" href="#app">Skip to content</a>
+<header class="top">
+  <a class="brand" href="/"><span class="logo" aria-hidden="true">{}</span> SpringBootJavaInterviewPrep</a>
+  <div id="stats" class="stats"></div>
+</header>
+<main id="app" tabindex="-1">
+<!--ssr-->
+<p><a href="/c/security">10. Security</a></p>
+<h1>Security filter chain</h1>
+<h2>Say it first</h2>
+<blockquote>Spring Security is a servlet filter chain. The container calls DelegatingFilterProxy, which hands off to FilterChainProxy; that holds several SecurityFilterChain beans and uses only the first whose securityMatcher fits, so specific chains like /api/** get a lower @Order than the catch-all web chain. Inside a chain the order is fixed: context set-up, headers, CORS, CSRF, the authentication filters, anonymous, ExceptionTranslationFilter, and AuthorizationFilter last. I add custom filters, such as a partner API-key filter, with addFilterBefore relative to a built-in filter, and if the filter is a Spring bean I disable Boot&#39;s automatic container registration so it does not run twice. I prefer permitAll on exact paths to web.ignoring(), which removes all security, and I debug with TRACE logging for org.springframework.security.</blockquote>
+<h2>Code</h2>
+<h3>Custom filter as a bean</h3><pre><code>@Component
+class WebhookSignatureFilter implements Filter { ... }   // plain Filter: no once-per-request guard
+
+http.addFilterBefore(webhookSignatureFilter, AuthorizationFilter.class);
+// Boot also adds it to the servlet container, in a different position</code></pre><pre><code>@Bean
+FilterRegistrationBean&lt;WebhookSignatureFilter&gt; webhookRegistration(WebhookSignatureFilter f) {
+    var r = new FilterRegistrationBean&lt;&gt;(f);
+    r.setEnabled(false);
+    return r;
+}
+http.addFilterBefore(webhookSignatureFilter, AuthorizationFilter.class);</code></pre>
+<h3>API-key filter sketch</h3><pre><code>class ApiKeyAuthenticationFilter extends OncePerRequestFilter {
+    private final PartnerKeys keys;
+    ApiKeyAuthenticationFilter(PartnerKeys keys) { this.keys = keys; }
+
+    @Override
+    protected void doFilterInternal(HttpServletRequest req, HttpServletResponse res, FilterChain chain)
+            throws ServletException, IOException {
+        String key = req.getHeader(&quot;X-Api-Key&quot;);
+        if (key != null) {
+            keys.findByHash(sha256(key)).ifPresent(partner -&gt; {
+                SecurityContext ctx = SecurityContextHolder.createEmptyContext();
+                ctx.setAuthentication(UsernamePasswordAuthenticationToken.authenticated(
+                        partner.id(), null, List.of(new SimpleGrantedAuthority(&quot;ROLE_PARTNER&quot;))));
+                SecurityContextHolder.setContext(ctx);
+            });
+        }
+        chain.doFilter(req, res);
+    }
+}</code></pre>
+<h2>Things candidates get wrong</h2>
+<ol><li><p><strong>Myth:</strong> Every matching SecurityFilterChain runs.</p><p><strong>Correction:</strong> Only the first chain whose matcher fits runs.</p></li><li><p><strong>Myth:</strong> web.ignoring() is the same as permitAll().</p><p><strong>Correction:</strong> ignoring skips all security filters, including headers. permitAll still runs the chain but allows everyone.</p></li><li><p><strong>Myth:</strong> Declaring a filter as @Component only adds it where I put it.</p><p><strong>Correction:</strong> Spring Boot also registers it with the container, so it may run twice.</p></li><li><p><strong>Myth:</strong> Controllers run before authentication.</p><p><strong>Correction:</strong> All security filters run before DispatcherServlet; a rejected request never reaches your code.</p></li></ol>
+<h2>Follow-up questions</h2>
+<details><summary>Where would you put request logging with the user id?</summary><p>After the authentication filters (for example after AnonymousAuthenticationFilter), so the SecurityContext is populated.</p></details>
+<details><summary>How do you secure Actuator separately?</summary><p>A dedicated chain with securityMatcher(EndpointRequest.toAnyEndpoint()) that permits health and requires an ops role for the rest.</p></details>
+<details><summary>How do you test which filter rejects?</summary><p>MockMvc with spring-security-test, plus TRACE logging in the test, and assertions on status codes for each case.</p></details>
+<details><summary>Why does a session-based login need to save the context?</summary><p>Setting SecurityContextHolder only lasts for the request. Login flows save it with a SecurityContextRepository so later requests see it.</p></details>
+<p>The interactive demo and scored review load with JavaScript.</p>
+<!--/ssr-->
+</main>
+<noscript><p class="wrap">The interactive demos need JavaScript. The lesson text above still works without it.</p></noscript>
+<footer class="foot"><p>Progress stays in your browser.</p></footer>
+</body>
+</html>

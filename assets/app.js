@@ -3,6 +3,7 @@
 import { CHAPTERS, SITE, XP, GLOBAL_BADGES, findLesson, findChapter, allLessons } from './lessons.js';
 import { h, clear } from './lib/dom.js';
 import { rng } from './lib/prng.js';
+import { hubPage, backupPage } from './hub.js';
 import { getProgress, onProgress, recordResult, awardBadge, resetProgress } from './lib/store.js';
 
 const main = document.getElementById('app');
@@ -35,15 +36,16 @@ function bar(value, max, label) {
     h('span', { style: `width:${max ? (100 * value) / max : 0}%` }));
 }
 function setTitle(t, desc) {
-  document.title = t ? `${t} · ${SITE.name}` : `${SITE.name}: Java & Spring Boot interview prep`;
+  document.title = t ? `${t} · ${SITE.name}` : 'Interview prep: Java, DSA and FDE';
   const m = document.querySelector('meta[name="description"]');
   if (m && desc) m.setAttribute('content', desc);
 }
 
 // ---------- pages ----------
-function home() {
-  setTitle(null);
+function javaHome() {
+  setTitle('Java and Spring');
   return h('div', { class: 'home' },
+    h('p', { class: 'crumb' }, h('a', { href: '/' }, 'All courses')),
     h('section', { class: 'hero' },
       h('h1', { tabindex: '-1' }, 'Interview-grade Java and Spring, learned by breaking things'),
       h('p', null, SITE.tagline, ' Every lesson has a live demo, the trap interviewers set, and a scored check.'),
@@ -66,7 +68,7 @@ function chapter(id) {
   setTitle(`${c.n}. ${c.title}`, c.blurb);
   const s = chapterStats(c);
   return h('div', { class: 'chapter' },
-    h('p', { class: 'crumb' }, h('a', { href: '/' }, 'All chapters')),
+    h('p', { class: 'crumb' }, h('a', { href: '/java' }, 'All chapters')),
     h('h1', { tabindex: '-1' }, `${c.n}. ${c.title}`),
     h('p', null, c.blurb),
     bar(s.done, s.total, `${s.done} of ${s.total} lessons done`),
@@ -133,7 +135,7 @@ function progressPage() {
 
 function notFound() {
   setTitle('Not found');
-  return h('div', null, h('h1', { tabindex: '-1' }, 'Page not found'), h('p', null, h('a', { href: '/' }, 'Back to all chapters')));
+  return h('div', null, h('h1', { tabindex: '-1' }, 'Page not found'), h('p', null, h('a', { href: '/' }, 'Back to all courses')));
 }
 
 // ---------- router ----------
@@ -144,7 +146,9 @@ async function render(path, { focus = true } = {}) {
   const ac = new AbortController(); current = ac;
   const clean = path.replace(/\/+$/, '') || '/';
   let m, view;
-  if (clean === '/') view = home();
+  if (clean === '/') { setTitle(null); view = hubPage(); }
+  else if (clean === '/java') view = javaHome();
+  else if (clean === '/backup') { setTitle('Back up or move your progress'); view = backupPage(); }
   else if ((m = clean.match(/^\/c\/([\w-]+)$/))) view = chapter(m[1]);
   else if ((m = clean.match(/^\/l\/([\w-]+)$/))) view = await lesson(m[1], ac.signal);
   else if (clean === '/progress') view = progressPage();
@@ -169,6 +173,7 @@ document.addEventListener('click', (e) => {
   if (!a || e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || a.target) return;
   const url = new URL(a.href, location.href);
   if (url.origin !== location.origin) return;
+  if (/^\/(dsa|fde)(\/|$)/.test(url.pathname)) return; // separate apps: let the browser load them
   if (url.pathname === location.pathname && url.hash) return; // in-page anchor
   e.preventDefault();
   navigate(url.pathname + url.hash);

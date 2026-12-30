@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Class loading · SpringBootJavaInterviewPrep</title>
+<meta name="description" content="Java class loading in Java 25: bootstrap, platform and application class loaders, parent delegation, loading, linking and initialisation, ExceptionInInitializerError vs NoClassDefFoundError, NoSuchMethodError from version conflicts, class loader leaks and Spring Boot&#39;s nested JAR launcher.">
+<link rel="canonical" href="https://javaspringinterviewprep.vercel.app/l/jvm-classloading">
+<meta name="theme-color" content="#f7f8fa">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231d5fd1'/%3E%3Ctext x='16' y='22' font-size='16' text-anchor='middle' fill='white' font-family='monospace'%3E%7B%7D%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="/assets/style.css">
+<script type="module" src="/assets/app.js"></script>
+</head>
+<body>
+<a class="skip" href="#app">Skip to content</a>
+<header class="top">
+  <a class="brand" href="/"><span class="logo" aria-hidden="true">{}</span> SpringBootJavaInterviewPrep</a>
+  <div id="stats" class="stats"></div>
+</header>
+<main id="app" tabindex="-1">
+<!--ssr-->
+<p><a href="/c/jvm">4. JVM and memory</a></p>
+<h1>Class loading</h1>
+<h2>Say it first</h2>
+<blockquote>Classes are loaded lazily by a chain of loaders: bootstrap for java.base, platform for other JDK modules, and the application loader for our code. Each loader delegates to its parent first, so an application cannot replace core classes. A class is then linked, which means verified, statics prepared and references resolved, and initialised on first active use, when static initialisers run exactly once under a JVM lock. If a static initialiser throws, the first caller sees ExceptionInInitializerError and everyone after sees NoClassDefFoundError, so I look for the first error. NoSuchMethodError at runtime usually means two versions of a library and the old one won, which I fix by aligning versions. And because a class keeps its loader alive, one stray reference can leak a whole loader and fill metaspace.</blockquote>
+<h2>Code</h2>
+<h3>Static initialisation</h3><pre><code>class Fees {
+    static final Properties P = new Properties();
+    static {
+        try (var in = new FileInputStream(&quot;/etc/fees.properties&quot;)) { P.load(in); }
+        catch (IOException e) { throw new UncheckedIOException(e); }   // becomes ExceptionInInitializerError
+    }
+}</code></pre><pre><code>@ConfigurationProperties(&quot;fees&quot;)
+record FeeProperties(Map&lt;String, BigDecimal&gt; rates) {}   // missing config fails at startup with a clear message</code></pre>
+<h3>Lazy holder idiom</h3><pre><code>final class RateTable {
+    private RateTable() {}
+    private static final class Holder { static final RateTable INSTANCE = new RateTable(); }
+    static RateTable get() { return Holder.INSTANCE; }   // Holder initialised on first call only
+}</code></pre>
+<h3>Which error means what</h3><pre><code>ClassNotFoundException        loading by name (Class.forName) found nothing
+NoClassDefFoundError          class was there at compile time, missing or failed now
+ExceptionInInitializerError   static initialiser threw (first time)
+NoSuchMethodError             wrong library version at runtime
+ClassCastException A to A     same name, two different loaders</code></pre>
+<h2>Things candidates get wrong</h2>
+<ol><li><p><strong>Myth:</strong> All classes are loaded at startup.</p><p><strong>Correction:</strong> They are loaded on demand. Static initialisers run on first active use.</p></li><li><p><strong>Myth:</strong> Two classes with the same name are the same class.</p><p><strong>Correction:</strong> Identity is name plus defining loader, which is why &quot;cannot cast A to A&quot; can happen.</p></li><li><p><strong>Myth:</strong> NoClassDefFoundError means the JAR is missing.</p><p><strong>Correction:</strong> Often the class is present but its static initialiser failed earlier.</p></li><li><p><strong>Myth:</strong> Classes are never unloaded.</p><p><strong>Correction:</strong> They are unloaded together with their class loader when it becomes unreachable. Classes from the built-in loaders stay.</p></li></ol>
+<h2>Follow-up questions</h2>
+<details><summary>Why do frameworks like Tomcat break parent-first delegation?</summary><p>A web app loader looks in the app first so each app can use its own library versions, while still delegating java.* classes.</p></details>
+<details><summary>What is the thread context class loader?</summary><p>A loader attached to each thread that framework code uses to load application classes it cannot see from its own loader, for example in ServiceLoader.</p></details>
+<details><summary>How does CDS speed up startup?</summary><p>Class Data Sharing stores pre-parsed class metadata in an archive that is mapped at startup instead of loading and verifying each class again.</p></details>
+<details><summary>How do modules (JPMS) change loading?</summary><p>Each module declares what it exports and requires. Loaders still delegate, but access between packages is checked against the module graph.</p></details>
+<p>The interactive demo and scored review load with JavaScript.</p>
+<!--/ssr-->
+</main>
+<noscript><p class="wrap">The interactive demos need JavaScript. The lesson text above still works without it.</p></noscript>
+<footer class="foot"><p>Progress stays in your browser.</p></footer>
+</body>
+</html>

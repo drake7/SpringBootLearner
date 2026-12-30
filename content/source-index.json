@@ -113,7 +113,8 @@
   "difficulty": 1,
   "rawQuestion": "Constant Role Codes",
   "lesson": "sec-authn-authz",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0010",
@@ -203,7 +204,8 @@
   "difficulty": 1,
   "rawQuestion": "Password Length Check for Login",
   "lesson": "sec-authn-authz",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0017",
@@ -215,7 +217,8 @@
   "difficulty": 1,
   "rawQuestion": "Factorial Calculation for Statistics Module",
   "lesson": "jvm-classloading",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0018",
@@ -383,7 +386,8 @@
   "difficulty": 2,
   "rawQuestion": "Basic Login Simulation",
   "lesson": "sec-authn-authz",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0031",
@@ -395,7 +399,8 @@
   "difficulty": 2,
   "rawQuestion": "Role-Based Access Control",
   "lesson": "sec-authn-authz",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0032",
@@ -797,7 +802,8 @@
   "difficulty": 1,
   "rawQuestion": "JVM, JRE, and JDK",
   "lesson": "jvm-memory",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0063",
@@ -1095,7 +1101,8 @@
   "difficulty": 2,
   "rawQuestion": "Explain the concept of Java serialization and the role of the",
   "lesson": "sec-authn-authz",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0086",
@@ -1224,7 +1231,8 @@
   "difficulty": 3,
   "rawQuestion": "What is a soft reference in Java, and when would you use it?",
   "lesson": "jvm-leaks",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0096",
@@ -2822,7 +2830,8 @@
   "difficulty": 2,
   "rawQuestion": "Dynamically invoking private methods for testing",
   "lesson": "test-slices",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0219",
@@ -3952,7 +3961,8 @@
   "difficulty": 1,
   "rawQuestion": "Insert new library member securely",
   "lesson": "sec-authn-authz",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0306",
@@ -4029,7 +4039,8 @@
   "difficulty": 1,
   "rawQuestion": "Insert a product review securely",
   "lesson": "sec-authn-authz",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0312",
@@ -4626,7 +4637,8 @@
   "difficulty": 2,
   "rawQuestion": "Close JDBC resources reliably (no leaks, even on",
   "lesson": "jvm-leaks",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0358",
@@ -4755,7 +4767,8 @@
   "difficulty": 1,
   "rawQuestion": "JUnit and TestNG",
   "lesson": "test-slices",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0368",
@@ -4767,7 +4780,8 @@
   "difficulty": 1,
   "rawQuestion": "Mockito and Mocking",
   "lesson": "test-mockito",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0369",
@@ -4779,7 +4793,8 @@
   "difficulty": 1,
   "rawQuestion": "Spring Boot Testing",
   "lesson": "test-slices",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0370",
@@ -4791,7 +4806,8 @@
   "difficulty": 2,
   "rawQuestion": "Code Coverage and Tools",
   "lesson": "test-slices",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0371",
@@ -4803,7 +4819,8 @@
   "difficulty": 2,
   "rawQuestion": "What is TestNG, and how is it different from JUnit?",
   "lesson": "test-slices",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0372",
@@ -4815,7 +4832,8 @@
   "difficulty": 2,
   "rawQuestion": "What is the purpose of @DataProvider in TestNG?",
   "lesson": "test-slices",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0373",
@@ -4827,7 +4845,8 @@
   "difficulty": 2,
   "rawQuestion": "What is mocking in Java testing, and why is it needed?",
   "lesson": "test-mockito",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0374",
@@ -4839,7 +4858,8 @@
   "difficulty": 2,
   "rawQuestion": "What is code coverage, and how is it measured?",
   "lesson": "test-slices",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0375",
@@ -4851,7 +4871,8 @@
   "difficulty": 1,
   "rawQuestion": "What are some best practices for writing unit tests?",
   "lesson": "test-slices",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0376",
@@ -4863,7 +4884,8 @@
   "difficulty": 1,
   "rawQuestion": "What is the difference between white-box and black-box",
   "lesson": "test-slices",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0377",
@@ -4875,7 +4897,8 @@
   "difficulty": 1,
   "rawQuestion": "What is the difference between unit testing and integration",
   "lesson": "test-slices",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0378",
@@ -4887,7 +4910,8 @@
   "difficulty": 1,
   "rawQuestion": "What is the role of assertions in unit testing?",
   "lesson": "sec-authn-authz",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0379",
@@ -4899,7 +4923,8 @@
   "difficulty": 2,
   "rawQuestion": "How do you write a parameterized test in JUnit?",
   "lesson": "test-slices",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0380",
@@ -4911,7 +4936,8 @@
   "difficulty": 2,
   "rawQuestion": "What is Mockito, and how is it used in testing?",
   "lesson": "test-mockito",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0381",
@@ -4923,7 +4949,8 @@
   "difficulty": 3,
   "rawQuestion": "What is code smell, and how do you detect it during testing?",
   "lesson": "test-slices",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0382",
@@ -4935,7 +4962,8 @@
   "difficulty": 2,
   "rawQuestion": "How do you perform dependency injection in testing?",
   "lesson": "test-slices",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0383",
@@ -4947,7 +4975,8 @@
   "difficulty": 2,
   "rawQuestion": "What is the difference between @Mock and @InjectMocks in",
   "lesson": "test-mockito",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0384",
@@ -4959,7 +4988,8 @@
   "difficulty": 2,
   "rawQuestion": "What is code coverage, and why is it important?",
   "lesson": "test-slices",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0385",
@@ -4971,7 +5001,8 @@
   "difficulty": 2,
   "rawQuestion": "What is the difference between spy and mock in Mockito?",
   "lesson": "test-mockito",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0386",
@@ -4983,7 +5014,8 @@
   "difficulty": 3,
   "rawQuestion": "What is the purpose of test-driven development (TDD)?",
   "lesson": "test-slices",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0387",
@@ -4995,7 +5027,8 @@
   "difficulty": 2,
   "rawQuestion": "How do you test private methods in Java?",
   "lesson": "test-slices",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0388",
@@ -5007,7 +5040,8 @@
   "difficulty": 2,
   "rawQuestion": "What is the role of @Captor in Mockito?",
   "lesson": "test-mockito",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0389",
@@ -5032,7 +5066,8 @@
   "difficulty": 3,
   "rawQuestion": "How do you mock static methods in Mockito?",
   "lesson": "test-mockito",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0391",
@@ -5057,7 +5092,8 @@
   "difficulty": 2,
   "rawQuestion": "What is code refactoring, and how is it related to testing?",
   "lesson": "test-slices",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0393",
@@ -5069,7 +5105,8 @@
   "difficulty": 3,
   "rawQuestion": "How do you achieve 100% branch coverage in testing?",
   "lesson": "test-slices",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0394",
@@ -5081,7 +5118,8 @@
   "difficulty": 3,
   "rawQuestion": "What is behavior-driven development (BDD), and how is it",
   "lesson": "test-slices",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0395",
@@ -5106,7 +5144,8 @@
   "difficulty": 2,
   "rawQuestion": "What is the difference between assertAll and individual",
   "lesson": "test-slices",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0397",
@@ -5118,7 +5157,8 @@
   "difficulty": 3,
   "rawQuestion": "How do you perform load testing for a Java application?",
   "lesson": "test-slices",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0398",
@@ -5130,7 +5170,8 @@
   "difficulty": 3,
   "rawQuestion": "What is mutation testing, and how is it implemented in Java?",
   "lesson": "test-slices",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0399",
@@ -5142,7 +5183,8 @@
   "difficulty": 2,
   "rawQuestion": "How do you test REST APIs in Java?",
   "lesson": "test-slices",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0400",
@@ -5154,7 +5196,8 @@
   "difficulty": 3,
   "rawQuestion": "What is contract testing, and how is it applied in Java?",
   "lesson": "test-slices",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0401",
@@ -5166,7 +5209,8 @@
   "difficulty": 3,
   "rawQuestion": "How do you mock final classes or methods in Mockito?",
   "lesson": "test-mockito",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0402",
@@ -5178,7 +5222,8 @@
   "difficulty": 2,
   "rawQuestion": "What is a flaky test, and how do you handle it?",
   "lesson": "test-slices",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0403",
@@ -5203,7 +5248,8 @@
   "difficulty": 3,
   "rawQuestion": "How do you perform security testing for a Java application?",
   "lesson": "sec-authn-authz",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0405",
@@ -5215,7 +5261,8 @@
   "difficulty": 2,
   "rawQuestion": "What is the difference between functional and non-functional",
   "lesson": "test-slices",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0406",
@@ -5227,7 +5274,8 @@
   "difficulty": 3,
   "rawQuestion": "How do you test message queues in Java?",
   "lesson": "test-slices",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0407",
@@ -5252,7 +5300,8 @@
   "difficulty": 3,
   "rawQuestion": "How do you test concurrent code in Java?",
   "lesson": "test-slices",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0409",
@@ -5264,7 +5313,8 @@
   "difficulty": 2,
   "rawQuestion": "How do you test file uploads and downloads in Java",
   "lesson": "test-slices",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0410",
@@ -5276,7 +5326,8 @@
   "difficulty": 2,
   "rawQuestion": "How do you test scheduled tasks (cron jobs) in Java?",
   "lesson": "test-slices",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0411",
@@ -5288,7 +5339,8 @@
   "difficulty": 3,
   "rawQuestion": "How do you test front-end and back-end integration in a Java",
   "lesson": "test-slices",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0412",
@@ -5300,7 +5352,8 @@
   "difficulty": 3,
   "rawQuestion": "How do you test external API integrations in Java?",
   "lesson": "test-slices",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0413",
@@ -5364,7 +5417,8 @@
   "difficulty": 3,
   "rawQuestion": "How do you test web sockets in Java applications?",
   "lesson": "test-slices",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0418",
@@ -5376,7 +5430,8 @@
   "difficulty": 3,
   "rawQuestion": "How do you perform API version testing in Java applications?",
   "lesson": "test-slices",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0419",
@@ -5401,7 +5456,8 @@
   "difficulty": 3,
   "rawQuestion": "How do you test GraphQL APIs in Java?",
   "lesson": "test-slices",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0421",
@@ -5426,7 +5482,8 @@
   "difficulty": 3,
   "rawQuestion": "How do you test authentication and authorization in Spring",
   "lesson": "sec-authn-authz",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0423",
@@ -5451,7 +5508,8 @@
   "difficulty": 3,
   "rawQuestion": "How do you test configuration across multiple environments",
   "lesson": "test-slices",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0425",
@@ -5463,7 +5521,8 @@
   "difficulty": 3,
   "rawQuestion": "How do you perform chaos testing in Java applications?",
   "lesson": "test-slices",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0426",
@@ -5475,7 +5534,8 @@
   "difficulty": 3,
   "rawQuestion": "How do you measure test effectiveness beyond coverage?",
   "lesson": "test-slices",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0427",
@@ -5487,7 +5547,8 @@
   "difficulty": 2,
   "rawQuestion": "How do you perform UI testing in Java?",
   "lesson": "test-slices",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0428",
@@ -5525,7 +5586,8 @@
   "difficulty": 2,
   "rawQuestion": "How do you manage test data in Java tests?",
   "lesson": "test-slices",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0431",
@@ -5550,7 +5612,8 @@
   "difficulty": 3,
   "rawQuestion": "How do you perform fuzz testing for APIs in Java?",
   "lesson": "test-slices",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0433",
@@ -5562,7 +5625,8 @@
   "difficulty": 2,
   "rawQuestion": "How do you test APIs with different locales and time zones?",
   "lesson": "test-slices",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0434",
@@ -5574,7 +5638,8 @@
   "difficulty": 3,
   "rawQuestion": "How do you test APIs for large payloads or file uploads?",
   "lesson": "test-slices",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0435",
@@ -5599,7 +5664,8 @@
   "difficulty": 3,
   "rawQuestion": "How do you ensure tests run in parallel safely?",
   "lesson": "test-slices",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0437",
@@ -5611,7 +5677,8 @@
   "difficulty": 3,
   "rawQuestion": "How do you test SOAP web services in Java?",
   "lesson": "test-slices",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0438",
@@ -5623,7 +5690,8 @@
   "difficulty": 2,
   "rawQuestion": "How do you test APIs that require authentication tokens?",
   "lesson": "sec-jwt-oauth2",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0439",
@@ -5635,7 +5703,8 @@
   "difficulty": 2,
   "rawQuestion": "How do you test APIs with pagination and filtering?",
   "lesson": "test-slices",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0440",
@@ -5647,7 +5716,8 @@
   "difficulty": 3,
   "rawQuestion": "How do you perform stress testing in Java applications?",
   "lesson": "test-slices",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0441",
@@ -5659,7 +5729,8 @@
   "difficulty": 3,
   "rawQuestion": "How do you measure and improve test performance in Java?",
   "lesson": "test-slices",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0442",
@@ -5684,7 +5755,8 @@
   "difficulty": 1,
   "rawQuestion": "Factorial calculation with edge cases",
   "lesson": "test-slices",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0444",
@@ -5696,7 +5768,8 @@
   "difficulty": 2,
   "rawQuestion": "User authentication system",
   "lesson": "sec-authn-authz",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0445",
@@ -5721,7 +5794,8 @@
   "difficulty": 1,
   "rawQuestion": "Palindrome checker",
   "lesson": "test-slices",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0447",
@@ -5746,7 +5820,8 @@
   "difficulty": 1,
   "rawQuestion": "Average calculator",
   "lesson": "test-slices",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0449",
@@ -5771,7 +5846,8 @@
   "difficulty": 1,
   "rawQuestion": "Fibonacci Sequence Generator",
   "lesson": "test-slices",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0451",
@@ -5783,7 +5859,8 @@
   "difficulty": 1,
   "rawQuestion": "Quiz Score Calculator",
   "lesson": "test-slices",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0452",
@@ -5821,7 +5898,8 @@
   "difficulty": 3,
   "rawQuestion": "Next-date calculation (leap years & month ends)",
   "lesson": "test-slices",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0455",
@@ -5833,7 +5911,8 @@
   "difficulty": 2,
   "rawQuestion": "Password hashing consistency & differentiation",
   "lesson": "sec-authn-authz",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0456",
@@ -5858,7 +5937,8 @@
   "difficulty": 2,
   "rawQuestion": "Prime number computation in range",
   "lesson": "test-slices",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0458",
@@ -5909,7 +5989,8 @@
   "difficulty": 3,
   "rawQuestion": "Library system — late fee calculation with",
   "lesson": "test-slices",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0462",
@@ -5921,7 +6002,8 @@
   "difficulty": 3,
   "rawQuestion": "Weather app — API unavailable test with Mockito",
   "lesson": "test-mockito",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0463",
@@ -5946,7 +6028,8 @@
   "difficulty": 2,
   "rawQuestion": "Social media app — test followers retrieval (non-",
   "lesson": "test-slices",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0465",
@@ -5958,7 +6041,8 @@
   "difficulty": 2,
   "rawQuestion": "Verify email sending on user registration with Mockito",
   "lesson": "test-mockito",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0466",
@@ -6035,7 +6119,8 @@
   "difficulty": 3,
   "rawQuestion": "Testing REST API endpoints and JSON with Spring’s",
   "lesson": "test-slices",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0472",
@@ -6086,7 +6171,8 @@
   "difficulty": 3,
   "rawQuestion": "Seasonal discount — parameterized tests across",
   "lesson": "test-slices",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0476",
@@ -6111,7 +6197,8 @@
   "difficulty": 2,
   "rawQuestion": "Verifying exception handling using TestNG",
   "lesson": "test-slices",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0478",
@@ -6123,7 +6210,8 @@
   "difficulty": 2,
   "rawQuestion": "External REST API — mock client responses with",
   "lesson": "test-mockito",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0479",
@@ -6135,7 +6223,8 @@
   "difficulty": 3,
   "rawQuestion": "Code coverage with JaCoCo — measuring",
   "lesson": "test-slices",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0480",
@@ -6147,7 +6236,8 @@
   "difficulty": 3,
   "rawQuestion": "Separating unit tests and integration tests in a Java",
   "lesson": "test-slices",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0481",
@@ -6159,7 +6249,8 @@
   "difficulty": 2,
   "rawQuestion": "Verifying call order with Mockito’s InOrder",
   "lesson": "test-mockito",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0482",
@@ -6171,7 +6262,8 @@
   "difficulty": 3,
   "rawQuestion": "Stubbing void methods to throw exceptions in",
   "lesson": "test-mockito",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0483",
@@ -6196,7 +6288,8 @@
   "difficulty": 3,
   "rawQuestion": "Verifying zero interactions on a mock",
   "lesson": "test-mockito",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0485",
@@ -6208,7 +6301,8 @@
   "difficulty": 3,
   "rawQuestion": "Data-driven testing in TestNG with @DataProvider",
   "lesson": "test-slices",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0486",
@@ -6220,7 +6314,8 @@
   "difficulty": 2,
   "rawQuestion": "Order-independent tests in JUnit and TestNG",
   "lesson": "test-slices",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0487",
@@ -6232,7 +6327,8 @@
   "difficulty": 3,
   "rawQuestion": "Verifying specific invocation counts with Mockito",
   "lesson": "test-mockito",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0488",
@@ -6244,7 +6340,8 @@
   "difficulty": 2,
   "rawQuestion": "Raising coverage on a legacy codebase (safely,",
   "lesson": "test-slices",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0489",
@@ -6256,7 +6353,8 @@
   "difficulty": 2,
   "rawQuestion": "Mocking static methods in legacy code",
   "lesson": "test-mockito",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0490",
@@ -6268,7 +6366,8 @@
   "difficulty": 3,
   "rawQuestion": "Measuring test suite effectiveness with code coverage",
   "lesson": "test-slices",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0491",
@@ -6280,7 +6379,8 @@
   "difficulty": 2,
   "rawQuestion": "Optimizing slow unit test execution",
   "lesson": "test-slices",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0492",
@@ -6292,7 +6392,8 @@
   "difficulty": 3,
   "rawQuestion": "Verifying no unexpected interactions with mocks",
   "lesson": "test-mockito",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0493",
@@ -6395,7 +6496,8 @@
   "difficulty": 2,
   "rawQuestion": "What is the role of HTML in web development?",
   "lesson": "sec-authn-authz",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0501",
@@ -6563,7 +6665,8 @@
   "difficulty": 3,
   "rawQuestion": "How can we secure RESTful Web Services in Java?",
   "lesson": "sec-authn-authz",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0514",
@@ -6627,7 +6730,8 @@
   "difficulty": 2,
   "rawQuestion": "What is the role of @PathVariable in Spring MVC?",
   "lesson": "sec-authn-authz",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0519",
@@ -6639,7 +6743,8 @@
   "difficulty": 3,
   "rawQuestion": "How does Spring handle CORS in RESTful services?",
   "lesson": "sec-csrf-cors",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0520",
@@ -6651,7 +6756,8 @@
   "difficulty": 3,
   "rawQuestion": "Explain the role of @Autowired in Spring Dependency Injection.",
   "lesson": "sec-authn-authz",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0521",
@@ -6897,7 +7003,8 @@
   "difficulty": 3,
   "rawQuestion": "How does Spring Security handle authentication and",
   "lesson": "sec-filter-chain",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0540",
@@ -6909,7 +7016,8 @@
   "difficulty": 3,
   "rawQuestion": "What is JWT, and how do you implement it in Spring Boot?",
   "lesson": "sec-jwt-oauth2",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0541",
@@ -6921,7 +7029,8 @@
   "difficulty": 2,
   "rawQuestion": "What is CSRF protection in Spring, and when should you",
   "lesson": "sec-csrf-cors",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0542",
@@ -6933,7 +7042,8 @@
   "difficulty": 2,
   "rawQuestion": "What is the difference between role-based and authority-based",
   "lesson": "sec-authn-authz",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0543",
@@ -6945,7 +7055,8 @@
   "difficulty": 3,
   "rawQuestion": "How do you implement OAuth2 authentication in Spring Boot?",
   "lesson": "test-testcontainers",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0544",
@@ -6957,7 +7068,8 @@
   "difficulty": 3,
   "rawQuestion": "How do you create a custom filter in Spring Security?",
   "lesson": "sec-filter-chain",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0545",
@@ -6969,7 +7081,8 @@
   "difficulty": 3,
   "rawQuestion": "How does method-level security work in Spring?",
   "lesson": "sec-method-security",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0546",
@@ -6981,7 +7094,8 @@
   "difficulty": 3,
   "rawQuestion": "How are passwords stored securely in Spring Security?",
   "lesson": "sec-filter-chain",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0547",
@@ -6993,7 +7107,8 @@
   "difficulty": 3,
   "rawQuestion": "How do you implement stateless authentication in Spring Boot?",
   "lesson": "sec-authn-authz",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0548",
@@ -7291,7 +7406,8 @@
   "difficulty": 1,
   "rawQuestion": "What is the role of Spring Cloud Config Server?",
   "lesson": "sec-authn-authz",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0571",
@@ -7394,7 +7510,8 @@
   "difficulty": 3,
   "rawQuestion": "How do you deploy a Spring Boot application as a JAR vs a",
   "lesson": "jvm-classloading",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0579",
@@ -7484,7 +7601,8 @@
   "difficulty": 3,
   "rawQuestion": "What are common security best practices for REST APIs in",
   "lesson": "sec-authn-authz",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0586",
@@ -7548,7 +7666,8 @@
   "difficulty": 2,
   "rawQuestion": "Secure study-material uploads in a university portal",
   "lesson": "sec-authn-authz",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0591",
@@ -7612,7 +7731,8 @@
   "difficulty": 2,
   "rawQuestion": "Secure resume uploads in a job portal",
   "lesson": "sec-authn-authz",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0596",
@@ -7663,7 +7783,8 @@
   "difficulty": 3,
   "rawQuestion": "Secure authentication and password recovery for a",
   "lesson": "sec-authn-authz",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0600",
@@ -7675,7 +7796,8 @@
   "difficulty": 3,
   "rawQuestion": "Stateless auth with JWT in a horizontally scaled",
   "lesson": "sec-jwt-oauth2",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0601",
@@ -7739,7 +7861,8 @@
   "difficulty": 2,
   "rawQuestion": "BCrypt + JWT for stateless login in a customer portal",
   "lesson": "sec-jwt-oauth2",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0606",
@@ -7829,7 +7952,8 @@
   "difficulty": 3,
   "rawQuestion": "Performance optimization for a high-traffic food",
   "lesson": "jvm-memory",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0613",
@@ -7919,7 +8043,8 @@
   "difficulty": 1,
   "rawQuestion": "Role of web.xml in Java web apps",
   "lesson": "sec-authn-authz",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0620",
@@ -7983,7 +8108,8 @@
   "difficulty": 2,
   "rawQuestion": "Authentication & session management in a Spring",
   "lesson": "sec-authn-authz",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0625",
@@ -9204,7 +9330,8 @@
   "difficulty": 1,
   "rawQuestion": "HR portal – filtering work anniversaries",
   "lesson": "sec-authn-authz",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0719",
@@ -9229,7 +9356,8 @@
   "difficulty": 1,
   "rawQuestion": "Coding contest – filtering by score cutoff",
   "lesson": "test-slices",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0721",
@@ -9787,7 +9915,8 @@
   "difficulty": 2,
   "rawQuestion": "Test seams via indirection",
   "lesson": "test-slices",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0764",
@@ -10111,7 +10240,8 @@
   "difficulty": 2,
   "rawQuestion": "What is the role of DI in Testing?",
   "lesson": "sec-authn-authz",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0789",
@@ -10175,7 +10305,8 @@
   "difficulty": 2,
   "rawQuestion": "Explain the role of MVC in a Spring Framework-based Web",
   "lesson": "sec-authn-authz",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0794",
@@ -11461,7 +11592,8 @@
   "difficulty": 1,
   "rawQuestion": "Spring Security and OAuth",
   "lesson": "sec-jwt-oauth2",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0893",
@@ -11473,7 +11605,8 @@
   "difficulty": 1,
   "rawQuestion": "Web Security & OWASP",
   "lesson": "sec-authn-authz",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0894",
@@ -11485,7 +11618,8 @@
   "difficulty": 2,
   "rawQuestion": "Secure Coding Best Practices",
   "lesson": "sec-authn-authz",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0895",
@@ -11497,7 +11631,8 @@
   "difficulty": 2,
   "rawQuestion": "Spring Security & Session Management",
   "lesson": "sec-filter-chain",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0896",
@@ -11509,7 +11644,8 @@
   "difficulty": 2,
   "rawQuestion": "Network & API Security",
   "lesson": "sec-authn-authz",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0897",
@@ -11534,7 +11670,8 @@
   "difficulty": 1,
   "rawQuestion": "Advanced Threats & Prevention",
   "lesson": "sec-authn-authz",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0899",
@@ -11546,7 +11683,8 @@
   "difficulty": 1,
   "rawQuestion": "DevSecOps & Cloud Security",
   "lesson": "sec-authn-authz",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0900",
@@ -11571,7 +11709,8 @@
   "difficulty": 1,
   "rawQuestion": "What are authentication and authorization in Java, and how do",
   "lesson": "sec-authn-authz",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0902",
@@ -11583,7 +11722,8 @@
   "difficulty": 2,
   "rawQuestion": "How does Java handle secure sessions for web applications?",
   "lesson": "sec-authn-authz",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0903",
@@ -11595,7 +11735,8 @@
   "difficulty": 1,
   "rawQuestion": "What is the role of HTTPS in securing web applications in Java?",
   "lesson": "sec-authn-authz",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0904",
@@ -11607,7 +11748,8 @@
   "difficulty": 3,
   "rawQuestion": "What is mutual authentication in Java, and how is it",
   "lesson": "sec-authn-authz",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0905",
@@ -11619,7 +11761,8 @@
   "difficulty": 2,
   "rawQuestion": "How can you implement secure data transmission in Java using",
   "lesson": "sec-authn-authz",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0906",
@@ -11631,7 +11774,8 @@
   "difficulty": 1,
   "rawQuestion": "What are some common web application vulnerabilities, and",
   "lesson": "sec-authn-authz",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0907",
@@ -11643,7 +11787,8 @@
   "difficulty": 1,
   "rawQuestion": "What is role-based access control (RBAC), and how is it",
   "lesson": "sec-authn-authz",
-  "dupOf": "src-0031"
+  "dupOf": "src-0031",
+  "covered": true
  },
  {
   "id": "src-0908",
@@ -11655,7 +11800,8 @@
   "difficulty": 1,
   "rawQuestion": "What are security headers, and how can they be added in a Java",
   "lesson": "sec-csrf-cors",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0909",
@@ -11667,7 +11813,8 @@
   "difficulty": 2,
   "rawQuestion": "How do you securely store secrets and keys in Java",
   "lesson": "sec-authn-authz",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0910",
@@ -11679,7 +11826,8 @@
   "difficulty": 1,
   "rawQuestion": "How does Java ensure secure file handling?",
   "lesson": "sec-authn-authz",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0911",
@@ -11691,7 +11839,8 @@
   "difficulty": 3,
   "rawQuestion": "How do you implement custom encryption and decryption",
   "lesson": "sec-authn-authz",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0912",
@@ -11703,7 +11852,8 @@
   "difficulty": 2,
   "rawQuestion": "How can Java applications implement OAuth2 for securing",
   "lesson": "test-testcontainers",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0913",
@@ -11728,7 +11878,8 @@
   "difficulty": 3,
   "rawQuestion": "How can you implement multi-factor authentication (MFA) in a",
   "lesson": "sec-authn-authz",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0915",
@@ -11740,7 +11891,8 @@
   "difficulty": 2,
   "rawQuestion": "How do you securely manage API keys in Java applications?",
   "lesson": "sec-authn-authz",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0916",
@@ -11765,7 +11917,8 @@
   "difficulty": 3,
   "rawQuestion": "What is a security policy in Java, and how can it be",
   "lesson": "sec-authn-authz",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0918",
@@ -11790,7 +11943,8 @@
   "difficulty": 3,
   "rawQuestion": "What is digital signature in Java, and how is it implemented?",
   "lesson": "sec-authn-authz",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0920",
@@ -11802,7 +11956,8 @@
   "difficulty": 2,
   "rawQuestion": "How do you secure sensitive configurations in a Java",
   "lesson": "sec-authn-authz",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0921",
@@ -11827,7 +11982,8 @@
   "difficulty": 2,
   "rawQuestion": "What is the purpose of the SecureRandom class in Java, and",
   "lesson": "sec-authn-authz",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0923",
@@ -11839,7 +11995,8 @@
   "difficulty": 2,
   "rawQuestion": "How can you implement HTTPS with a self-signed certificate in",
   "lesson": "sec-authn-authz",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0924",
@@ -11851,7 +12008,8 @@
   "difficulty": 1,
   "rawQuestion": "How can you securely store and retrieve sensitive data using",
   "lesson": "sec-authn-authz",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0925",
@@ -11863,7 +12021,8 @@
   "difficulty": 3,
   "rawQuestion": "How does Java handle secure password hashing using",
   "lesson": "sec-authn-authz",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0926",
@@ -11875,7 +12034,8 @@
   "difficulty": 1,
   "rawQuestion": "How can you secure file uploads in a Java web application?",
   "lesson": "sec-authn-authz",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0927",
@@ -11887,7 +12047,8 @@
   "difficulty": 2,
   "rawQuestion": "How does Java handle secure session management with Spring",
   "lesson": "sec-authn-authz",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0928",
@@ -11912,7 +12073,8 @@
   "difficulty": 2,
   "rawQuestion": "How can you implement token-based authentication in a Java",
   "lesson": "sec-jwt-oauth2",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0930",
@@ -11937,7 +12099,8 @@
   "difficulty": 1,
   "rawQuestion": "What is the difference between hashing and encryption in Java?",
   "lesson": "sec-authn-authz",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0932",
@@ -11949,7 +12112,8 @@
   "difficulty": 3,
   "rawQuestion": "How does Java prevent insecure deserialization attacks?",
   "lesson": "sec-authn-authz",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0933",
@@ -11961,7 +12125,8 @@
   "difficulty": 3,
   "rawQuestion": "What is the difference between Role-Based Access Control",
   "lesson": "sec-authn-authz",
-  "dupOf": "src-0031"
+  "dupOf": "src-0031",
+  "covered": true
  },
  {
   "id": "src-0934",
@@ -11973,7 +12138,8 @@
   "difficulty": 1,
   "rawQuestion": "What are the different OAuth2 flows, and when would you use",
   "lesson": "test-testcontainers",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0935",
@@ -11985,7 +12151,8 @@
   "difficulty": 2,
   "rawQuestion": "What are refresh tokens in JWT-based authentication, and how",
   "lesson": "sec-jwt-oauth2",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0936",
@@ -11997,7 +12164,8 @@
   "difficulty": 3,
   "rawQuestion": "How do you implement multi-factor authentication (MFA) in a",
   "lesson": "sec-authn-authz",
-  "dupOf": "src-0914"
+  "dupOf": "src-0914",
+  "covered": true
  },
  {
   "id": "src-0937",
@@ -12009,7 +12177,8 @@
   "difficulty": 3,
   "rawQuestion": "How can you prevent advanced XSS attacks in Java web",
   "lesson": "sec-csrf-cors",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0938",
@@ -12021,7 +12190,8 @@
   "difficulty": 2,
   "rawQuestion": "How can you defend against CSRF attacks in Java",
   "lesson": "sec-csrf-cors",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0939",
@@ -12046,7 +12216,8 @@
   "difficulty": 1,
   "rawQuestion": "What are common security headers in Java web applications,",
   "lesson": "sec-csrf-cors",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0941",
@@ -12058,7 +12229,8 @@
   "difficulty": 2,
   "rawQuestion": "How can you implement secure logging with masking in Java",
   "lesson": "sec-authn-authz",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0942",
@@ -12070,7 +12242,8 @@
   "difficulty": 2,
   "rawQuestion": "What is a session fixation attack, and how does Spring Security",
   "lesson": "sec-filter-chain",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0943",
@@ -12082,7 +12255,8 @@
   "difficulty": 1,
   "rawQuestion": "How can you enforce strong password policies in Java",
   "lesson": "sec-authn-authz",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0944",
@@ -12094,7 +12268,8 @@
   "difficulty": 1,
   "rawQuestion": "How can you securely handle file uploads in Java web",
   "lesson": "sec-authn-authz",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0945",
@@ -12106,7 +12281,8 @@
   "difficulty": 2,
   "rawQuestion": "How can you securely manage API keys in Java applications?",
   "lesson": "sec-authn-authz",
-  "dupOf": "src-0915"
+  "dupOf": "src-0915",
+  "covered": true
  },
  {
   "id": "src-0946",
@@ -12118,7 +12294,8 @@
   "difficulty": 1,
   "rawQuestion": "What are digital signatures in Java, and how do you implement",
   "lesson": "sec-authn-authz",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0947",
@@ -12143,7 +12320,8 @@
   "difficulty": 1,
   "rawQuestion": "Why is SecureRandom preferred over Random in Java for",
   "lesson": "sec-authn-authz",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0949",
@@ -12155,7 +12333,8 @@
   "difficulty": 1,
   "rawQuestion": "How do you enable HTTPS in a Java web application?",
   "lesson": "sec-authn-authz",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0950",
@@ -12167,7 +12346,8 @@
   "difficulty": 3,
   "rawQuestion": "What is mutual TLS (mTLS), and how do you implement it in",
   "lesson": "sec-authn-authz",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0951",
@@ -12192,7 +12372,8 @@
   "difficulty": 2,
   "rawQuestion": "How should you securely store user passwords in Java",
   "lesson": "sec-authn-authz",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0953",
@@ -12204,7 +12385,8 @@
   "difficulty": 2,
   "rawQuestion": "What are session security best practices in Java web",
   "lesson": "sec-authn-authz",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0954",
@@ -12242,7 +12424,8 @@
   "difficulty": 2,
   "rawQuestion": "What are effective strategies for preventing XSS in Java",
   "lesson": "sec-csrf-cors",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0957",
@@ -12254,7 +12437,8 @@
   "difficulty": 2,
   "rawQuestion": "How does Spring Security handle CSRF protection in Java web",
   "lesson": "sec-csrf-cors",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0958",
@@ -12266,7 +12450,8 @@
   "difficulty": 2,
   "rawQuestion": "How can you securely manage application configurations in",
   "lesson": "sec-authn-authz",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0959",
@@ -12278,7 +12463,8 @@
   "difficulty": 3,
   "rawQuestion": "What security testing practices should you follow for Java",
   "lesson": "sec-authn-authz",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0960",
@@ -12303,7 +12489,8 @@
   "difficulty": 3,
   "rawQuestion": "How do you design secure REST APIs in Java applications?",
   "lesson": "sec-authn-authz",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0962",
@@ -12328,7 +12515,8 @@
   "difficulty": 2,
   "rawQuestion": "How do you prevent directory traversal attacks in Java",
   "lesson": "sec-authn-authz",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0964",
@@ -12340,7 +12528,8 @@
   "difficulty": 2,
   "rawQuestion": "How do you handle CORS securely in Java web applications?",
   "lesson": "sec-csrf-cors",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0965",
@@ -12352,7 +12541,8 @@
   "difficulty": 2,
   "rawQuestion": "What are secure cookie handling practices in Java",
   "lesson": "sec-authn-authz",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0966",
@@ -12364,7 +12554,8 @@
   "difficulty": 3,
   "rawQuestion": "How do you avoid insecure deserialization in Java applications?",
   "lesson": "sec-authn-authz",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0967",
@@ -12376,7 +12567,8 @@
   "difficulty": 3,
   "rawQuestion": "How does an API Gateway improve security in Java",
   "lesson": "sec-authn-authz",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0968",
@@ -12388,7 +12580,8 @@
   "difficulty": 3,
   "rawQuestion": "How do you implement service-to-service authentication in Java",
   "lesson": "sec-authn-authz",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0969",
@@ -12413,7 +12606,8 @@
   "difficulty": 2,
   "rawQuestion": "How do you ensure dependency security in Java applications?",
   "lesson": "sec-authn-authz",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0971",
@@ -12425,7 +12619,8 @@
   "difficulty": 3,
   "rawQuestion": "How do you handle secure logging in microservices?",
   "lesson": "sec-authn-authz",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0972",
@@ -12450,7 +12645,8 @@
   "difficulty": 1,
   "rawQuestion": "How do you handle errors securely in Java REST APIs?",
   "lesson": "sec-authn-authz",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0974",
@@ -12475,7 +12671,8 @@
   "difficulty": 3,
   "rawQuestion": "What are zero-trust principles, and how do you apply them in",
   "lesson": "sec-authn-authz",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0976",
@@ -12487,7 +12684,8 @@
   "difficulty": 3,
   "rawQuestion": "How do you secure a CI/CD pipeline for Java applications?",
   "lesson": "sec-authn-authz",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0977",
@@ -12499,7 +12697,8 @@
   "difficulty": 3,
   "rawQuestion": "How do you manage secrets securely in CI/CD pipelines for",
   "lesson": "sec-authn-authz",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0978",
@@ -12550,7 +12749,8 @@
   "difficulty": 2,
   "rawQuestion": "What are secure configuration defaults in Java applications?",
   "lesson": "sec-authn-authz",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0982",
@@ -12562,7 +12762,8 @@
   "difficulty": 2,
   "rawQuestion": "How does API versioning relate to security in Java",
   "lesson": "sec-authn-authz",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0983",
@@ -12574,7 +12775,8 @@
   "difficulty": 3,
   "rawQuestion": "What are key security considerations for cloud-native Java",
   "lesson": "sec-authn-authz",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0984",
@@ -12586,7 +12788,8 @@
   "difficulty": 2,
   "rawQuestion": "How do the OWASP Top 10 map to Java applications?",
   "lesson": "sec-authn-authz",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0985",
@@ -12598,7 +12801,8 @@
   "difficulty": 3,
   "rawQuestion": "How do you perform penetration testing for Java applications?",
   "lesson": "test-slices",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0986",
@@ -12610,7 +12814,8 @@
   "difficulty": 3,
   "rawQuestion": "What is Secure SDLC, and how do you apply it to Java",
   "lesson": "sec-authn-authz",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0987",
@@ -12622,7 +12827,8 @@
   "difficulty": 3,
   "rawQuestion": "How do you automate security checks in Java build pipelines?",
   "lesson": "sec-authn-authz",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0988",
@@ -12647,7 +12853,8 @@
   "difficulty": 3,
   "rawQuestion": "How do you secure Java applications running in containers",
   "lesson": "sec-authn-authz",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0990",
@@ -12672,7 +12879,8 @@
   "difficulty": 3,
   "rawQuestion": "Encrypting PII in a Ride-Hailing Backend",
   "lesson": "sec-authn-authz",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0992",
@@ -12684,7 +12892,8 @@
   "difficulty": 2,
   "rawQuestion": "Restoring Encrypted Recovery Codes",
   "lesson": "sec-authn-authz",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0993",
@@ -12696,7 +12905,8 @@
   "difficulty": 2,
   "rawQuestion": "Safe Sign-In for an Education Portal",
   "lesson": "sec-authn-authz",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0994",
@@ -12708,7 +12918,8 @@
   "difficulty": 2,
   "rawQuestion": "Sanitizing User Reviews on a Travel Site",
   "lesson": "sec-authn-authz",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0995",
@@ -12720,7 +12931,8 @@
   "difficulty": 3,
   "rawQuestion": "Tokenizing a Food-Delivery API",
   "lesson": "sec-jwt-oauth2",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0996",
@@ -12732,7 +12944,8 @@
   "difficulty": 3,
   "rawQuestion": "Validating Access Tokens at the Gateway",
   "lesson": "sec-jwt-oauth2",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0997",
@@ -12744,7 +12957,8 @@
   "difficulty": 2,
   "rawQuestion": "Keeping Secrets Out of Logs",
   "lesson": "sec-authn-authz",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-0998",
@@ -12769,7 +12983,8 @@
   "difficulty": 3,
   "rawQuestion": "Encrypting Uploaded Contracts",
   "lesson": "sec-authn-authz",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-1000",
@@ -12781,7 +12996,8 @@
   "difficulty": 2,
   "rawQuestion": "Enforcing Password Policy at Signup",
   "lesson": "sec-authn-authz",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-1001",
@@ -12806,7 +13022,8 @@
   "difficulty": 2,
   "rawQuestion": "Tracking Failed Sign-Ins for Threat Intel",
   "lesson": "sec-authn-authz",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-1003",
@@ -12831,7 +13048,8 @@
   "difficulty": 2,
   "rawQuestion": "Forcing HTTPS in Production",
   "lesson": "sec-authn-authz",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-1005",
@@ -12882,7 +13100,8 @@
   "difficulty": 2,
   "rawQuestion": "Blocking Malicious IPs at the App Layer",
   "lesson": "sec-authn-authz",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-1009",
@@ -12894,7 +13113,8 @@
   "difficulty": 2,
   "rawQuestion": "Field-Level Encryption for Government IDs",
   "lesson": "sec-authn-authz",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-1010",
@@ -12919,7 +13139,8 @@
   "difficulty": 3,
   "rawQuestion": "Mutual TLS Between Services",
   "lesson": "sec-authn-authz",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-1012",
@@ -12931,7 +13152,8 @@
   "difficulty": 2,
   "rawQuestion": "Signing PDF Invoices",
   "lesson": "sec-authn-authz",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-1013",
@@ -12943,7 +13165,8 @@
   "difficulty": 3,
   "rawQuestion": "Replay-Proof Payment Requests",
   "lesson": "sec-authn-authz",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-1014",
@@ -12968,7 +13191,8 @@
   "difficulty": 3,
   "rawQuestion": "IP-Based Brute-Force Detection",
   "lesson": "sec-authn-authz",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-1016",
@@ -12993,7 +13217,8 @@
   "difficulty": 2,
   "rawQuestion": "Removing Secrets from URLs",
   "lesson": "sec-authn-authz",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-1018",
@@ -13005,7 +13230,8 @@
   "difficulty": 2,
   "rawQuestion": "Locking Down CORS for a Public API",
   "lesson": "sec-csrf-cors",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-1019",
@@ -13017,7 +13243,8 @@
   "difficulty": 2,
   "rawQuestion": "DB-Driven Roles and Permissions",
   "lesson": "sec-authn-authz",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-1020",
@@ -13029,7 +13256,8 @@
   "difficulty": 2,
   "rawQuestion": "Secure Document Downloads by Owner",
   "lesson": "sec-authn-authz",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-1021",
@@ -13041,7 +13269,8 @@
   "difficulty": 3,
   "rawQuestion": "Safe Rotation of Third-Party Keys",
   "lesson": "sec-authn-authz",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-1022",
@@ -13053,7 +13282,8 @@
   "difficulty": 2,
   "rawQuestion": "Encrypting Service Traffic Over the WAN",
   "lesson": "sec-authn-authz",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-1023",
@@ -13065,7 +13295,8 @@
   "difficulty": 2,
   "rawQuestion": "One-Way Hashing of Identifiers",
   "lesson": "sec-authn-authz",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-1024",
@@ -13090,7 +13321,8 @@
   "difficulty": 3,
   "rawQuestion": "Scope-Limited Access with OAuth2",
   "lesson": "sec-jwt-oauth2",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-1026",
@@ -13102,7 +13334,8 @@
   "difficulty": 3,
   "rawQuestion": "Encrypting Config Secrets at Rest",
   "lesson": "sec-authn-authz",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-1027",
@@ -13114,7 +13347,8 @@
   "difficulty": 2,
   "rawQuestion": "Key Rotation for Encrypted Data",
   "lesson": "sec-authn-authz",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-1028",
@@ -13139,7 +13373,8 @@
   "difficulty": 3,
   "rawQuestion": "Preventing Command Injection in System Calls",
   "lesson": "sec-authn-authz",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-1030",
@@ -13151,7 +13386,8 @@
   "difficulty": 3,
   "rawQuestion": "Secure Exception and Error Handling",
   "lesson": "sec-authn-authz",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-1031",
@@ -13163,7 +13399,8 @@
   "difficulty": 3,
   "rawQuestion": "Adding Multi-Factor Authentication (MFA)",
   "lesson": "sec-authn-authz",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-1032",
@@ -13175,7 +13412,8 @@
   "difficulty": 3,
   "rawQuestion": "Defending Against Session Hijacking",
   "lesson": "sec-authn-authz",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-1033",
@@ -13187,7 +13425,8 @@
   "difficulty": 2,
   "rawQuestion": "Enforcing Security HTTP Headers",
   "lesson": "sec-authn-authz",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-1034",
@@ -13199,7 +13438,8 @@
   "difficulty": 2,
   "rawQuestion": "Protecting Against DoS with Malicious Payloads",
   "lesson": "sec-authn-authz",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-1035",
@@ -13211,7 +13451,8 @@
   "difficulty": 3,
   "rawQuestion": "Preventing Insecure Deserialization",
   "lesson": "sec-authn-authz",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-1036",
@@ -13223,7 +13464,8 @@
   "difficulty": 3,
   "rawQuestion": "Implementing Content Security Policy (CSP) for Java",
   "lesson": "sec-csrf-cors",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-1037",
@@ -13430,7 +13672,8 @@
   "difficulty": 2,
   "rawQuestion": "What is the role of Kubernetes in managing cloud-native Java",
   "lesson": "sec-authn-authz",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-1053",
@@ -13507,7 +13750,8 @@
   "difficulty": 2,
   "rawQuestion": "What is the role of CI/CD in deploying Java applications to the",
   "lesson": "sec-authn-authz",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-1059",
@@ -13727,7 +13971,8 @@
   "difficulty": 3,
   "rawQuestion": "How do Java applications handle security in multi-tenant cloud",
   "lesson": "sec-authn-authz",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-1076",
@@ -13752,7 +13997,8 @@
   "difficulty": 2,
   "rawQuestion": "How can Java applications implement OAuth 2.0 in cloud",
   "lesson": "sec-jwt-oauth2",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-1078",
@@ -13764,7 +14010,8 @@
   "difficulty": 2,
   "rawQuestion": "What is JWT, and how is it used in securing Java cloud",
   "lesson": "sec-jwt-oauth2",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-1079",
@@ -13776,7 +14023,8 @@
   "difficulty": 2,
   "rawQuestion": "How can Java applications securely manage secrets in the",
   "lesson": "sec-authn-authz",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-1080",
@@ -13788,7 +14036,8 @@
   "difficulty": 2,
   "rawQuestion": "How can Java applications implement data encryption in cloud",
   "lesson": "sec-authn-authz",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-1081",
@@ -13800,7 +14049,8 @@
   "difficulty": 2,
   "rawQuestion": "How do Java applications enforce HTTPS/TLS in cloud",
   "lesson": "sec-authn-authz",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-1082",
@@ -13812,7 +14062,8 @@
   "difficulty": 2,
   "rawQuestion": "How can Java applications use Role-Based Access Control",
   "lesson": "sec-authn-authz",
-  "dupOf": "src-0031"
+  "dupOf": "src-0031",
+  "covered": true
  },
  {
   "id": "src-1083",
@@ -13902,7 +14153,8 @@
   "difficulty": 2,
   "rawQuestion": "How can JVM tuning improve Java application performance in",
   "lesson": "jvm-memory",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-1090",
@@ -13914,7 +14166,8 @@
   "difficulty": 2,
   "rawQuestion": "How does garbage collection (GC) impact Java applications in",
   "lesson": "jvm-gc",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-1091",
@@ -14212,7 +14465,8 @@
   "difficulty": 3,
   "rawQuestion": "How can Java applications ensure data encryption at rest and in",
   "lesson": "sec-authn-authz",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-1114",
@@ -14913,7 +15167,8 @@
   "difficulty": 3,
   "rawQuestion": "Encrypting Traffic and Secrets in a Java Microservices",
   "lesson": "sec-authn-authz",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-1168",
@@ -15016,7 +15271,8 @@
   "difficulty": 3,
   "rawQuestion": "Secure AWS Access from Dockerized Java Services",
   "lesson": "sec-authn-authz",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-1176",
@@ -15054,7 +15310,8 @@
   "difficulty": 3,
   "rawQuestion": "End-to-End Data Encryption for a Java SaaS",
   "lesson": "sec-authn-authz",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-1179",
@@ -15235,7 +15492,8 @@
   "difficulty": 2,
   "rawQuestion": "Network Security in Cloud-Deployed Java Apps",
   "lesson": "sec-authn-authz",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-1193",
@@ -15793,7 +16051,8 @@
   "difficulty": 2,
   "rawQuestion": "How does Spring Boot handle application profiling?",
   "lesson": "jvm-dumps",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-1236",
@@ -15844,7 +16103,8 @@
   "difficulty": 2,
   "rawQuestion": "What is Spring Security, and how does it integrate with Spring Boot?",
   "lesson": "sec-filter-chain",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-1240",
@@ -15856,7 +16116,8 @@
   "difficulty": 2,
   "rawQuestion": "How does JWT authentication work in Spring Boot?",
   "lesson": "sec-jwt-oauth2",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-1241",
@@ -15868,7 +16129,8 @@
   "difficulty": 2,
   "rawQuestion": "What is OAuth2, and how is it implemented in Spring Security?",
   "lesson": "sec-jwt-oauth2",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-1242",
@@ -15880,7 +16142,8 @@
   "difficulty": 2,
   "rawQuestion": "What is CSRF protection in Spring Security, and how does it work?",
   "lesson": "sec-csrf-cors",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-1243",
@@ -15892,7 +16155,8 @@
   "difficulty": 2,
   "rawQuestion": "How does Spring Security handle role-based and method-level",
   "lesson": "sec-filter-chain",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-1244",
@@ -15904,7 +16168,8 @@
   "difficulty": 2,
   "rawQuestion": "What are filters in Spring Security, and how does the filter chain",
   "lesson": "sec-filter-chain",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-1245",
@@ -16176,7 +16441,8 @@
   "difficulty": 3,
   "rawQuestion": "How do you handle CORS in Spring Boot?",
   "lesson": "sec-csrf-cors",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-1266",
@@ -16578,7 +16844,8 @@
   "difficulty": 2,
   "rawQuestion": "What is the role of ApplicationContext in Spring and Spring Boot?",
   "lesson": "sec-authn-authz",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-1297",
@@ -16746,7 +17013,8 @@
   "difficulty": 1,
   "rawQuestion": "What is the role of ApplicationContext in Spring Boot?",
   "lesson": "sec-authn-authz",
-  "dupOf": "src-1296"
+  "dupOf": "src-1296",
+  "covered": true
  },
  {
   "id": "src-1310",
@@ -17122,7 +17390,8 @@
   "difficulty": 2,
   "rawQuestion": "Security Best Practices in Spring Boot",
   "lesson": "sec-authn-authz",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-1339",
@@ -17277,7 +17546,8 @@
   "difficulty": 2,
   "rawQuestion": "Difference Between Authentication and Authorization",
   "lesson": "sec-authn-authz",
-  "dupOf": "src-0901"
+  "dupOf": "src-0901",
+  "covered": true
  },
  {
   "id": "src-1351",
@@ -17289,7 +17559,8 @@
   "difficulty": 2,
   "rawQuestion": "JWT Best Practices in Spring Security",
   "lesson": "sec-jwt-oauth2",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-1352",
@@ -17301,7 +17572,8 @@
   "difficulty": 2,
   "rawQuestion": "OAuth2 and OpenID Connect in Spring Security",
   "lesson": "test-testcontainers",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-1353",
@@ -17313,7 +17585,8 @@
   "difficulty": 3,
   "rawQuestion": "Method-Level Security with Spring",
   "lesson": "sec-method-security",
-  "dupOf": "src-0545"
+  "dupOf": "src-0545",
+  "covered": true
  },
  {
   "id": "src-1354",
@@ -17325,7 +17598,8 @@
   "difficulty": 2,
   "rawQuestion": "CSRF Protection in Spring Security",
   "lesson": "sec-csrf-cors",
-  "dupOf": "src-1242"
+  "dupOf": "src-1242",
+  "covered": true
  },
  {
   "id": "src-1355",
@@ -17337,7 +17611,8 @@
   "difficulty": 2,
   "rawQuestion": "Session Management in Spring Security",
   "lesson": "sec-filter-chain",
-  "dupOf": "src-0895"
+  "dupOf": "src-0895",
+  "covered": true
  },
  {
   "id": "src-1356",
@@ -17362,7 +17637,8 @@
   "difficulty": 3,
   "rawQuestion": "Keycloak / Okta Integration with Spring Boot",
   "lesson": "sec-jwt-oauth2",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-1358",
@@ -17387,7 +17663,8 @@
   "difficulty": 2,
   "rawQuestion": "Password Hashing & User Authentication",
   "lesson": "sec-authn-authz",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-1360",
@@ -17399,7 +17676,8 @@
   "difficulty": 2,
   "rawQuestion": "Securing Application Secrets",
   "lesson": "sec-authn-authz",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-1361",
@@ -17424,7 +17702,8 @@
   "difficulty": 3,
   "rawQuestion": "Secure HTTP Headers",
   "lesson": "sec-authn-authz",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-1363",
@@ -17436,7 +17715,8 @@
   "difficulty": 3,
   "rawQuestion": "Auditing & Security Logging",
   "lesson": "sec-authn-authz",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-1364",
@@ -17448,7 +17728,8 @@
   "difficulty": 3,
   "rawQuestion": "Security Testing & Vulnerability Scans",
   "lesson": "sec-authn-authz",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-1365",
@@ -17460,7 +17741,8 @@
   "difficulty": 3,
   "rawQuestion": "Mutual TLS (mTLS) for Service-to-Service Security",
   "lesson": "sec-authn-authz",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-1366",
@@ -17485,7 +17767,8 @@
   "difficulty": 3,
   "rawQuestion": "SAML Authentication in Spring Boot",
   "lesson": "sec-jwt-oauth2",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-1368",
@@ -17497,7 +17780,8 @@
   "difficulty": 3,
   "rawQuestion": "API Gateway Security (Spring Cloud Gateway / Kong / NGINX)",
   "lesson": "sec-authn-authz",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-1369",
@@ -17509,7 +17793,8 @@
   "difficulty": 3,
   "rawQuestion": "Service Mesh Security (Istio / Envoy with Spring Boot)",
   "lesson": "sec-authn-authz",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-1370",
@@ -17521,7 +17806,8 @@
   "difficulty": 3,
   "rawQuestion": "Data Encryption in Spring Boot (At-Rest & In-Transit)",
   "lesson": "sec-authn-authz",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-1371",
@@ -17559,7 +17845,8 @@
   "difficulty": 3,
   "rawQuestion": "What’s your key rotation strategy (JWT, DB encryption, TLS)?",
   "lesson": "sec-jwt-oauth2",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-1374",
@@ -17584,7 +17871,8 @@
   "difficulty": 1,
   "rawQuestion": "How do you handle secret hygiene end-to-end (creation → usage →",
   "lesson": "sec-authn-authz",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-1376",
@@ -17596,7 +17884,8 @@
   "difficulty": 2,
   "rawQuestion": "What does “provable” security look like in CI/CD for Spring Boot?",
   "lesson": "sec-authn-authz",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-1377",
@@ -22158,7 +22447,8 @@
   "difficulty": 2,
   "rawQuestion": "Testing a REST API",
   "lesson": "test-slices",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-1728",
@@ -22352,7 +22642,8 @@
   "difficulty": 3,
   "rawQuestion": "Securing REST APIs with Spring Security",
   "lesson": "sec-filter-chain",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-1743",
@@ -22403,7 +22694,8 @@
   "difficulty": 2,
   "rawQuestion": "Global CORS Configuration in Spring Boot",
   "lesson": "sec-csrf-cors",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-1747",
@@ -22441,7 +22733,8 @@
   "difficulty": 2,
   "rawQuestion": "Role-Based Access Control (RBAC)",
   "lesson": "sec-authn-authz",
-  "dupOf": "src-0031"
+  "dupOf": "src-0031",
+  "covered": true
  },
  {
   "id": "src-1750",
@@ -23012,7 +23305,8 @@
   "difficulty": 3,
   "rawQuestion": "JWT Auth (Stateless Security)",
   "lesson": "sec-jwt-oauth2",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-1794",
@@ -23076,7 +23370,8 @@
   "difficulty": 2,
   "rawQuestion": "@DataJpaTest with H2 for Repository Tests",
   "lesson": "test-testcontainers",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-1799",
@@ -23244,7 +23539,8 @@
   "difficulty": 3,
   "rawQuestion": "Securing APIs with JWT (Stateless Authentication)",
   "lesson": "sec-jwt-oauth2",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-1812",
@@ -23256,7 +23552,8 @@
   "difficulty": 2,
   "rawQuestion": "Method-Level Security with @PreAuthorize",
   "lesson": "sec-method-security",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-1813",
@@ -23268,7 +23565,8 @@
   "difficulty": 3,
   "rawQuestion": "Implementing CSRF Protection for Web Forms",
   "lesson": "sec-csrf-cors",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-1814",
@@ -23280,7 +23578,8 @@
   "difficulty": 3,
   "rawQuestion": "OAuth2 Login with Google/GitHub",
   "lesson": "test-testcontainers",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-1815",
@@ -23292,7 +23591,8 @@
   "difficulty": 3,
   "rawQuestion": "Refresh Token Flow with JWT",
   "lesson": "sec-jwt-oauth2",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-1816",
@@ -23304,7 +23604,8 @@
   "difficulty": 2,
   "rawQuestion": "Custom Authentication Provider",
   "lesson": "sec-authn-authz",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-1817",
@@ -23316,7 +23617,8 @@
   "difficulty": 3,
   "rawQuestion": "Enabling HTTPS and Security Headers",
   "lesson": "sec-csrf-cors",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-1818",
@@ -23328,7 +23630,8 @@
   "difficulty": 3,
   "rawQuestion": "Multi-Factor Authentication (MFA)",
   "lesson": "sec-authn-authz",
-  "dupOf": "src-0914"
+  "dupOf": "src-0914",
+  "covered": true
  },
  {
   "id": "src-1819",
@@ -23353,7 +23656,8 @@
   "difficulty": 3,
   "rawQuestion": "Role Hierarchies in RBAC",
   "lesson": "sec-authn-authz",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-1821",
@@ -23469,7 +23773,8 @@
   "difficulty": 3,
   "rawQuestion": "Secure Service-to-Service Communication with",
   "lesson": "sec-authn-authz",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-1830",
@@ -23962,7 +24267,8 @@
   "difficulty": 2,
   "rawQuestion": "Bytecode Enhancement & Dirty Tracking (optimize",
   "lesson": "jvm-memory",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-1868",
@@ -24013,7 +24319,8 @@
   "difficulty": 2,
   "rawQuestion": "Testing Repositories Fast & Realistic (H2 +",
   "lesson": "test-testcontainers",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-1872",
@@ -24493,7 +24800,8 @@
   "difficulty": 3,
   "rawQuestion": "Reactive Security with JWT (secure WebFlux",
   "lesson": "sec-jwt-oauth2",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-1909",
@@ -24583,7 +24891,8 @@
   "difficulty": 1,
   "rawQuestion": "Upload Spring Boot JAR to EC2",
   "lesson": "jvm-classloading",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-1916",
@@ -24621,7 +24930,8 @@
   "difficulty": 1,
   "rawQuestion": "Connecting EC2 → RDS (Securely)",
   "lesson": "sec-authn-authz",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-1919",
@@ -24789,7 +25099,8 @@
   "difficulty": 1,
   "rawQuestion": "Image Layers – Docker’s Secret Sauce",
   "lesson": "sec-authn-authz",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-1932",
@@ -24801,7 +25112,8 @@
   "difficulty": 1,
   "rawQuestion": "The Role of Namespaces and cgroups",
   "lesson": "sec-authn-authz",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-1933",
@@ -24969,7 +25281,8 @@
   "difficulty": 2,
   "rawQuestion": "Parameterized constructor, Merchandise(title, unit price)",
   "lesson": "test-slices",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-1946",
@@ -25189,7 +25502,8 @@
   "difficulty": 3,
   "rawQuestion": "Modules with common interface - FinanceModule vs",
   "lesson": "jvm-classloading",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-1963",
@@ -25370,7 +25684,8 @@
   "difficulty": 3,
   "rawQuestion": "Bank; hide balances, expose secure view method",
   "lesson": "sec-authn-authz",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-1977",
@@ -25525,7 +25840,8 @@
   "difficulty": 3,
   "rawQuestion": "Enterprise modules; FinanceModule & LogisticsModule",
   "lesson": "jvm-classloading",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-1989",
@@ -26720,7 +27036,8 @@
   "difficulty": 2,
   "rawQuestion": "What is Garbage Collection in Java? How does it work internally?",
   "lesson": "jvm-gc",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2081",
@@ -28240,7 +28557,8 @@
   "difficulty": 2,
   "rawQuestion": "Ensure JVM waits for critical work before exit",
   "lesson": "jvm-memory",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2198",
@@ -28902,7 +29220,8 @@
   "difficulty": 3,
   "rawQuestion": "What are the performance implications of using exceptions in",
   "lesson": "jvm-memory",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2249",
@@ -29278,7 +29597,8 @@
   "difficulty": 1,
   "rawQuestion": "What is the difference between final, finally, and finalize() in",
   "lesson": "jvm-leaks",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2278",
@@ -30031,7 +30351,8 @@
   "difficulty": 1,
   "rawQuestion": "What is the role of the URL class in Java?",
   "lesson": "sec-authn-authz",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2336",
@@ -30108,7 +30429,8 @@
   "difficulty": 3,
   "rawQuestion": "How do you implement SSL/TLS encryption for a Java server?",
   "lesson": "sec-authn-authz",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2342",
@@ -30185,7 +30507,8 @@
   "difficulty": 3,
   "rawQuestion": "How do you implement client authentication in an HTTPS",
   "lesson": "sec-authn-authz",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2348",
@@ -30197,7 +30520,8 @@
   "difficulty": 1,
   "rawQuestion": "How can you implement basic authentication in Java HTTP",
   "lesson": "sec-authn-authz",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2349",
@@ -30521,7 +30845,8 @@
   "difficulty": 3,
   "rawQuestion": "How does Java support secure networking (SSL/TLS)?",
   "lesson": "sec-authn-authz",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2374",
@@ -30559,7 +30884,8 @@
   "difficulty": 3,
   "rawQuestion": "What are the performance considerations when building Java",
   "lesson": "jvm-memory",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2377",
@@ -30649,7 +30975,8 @@
   "difficulty": 3,
   "rawQuestion": "Extra encryption layer for sensitive healthcare records",
   "lesson": "sec-authn-authz",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2384",
@@ -30713,7 +31040,8 @@
   "difficulty": 3,
   "rawQuestion": "Debugging SSL handshake in a banking application",
   "lesson": "sec-authn-authz",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2389",
@@ -30881,7 +31209,8 @@
   "difficulty": 3,
   "rawQuestion": "Mutual TLS (client-auth) for a banking client",
   "lesson": "sec-authn-authz",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2402",
@@ -31114,7 +31443,8 @@
   "difficulty": 2,
   "rawQuestion": "Calling a weather API with API key authentication",
   "lesson": "sec-authn-authz",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2420",
@@ -31126,7 +31456,8 @@
   "difficulty": 2,
   "rawQuestion": "Mutual TLS (client cert) to a secure enterprise server",
   "lesson": "sec-authn-authz",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2421",
@@ -31294,7 +31625,8 @@
   "difficulty": 3,
   "rawQuestion": "Connecting to a test server with a self-signed SSL",
   "lesson": "sec-authn-authz",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2434",
@@ -31462,7 +31794,8 @@
   "difficulty": 3,
   "rawQuestion": "Restricting SSL/TLS protocols and ciphers",
   "lesson": "sec-authn-authz",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2447",
@@ -31565,7 +31898,8 @@
   "difficulty": 3,
   "rawQuestion": "Secure WebSocket with mutual TLS",
   "lesson": "sec-authn-authz",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2455",
@@ -31590,7 +31924,8 @@
   "difficulty": 2,
   "rawQuestion": "Simulating many clients for load testing",
   "lesson": "test-slices",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2457",
@@ -33201,7 +33536,8 @@
   "difficulty": 2,
   "rawQuestion": "Tracking stock price updates with earliest and latest",
   "lesson": "test-slices",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2581",
@@ -33551,7 +33887,8 @@
   "difficulty": 2,
   "rawQuestion": "Updating elements during traversal",
   "lesson": "sec-authn-authz",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2608",
@@ -34993,7 +35330,8 @@
   "difficulty": 2,
   "rawQuestion": "What are the performance implications of string concatenation",
   "lesson": "jvm-memory",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2719",
@@ -35239,7 +35577,8 @@
   "difficulty": 1,
   "rawQuestion": "Memory Management & Garbage Collection",
   "lesson": "jvm-gc",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2738",
@@ -35251,7 +35590,8 @@
   "difficulty": 2,
   "rawQuestion": "JVM Architecture",
   "lesson": "jvm-memory",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2739",
@@ -35263,7 +35603,8 @@
   "difficulty": 1,
   "rawQuestion": "Performance Optimization",
   "lesson": "jvm-memory",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2740",
@@ -35301,7 +35642,8 @@
   "difficulty": 2,
   "rawQuestion": "What are Java Modules (introduced in Java 9)?",
   "lesson": "jvm-classloading",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2743",
@@ -35391,7 +35733,8 @@
   "difficulty": 2,
   "rawQuestion": "What are Enhanced Pseudo-Random Number Generators in",
   "lesson": "jvm-memory",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2750",
@@ -35429,7 +35772,8 @@
   "difficulty": 2,
   "rawQuestion": "What are Module Import Declarations in Java (introduced in",
   "lesson": "jvm-classloading",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2753",
@@ -35493,7 +35837,8 @@
   "difficulty": 3,
   "rawQuestion": "How do you optimize JVM performance through JVM Tuning?",
   "lesson": "jvm-memory",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2758",
@@ -35505,7 +35850,8 @@
   "difficulty": 3,
   "rawQuestion": "How do custom ClassLoaders enhance application security and",
   "lesson": "jvm-classloading",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2759",
@@ -35517,7 +35863,8 @@
   "difficulty": 1,
   "rawQuestion": "What are the main components of JVM Garbage Collection, and",
   "lesson": "jvm-gc",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2760",
@@ -35529,7 +35876,8 @@
   "difficulty": 2,
   "rawQuestion": "How do Java Modules improve dependency management in",
   "lesson": "jvm-classloading",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2761",
@@ -35619,7 +35967,8 @@
   "difficulty": 3,
   "rawQuestion": "How does JVM handle memory fragmentation, and how can it",
   "lesson": "jvm-memory",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2768",
@@ -35644,7 +35993,8 @@
   "difficulty": 3,
   "rawQuestion": "How do you debug ClassLoader issues in Java applications?",
   "lesson": "jvm-classloading",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2770",
@@ -35695,7 +36045,8 @@
   "difficulty": 3,
   "rawQuestion": "What are the limitations of the Foreign Function and Memory",
   "lesson": "jvm-memory",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2774",
@@ -35720,7 +36071,8 @@
   "difficulty": 3,
   "rawQuestion": "How do you handle deserialization security with context-",
   "lesson": "sec-authn-authz",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2776",
@@ -35745,7 +36097,8 @@
   "difficulty": 3,
   "rawQuestion": "How would you tune Garbage Collection for a low-latency",
   "lesson": "jvm-gc",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2778",
@@ -35757,7 +36110,8 @@
   "difficulty": 2,
   "rawQuestion": "How would you tune Garbage Collection for a batch-processing",
   "lesson": "jvm-gc",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2779",
@@ -35795,7 +36149,8 @@
   "difficulty": 3,
   "rawQuestion": "Compare G1GC, ZGC, and Shenandoah in terms of their",
   "lesson": "jvm-g1-zgc",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2782",
@@ -35807,7 +36162,8 @@
   "difficulty": 3,
   "rawQuestion": "What is escape analysis, and how does it reduce GC pressure?",
   "lesson": "jvm-gc",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2783",
@@ -35858,7 +36214,8 @@
   "difficulty": 2,
   "rawQuestion": "How does JIT compilation improve performance in the JVM?",
   "lesson": "jvm-memory",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2787",
@@ -35870,7 +36227,8 @@
   "difficulty": 3,
   "rawQuestion": "What is escape analysis, and how does it optimize object",
   "lesson": "jvm-memory",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2788",
@@ -35882,7 +36240,8 @@
   "difficulty": 3,
   "rawQuestion": "What are safepoints in the JVM, and why can they impact",
   "lesson": "jvm-memory",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2789",
@@ -35920,7 +36279,8 @@
   "difficulty": 3,
   "rawQuestion": "How do you implement a plugin system using custom",
   "lesson": "jvm-memory",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2792",
@@ -35932,7 +36292,8 @@
   "difficulty": 3,
   "rawQuestion": "How would you prevent classpath conflicts in large enterprise",
   "lesson": "jvm-classloading",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2793",
@@ -35944,7 +36305,8 @@
   "difficulty": 1,
   "rawQuestion": "What problem does the Java Module System solve compared to",
   "lesson": "jvm-classloading",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2794",
@@ -35956,7 +36318,8 @@
   "difficulty": 3,
   "rawQuestion": "How would you migrate a legacy monolith to Java modules?",
   "lesson": "jvm-classloading",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2795",
@@ -36085,7 +36448,8 @@
   "difficulty": 3,
   "rawQuestion": "How does MemorySegment in FFM ensure safety compared to",
   "lesson": "jvm-memory",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2805",
@@ -36162,7 +36526,8 @@
   "difficulty": 3,
   "rawQuestion": "What is the difference between global and context-specific",
   "lesson": "jvm-memory",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2811",
@@ -36174,7 +36539,8 @@
   "difficulty": 3,
   "rawQuestion": "How would primitive classes improve a high-performance",
   "lesson": "jvm-memory",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2812",
@@ -36199,7 +36565,8 @@
   "difficulty": 2,
   "rawQuestion": "How do module import declarations simplify large modular",
   "lesson": "jvm-classloading",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2814",
@@ -36211,7 +36578,8 @@
   "difficulty": 2,
   "rawQuestion": "How do requires and import differ in Java modules?",
   "lesson": "jvm-classloading",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2815",
@@ -36223,7 +36591,8 @@
   "difficulty": 3,
   "rawQuestion": "Tuning GC for a bursty, low-latency e-commerce",
   "lesson": "jvm-g1-zgc",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2816",
@@ -36248,7 +36617,8 @@
   "difficulty": 3,
   "rawQuestion": "JVM on constrained edge devices (smart meters)",
   "lesson": "jvm-memory",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2818",
@@ -36260,7 +36630,8 @@
   "difficulty": 3,
   "rawQuestion": "Custom class loading with cyclic plugin references",
   "lesson": "jvm-classloading",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2819",
@@ -36272,7 +36643,8 @@
   "difficulty": 3,
   "rawQuestion": "Using JPMS for a service-oriented payments codebase",
   "lesson": "jvm-classloading",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2820",
@@ -36349,7 +36721,8 @@
   "difficulty": 3,
   "rawQuestion": "Modularizing a university management system with",
   "lesson": "jvm-memory",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2826",
@@ -36465,7 +36838,8 @@
   "difficulty": 3,
   "rawQuestion": "GC tuning for a live sports-streaming analytics app",
   "lesson": "jvm-g1-zgc",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2835",
@@ -36477,7 +36851,8 @@
   "difficulty": 3,
   "rawQuestion": "Simplifying heterogeneous payload handling with",
   "lesson": "jvm-memory",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2836",
@@ -36502,7 +36877,8 @@
   "difficulty": 3,
   "rawQuestion": "Breaking dependency cycles in a modular travel",
   "lesson": "jvm-memory",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2838",
@@ -36527,7 +36903,8 @@
   "difficulty": 3,
   "rawQuestion": "Preventing insecure deserialization in a loan-",
   "lesson": "sec-authn-authz",
-  "dupOf": "src-1035"
+  "dupOf": "src-1035",
+  "covered": true
  },
  {
   "id": "src-2840",
@@ -36552,7 +36929,8 @@
   "difficulty": 3,
   "rawQuestion": "Scalable random number generation for online",
   "lesson": "jvm-memory",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2842",
@@ -36577,7 +36955,8 @@
   "difficulty": 2,
   "rawQuestion": "Replacing verbose DTOs in a logistics platform",
   "lesson": "jvm-memory",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2844",
@@ -36589,7 +36968,8 @@
   "difficulty": 3,
   "rawQuestion": "Accelerating graph algorithms with SIMD",
   "lesson": "jvm-memory",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2845",
@@ -36614,7 +36994,8 @@
   "difficulty": 3,
   "rawQuestion": "Adding runtime behavior in a plugin-based CMS",
   "lesson": "jvm-g1-zgc",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2847",
@@ -36678,7 +37059,8 @@
   "difficulty": 3,
   "rawQuestion": "Securing service-to-service calls with JWT",
   "lesson": "sec-jwt-oauth2",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2852",
@@ -36716,7 +37098,8 @@
   "difficulty": 3,
   "rawQuestion": "Tuning GC for a bursty, low-latency e-commerce",
   "lesson": "jvm-g1-zgc",
-  "dupOf": "src-2815"
+  "dupOf": "src-2815",
+  "covered": true
  },
  {
   "id": "src-2855",
@@ -36728,7 +37111,8 @@
   "difficulty": 3,
   "rawQuestion": "JVM on constrained edge devices (smart meters)",
   "lesson": "jvm-memory",
-  "dupOf": "src-2817"
+  "dupOf": "src-2817",
+  "covered": true
  },
  {
   "id": "src-2856",
@@ -36766,7 +37150,8 @@
   "difficulty": 3,
   "rawQuestion": "Custom class loading with cyclic plugin references",
   "lesson": "jvm-classloading",
-  "dupOf": "src-2818"
+  "dupOf": "src-2818",
+  "covered": true
  },
  {
   "id": "src-2859",
@@ -36778,7 +37163,8 @@
   "difficulty": 3,
   "rawQuestion": "Using Java Platform Modules (JPMS) for a service-",
   "lesson": "jvm-classloading",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2860",
@@ -36855,7 +37241,8 @@
   "difficulty": 3,
   "rawQuestion": "Modularizing a university management system with",
   "lesson": "jvm-memory",
-  "dupOf": "src-2825"
+  "dupOf": "src-2825",
+  "covered": true
  },
  {
   "id": "src-2866",
@@ -36971,7 +37358,8 @@
   "difficulty": 3,
   "rawQuestion": "GC tuning for a live sports-streaming analytics app",
   "lesson": "jvm-g1-zgc",
-  "dupOf": "src-2834"
+  "dupOf": "src-2834",
+  "covered": true
  },
  {
   "id": "src-2875",
@@ -36983,7 +37371,8 @@
   "difficulty": 3,
   "rawQuestion": "Simplifying heterogeneous payload handling with",
   "lesson": "jvm-memory",
-  "dupOf": "src-2835"
+  "dupOf": "src-2835",
+  "covered": true
  },
  {
   "id": "src-2876",
@@ -37008,7 +37397,8 @@
   "difficulty": 3,
   "rawQuestion": "Breaking dependency cycles in a modular travel",
   "lesson": "jvm-memory",
-  "dupOf": "src-2837"
+  "dupOf": "src-2837",
+  "covered": true
  },
  {
   "id": "src-2878",
@@ -37033,7 +37423,8 @@
   "difficulty": 3,
   "rawQuestion": "Preventing insecure deserialization in a loan-",
   "lesson": "sec-authn-authz",
-  "dupOf": "src-1035"
+  "dupOf": "src-1035",
+  "covered": true
  },
  {
   "id": "src-2880",
@@ -37058,7 +37449,8 @@
   "difficulty": 3,
   "rawQuestion": "Scalable random number generation for online",
   "lesson": "jvm-memory",
-  "dupOf": "src-2841"
+  "dupOf": "src-2841",
+  "covered": true
  },
  {
   "id": "src-2882",
@@ -37083,7 +37475,8 @@
   "difficulty": 3,
   "rawQuestion": "Replacing verbose DTOs in a logistics platform",
   "lesson": "jvm-memory",
-  "dupOf": "src-2843"
+  "dupOf": "src-2843",
+  "covered": true
  },
  {
   "id": "src-2884",
@@ -37095,7 +37488,8 @@
   "difficulty": 3,
   "rawQuestion": "Accelerating graph algorithms with SIMD",
   "lesson": "jvm-memory",
-  "dupOf": "src-2844"
+  "dupOf": "src-2844",
+  "covered": true
  },
  {
   "id": "src-2885",
@@ -37120,7 +37514,8 @@
   "difficulty": 3,
   "rawQuestion": "Adding runtime behavior in a plugin-based CMS",
   "lesson": "jvm-g1-zgc",
-  "dupOf": "src-2846"
+  "dupOf": "src-2846",
+  "covered": true
  },
  {
   "id": "src-2887",
@@ -37184,7 +37579,8 @@
   "difficulty": 3,
   "rawQuestion": "Securing service-to-service calls with JWT",
   "lesson": "sec-jwt-oauth2",
-  "dupOf": "src-2851"
+  "dupOf": "src-2851",
+  "covered": true
  },
  {
   "id": "src-2892",
@@ -37222,7 +37618,8 @@
   "difficulty": 3,
   "rawQuestion": "Calling native libraries with the Foreign Function &",
   "lesson": "jvm-memory",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2895",
@@ -37247,7 +37644,8 @@
   "difficulty": 3,
   "rawQuestion": "Primitive classes for telemetry data (JDK 23)",
   "lesson": "jvm-memory",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2897",
@@ -37272,7 +37670,8 @@
   "difficulty": 3,
   "rawQuestion": "Module import declarations in large codebases (JDK",
   "lesson": "jvm-classloading",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2899",
@@ -37284,7 +37683,8 @@
   "difficulty": 3,
   "rawQuestion": "JVM performance tuning with escape analysis",
   "lesson": "jvm-memory",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2900",
@@ -37296,7 +37696,8 @@
   "difficulty": 3,
   "rawQuestion": "Diagnosing latency spikes caused by safepoints",
   "lesson": "jvm-memory",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2901",
@@ -37308,7 +37709,8 @@
   "difficulty": 3,
   "rawQuestion": "Advanced module usage with services and reflection",
   "lesson": "jvm-classloading",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2902",
@@ -37320,7 +37722,8 @@
   "difficulty": 3,
   "rawQuestion": "ClassLoader conflicts and split-package resolution",
   "lesson": "jvm-classloading",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2903",
@@ -37644,7 +38047,8 @@
   "difficulty": 3,
   "rawQuestion": "What is memory-mapped file I/O in Java NIO, and when is it useful?",
   "lesson": "jvm-memory",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2928",
@@ -37708,7 +38112,8 @@
   "difficulty": 3,
   "rawQuestion": "What are the security considerations when deserializing objects in",
   "lesson": "sec-authn-authz",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2933",
@@ -37785,7 +38190,8 @@
   "difficulty": 3,
   "rawQuestion": "How can you create a custom ObjectOutputFilter for secure",
   "lesson": "sec-authn-authz",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2939",
@@ -38044,7 +38450,8 @@
   "difficulty": 3,
   "rawQuestion": "What are some practical use cases of Memory-Mapped Files in Java",
   "lesson": "jvm-memory",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2959",
@@ -38121,7 +38528,8 @@
   "difficulty": 3,
   "rawQuestion": "What socket/channel options matter for performance tuning in NIO",
   "lesson": "jvm-memory",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2965",
@@ -38211,7 +38619,8 @@
   "difficulty": 3,
   "rawQuestion": "How do you prevent path traversal bugs when handling user-supplied",
   "lesson": "sec-authn-authz",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2972",
@@ -38275,7 +38684,8 @@
   "difficulty": 2,
   "rawQuestion": "How do you design an I/O abstraction that’s easy to unit test?",
   "lesson": "test-slices",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2977",
@@ -38378,7 +38788,8 @@
   "difficulty": 3,
   "rawQuestion": "Can you combine zero-copy (transferTo/From) with TLS, and what are",
   "lesson": "sec-authn-authz",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2985",
@@ -38429,7 +38840,8 @@
   "difficulty": 3,
   "rawQuestion": "How do you handle very large memory-mapped files safely (Windows",
   "lesson": "jvm-memory",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2989",
@@ -38441,7 +38853,8 @@
   "difficulty": 3,
   "rawQuestion": "How can you reduce GC pressure in high-throughput NIO apps (buffer",
   "lesson": "jvm-gc",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-2990",
@@ -38856,7 +39269,8 @@
   "difficulty": 3,
   "rawQuestion": "Streaming very large JSON with Jackson (token-by-",
   "lesson": "sec-jwt-oauth2",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-3022",
@@ -38907,7 +39321,8 @@
   "difficulty": 3,
   "rawQuestion": "Encrypting sensitive files at rest and decrypting on",
   "lesson": "sec-authn-authz",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-3026",
@@ -39023,7 +39438,8 @@
   "difficulty": 1,
   "rawQuestion": "Why is Java a Platform-Independent Language?",
   "lesson": "jvm-memory",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-3035",
@@ -39035,7 +39451,8 @@
   "difficulty": 1,
   "rawQuestion": "How does JVM works",
   "lesson": "jvm-memory",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-3036",
@@ -39047,7 +39464,8 @@
   "difficulty": 1,
   "rawQuestion": "Describe the difference between JDK, JRE, and JVM.",
   "lesson": "jvm-memory",
-  "dupOf": "src-0062"
+  "dupOf": "src-0062",
+  "covered": true
  },
  {
   "id": "src-3037",
@@ -39059,7 +39477,8 @@
   "difficulty": 1,
   "rawQuestion": "JDK: Java Development Kit (JDK) is a software development kit used to develop and",
   "lesson": "jvm-memory",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-3040",
@@ -39071,7 +39490,8 @@
   "difficulty": 1,
   "rawQuestion": "What is the role of the ClassLoader?",
   "lesson": "jvm-classloading",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-3041",
@@ -39083,7 +39503,8 @@
   "difficulty": 1,
   "rawQuestion": "What is the difference between a path and a classpath in Java?",
   "lesson": "jvm-classloading",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-3042",
@@ -39147,7 +39568,8 @@
   "difficulty": 1,
   "rawQuestion": "What is bytecode in the context of Java?",
   "lesson": "jvm-memory",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-3047",
@@ -39159,7 +39581,8 @@
   "difficulty": 1,
   "rawQuestion": "How does garbage collection work in Java?",
   "lesson": "jvm-gc",
-  "dupOf": "src-2080"
+  "dupOf": "src-2080",
+  "covered": true
  },
  {
   "id": "src-3048",
@@ -39340,7 +39763,8 @@
   "difficulty": 1,
   "rawQuestion": "What is finalize method? How do you override it?",
   "lesson": "jvm-leaks",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-3062",
@@ -40119,7 +40543,8 @@
   "difficulty": 1,
   "rawQuestion": "Why do we import HttpServlet? What does it do?",
   "lesson": "sec-authn-authz",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-3122",
@@ -40209,7 +40634,8 @@
   "difficulty": 1,
   "rawQuestion": "What is the role of ServletRequest and HttpServletRequest?",
   "lesson": "sec-authn-authz",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-3129",
@@ -40351,7 +40777,8 @@
   "difficulty": 1,
   "rawQuestion": "What is the role of session management in JSP?",
   "lesson": "sec-authn-authz",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-3140",
@@ -40454,7 +40881,8 @@
   "difficulty": 1,
   "rawQuestion": "What is the role of the response object in JSP?",
   "lesson": "sec-authn-authz",
-  "dupOf": null
+  "dupOf": null,
+  "covered": true
  },
  {
   "id": "src-3148",

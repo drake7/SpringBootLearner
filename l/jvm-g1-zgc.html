@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>G1, ZGC and choosing a collector · SpringBootJavaInterviewPrep</title>
+<meta name="description" content="G1 and ZGC in Java 25: G1 regions, pause goal, concurrent marking, mixed collections and humongous objects; generational ZGC with concurrent relocation, load barriers and allocation stalls; and how to choose a collector, including the Serial GC default in small containers.">
+<link rel="canonical" href="https://javaspringinterviewprep.vercel.app/l/jvm-g1-zgc">
+<meta name="theme-color" content="#f7f8fa">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231d5fd1'/%3E%3Ctext x='16' y='22' font-size='16' text-anchor='middle' fill='white' font-family='monospace'%3E%7B%7D%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="/assets/style.css">
+<script type="module" src="/assets/app.js"></script>
+</head>
+<body>
+<a class="skip" href="#app">Skip to content</a>
+<header class="top">
+  <a class="brand" href="/"><span class="logo" aria-hidden="true">{}</span> SpringBootJavaInterviewPrep</a>
+  <div id="stats" class="stats"></div>
+</header>
+<main id="app" tabindex="-1">
+<!--ssr-->
+<p><a href="/c/jvm">4. JVM and memory</a></p>
+<h1>G1, ZGC and choosing a collector</h1>
+<h2>Say it first</h2>
+<blockquote>G1 is the default and fits most services. It splits the heap into equal regions, collects young regions in short evacuation pauses, and sizes its work to a pause goal of 200 ms by default. When the old generation fills, it marks concurrently and then cleans the old regions with the most garbage in mixed collections. The main trap is humongous objects, anything half a region or larger, which can fragment the heap and force full GCs, so I stream big payloads. When pauses must be tiny, I use ZGC, which is generational by default now and does marking and compaction concurrently with load barriers, giving sub-millisecond pauses. It costs CPU and headroom, and if the heap is too tight you get allocation stalls instead of pauses. I always log which collector is running, because small containers can silently get Serial GC.</blockquote>
+<h2>Code</h2>
+<h3>Tuning G1</h3><pre><code>-XX:+UseG1GC -Xmn2g -XX:NewRatio=2 -XX:MaxGCPauseMillis=50
+# -Xmn overrides G1&#39;s adaptive sizing, so it can no longer meet the pause goal</code></pre><pre><code>-XX:MaxRAMPercentage=75
+-XX:MaxGCPauseMillis=100
+-Xlog:gc*:file=/logs/gc.log</code></pre>
+<h3>Comparing collectors</h3><pre><code>            Pauses           CPU overhead   Heap headroom   Best for
+Serial      long             lowest         small           tiny containers
+Parallel    long             low            normal          batch throughput
+G1          ~goal (200 ms)   moderate       normal          most services
+ZGC         &lt; 1 ms           higher         more            latency-critical</code></pre>
+<h3>What to watch</h3><pre><code>G1:  &quot;Pause Full&quot;, &quot;To-space exhausted&quot;, humongous allocation counts
+ZGC: &quot;Allocation Stall&quot;, GC CPU time, heap usage at cycle start
+All: GC time as % of wall time, p99 latency vs pause times</code></pre>
+<h2>Things candidates get wrong</h2>
+<ol><li><p><strong>Myth:</strong> MaxGCPauseMillis guarantees the pause time.</p><p><strong>Correction:</strong> It is a goal. G1 adapts to try to meet it, but a large live set or humongous churn can still cause long pauses.</p></li><li><p><strong>Myth:</strong> ZGC has no downsides.</p><p><strong>Correction:</strong> It uses more CPU and needs heap headroom; without it, threads hit allocation stalls.</p></li><li><p><strong>Myth:</strong> Setting -Xmn helps G1.</p><p><strong>Correction:</strong> A fixed young size stops G1 from adapting to the pause goal.</p></li><li><p><strong>Myth:</strong> The JVM always uses G1 unless told otherwise.</p><p><strong>Correction:</strong> On machines or containers with very little CPU or memory, ergonomics picks Serial GC.</p></li></ol>
+<h2>Follow-up questions</h2>
+<details><summary>How do you decide between G1 and ZGC?</summary><p>Start with G1. Switch to ZGC when measured GC pauses break a latency target and you can spare CPU and memory, then compare p99 under load.</p></details>
+<details><summary>What is the region size in G1?</summary><p>A power of two between 1 MB and a larger maximum, chosen from the heap size; it can be set with G1HeapRegionSize.</p></details>
+<details><summary>What is Shenandoah?</summary><p>Another concurrent low-pause collector in OpenJDK, similar in goal to ZGC, with a different design.</p></details>
+<details><summary>Why is a GC log better than heap graphs from metrics?</summary><p>It records each collection&#39;s type, cause, before and after sizes and pause, so you can match pauses to slow requests exactly.</p></details>
+<p>The interactive demo and scored review load with JavaScript.</p>
+<!--/ssr-->
+</main>
+<noscript><p class="wrap">The interactive demos need JavaScript. The lesson text above still works without it.</p></noscript>
+<footer class="foot"><p>Progress stays in your browser.</p></footer>
+</body>
+</html>

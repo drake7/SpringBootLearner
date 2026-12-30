@@ -1,0 +1,8 @@
+---
+import Default from '@astrojs/starlight/components/SiteTitle.astro';
+---
+<div class="titles"><Default /><a href="/">All courses</a></div>
+<style>
+  .titles { display: flex; align-items: center; gap: 1rem; min-width: 0; }
+  .titles > a { font-size: var(--sl-text-sm); white-space: nowrap; color: var(--sl-color-text-accent); }
+</style>

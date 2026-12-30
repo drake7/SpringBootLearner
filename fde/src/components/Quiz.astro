@@ -1,0 +1,48 @@
+---
+// questions: [{ q, code?, options: [], answer: index, why }]
+const { questions } = Astro.props;
+---
+<div class="quiz not-content" data-total={questions.length}>
+  <p class="score" role="status">0 of {questions.length} answered</p>
+  {questions.map((x, i) => (
+    <fieldset data-answer={x.answer}>
+      <legend>{i + 1}. {x.q}</legend>
+      {x.code && <pre><code>{x.code}</code></pre>}
+      {x.options.map((o) => <button class="ctl opt">{o}</button>)}
+      <p class="why" hidden>{x.why}</p>
+    </fieldset>
+  ))}
+  <button class="ctl reset">Start again</button>
+</div>
+<style>
+  .score { color: var(--sl-color-gray-2); position: sticky; top: var(--sl-nav-height); background: var(--sl-color-bg); padding: .75rem 0; z-index: 1; }
+  fieldset { border: 0; border-top: 1px solid var(--sl-color-gray-5); padding: 1.25rem 0; margin: 0; }
+  legend { float: left; width: 100%; font-weight: 600; color: var(--sl-color-white); margin-bottom: .75rem; }
+  legend + * { clear: both; }
+  pre { background: var(--sl-color-gray-6); padding: .75rem 1rem; border-radius: .4rem; margin-bottom: .75rem; overflow-x: auto; font-size: var(--sl-text-sm); }
+  .opt { display: block; width: 100%; text-align: left; margin-bottom: .5rem; }
+  .opt:disabled { cursor: default; color: var(--sl-color-gray-2); }
+  .opt.right { border-color: var(--good); color: var(--good); }
+  .opt.wrong { border-color: var(--warn); color: var(--warn); }
+  .why { margin-top: .75rem; }
+</style>
+<script>
+  document.querySelectorAll<HTMLElement>('.quiz').forEach((quiz) => {
+    let answered = 0, right = 0;
+    const total = Number(quiz.dataset.total);
+    const score = quiz.querySelector('.score')!;
+    const say = () => score.textContent = answered ? `${right} right, ${answered} of ${total} answered` : `0 of ${total} answered`;
+    const sets = quiz.querySelectorAll<HTMLElement>('fieldset');
+    sets.forEach((f) => {
+      const opts = f.querySelectorAll<HTMLButtonElement>('.opt');
+      opts.forEach((b, i) => b.addEventListener('click', () => {
+        const ans = Number(f.dataset.answer);
+        opts.forEach((o) => (o.disabled = true));
+        opts[ans].classList.add('right'); opts[ans].append(' (correct)');
+        if (i !== ans) { b.classList.add('wrong'); b.append(' (your answer)'); } else right++;
+        answered++; f.querySelector<HTMLElement>('.why')!.hidden = false; say();
+      }));
+    });
+    quiz.querySelector('.reset')!.addEventListener('click', () => { location.reload(); scrollTo(0, 0); });
+  });
+</script>

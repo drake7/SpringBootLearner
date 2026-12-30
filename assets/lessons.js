@@ -236,7 +236,7 @@ export const CHAPTERS = [
         kind: "quiz",
         predict: false,
         tier: "free",
-        ready: false
+        ready: true
       },
       {
         id: "jvm-classloading",
@@ -244,7 +244,7 @@ export const CHAPTERS = [
         kind: "quiz",
         predict: false,
         tier: "free",
-        ready: false
+        ready: true
       },
       {
         id: "jvm-gc",
@@ -252,7 +252,7 @@ export const CHAPTERS = [
         kind: "quiz",
         predict: false,
         tier: "free",
-        ready: false
+        ready: true
       },
       {
         id: "jvm-g1-zgc",
@@ -260,7 +260,7 @@ export const CHAPTERS = [
         kind: "quiz",
         predict: false,
         tier: "free",
-        ready: false
+        ready: true
       },
       {
         id: "jvm-leaks",
@@ -268,7 +268,7 @@ export const CHAPTERS = [
         kind: "review",
         predict: false,
         tier: "free",
-        ready: false
+        ready: true
       },
       {
         id: "jvm-oom",
@@ -276,7 +276,7 @@ export const CHAPTERS = [
         kind: "review",
         predict: false,
         tier: "free",
-        ready: false
+        ready: true
       },
       {
         id: "jvm-dumps",
@@ -284,7 +284,7 @@ export const CHAPTERS = [
         kind: "review",
         predict: false,
         tier: "free",
-        ready: false
+        ready: true
       }
     ]
   },
@@ -594,7 +594,7 @@ export const CHAPTERS = [
         kind: "quiz",
         predict: false,
         tier: "free",
-        ready: false
+        ready: true
       },
       {
         id: "sec-authn-authz",
@@ -602,7 +602,7 @@ export const CHAPTERS = [
         kind: "quiz",
         predict: false,
         tier: "free",
-        ready: false
+        ready: true
       },
       {
         id: "sec-jwt-oauth2",
@@ -610,7 +610,7 @@ export const CHAPTERS = [
         kind: "review",
         predict: false,
         tier: "free",
-        ready: false
+        ready: true
       },
       {
         id: "sec-csrf-cors",
@@ -618,7 +618,7 @@ export const CHAPTERS = [
         kind: "quiz",
         predict: false,
         tier: "free",
-        ready: false
+        ready: true
       },
       {
         id: "sec-method-security",
@@ -626,7 +626,7 @@ export const CHAPTERS = [
         kind: "quiz",
         predict: true,
         tier: "free",
-        ready: false
+        ready: true
       }
     ]
   },
@@ -642,7 +642,7 @@ export const CHAPTERS = [
         kind: "quiz",
         predict: false,
         tier: "free",
-        ready: false
+        ready: true
       },
       {
         id: "test-mockito",
@@ -650,7 +650,7 @@ export const CHAPTERS = [
         kind: "quiz",
         predict: true,
         tier: "free",
-        ready: false
+        ready: true
       },
       {
         id: "test-testcontainers",
@@ -658,7 +658,7 @@ export const CHAPTERS = [
         kind: "quiz",
         predict: false,
         tier: "free",
-        ready: false
+        ready: true
       }
     ]
   },
@@ -802,7 +802,7 @@ export const CHAPTERS = [
         kind: "review",
         predict: false,
         tier: "free",
-        ready: false
+        ready: true
       },
       {
         id: "inc-pool-exhausted",
@@ -810,7 +810,7 @@ export const CHAPTERS = [
         kind: "review",
         predict: false,
         tier: "free",
-        ready: false
+        ready: true
       },
       {
         id: "inc-duplicate-payments",
@@ -818,7 +818,7 @@ export const CHAPTERS = [
         kind: "review",
         predict: false,
         tier: "free",
-        ready: false
+        ready: true
       },
       {
         id: "inc-oom-every-6h",
@@ -826,7 +826,7 @@ export const CHAPTERS = [
         kind: "review",
         predict: false,
         tier: "free",
-        ready: false
+        ready: true
       },
       {
         id: "inc-tx-not-rolling-back",
@@ -834,7 +834,7 @@ export const CHAPTERS = [
         kind: "review",
         predict: false,
         tier: "free",
-        ready: false
+        ready: true
       },
       {
         id: "inc-kafka-lag",
@@ -842,7 +842,7 @@ export const CHAPTERS = [
         kind: "review",
         predict: false,
         tier: "free",
-        ready: false
+        ready: true
       }
     ]
   }

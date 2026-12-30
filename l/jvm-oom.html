@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OOM types · SpringBootJavaInterviewPrep</title>
+<meta name="description" content="Java OutOfMemoryError types explained for Spring Boot services: Java heap space, Metaspace, unable to create native thread, Direct buffer memory, GC overhead limit, container OOMKilled (exit 137), heap sizing in containers, and capturing heap dumps.">
+<link rel="canonical" href="https://javaspringinterviewprep.vercel.app/l/jvm-oom">
+<meta name="theme-color" content="#f7f8fa">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231d5fd1'/%3E%3Ctext x='16' y='22' font-size='16' text-anchor='middle' fill='white' font-family='monospace'%3E%7B%7D%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="/assets/style.css">
+<script type="module" src="/assets/app.js"></script>
+</head>
+<body>
+<a class="skip" href="#app">Skip to content</a>
+<header class="top">
+  <a class="brand" href="/"><span class="logo" aria-hidden="true">{}</span> SpringBootJavaInterviewPrep</a>
+  <div id="stats" class="stats"></div>
+</header>
+<main id="app" tabindex="-1">
+<!--ssr-->
+<p><a href="/c/jvm">4. JVM and memory</a></p>
+<h1>OOM types</h1>
+<h2>Say it first</h2>
+<blockquote>The first thing I read is the OutOfMemoryError message, because each points to a different memory area. &quot;Java heap space&quot; means live objects filled the heap, often one unbounded query or a cache, and I stream or page instead. &quot;Metaspace&quot; means classes keep being generated or class loaders leak. &quot;Unable to create native thread&quot; is about OS threads, so I bound executors or use virtual threads with timeouts. &quot;Direct buffer memory&quot; is off-heap NIO buffers. In Kubernetes, an OOMKilled pod with exit 137 is not a Java OOM at all: heap plus native memory exceeded the container limit, so I size the heap at about 75% with MaxRAMPercentage. Every service runs with HeapDumpOnOutOfMemoryError to a persistent volume and ExitOnOutOfMemoryError so we get evidence and a clean restart.</blockquote>
+<h2>Code</h2>
+<h3>Large exports</h3><pre><code>List&lt;Txn&gt; all = txns.findByYear(2026);    // millions of entities
+csv.write(all, response.getOutputStream());</code></pre><pre><code>@Transactional(readOnly = true)
+public void export(int year, OutputStream out) {
+    try (Stream&lt;TxnRow&gt; rows = txns.streamByYear(year)) {   // fetch size set on the query
+        rows.forEach(r -&gt; csv.writeRow(r, out));
+    }
+}</code></pre>
+<h3>Error to area</h3><pre><code>Message                                   Area            First check
+Java heap space                           heap            heap dump: biggest retainers
+GC overhead limit exceeded                heap            (Parallel GC) heap nearly full
+Metaspace                                 class metadata  class loader counts
+unable to create native thread            OS threads      thread count, pids limit
+Direct buffer memory                      off-heap NIO    jvm.buffer.memory.used
+Requested array size exceeds VM limit     heap            one huge array
+(no Java error) OOMKilled, exit 137       container       heap % vs limit, NMT</code></pre>
+<h2>Things candidates get wrong</h2>
+<ol><li><p><strong>Myth:</strong> Every OutOfMemoryError means &quot;increase -Xmx&quot;.</p><p><strong>Correction:</strong> Only heap errors relate to -Xmx, and even then the cause is usually a bug, not a small heap.</p></li><li><p><strong>Myth:</strong> Setting -Xmx to the container limit uses memory fully.</p><p><strong>Correction:</strong> The JVM needs native memory too. The pod is killed when the total crosses the limit.</p></li><li><p><strong>Myth:</strong> Catching OutOfMemoryError lets the service recover.</p><p><strong>Correction:</strong> State may be half-updated. Dump, exit and restart.</p></li><li><p><strong>Myth:</strong> Metaspace cannot run out.</p><p><strong>Correction:</strong> It is unlimited by default, so leaks grow native memory until the container kills the process; with a cap you get an OOM.</p></li></ol>
+<h2>Follow-up questions</h2>
+<details><summary>What is the default maximum heap in a container?</summary><p>A quarter of the container&#39;s memory (MaxRAMPercentage=25), which is often too small for a dedicated service; 70–75% is a common setting.</p></details>
+<details><summary>How do you see non-heap memory?</summary><p>Enable Native Memory Tracking and run jcmd VM.native_memory summary, and watch the jvm.memory and jvm.buffer metrics in Actuator.</p></details>
+<details><summary>Do virtual threads prevent native thread OOMs?</summary><p>They avoid one OS thread per task, so they help, but unbounded work still needs limits and timeouts.</p></details>
+<details><summary>Where should heap dumps go in Kubernetes?</summary><p>To a mounted volume that survives restarts, large enough for the heap, and handled as sensitive data because dumps contain secrets and customer data.</p></details>
+<p>The interactive demo and scored review load with JavaScript.</p>
+<!--/ssr-->
+</main>
+<noscript><p class="wrap">The interactive demos need JavaScript. The lesson text above still works without it.</p></noscript>
+<footer class="foot"><p>Progress stays in your browser.</p></footer>
+</body>
+</html>

@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Heap, stack, metaspace, JIT · SpringBootJavaInterviewPrep</title>
+<meta name="description" content="JVM memory areas for Java 25: heap (eden, survivor, old generation), thread stacks, metaspace, code cache and direct memory, TLAB allocation, promotion, escape analysis, and JIT tiered compilation with C1 and C2.">
+<link rel="canonical" href="https://javaspringinterviewprep.vercel.app/l/jvm-memory">
+<meta name="theme-color" content="#f7f8fa">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231d5fd1'/%3E%3Ctext x='16' y='22' font-size='16' text-anchor='middle' fill='white' font-family='monospace'%3E%7B%7D%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="/assets/style.css">
+<script type="module" src="/assets/app.js"></script>
+</head>
+<body>
+<a class="skip" href="#app">Skip to content</a>
+<header class="top">
+  <a class="brand" href="/"><span class="logo" aria-hidden="true">{}</span> SpringBootJavaInterviewPrep</a>
+  <div id="stats" class="stats"></div>
+</header>
+<main id="app" tabindex="-1">
+<!--ssr-->
+<p><a href="/c/jvm">4. JVM and memory</a></p>
+<h1>Heap, stack, metaspace, JIT</h1>
+<h2>Say it first</h2>
+<blockquote>Objects live on the heap, which is split into a young generation (eden and survivor spaces) and an old generation. New objects are allocated in eden through thread-local buffers, which is almost free, and since most die young, young collections only pay for the survivors. Objects that keep surviving are promoted to the old generation. Each thread has its own stack holding frames with primitives and references, sized by -Xss, and deep recursion overflows it. Class metadata lives in metaspace in native memory, which is unbounded by default. The JIT starts with the interpreter, compiles hot methods with C1 and then C2, and C2 can inline and use escape analysis to avoid allocations entirely. That is also why a cold pod is slow for its first minute.</blockquote>
+<h2>Code</h2>
+<h3>Memory map</h3><pre><code>Java heap      eden | survivor | old         -Xmx, MaxRAMPercentage
+Thread stacks  one per platform thread       -Xss
+Metaspace      class metadata                -XX:MaxMetaspaceSize
+Code cache     JIT output                    -XX:ReservedCodeCacheSize
+Direct memory  NIO buffers (Netty, Kafka)    -XX:MaxDirectMemorySize
+Other native   GC structures, symbols, ...   see NMT</code></pre>
+<h3>Stack vs heap</h3><pre><code>void pay(long amountCents) {          // amountCents: in the frame
+    Payment p = new Payment(amountCents); // p (reference): in the frame
+                                          // the Payment object: on the heap
+}</code></pre>
+<h3>Container sizing</h3><pre><code># heap as a share of the container limit, leaving room for native areas
+JAVA_TOOL_OPTIONS=-XX:MaxRAMPercentage=75 -XX:MaxMetaspaceSize=256m</code></pre>
+<h2>Things candidates get wrong</h2>
+<ol><li><p><strong>Myth:</strong> Objects created in a method live on the stack.</p><p><strong>Correction:</strong> Objects are on the heap. Only primitives and references are in the frame, although the JIT may remove some allocations entirely.</p></li><li><p><strong>Myth:</strong> Metaspace is part of the heap.</p><p><strong>Correction:</strong> It is native memory. -Xmx does not limit it.</p></li><li><p><strong>Myth:</strong> Creating many small objects is always expensive.</p><p><strong>Correction:</strong> Allocation is a pointer bump and dead young objects cost nothing to collect. Long-lived or huge objects are what cost.</p></li><li><p><strong>Myth:</strong> Process memory equals -Xmx.</p><p><strong>Correction:</strong> Stacks, metaspace, code cache, direct buffers and GC data are added on top.</p></li></ol>
+<h2>Follow-up questions</h2>
+<details><summary>What is a TLAB?</summary><p>A thread-local allocation buffer: a piece of eden owned by one thread so it can allocate without synchronising with others.</p></details>
+<details><summary>What are compressed oops?</summary><p>With heaps under about 32 GB, the JVM stores references in 32 bits instead of 64, saving memory and cache space.</p></details>
+<details><summary>Where do string literals live?</summary><p>Interned strings are ordinary heap objects referenced from the string table; they moved out of PermGen long ago.</p></details>
+<details><summary>Why does a 1 MB stack per thread matter less with virtual threads?</summary><p>Virtual thread stacks are stored as heap objects that grow and shrink as needed, so millions can exist.</p></details>
+<p>The interactive demo and scored review load with JavaScript.</p>
+<!--/ssr-->
+</main>
+<noscript><p class="wrap">The interactive demos need JavaScript. The lesson text above still works without it.</p></noscript>
+<footer class="foot"><p>Progress stays in your browser.</p></footer>
+</body>
+</html>

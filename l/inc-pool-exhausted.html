@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Connection pool exhausted · SpringBootJavaInterviewPrep</title>
+<meta name="description" content="Production incident: HikariCP connection pool exhausted in a Spring Boot payment service. Remote calls inside transactions, connectionTimeout errors, open-in-view, pool sizing against database limits, leak detection, and Hikari metrics and alerts.">
+<link rel="canonical" href="https://javaspringinterviewprep.vercel.app/l/inc-pool-exhausted">
+<meta name="theme-color" content="#f7f8fa">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231d5fd1'/%3E%3Ctext x='16' y='22' font-size='16' text-anchor='middle' fill='white' font-family='monospace'%3E%7B%7D%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="/assets/style.css">
+<script type="module" src="/assets/app.js"></script>
+</head>
+<body>
+<a class="skip" href="#app">Skip to content</a>
+<header class="top">
+  <a class="brand" href="/"><span class="logo" aria-hidden="true">{}</span> SpringBootJavaInterviewPrep</a>
+  <div id="stats" class="stats"></div>
+</header>
+<main id="app" tabindex="-1">
+<!--ssr-->
+<p><a href="/c/incidents">14. Production incidents (capstone)</a></p>
+<h1>Connection pool exhausted</h1>
+<h2>Say it first</h2>
+<blockquote>When Hikari reports &quot;connection is not available, request timed out after 30000ms&quot;, every request is queueing for one of a few connections. The usual cause is something holding connections far longer than its queries: in our incident, a payment method was @Transactional and called the provider inside the transaction, so when the provider slowed to 8 seconds all ten connections sat idle and the whole API failed. The fix was short transactions around a remote call made with no connection held, plus timeouts and a bulkhead on the provider client. I also turn off open-in-view, use leak detection, and alert on pending connections and usage time. I do not fix it by enlarging the pool, because pods times pool size must fit the database limit, and too many connections slow the database down.</blockquote>
+<h2>Code</h2>
+<h3>Transaction boundaries</h3><pre><code>@Transactional
+public PaymentView pay(PaymentRequest req) {
+    Payment p = payments.save(Payment.pending(req));
+    ChargeResult r = psp.charge(p);          // seconds, connection held
+    p.complete(r);
+    return p.view();
+}</code></pre><pre><code>public PaymentView pay(PaymentRequest req) {
+    Payment p = paymentTx.createPending(req);     // @Transactional, short
+    ChargeResult r = psp.charge(p);               // timeout + bulkhead
+    return paymentTx.complete(p.id(), r);         // @Transactional, short
+}</code></pre>
+<h3>Thread dump clue</h3><pre><code>&quot;http-nio-8080-exec-37&quot; WAITING
+   at java.util.concurrent.SynchronousQueue.poll
+   at com.zaxxer.hikari.util.ConcurrentBag.borrow
+   at com.zaxxer.hikari.pool.HikariPool.getConnection     &lt;- waiting for a connection
+
+&quot;http-nio-8080-exec-12&quot; RUNNABLE
+   at java.net.SocketInputStream.read
+   at ...PspClient.charge                                 &lt;- holding one, waiting on HTTP
+   at ...PaymentService.pay (Transactional)</code></pre>
+<h3>Incident checklist</h3><pre><code>1. Confirm: hikaricp pending &gt; 0, &quot;request timed out after&quot; in logs
+2. Thread dump: who holds connections, and what are they waiting on?
+3. Mitigate: shed load or open a circuit breaker on the slow dependency
+4. Fix: move remote calls out of transactions, add timeouts and bulkheads
+5. Harden: open-in-view false, leak detection, shorter connection-timeout
+6. Check budget: pods × pool size vs database max connections</code></pre>
+<h2>Things candidates get wrong</h2>
+<ol><li><p><strong>Myth:</strong> More connections means more throughput.</p><p><strong>Correction:</strong> Beyond a small number the database does more context switching and lock contention. Fix how long connections are held.</p></li><li><p><strong>Myth:</strong> The database is slow, so it&#39;s a database problem.</p><p><strong>Correction:</strong> Usually the database is idle; connections are held by code waiting on something else.</p></li><li><p><strong>Myth:</strong> Virtual threads remove pool limits.</p><p><strong>Correction:</strong> They make waiting cheap for threads, but connections are still limited; many virtual threads can queue on a small pool.</p></li><li><p><strong>Myth:</strong> A 30-second connection timeout is safe.</p><p><strong>Correction:</strong> It turns a short outage into 30-second hangs and huge queues. Fail fast and shed load.</p></li></ol>
+<h2>Follow-up questions</h2>
+<details><summary>How do you choose a pool size?</summary><p>Start small (around 10), measure pending and usage under load, and keep pods × pool within the database&#39;s limit with room for admin connections.</p></details>
+<details><summary>What is a bulkhead?</summary><p>A limit on how many concurrent calls go to one dependency, so a slow provider cannot consume every thread.</p></details>
+<details><summary>How do read replicas help?</summary><p>A separate pool for read-only queries on replicas keeps heavy reads from starving writes on the primary.</p></details>
+<details><summary>What else holds connections unexpectedly?</summary><p>Streaming large result sets, @Transactional on controllers, and batch jobs sharing the API&#39;s pool.</p></details>
+<p>The interactive demo and scored review load with JavaScript.</p>
+<!--/ssr-->
+</main>
+<noscript><p class="wrap">The interactive demos need JavaScript. The lesson text above still works without it.</p></noscript>
+<footer class="foot"><p>Progress stays in your browser.</p></footer>
+</body>
+</html>

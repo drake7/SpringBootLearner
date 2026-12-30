@@ -262,3 +262,10 @@ legend { font-weight: 600; margin-bottom: .5rem; padding: 0; }
 
 /* Long identifiers (package names, property keys) must wrap on phones. */
 main :is(p, li, dd, td, h1, h2, h3, summary, label) { overflow-wrap: anywhere; }
+
+/* ---------- shared home and backup ---------- */
+.hub { margin-bottom: 1rem; }
+.hub h2 { margin: 0; }
+.bk-row { display: flex; flex-wrap: wrap; gap: .5rem; }
+.bk-text, #bk-file { display: block; width: 100%; margin-top: .3rem; font: inherit; }
+.bk-text { font-family: var(--mono); font-size: .8rem; border: 1px solid var(--line); border-radius: 8px; padding: .6rem; }

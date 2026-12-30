@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>JWT and OAuth2 flows · SpringBootJavaInterviewPrep</title>
+<meta name="description" content="JWT and OAuth2 in Spring Boot 4 with Spring Security 7: resource server validation (signature, issuer, audience, expiry), scopes as SCOPE_ authorities, revocation limits of self-contained tokens, refresh tokens, authorization code with PKCE, key rotation, and token storage in browsers.">
+<link rel="canonical" href="https://javaspringinterviewprep.vercel.app/l/sec-jwt-oauth2">
+<meta name="theme-color" content="#f7f8fa">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231d5fd1'/%3E%3Ctext x='16' y='22' font-size='16' text-anchor='middle' fill='white' font-family='monospace'%3E%7B%7D%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="/assets/style.css">
+<script type="module" src="/assets/app.js"></script>
+</head>
+<body>
+<a class="skip" href="#app">Skip to content</a>
+<header class="top">
+  <a class="brand" href="/"><span class="logo" aria-hidden="true">{}</span> SpringBootJavaInterviewPrep</a>
+  <div id="stats" class="stats"></div>
+</header>
+<main id="app" tabindex="-1">
+<!--ssr-->
+<p><a href="/c/security">10. Security</a></p>
+<h1>JWT and OAuth2 flows</h1>
+<h2>Say it first</h2>
+<blockquote>Our payment APIs are OAuth2 resource servers. Each request carries a bearer JWT that Spring validates locally: the signature against the issuer&#39;s JWKS keys looked up by kid, so key rotation needs no redeploy, then issuer, expiry with a small clock skew, and audience, which Spring Boot checks once I set the audiences property. Scopes map to SCOPE_ authorities, and each endpoint requires the specific scope, for example payments:write. Because JWTs are self-contained, a blocked user&#39;s token keeps working until it expires, so access tokens live minutes and money-moving calls also check account status. Users sign in with authorization code plus PKCE; services use client credentials. In browsers I avoid long-lived tokens in localStorage and prefer a backend-for-frontend with an HttpOnly session cookie.</blockquote>
+<h2>Code</h2>
+<h3>Token checks</h3><pre><code>String payload = new String(Base64.getUrlDecoder()
+        .decode(token.split(&quot;\\.&quot;)[1]));
+Claims claims = json.readValue(payload, Claims.class);   // signature never checked
+setAuthentication(claims.sub(), claims.roles());</code></pre><pre><code>http.oauth2ResourceServer(rs -&gt; rs.jwt(Customizer.withDefaults()));
+// spring.security.oauth2.resourceserver.jwt.issuer-uri: ...
+// spring.security.oauth2.resourceserver.jwt.audiences: payments-api</code></pre>
+<h3>Roles from a custom claim</h3><pre><code>@Bean
+JwtAuthenticationConverter jwtAuthenticationConverter() {
+    JwtGrantedAuthoritiesConverter roles = new JwtGrantedAuthoritiesConverter();
+    roles.setAuthoritiesClaimName(&quot;roles&quot;);
+    roles.setAuthorityPrefix(&quot;ROLE_&quot;);
+    JwtAuthenticationConverter converter = new JwtAuthenticationConverter();
+    converter.setJwtGrantedAuthoritiesConverter(roles);
+    return converter;
+}</code></pre>
+<h3>Which flow</h3><pre><code>Caller                               Flow
+User in a web or mobile app          authorization code + PKCE
+Backend service calling an API       client credentials
+Device without a keyboard (TV)       device authorization
+Never                                implicit, password grant</code></pre>
+<h2>Things candidates get wrong</h2>
+<ol><li><p><strong>Myth:</strong> JWTs are encrypted.</p><p><strong>Correction:</strong> Normal JWTs are only signed. Anyone can read the claims, so never put secrets or full card numbers in them.</p></li><li><p><strong>Myth:</strong> A valid signature means the token is for my API.</p><p><strong>Correction:</strong> Check aud too, or any token from the same issuer works everywhere.</p></li><li><p><strong>Myth:</strong> Logging out invalidates the JWT.</p><p><strong>Correction:</strong> A self-contained token stays valid until exp. Keep lifetimes short or check status on sensitive calls.</p></li><li><p><strong>Myth:</strong> PKCE is only for mobile apps.</p><p><strong>Correction:</strong> Current best practice (RFC 9700) recommends PKCE for every authorization code client.</p></li></ol>
+<h2>Follow-up questions</h2>
+<details><summary>JWT or opaque tokens with introspection?</summary><p>JWTs scale with no per-request call; opaque tokens can be revoked instantly but each request asks the issuer. Some teams use JWTs generally and introspection for high-risk operations.</p></details>
+<details><summary>How do refresh tokens stay safe?</summary><p>Send them only to the authorization server, rotate them on every use, and detect reuse of an old one as theft, revoking the whole family.</p></details>
+<details><summary>How does one service call another for a user?</summary><p>Use token exchange or pass a token with the right audience, never forward a token meant for a different API.</p></details>
+<details><summary>Why not HS256 with a shared secret?</summary><p>Every service that can verify can also forge. Asymmetric keys (RS256, ES256) let many services verify while only the issuer signs.</p></details>
+<p>The interactive demo and scored review load with JavaScript.</p>
+<!--/ssr-->
+</main>
+<noscript><p class="wrap">The interactive demos need JavaScript. The lesson text above still works without it.</p></noscript>
+<footer class="foot"><p>Progress stays in your browser.</p></footer>
+</body>
+</html>

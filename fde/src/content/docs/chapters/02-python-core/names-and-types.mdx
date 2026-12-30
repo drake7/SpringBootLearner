@@ -1,0 +1,128 @@
+---
+title: Names, types and memory
+description: What a variable really is, the built-in types, and why some values can't change.
+sidebar: { order: 1 }
+---
+import Time from '../../../../components/Time.astro';
+import MemoryFigure from '../../../../components/MemoryFigure.astro';
+
+## Variables are names
+
+A variable is a name that refers to an object. When you write `a = 3`, Python creates or finds an integer object `3` in memory, then points the name `a` at it. <Time at="18:16" />
+
+```python
+a = 3
+b = 4
+print(a + b)  # 7
+```
+
+### Naming rules
+
+- Letters, digits and underscores are allowed.
+- A name can't start with a digit, and can't contain a space.
+- Use `snake_case`: lowercase words joined with underscores.
+- Pick a name that says what the value means.
+
+```python
+age = 25              # good
+name_0 = "Pratap"     # fine for a few related values
+first_name = "Asha"  # snake_case
+# 0101 = 2            # SyntaxError
+# first name = "x"    # SyntaxError
+```
+
+:::note[Added]
+Names are case-sensitive, so `age` and `Age` are different. Keywords such as `class`, `for` and `True` can't be used as names.
+
+**Coming from Java:** every Python variable behaves like a reference. There are no primitives. The type belongs to the object, not the name, so `x = 3` followed by `x = "three"` is legal.
+:::
+
+
+## Data types
+
+You don't declare types. Python works them out from the value, and `type()` tells you what it chose. <Time at="37:07" />
+
+| Kind | Type | Example |
+| --- | --- | --- |
+| Whole number | `int` | `12` |
+| Decimal | `float` | `12.0` |
+| Complex | `complex` | `2 + 3j` |
+| Truth value | `bool` | `True`, `False` |
+| Text | `str` | `"hello"` |
+| Sequence | `list`, `tuple`, `range` | `[1, 2]`, `(1, 2)` |
+| Unique values | `set` | `{1, 2}` |
+| Mapping | `dict` | `{"age": 25}` |
+| No value | `NoneType` | `None` |
+
+A few things that matter in practice:
+
+- **Quotes make a string.** `"123"` and `"True"` are both text. Single and double quotes work the same way. <Time at="44:27" />
+- **Booleans are capitalised.** `true` in lowercase is just an undefined name. <Time at="41:37" />
+- **An empty string is still a string.** Printing it gives a blank line, because `print` ends every call with a newline. <Time at="43:22" />
+
+:::caution[Integers have no size limit]
+Many languages cap an `int` at 32 or 64 bits. Python integers grow as needed, limited only by memory: <Time at="39:52" />
+
+```python
+2 ** 200
+# 1606938044258990275541962092341162602522202993782792835301376
+```
+
+Fixed-size integers do appear in NumPy and PyTorch, where overflow is real.
+:::
+
+:::caution[Floats are approximate]
+When you need exact decimals, use `decimal` from the standard library: <Time at="39:32" />
+
+```python
+0.1 + 0.2                          # 0.30000000000000004
+
+from decimal import Decimal
+Decimal("0.1") + Decimal("0.2")    # Decimal('0.3')
+```
+
+For money, use `Decimal` or integer cents, as you would with `BigDecimal` in Java.
+:::
+
+
+## Mutable and immutable
+
+**Mutable** objects can change after creation: `list`, `dict`, `set`, `bytearray`.
+
+**Immutable** objects can't: `int`, `float`, `bool`, `str`, `tuple`. An operation that looks like a change builds a new object and points the name at it. <Time at="51:59" />
+
+<MemoryFigure />
+
+`id()` returns a number that identifies the object, which makes this visible: <Time at="55:19" />
+
+```python
+a = 10
+before = id(a)
+a = a + 1
+id(a) == before      # False: a now refers to a new object
+
+nums = []
+before = id(nums)
+nums.append(100)
+id(nums) == before   # True: the same list, changed in place
+```
+
+Once nothing refers to the old object, Python frees it. <Time at="1:01:33" />
+
+:::note[Added: why this causes real bugs]
+Two names can share one mutable object. A change through either name shows up in both:
+
+```python
+team = ["Asha"]
+backup = team        # not a copy
+backup.append("Ravi")
+team                 # ['Asha', 'Ravi']
+
+backup = team.copy() # a separate list
+```
+
+Assignment itself never changes an object. `nums = [1]` points the name at a new list even though lists are mutable. Only operations such as `append` or `nums[0] = 5` change it in place.
+:::
+
+You may hear "primitive" and "non-primitive" types <Time at="1:04:34" />. Those are Java and C++ terms. In Python everything is an object, so mutable versus immutable is the distinction worth learning.
+

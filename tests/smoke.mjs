@@ -10,16 +10,121 @@ import { createRequire } from 'node:module';
 // Playwright is resolved like require() so a globally installed copy works without a package.json.
 const { chromium } = createRequire(import.meta.url)('playwright');
 
-const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', process.env.SITE_ROOT || '.');
 
 // Every route must be listed here. Lesson routes get the full interaction check.
 // Built from the registry: every chapter, plus every lesson marked ready.
 const { CHAPTERS } = await import(pathToFileURL(path.join(ROOT, 'assets/lessons.js')).href);
-const ROUTES = ['/', '/progress', ...CHAPTERS.map((c) => `/c/${c.id}`),
+const ROUTES = ['/', '/java', '/progress', '/backup', ...CHAPTERS.map((c) => `/c/${c.id}`),
   ...CHAPTERS.flatMap((c) => c.lessons.filter((l) => l.ready).map((l) => `/l/${l.id}`))];
 
 // Per-lesson flow checks: open a scenario tab, jump to the end, expect the computed outcome.
 const DEMO_CHECKS = {
+  'inc-p99-after-deploy': [
+    { scenario: 'timeline', outcome: 'p99 up, median flat' },
+    { scenario: 'compare', outcome: 'Slow traces full of queries' },
+    { scenario: 'fix', outcome: 'One query per page' },
+  ],
+  'inc-oom-every-6h': [
+    { scenario: 'timeline', outcome: 'OOM every six hours' },
+    { scenario: 'cause', outcome: 'A new meter per account id' },
+    { scenario: 'fix', outcome: 'Meter count stays flat' },
+  ],
+  'jvm-g1-zgc': [
+    { scenario: 'g1', outcome: 'Pauses kept near the goal' },
+    { scenario: 'humongous', outcome: 'Huge arrays force full GCs' },
+    { scenario: 'stall', outcome: 'Requests stall waiting for memory' },
+  ],
+  'jvm-gc': [
+    { scenario: 'reach', outcome: 'Unreachable means collectable' },
+    { scenario: 'stw', outcome: 'Full GC pauses every request' },
+    { scenario: 'premature', outcome: 'Medium-lived data fills old gen' },
+  ],
+  'jvm-classloading': [
+    { scenario: 'delegate', outcome: 'Parent first, then the app loader' },
+    { scenario: 'initfail', outcome: 'First error hidden by later ones' },
+    { scenario: 'leak', outcome: 'Old loaders leak metaspace' },
+  ],
+  'jvm-memory': [
+    { scenario: 'alloc', outcome: 'Short-lived objects die young' },
+    { scenario: 'stack', outcome: 'Stack overflow from a cycle' },
+    { scenario: 'warmup', outcome: 'Cold JIT slows the first requests' },
+  ],
+  'jvm-dumps': [
+    { scenario: 'take', outcome: 'Three dumps show the stuck threads' },
+    { scenario: 'blocked', outcome: 'One lock holder blocks 180 threads' },
+    { scenario: 'deadlock', outcome: 'Transfers deadlocked' },
+  ],
+  'jvm-leaks': [
+    { scenario: 'floor', outcome: 'Floor rises after every GC' },
+    { scenario: 'threadlocal', outcome: 'Stale data kept on pooled threads' },
+    { scenario: 'bounded', outcome: 'Cache stays bounded' },
+  ],
+  'jvm-oom': [
+    { scenario: 'heap', outcome: 'Heap exhausted by one request' },
+    { scenario: 'container', outcome: 'Pod killed, no Java error' },
+    { scenario: 'capture', outcome: 'Dump saved, process restarted cleanly' },
+  ],
+  'test-mockito': [
+    { scenario: 'strict', outcome: 'Unused stub flagged' },
+    { scenario: 'bigdecimal', outcome: 'Stub silently returns null' },
+    { scenario: 'overmock', outcome: 'Test breaks on harmless refactor' },
+  ],
+  'test-slices': [
+    { scenario: 'webmvc', outcome: 'Only the web layer loaded' },
+    { scenario: 'embedded', outcome: 'Passes on H2, fails on PostgreSQL' },
+    { scenario: 'flush', outcome: 'Constraint never checked' },
+  ],
+  'test-testcontainers': [
+    { scenario: 'serviceconn', outcome: 'Tests run against real PostgreSQL' },
+    { scenario: 'stopped', outcome: 'Cached context points at a stopped container' },
+    { scenario: 'skipped', outcome: 'Integration tests silently skipped' },
+  ],
+  'inc-kafka-lag': [
+    { scenario: 'rebalance', outcome: 'Rebalance loop, lag climbs' },
+    { scenario: 'scale', outcome: 'Extra consumers sit idle' },
+    { scenario: 'poison', outcome: 'Bad record parked, partition moves' },
+  ],
+  'inc-pool-exhausted': [
+    { scenario: 'incident', outcome: 'Whole API down from one slow dependency' },
+    { scenario: 'split', outcome: 'Connections held for milliseconds' },
+    { scenario: 'bigpool', outcome: 'Database refuses new connections' },
+  ],
+  'inc-tx-not-rolling-back': [
+    { scenario: 'checked', outcome: 'Debit kept, credit missing' },
+    { scenario: 'selfcall', outcome: 'Each save committed alone' },
+    { scenario: 'async', outcome: 'Customer notified of a rolled-back transfer' },
+  ],
+  'inc-duplicate-payments': [
+    { scenario: 'timeout', outcome: 'Customer charged twice' },
+    { scenario: 'idemkey', outcome: 'Retry returns the first result' },
+    { scenario: 'library', outcome: 'Library retried a charge' },
+  ],
+  'sec-filter-chain': [
+    { scenario: 'order', outcome: 'API answered with a login redirect' },
+    { scenario: 'twice', outcome: 'Valid webhooks rejected' },
+    { scenario: 'ignoring', outcome: 'Every actuator endpoint exposed' },
+  ],
+  'sec-csrf-cors': [
+    { scenario: 'forged', outcome: 'Forged transfer goes through' },
+    { scenario: 'bearer', outcome: 'No ambient credential, no CSRF' },
+    { scenario: 'wildcard', outcome: 'Any site reads account data' },
+  ],
+  'sec-method-security': [
+    { scenario: 'selfcall', outcome: 'Check skipped on internal call' },
+    { scenario: 'postwrite', outcome: 'Write committed, then 403' },
+    { scenario: 'disabled', outcome: 'Annotations silently ignored' },
+  ],
+  'sec-jwt-oauth2': [
+    { scenario: 'validate', outcome: 'Token verified locally' },
+    { scenario: 'audience', outcome: 'Token for another API accepted' },
+    { scenario: 'revoked', outcome: 'Blocked user still accepted' },
+  ],
+  'sec-authn-authz': [
+    { scenario: 'anonymous', outcome: '401: identify yourself first' },
+    { scenario: 'ownership', outcome: 'Another customer\'s balance returned' },
+    { scenario: 'order', outcome: 'Customer reaches admin endpoint' },
+  ],
   'sftp-security': [
     { scenario: 'unknown', outcome: 'Files sent to an impostor' },
     { scenario: 'mountedkey', outcome: 'Key from a mounted secret' },
@@ -473,7 +578,7 @@ for (const route of ROUTES) {
 
 // Sitemap must list every public route.
 const sitemap = await readFile(path.join(ROOT, 'sitemap.xml'), 'utf8').catch(() => '');
-for (const r of ROUTES.filter((r) => r !== '/progress')) {
+for (const r of ROUTES.filter((r) => r !== '/progress' && r !== '/backup')) {
   if (!sitemap.includes(`${r === '/' ? '/' : r}</loc>`)) fail(r, 'missing from sitemap.xml');
 }
 

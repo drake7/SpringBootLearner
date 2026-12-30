@@ -1,0 +1,25 @@
+# FDE Notes
+
+Study notes on forward deployed engineering: Python, concurrency, Linux, FastAPI, GraphQL, testing, AWS and governance.
+
+Unofficial notes made while taking Krish Naik Academy's FDE course. They aren't course material.
+
+## Run it
+
+Needs Node.js 22.23.4 or newer.
+
+    npm install
+    npm start       # builds the site and opens it, with search
+    npm run dev     # refreshes as you edit, without search
+
+## Where things are
+
+- `src/content/docs/chapters/` – the notes, one folder per chapter
+- `src/data/chapters.json` – the topics shown on the home page
+- `src/data/quiz-02.json` – quiz questions
+
+## Publishing
+
+The combined site builds these notes and serves them at `/fde`. See the README one folder up.
+
+`transcripts/` and `src/content/docs/classes/` are private and ignored by Git.
