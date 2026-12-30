@@ -1,8 +1,8 @@
 # (week unlocked, prompt, answer topic, why)
 QUIZ = [dict(week=w, q=q, a=a, why=y) for w,q,a,y in [
-(1,"Find whether any two employees share a badge number.","hashing","A membership question. A set answers it in one pass."),
-(1,"Count how often each error code appears in a log.","hashing","Counting by key is a map."),
-(1,"Group songs that use exactly the same set of notes.","hashing","Turn each song into a normalized key, then group by it."),
+(2,"Find whether any two employees share a badge number.","hashing","A membership question. A set answers it in one pass."),
+(2,"Count how often each error code appears in a log.","hashing","Counting by key is a map."),
+(2,"Group songs that use exactly the same set of notes.","hashing","Turn each song into a normalized key, then group by it."),
 (2,"In a sorted price list, find two items that cost exactly $50 together, using no extra memory.","two-pointers","Sorted, a pair, and no extra memory: sweep inward from both ends."),
 (2,"Move all zeros to the end of an array in place, keeping the order of the rest.","two-pointers","One pointer reads and the other marks where to write."),
 (2,"Merge two sorted customer lists.","two-pointers","One pointer in each list, always taking the smaller front."),

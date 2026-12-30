@@ -13,6 +13,7 @@ create table if not exists drafts(user integer, problem text, lang text, code te
 create table if not exists tasks(user integer, day integer, key text, done_on text, primary key(user, day, key));
 create table if not exists days(user integer, day integer, done_on text, primary key(user, day));
 create table if not exists active(user integer, date text, primary key(user, date));
+create table if not exists picks(user integer, day integer, problem text, done integer default 0, primary key(user, day, problem));
 create table if not exists mocks(id integer primary key, user integer, day integer, problem text, date text, passed integer, minutes integer);
 """
 def connect():
@@ -21,7 +22,11 @@ def connect():
     return c
 def init():
     os.makedirs(HOME, mode=0o700, exist_ok=True)
-    c = connect(); c.executescript(SCHEMA); c.commit(); c.close()
+    c = connect(); c.executescript(SCHEMA)
+    have = {r["name"] for r in c.execute("pragma table_info(progress)")}
+    for col, kind in (("base", "integer default 0"), ("last_on", "text"), ("slow_ok", "integer default 0")):     # added after the first release
+        if col not in have: c.execute("alter table progress add column %s %s" % (col, kind))
+    c.commit(); c.close()
     os.chmod(DB, 0o600)
 def _hash(pw, salt): return hashlib.pbkdf2_hmac("sha256", pw.encode(), bytes.fromhex(salt), 300000).hex()
 def make_hash(pw):

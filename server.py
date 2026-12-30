@@ -10,7 +10,9 @@ WEB = os.path.join(ROOT, "web")
 PORT = int(os.environ.get("PORT", 4321))
 with open(os.path.join(ROOT, "data", "content.json"), encoding="utf-8") as f: C = json.load(f)
 PROBLEMS = {p["id"]: p for p in C["problems"]}
-PLAN = plan.build(C["problems"])
+PLAN = plan.build(C["problems"], C["ideas"])
+TITLES = {str(l["id"]): l["title"] for l in C["lessons"] + C["ideas"]}
+IDEA_FOR = {i["before"]: {"id": i["id"], "title": i["title"]} for i in C["ideas"]}
 OPENS = {}
 for d in PLAN:
     for t in d["tasks"]:
@@ -26,13 +28,22 @@ def completed(c, u): return {r["day"]: r["done_on"] for r in c.execute("select d
 def progress(c, u): return {r["problem"]: dict(r) for r in c.execute("select * from progress where user=?", (u["id"],))}
 def current(c, u): return plan.open_day(completed(c, u), today())
 def is_open(u, day, pid): return u["pace"] == "open" or OPENS[pid] <= day
-def due_list(prog): return sorted((p for p in prog.values() if p["due"] and p["due"] <= today()), key=lambda p: p["due"])
+def picks(c, u, day, prog):
+    """Today's reviews. Chosen once per plan day, so the list doesn't shift while you work through it."""
+    want = sum(t.get("count", 0) for t in PLAN[day - 1]["tasks"])
+    if not want: return []
+    q = "select problem, done from picks where user=? and day=? order by rowid"
+    if not c.execute("select 1 from picks where user=? and day=?", (u["id"], day)).fetchone():
+        chosen = plan.pick_reviews(prog, want, today()) or [""]      # an empty row remembers that nothing was ready
+        c.executemany("insert into picks(user,day,problem,done) values(?,?,?,?)", [(u["id"], day, p, int(not p)) for p in chosen])
+    return [dict(r) for r in c.execute(q, (u["id"], day)) if r["problem"]]
 
 def refresh(c, u):
     """Works out today's tasks and closes the day when they're all done."""
     comp, day, prog = completed(c, u), current(c, u), progress(c, u)
     ticked = {r["key"] for r in c.execute("select key from tasks where user=? and day=?", (u["id"], day))}
-    due = due_list(prog)
+    chosen = picks(c, u, day, prog)
+    due = [p["problem"] for p in chosen if not p["done"]]
     tasks = []
     for t in PLAN[day - 1]["tasks"]:
         if t["type"] == "problem": done = bool(prog.get(t["id"], {}).get("solved_on"))
@@ -43,12 +54,12 @@ def refresh(c, u):
         c.execute("insert or ignore into days values(?,?,?)", (u["id"], day, today()))
         comp[day] = today()
     left = next((t for t in tasks if not t["done"]), None)
-    label = {"lesson": lambda t: "Lesson: " + C["lessons"][t["id"] - 1]["title"], "problem": lambda t: PROBLEMS[t["id"]]["title"],
+    label = {"lesson": lambda t: "Lesson: " + TITLES[str(t["id"])], "problem": lambda t: PROBLEMS[t["id"]]["title"],
              "mock": lambda t: "Mock interview", "quiz": lambda t: "Pattern recap", "review": lambda t: "Reviews"}
     nxt = "Day %d: %s" % (day, label[left["type"]](left)) if left else ""
     if nxt != u["next_up"]: c.execute("update users set next_up=? where id=?", (nxt, u["id"]))
     return {"day": day, "week": PLAN[day - 1]["week"], "tasks": tasks, "finished": day in comp, "completed": comp,
-            "due": [p["problem"] for p in due]}
+            "due": due, "reviews": chosen}
 
 def touch(c, u): c.execute("insert or ignore into active values(?,?)", (u["id"], today()))
 def row(c, u, pid): c.execute("insert or ignore into progress(user,problem) values(?,?)", (u["id"], pid))
@@ -90,9 +101,9 @@ def get_problem(c, u, b):
     p = need_problem(c, u, b["id"])
     pr = progress(c, u).get(p["id"], {})
     names = [n for n, _ in p["sig"]["params"]] if p["kind"] == "fn" else None
-    out = {k: p[k] for k in ("id", "title", "level", "topic", "week", "text", "kind", "starter", "cmp")}
+    out = {k: p[k] for k in ("id", "title", "level", "topic", "week", "text", "kind", "starter", "cmp", "taught")}
     out.update(names=names, cls=p.get("cls"), examples=[{"in": t, "out": e} for t, e in list(zip(p["tests"], p["expected"]))[:2]], tests=len(p["tests"]), hints=p["hints"][:pr.get("hints", 0)],
-        note=pr.get("note", ""), solved=pr.get("solved_on"), saw=pr.get("saw_solution", 0), due=pr.get("due"), hint_count=len(p["hints"]),
+        note=pr.get("note", ""), solved=pr.get("solved_on"), saw=pr.get("saw_solution", 0), due=pr.get("due"), hint_count=len(p["hints"]), idea=IDEA_FOR.get(p["id"]),
         drafts={r["lang"]: r["code"] for r in c.execute("select lang,code from drafts where user=? and problem=?", (u["id"], p["id"]))},
         companies=[x["name"] for x in C["companies"] if p["id"] in x["focus"]])
     return out
@@ -124,24 +135,37 @@ def run(c, u, b):
             x[k] = s if len(s) <= 700 else s[:700] + " … (%d characters)" % len(s)
     r["total"], r["submit"] = n, bool(b.get("submit"))
     r["passed"] = not r["compile"] and len(r["results"]) == n and all(x["ok"] for x in r["results"])
+    if r["passed"] and b.get("submit"):
+        with RUNS: r["slow"] = runner.too_slow(p, lang, code)
+        r["passed"] = not r["slow"]
+        if r["passed"]: r["ask"] = p.get("ask")
     touch(c, u)
     if b.get("submit"):
         row(c, u, p["id"])
         c.execute("update progress set attempts=attempts+1, passes=passes+? where user=? and problem=?", (int(r["passed"]), u["id"], p["id"]))
-        if r["passed"]:
-            old = progress(c, u)[p["id"]]
-            # Until the learner rates it, plan a safe default: sooner if they needed the answer.
-            first = not old["solved_on"]
-            gap, due = plan.next_review(old["gap"], "again" if old["saw_solution"] and first else "good" if first or old["due"] <= today() else "hard", today())
-            if first or old["due"] <= today():
-                c.execute("update progress set solved_on=coalesce(solved_on,?), gap=?, due=? where user=? and problem=?", (today(), gap, due, u["id"], p["id"]))
+        c.execute("update progress set slow_ok=? where user=? and problem=?", (int(bool(r.get("slow")) and r["slow"]["why"] == "slow"), u["id"], p["id"]))
+        if r["passed"]: solved(c, u, p["id"], "again" if progress(c, u)[p["id"]]["saw_solution"] and not progress(c, u)[p["id"]]["solved_on"] else "good")
     r["day"] = refresh(c, u)
     return r
+def solved(c, u, pid, rating):
+    """Books a solve. The rating is a guess until the learner gives one. Extra practice on the same day doesn't stretch the gap."""
+    old = progress(c, u)[pid]
+    base = old["base"] if old["last_on"] == today() else old["gap"]
+    gap, due = plan.next_review(base, rating, today())
+    c.execute("update progress set solved_on=coalesce(solved_on,?), last_on=?, base=?, gap=?, due=? where user=? and problem=?", (today(), today(), base, gap, due, u["id"], pid))
+    c.execute("update picks set done=1 where user=? and problem=? and day=?", (u["id"], pid, current(c, u)))
+def accept(c, u, b):
+    """A correct but slow answer can count for today. It comes back tomorrow."""
+    pr = progress(c, u).get(b["id"])
+    if not pr or not pr["slow_ok"]: raise Oops("Submit a working answer first.")
+    solved(c, u, b["id"], "again")
+    c.execute("update progress set slow_ok=0, rating='again' where user=? and problem=?", (u["id"], b["id"]))
+    return {"day": refresh(c, u), "due": progress(c, u)[b["id"]]["due"]}
 def rate(c, u, b):
     if b["rating"] not in plan.NEXT: raise Oops("Unknown rating.")
     pr = progress(c, u).get(b["id"])
     if not pr or not pr["solved_on"]: raise Oops("Solve it first.")
-    gap, due = plan.next_review(pr["gap"] // 2 if pr["passes"] > 1 else 0, b["rating"], today())
+    gap, due = plan.next_review(pr["base"], b["rating"], today())
     c.execute("update progress set gap=?, due=?, rating=? where user=? and problem=?", (gap, due, b["rating"], u["id"], b["id"]))
     refresh(c, u)
     return {"due": due, "days": gap}
@@ -159,13 +183,7 @@ def mock(c, u, b):
     touch(c, u)
     return refresh(c, u)
 def quiz(c, u, b):
-    week = PLAN[current(c, u) - 1]["week"]
-    pool = [q for q in C["quiz"] if q["week"] <= week]
-    fresh = [q for q in pool if q["week"] == week]
-    rest = [q for q in pool if q["week"] < week]
-    pick = fresh + random.sample(rest, min(len(rest), 6 - len(fresh)))
-    random.shuffle(pick)
-    return {"questions": pick}
+    return {"questions": plan.recap(C["quiz"], current(c, u), random)}
 def settings(c, u, b):
     s = {k: b[k] for k in ("lang", "pace", "remind", "remind_at", "goal") if k in b}
     if s.get("lang", "java") not in ("java", "python") or s.get("pace", "daily") not in ("daily", "open"): raise Oops("Unknown setting.")
@@ -181,7 +199,7 @@ def remind(c, u, b):
         elif b["action"] == "test": reminders.notify("DSA Daily", u["next_up"] or "Reminders are working.")
     except Exception as e: raise Oops(str(e))
     return {"installed": reminders.installed()}
-ACTIONS = dict(problem=get_problem, draft=draft, note=note, hint=hint, solution=solution, run=run, rate=rate, tick=tick, mock=mock, quiz=quiz, settings=settings, remind=remind)
+ACTIONS = dict(problem=get_problem, draft=draft, note=note, hint=hint, solution=solution, run=run, rate=rate, tick=tick, mock=mock, quiz=quiz, accept=accept, settings=settings, remind=remind)
 
 class Handler(BaseHTTPRequestHandler):
     protocol_version = "HTTP/1.1"
@@ -228,7 +246,7 @@ class Handler(BaseHTTPRequestHandler):
                 if name != "state": raise Oops("Not found", 404)
                 if u: out = state(c, u)
                 else: out = {"user": None, "names": [r["name"] for r in c.execute("select name from users order by id")]}
-                out["static"] = {"lessons": C["lessons"], "companies": C["companies"], "plan": PLAN, "minutes": plan.MOCK_MINUTES}
+                out["static"] = {"lessons": C["lessons"], "ideas": C["ideas"], "companies": C["companies"], "plan": PLAN, "minutes": plan.MOCK_MINUTES}
                 out["env"] = {"java": bool(runner.java_home()), "mac": sys.platform == "darwin", "reminders": reminders.installed()}
             elif name in ("signup", "login"):
                 extra, out = cookie((signup if name == "signup" else login)(c, body), 31536000), {}

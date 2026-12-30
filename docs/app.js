@@ -2,6 +2,7 @@
 let S = null, view = 0, leave = null;
 const $app = document.getElementById("app");
 const TOPIC = { hashing: "Hashing", "two-pointers": "Two pointers", "sliding-window": "Sliding window", stack: "Stacks", "binary-search": "Binary search", "linked-list": "Linked lists", trees: "Trees", "heaps-intervals": "Heaps and intervals", graphs: "Graphs", backtracking: "Backtracking", "dp-1d": "DP, one row", "dp-2d": "DP, a table", simulation: "Simulation", design: "Class design" };
+const LEARN = id => S.static.lessons.find(l => l.id == id) || S.static.ideas.find(l => l.id === id);
 const TASKS = { lesson: "Lesson", problem: "New problem", review: "Reviews", quiz: "Pattern recap", mock: "Mock interview" };
 const STEPS = ["Repeat the question in your own words. Ask about size, empty input, duplicates and ties.", "Work a small example by hand, then an awkward one.", "Say the simplest solution and its cost, even if it's slow.", "Name the wasted work, and pick the pattern that removes it.", "Write the code while saying what each part does.", "Trace your code on an example, then give the time and space cost."];
 
@@ -17,6 +18,8 @@ const btn = (t, onclick, cls = "btn") => h("button", { type: "button", class: cl
 const link = (t, href, cls) => h("a", { href, class: cls }, t);
 const niceDate = d => new Date(d + "T12:00").toLocaleDateString(undefined, { weekday: "short", month: "short", day: "numeric" });
 const P = id => S.problems.find(p => p.id === id);
+const shuffle = a => a.map(x => [Math.random(), x]).sort((x, y) => x[0] - y[0]).map(x => x[1]);
+const disk = { get(k) { try { return JSON.parse(localStorage.getItem(k)); } catch { return null; } }, set(k, v) { try { v == null ? localStorage.removeItem(k) : localStorage.setItem(k, JSON.stringify(v)); } catch {} } };
 const plural = (n, w) => `${n} ${w}${n === 1 ? "" : "s"}`;
 let tt; function toast(m) { const t = document.getElementById("toast"); t.textContent = m; t.className = "on"; clearTimeout(tt); tt = setTimeout(() => t.className = "", 3800); }
 async function api(name, body) {
@@ -26,7 +29,14 @@ async function api(name, body) {
   const j = await r.json(); if (!r.ok) throw Error(j.error || "Something went wrong."); return j;
 }
 const safe = f => async (...a) => { try { return await f(...a); } catch (e) { toast(e.message); } };
-const load = async () => { S = await api("state"); };
+let codeLang = null;      // which language code samples show, until the learner changes it
+const load = async () => { S = await api("state"); if (S.user) { codeLang ||= S.user.lang; Viz.lang(codeLang); } };
+/* One question with buttons. Calls done(right) after the first answer. */
+function choice(q, options, answer, why, done) {
+  const say = h("p", { class: "v-why", "aria-live": "polite" }), row = h("div", { class: "opts" });
+  options.forEach(o => row.append(btn(o, e => { if (row.dataset.done) return; row.dataset.done = 1; const ok = o === answer; if (!ok) e.currentTarget.classList.add("wrong"); [...row.children].forEach((b, i) => { if (options[i] === answer) b.classList.add("right"); }); say.textContent = (ok ? "Yes. " : "Not quite. ") + why; done?.(ok); })));
+  return h("div", { class: "ask" }, h("p", {}, h("b", {}, q)), row, say);
+}
 
 /* ---------- shell ---------- */
 function shell(active, wide, ...kids) {
@@ -58,12 +68,13 @@ function auth() {
 }
 
 /* ---------- today ---------- */
+const minutes = t => t.type === "review" ? 12 * (S.today.reviews.length || 0) : t.min;
 function taskInfo(t) {
-  if (t.type === "lesson") return [S.static.lessons[t.id - 1].title, "#/lesson/" + t.id, "Start lesson"];
+  if (t.type === "lesson") return [LEARN(t.id).title, "#/lesson/" + t.id, "Start lesson"];
   if (t.type === "problem") return [P(t.id).title, "#/p/" + t.id, "Solve"];
   if (t.type === "mock") return ["One problem, no hints, with a timer", "#/mock/" + t.id, "Start mock"];
   if (t.type === "quiz") return ["Name the pattern from a one-line description", "#/quiz", "Start recap"];
-  const n = S.today.due.length; return [n ? `${plural(n, "problem")} to solve again` : "Nothing due today", n ? "#/review/" + S.today.due[0] : null, "Review"];
+  const all = S.today.reviews, n = S.today.due.length; return [all.length ? (n ? `Write ${plural(n, "earlier problem")} again from a blank page` : "All rewritten") : "Nothing is ready to review yet, so skip this one", n ? "#/review/" + S.today.due[0] : null, "Review"];
 }
 function today() {
   const T = S.today, start = (T.week - 1) * 7, left = T.tasks.filter(t => !t.done), first = left[0];
@@ -71,28 +82,33 @@ function today() {
   const week = Array.from({ length: 7 }, (_, i) => { const d = start + i + 1, done = T.completed[d], now = d === T.day; return h("div", { class: "slot " + (done ? "done" : now ? "now" : "later") }, h("b", {}, d), done ? "Done" : S.static.plan[d - 1].tasks.map(t => TASKS[t.type]).filter((x, n, a) => a.indexOf(x) === n).join(", ")); });
   shell("", false,
     h("h1", {}, all ? "You finished all 84 days" : T.finished ? `Day ${T.day} is done` : `Day ${T.day}: ${S.static.lessons[T.week - 1].title}`),
-    h("p", { class: "soft" }, all ? "Keep your reviews going, and take company problems as mocks." : T.finished ? `Day ${T.day + 1} opens tomorrow. Stopping here is part of the plan: spacing is what makes it stick.` : `Week ${T.week} of 12. About ${T.tasks.filter(t => !t.done).reduce((a, t) => a + t.min, 0)} minutes left today.`),
+    h("p", { class: "soft" }, all ? "Keep your reviews going, and take company problems as mocks." : T.finished ? `Day ${T.day + 1} opens tomorrow. Stopping here is part of the plan: spacing is what makes it stick.` : `Week ${T.week} of 12. About ${T.tasks.filter(t => !t.done).reduce((a, t) => a + minutes(t), 0)} minutes left today.`),
     h("div", { class: "week", role: "img", "aria-label": `Week ${T.week}. You're on day ${T.day}.` }, week),
     h("div", { class: "ptrs", "aria-hidden": "true" }, week.map((_, i) => i === T.day - 1 - start ? h("span", {}, "today") : h("i"))),
-    h("div", { class: "split" }, h("section", { class: "panel" }, h("h2", {}, "Today's hour"), h("ul", { class: "tasks" }, T.tasks.map(t => { const [txt, href, act] = taskInfo(t); return h("li", {}, h("span", { class: "box" + (t.done ? " on" : ""), role: "img", "aria-label": t.done ? "Done" : "To do" }, t.done ? "✓" : ""), h("div", { class: "t" }, h("b", {}, TASKS[t.type]), txt, h("span", { class: "soft" }, `, ${t.min} min`)), href && link(t.done ? "Open again" : act, href, "btn small" + (t === first ? " primary" : ""))); }))),
+    h("div", { class: "split" }, h("section", { class: "panel" }, h("h2", {}, "Today's hour"), h("ul", { class: "tasks" }, T.tasks.map(t => { const [txt, href, act] = taskInfo(t); return h("li", {}, h("span", { class: "box" + (t.done ? " on" : ""), role: "img", "aria-label": t.done ? "Done" : "To do" }, t.done ? "✓" : ""), h("div", { class: "t" }, h("b", {}, TASKS[t.type]), txt, h("span", { class: "soft" }, `, ${minutes(t)} min`)), href && link(t.done ? "Open again" : act, href, "btn small" + (t === first ? " primary" : ""))); }))),
       h("aside", {}, h("h2", {}, S.streak ? `${plural(S.streak, "day")} in a row` : "Start a streak today"), h("p", { class: "soft" }, "Missed a day? The plan waits for you. Nothing gets skipped."),
-        h("h3", {}, "Due for review"), T.due.length ? h("ul", { class: "list" }, T.due.map(id => h("li", {}, link(P(id).title, "#/review/" + id)))) : h("p", { class: "soft" }, "Nothing is due. Problems come back here after you solve them."))));
+        h("h3", {}, "Today's reviews"), T.reviews.length ? h("ul", { class: "list" }, T.reviews.map(x => h("li", {}, link(P(x.problem).title, "#/review/" + x.problem), h("span", { class: "soft" }, x.done ? "Done" : "")))) : h("p", { class: "soft" }, "None today. Problems come back here after you solve them, never more than three a day."))));
 }
 
 /* ---------- lesson ---------- */
 function codeTabs(o) {
-  const pre = h("pre", { class: "code" }), b = [["java", "Java"], ["py", "Python"]].map(([k, t]) => h("button", { type: "button", onclick: () => pick(k) }, t));
-  const pick = k => { pre.textContent = o[k]; b.forEach((x, i) => x.className = ["java", "py"][i] === k ? "on" : ""); }; pick(S.user.lang === "python" ? "py" : "java");
+  const pre = h("pre", { class: "code" }), b = [["java", "Java"], ["py", "Python"]].map(([k, t]) => h("button", { type: "button", onclick: () => { codeLang = k === "py" ? "python" : "java"; Viz.lang(codeLang); pick(k); } }, t));
+  const pick = k => { pre.textContent = o[k]; b.forEach((x, i) => x.className = ["java", "py"][i] === k ? "on" : ""); }; pick(codeLang === "python" ? "py" : "java");
   return h("div", {}, h("div", { class: "tabs" }, b), pre);
 }
-function lesson(n) {
-  const L = S.static.lessons[n - 1]; if (!L) return location.replace("#/plan");
-  const t = S.today.tasks.find(t => t.type === "lesson" && t.id === L.week);
-  const probs = S.problems.filter(p => p.week === L.week);
-  shell("plan", false, h("p", { class: "soft" }, `Week ${L.week}`), h("h1", {}, L.title), L.idea.map(p => h("p", {}, p)), Viz.mount(L.viz),
-    h("div", { class: "lesson" }, h("div", {}, h("h2", {}, "The shape to learn"), codeTabs(L)), h("div", {}, h("h2", {}, "Spot it when you see"), h("ul", {}, L.spot.map(x => h("li", {}, x))), h("h2", {}, "Common mistakes"), h("ul", {}, L.traps.map(x => h("li", {}, x))), h("h2", {}, "Say it like this"), h("p", { class: "say" }, L.say))),
-    h("h2", {}, "Problems for this pattern"), h("ul", { class: "list" }, probs.map(p => problemRow(p))),
-    t && !t.done && h("p", { style: "margin-top:1.5rem" }, btn("Finish lesson", safe(async () => { await api("tick", { key: t.key }); await load(); location.hash = "#/"; }), "btn primary")));
+function lesson(id) {
+  const L = LEARN(id); if (!L) return location.replace("#/plan");
+  const t = S.today.tasks.find(t => t.type === "lesson" && t.id === L.id), idea = !!L.before, todo = t && !t.done;
+  const probs = S.problems.filter(p => idea ? p.id === L.before : p.week === L.week);
+  const finish = btn("Finish lesson", safe(async () => { await api("tick", { key: t.key }); await load(); location.hash = "#/"; }), "btn primary"), left = h("p", { class: "soft" });
+  const right = new Set(), count = () => { const n = L.check.length - right.size; finish.disabled = n > 0; left.textContent = n ? `Answer ${n === L.check.length ? "these" : plural(n, "more question")} to finish the lesson.` : "All right. You're ready for the problem."; };
+  const checks = L.check.map(([q, o, a, why], i) => { const slot = h("div"); const ask = () => slot.replaceChildren(choice(`${i + 1}. ${q}`, shuffle(o), o[a], why, ok => { if (ok) { right.add(i); count(); } else slot.append(btn("Try again", ask, "btn small")); })); ask(); return slot; });
+  count();
+  shell("plan", false, h("p", { class: "soft" }, `Week ${L.week}` + (idea ? ", an idea for one problem" : "")), h("h1", {}, L.title), L.idea.map(p => h("p", {}, p)), Viz.mount(L.viz, k => { codeLang = k; }),
+    L.work && h("section", { class: "work" }, h("h2", {}, "Work through one from scratch"), h("ol", {}, L.work.map(x => typeof x === "string" ? h("li", {}, rich(x)) : h("li", {}, rich(x.text), codeTabs(x))))),
+    h("div", { class: "lesson" }, h("div", {}, h("h2", {}, "The shape to learn"), codeTabs(L), L.tools && h("details", {}, h("summary", {}, "Library calls you'll need"), codeTabs(L.tools))), h("div", {}, L.spot && [h("h2", {}, "Spot it when you see"), h("ul", {}, L.spot.map(x => h("li", {}, x)))], h("h2", {}, "Common mistakes"), h("ul", {}, L.traps.map(x => h("li", {}, x))), h("h2", {}, "Say it like this"), h("p", { class: "say" }, L.say))),
+    h("section", { class: "panel" }, h("h2", {}, "Check yourself"), checks, todo && h("div", {}, left, finish)),
+    h("h2", { style: "margin-top:2rem" }, idea ? "The problem that uses it" : "Problems for this pattern"), h("ul", { class: "list" }, probs.map(p => problemRow(p))));
 }
 
 /* ---------- problem workbench ---------- */
@@ -106,14 +122,15 @@ async function problem(id, mode) {
   if (!meta.open) return shell("plan", false, h("h1", {}, meta.title), h("p", {}, `This problem opens on day ${meta.opens}. You're on day ${S.today.day}.`), h("p", {}, "To open everything now, change your pace under ", link("Profile", "#/profile"), "."));
   const p = await api("problem", { id }); if (me !== view) return;
   const mock = mode === "mock", review = mode === "review", blank = mock || review;
-  let lang = S.user.lang, codes = { ...p.starter, ...(blank ? {} : p.drafts) }, saveT, busy = false, passed = false;
-  if (lang === "java" && !S.env.java) toast(S.env.web ? "Java can't run on this web page. Switch to Python to test your code here." : "No Java JDK was found on this computer. Install one, or switch to Python.");
+  const slot = `dsa-mock:${S.user.name}:${id}`, kept = mock ? disk.get(slot) : null, resume = kept && Date.now() - kept.t0 < 3 * 3600e3 ? kept : null;
+  let lang = resume?.lang || S.user.lang, codes = { ...p.starter, ...(blank ? {} : p.drafts), ...resume?.codes }, saveT, busy = false, passed = false;
+  const noJava = h("p", { class: "note" }, S.env.web ? "Java can't run on this web page. You can write it here, but switch to Python to test, or use the version on your laptop." : "No Java JDK was found on this computer. Install one, or switch to Python."), tellJava = () => { noJava.hidden = lang !== "java" || S.env.java; }; tellJava();
 
   /* left side */
   const side = h("div"), tabs = h("div", { class: "tabs", role: "tablist" });
   const steps = h("details", { open: mock }, h("summary", {}, "How to work through it out loud"), h("ol", { class: "steps" }, STEPS.map(s => h("li", {}, s))));
   const panes = {
-    Problem: () => [pages(p.text), p.examples.map((e, i) => [h("h3", {}, `Example ${i + 1}`), h("div", { class: "ex" }, example(p, e))]), p.cmp === "deep" && h("p", { class: "soft" }, "Results can be in any order."), steps],
+    Problem: () => [p.idea && !mock && h("p", { class: "note" }, "Read first: ", link(p.idea.title, "#/lesson/" + p.idea.id)), p.taught && !mock && h("p", { class: "note" }, "The lesson worked through this idea. Now write it without looking back."), pages(p.text), p.examples.map((e, i) => [h("h3", {}, `Example ${i + 1}`), h("div", { class: "ex" }, example(p, e))]), p.cmp === "deep" && h("p", { class: "soft" }, "Results can be in any order."), steps],
     Hints: () => { const box = h("div"), draw = () => { box.replaceChildren(h("p", { class: "soft" }, "Try for 15 minutes first. Then open one hint at a time."), h("ol", { class: "steps" }, p.hints.map(x => h("li", {}, rich(x)))), p.hints.length < p.hint_count && btn(`Show hint ${p.hints.length + 1} of ${p.hint_count}`, safe(async () => { p.hints = (await api("hint", { id })).hints; draw(); })) || ""); }; draw(); return box; },
     Notes: () => h("label", { class: "f" }, "What would you tell yourself next time?", h("textarea", { rows: 9, maxlength: 5000, value: p.note, oninput: e => { p.note = e.target.value; clearTimeout(panes.nt); panes.nt = setTimeout(safe(() => api("note", { id, note: p.note })), 600); } })),
     Answer: () => { const box = h("div"); const open = safe(async () => { const s = await api("solution", { id }); box.replaceChildren(h("h2", {}, "Why it works"), ...pages(s.why), h("p", {}, h("b", {}, "Cost: "), s.cost), codeTabs(s)); });
@@ -124,62 +141,73 @@ async function problem(id, mode) {
 
   /* right side */
   const host = h("div"), out = h("div", { class: "out", "aria-live": "polite" });
-  const langs = h("select", { "aria-label": "Language", onchange: e => { codes[lang] = cm.getValue(); lang = e.target.value; cm.setOption("mode", lang === "java" ? "text/x-java" : "python"); cm.setValue(codes[lang]); cm.clearHistory(); } }, h("option", { value: "java" }, "Java"), h("option", { value: "python" }, "Python")); langs.value = lang;
+  const langs = h("select", { "aria-label": "Language", onchange: e => { codes[lang] = cm.getValue(); lang = e.target.value; cm.setOption("mode", lang === "java" ? "text/x-java" : "python"); cm.setValue(codes[lang]); cm.clearHistory(); tellJava(); } }, h("option", { value: "java" }, "Java"), h("option", { value: "python" }, "Python")); langs.value = lang;
   const go = submit => safe(async () => {
     if (busy) return; busy = true; [runB, subB].forEach(b => b.disabled = true); out.replaceChildren(h("p", { class: "soft" }, S.env.web ? "Running… The first run loads Python, so it can take a while." : "Running…"));
     try { const r = await api("run", { id, lang, code: cm.getValue(), submit }); S.today = { ...S.today, ...r.day }; if (me === view) results(r); } catch (e) { out.replaceChildren(h("p", { class: "err" }, e.message)); }
     finally { busy = false; [runB, subB].forEach(b => b.disabled = false); }
   })();
   const runB = btn("Run examples", () => go(false), "btn small"), subB = btn("Submit", () => go(true), "btn small primary");
-  const timer = h("span", { class: "timer", role: "timer" }), t0 = Date.now(), limit = S.static.minutes;
+  const timer = h("span", { class: "timer", role: "timer" }), t0 = resume?.t0 || Date.now(), limit = S.static.minutes;
   const mins = () => Math.max(1, Math.round((Date.now() - t0) / 60000));
-  const finish = safe(async () => { await api("mock", { id, passed, minutes: mins() }); clearInterval(tick); await load(); location.hash = "#/p/" + id; toast(passed ? "Mock saved. Compare your answer with the model one." : "Mock saved. Read the answer, then write it again from memory."); });
+  let finished = false; if (mock && !resume) disk.set(slot, { t0, lang, codes: {} });
+  const finish = safe(async () => { await api("mock", { id, passed, minutes: mins() }); clearInterval(tick); disk.set(slot, null); finished = true; await load(); location.hash = "#/p/" + id; toast(passed ? "Mock saved. Compare your answer with the model one." : "Mock saved. Read the answer, then write it again from memory."); });
   const tick = mock && setInterval(() => { const s = limit * 60 - Math.floor((Date.now() - t0) / 1000), a = Math.abs(s); timer.textContent = (s < 0 ? "+" : "") + `${Math.floor(a / 60)}:${String(a % 60).padStart(2, "0")}`; timer.classList.toggle("late", s < 0); }, 500);
+  const cost = r => r.ask && choice("What does the best answer cost in time?", r.ask.options, r.ask.answer, `It's ${r.ask.answer}.` + (r.ask.scan ? " A full scan also passes these tests, so check that yours halves the range each step." : " Does yours match?"));
   function results(r) {
     const kids = [];
     if (r.compile) kids.push(h("div", { class: "res" }, h("b", {}, "Your code didn't start"), h("pre", {}, r.compile)));
     else {
-      const ok = r.results.filter(x => x.ok).length; kids.push(h("h2", {}, r.passed ? (r.submit ? "All tests passed" : "Both examples passed. Submit to run every test.") : `${ok} of ${r.total} passed`));
+      const ok = r.results.filter(x => x.ok).length; kids.push(h("h2", {}, r.slow ? "Right answers, but not there yet" : r.passed ? (r.submit ? "All tests passed" : "Both examples passed. Submit to run every test.") : `${ok} of ${r.total} passed`));
       const bad = r.results.findIndex(x => !x.ok);
       if (bad >= 0) { const x = r.results[bad]; kids.push(h("div", { class: "res" }, h("b", {}, `Test ${bad + 1}`), h("pre", {}, `Input     ${x.input}\nExpected  ${x.want}\n` + (x.error ? `Error     ${x.error}` : `Got       ${x.got}`)))); }
+    }
+    if (r.slow) {
+      const w = r.slow, big = w.n > 1 ? ` with an input of about ${w.n.toLocaleString()}` : " on a larger input";
+      const box = h("div", { class: "slow" }, h("p", {}, h("b", {}, w.why === "slow" ? "Correct, but too slow." : w.why === "wrong" ? "Wrong answer on a large input." : "It broke on a large input."), " " + (w.why === "slow" ? `It passed the ${r.total} normal tests, then ran out of time${big}. In an interview this is your starting point. Aim for ${w.goal}.` : w.why === "wrong" ? `The small tests pass, but the result is wrong${big}. Look for numbers that overflow, or a case the small tests miss.` : `It stopped${big}: ${w.error}`)));
+      if (w.why === "slow") { const more = h("div", { class: "row" }, btn("Give me a nudge", e => { e.currentTarget.replaceWith(h("p", {}, w.nudge)); }, "btn small"), !mock && btn("Count it for today", safe(async () => { const x = await api("accept", { id }); await load(); box.append(h("p", {}, `Counted. It comes back on ${niceDate(x.due)} so you can make it faster. `, link("Back to today", "#/"))); more.remove(); }), "btn small")); box.append(more); }
+      kids.push(box);
     }
     if (r.stdout) kids.push(h("details", { open: !r.passed }, h("summary", {}, "Printed output"), h("pre", { class: "code" }, r.stdout)));
     if (r.passed && r.submit) {
       passed = true; p.solved = p.solved || S.today.date;
-      if (mock) kids.push(h("div", { class: "good" }, h("p", {}, `Solved in ${plural(mins(), "minute")}. Before you finish, say the time and space cost out loud.`), btn("Finish mock", finish, "btn primary")));
-      else { const box = h("div", { class: "good" }, h("p", {}, h("b", {}, "How hard was that?"), " Your answer decides when it comes back."), h("div", { class: "row" }, [["again", "I needed the answer"], ["hard", "Hard"], ["good", "Okay"], ["easy", "Easy"]].map(([k, t]) => btn(t, safe(async () => { const x = await api("rate", { id, rating: k }); await load(); box.replaceChildren(h("p", {}, `You'll see it again on ${niceDate(x.due)}. `, S.today.finished ? `Day ${S.today.day} is done.` : ""), h("div", { class: "row" }, link("Back to today", "#/", "btn primary small"), btn("Compare with the model answer", () => pick("Answer"), "btn small"))); }), "btn small")))); kids.push(box); }
+      if (mock) kids.push(h("div", { class: "good" }, h("p", {}, `Solved in ${plural(mins(), "minute")}. Before you finish, explain your answer out loud as if someone were listening.`), cost(r), btn("Finish mock", finish, "btn primary")));
+      else { const c = cost(r); if (c) kids.push(c); const box = h("div", { class: "good" }, h("p", {}, h("b", {}, "How hard was that?"), " Your answer decides when it comes back."), h("div", { class: "row" }, [["again", "I needed the answer"], ["hard", "Hard"], ["good", "Okay"], ["easy", "Easy"]].map(([k, t]) => btn(t, safe(async () => { const x = await api("rate", { id, rating: k }); await load(); box.replaceChildren(h("p", {}, `You'll see it again on ${niceDate(x.due)}. `, S.today.finished ? `Day ${S.today.day} is done.` : ""), h("div", { class: "row" }, link("Back to today", "#/", "btn primary small"), btn("Compare with the model answer", () => pick("Answer"), "btn small"))); }), "btn small")))); kids.push(box); }
     }
     out.replaceChildren(...kids);
   }
+  const touch = h("div", { class: "keys", "aria-label": "Quick keys" }, [["Tab", "    "], ...":()[]=;{}<>+-\"_.".split("").map(c => [c, c])].map(([t, c]) => h("button", { type: "button", "aria-label": t === "Tab" ? "Indent" : t, onmousedown: e => e.preventDefault(), onclick: () => { cm.replaceSelection(c); cm.focus(); } }, t)));
   shell(mock || review ? "" : "plan", true, h("div", { class: "row", style: "margin-bottom:1rem" }, h("h1", { style: "margin:0" }, p.title), level(p), h("span", { class: "soft" }, mock ? "Mock interview" : TOPIC[p.topic]), mock && timer, mock && btn("Finish mock", finish, "btn small"), review && h("span", { class: "soft" }, "Review: write it from a blank page")),
     h("div", { class: "bench" }, h("section", { class: "panel" }, tabs, side, !mock && p.companies.length > 0 && h("p", { class: "soft", style: "margin-top:1rem" }, "In the practice sets for " + p.companies.join(", ") + ".")),
-      h("section", {}, h("div", { class: "ed-top" }, langs, btn("Start over", () => { if (confirm("Replace your code with the blank starter?")) cm.setValue(p.starter[lang]); }, "btn small"), h("span", { class: "gap" }), runB, subB), host, out)));
+      h("section", {}, h("div", { class: "ed-top" }, langs, btn("Start over", () => { if (confirm("Replace your code with the blank starter?")) cm.setValue(p.starter[lang]); }, "btn small"), h("span", { class: "gap" }), runB, subB), noJava, host, touch, out)));
   pick("Problem");
   const cm = CodeMirror(host, { value: codes[lang], mode: lang === "java" ? "text/x-java" : "python", lineNumbers: true, indentUnit: 4, matchBrackets: true, autoCloseBrackets: true, screenReaderLabel: "Code editor",
     extraKeys: { Tab: c => c.somethingSelected() ? c.indentSelection("add") : c.replaceSelection("    "), "Shift-Tab": "indentLess", Esc: c => c.getInputField().blur(), "Cmd-Enter": () => go(false), "Ctrl-Enter": () => go(false), "Cmd-/": "toggleComment", "Ctrl-/": "toggleComment" } });
-  const save = () => blank ? null : api("draft", { id, lang, code: cm.getValue() });
+  const save = () => mock ? (finished || disk.set(slot, { t0, lang, codes: { ...codes, [lang]: cm.getValue() } })) : review ? null : api("draft", { id, lang, code: cm.getValue() });
   cm.on("change", () => { clearTimeout(saveT); const l = lang; saveT = setTimeout(safe(() => l === lang ? save() : null), 700); });
-  leave = () => { clearInterval(tick); clearTimeout(saveT); if (!blank) safe(save)(); };
+  leave = () => { clearInterval(tick); clearTimeout(saveT); if (!review) safe(save)(); };
+  if (resume && (resume.codes[lang] || Date.now() - t0 > 5000)) toast("Picked up your mock where you left it. The clock kept running.");
 }
 
 /* ---------- recap quiz ---------- */
 async function quiz() {
-  const me = view, qs = (await api("quiz", {})).questions; if (me !== view) return; let i = 0, right = 0;
-  const box = h("section", { class: "panel" });
-  const names = Object.keys(TOPIC).slice(0, Math.max(4, S.today.week));
+  const me = view, qs = (await api("quiz", {})).questions; if (me !== view) return;
+  const total = qs.length, taught = S.static.lessons.filter(l => l.week <= Math.max(4, S.today.week)).map(l => l.topic);
+  let right = 0, seen = 0; const box = h("section", { class: "panel" }), line = [...qs];
   const draw = () => {
-    if (i >= qs.length) return box.replaceChildren(h("h2", {}, `${right} of ${qs.length} right`), h("p", {}, right === qs.length ? "You spotted every pattern." : "Naming the pattern is the hardest part of a real interview. It gets quicker with each recap."), btn("Finish recap", safe(async () => { const t = S.today.tasks.find(t => t.type === "quiz"); if (t) await api("tick", { key: t.key }); await load(); location.hash = "#/"; }), "btn primary"));
-    const q = qs[i], why = h("p", { "aria-live": "polite" }), row = h("div", { class: "row" });
-    names.forEach(k => { const b = btn(TOPIC[k], () => { if (row.dataset.done) return; row.dataset.done = 1; if (k === q.a) right++; else b.classList.add("wrong"); [...row.children].forEach((x, n) => { if (names[n] === q.a) x.classList.add("right"); }); why.textContent = q.why; const n = btn("Next", () => { i++; draw(); }, "btn primary"); box.append(n); n.focus(); }); row.append(b); });
-    box.replaceChildren(h("p", { class: "soft" }, `Question ${i + 1} of ${qs.length}`), h("h2", {}, q.q), h("p", {}, "Which pattern would you try first?"), row, h("br"), why);
+    if (!line.length) return box.replaceChildren(h("h2", {}, `${right} of ${total} right first time`), h("p", {}, right === total ? "Nothing to fix today." : "You got the rest on a second try. They'll be mixed into later recaps."), btn("Finish recap", safe(async () => { const t = S.today.tasks.find(t => t.type === "quiz"); if (t) await api("tick", { key: t.key }); await load(); location.hash = "#/"; }), "btn primary"));
+    const q = line.shift(), pattern = q.kind === "pattern", answer = pattern ? TOPIC[q.a] : q.options[q.a];
+    const options = pattern ? shuffle([q.a, ...shuffle(taught.filter(k => k !== q.a)).slice(0, 3)]).map(k => TOPIC[k]) : shuffle(q.options);
+    if (!q.again) seen++;
+    box.replaceChildren(h("p", { class: "soft" }, q.again ? "One you missed" : `Question ${seen} of ${total}`), choice(q.q + (pattern ? " Which pattern fits best?" : ""), options, answer, q.why, ok => { if (ok) { if (!q.again) right++; } else line.push({ ...q, again: true }); const n = btn(line.length ? "Next" : "See how you did", draw, "btn primary"); box.append(n); n.focus({ preventScroll: true }); }));
   };
   draw(); shell("", false, h("h1", {}, "Pattern recap"), box);
 }
 
 /* ---------- plan, companies, progress, profile ---------- */
 function planPage() {
-  shell("plan", false, h("h1", {}, "The 12-week plan"), h("p", {}, "Every week starts with one pattern, then builds on it with four problems, reviews, recaps and a timed mock."),
-    S.static.lessons.map(L => { const open = S.today.week >= L.week || S.user.pace === "open"; return h("section", { class: "weekrow" }, h("div", {}, h("h2", {}, `Week ${L.week}`), h("p", { class: "soft" }, `Days ${L.week * 7 - 6} to ${L.week * 7}`)), h("div", {}, h("h2", {}, link(L.title, "#/lesson/" + L.week)), h("ul", { class: "list" }, S.problems.filter(p => p.week === L.week).map(p => problemRow(p, p.extra && h("span", { class: "soft" }, "Practical")))))); }));
+  shell("plan", false, h("h1", {}, "The 12-week plan"), h("p", {}, "Every week starts with one pattern, then builds on it with four problems, reviews, recaps and a timed mock on a problem you haven't seen."),
+    S.static.lessons.map(L => { const open = S.today.week >= L.week || S.user.pace === "open"; return h("section", { class: "weekrow" }, h("div", {}, h("h2", {}, `Week ${L.week}`), h("p", { class: "soft" }, `Days ${L.week * 7 - 6} to ${L.week * 7}`)), h("div", {}, h("h2", {}, link(L.title, "#/lesson/" + L.week)), S.static.ideas.filter(i => i.week === L.week).map(i => h("p", {}, "Also: ", link(i.title, "#/lesson/" + i.id))), h("ul", { class: "list" }, S.problems.filter(p => p.week === L.week).map(p => problemRow(p, p.extra && h("span", { class: "soft" }, "Mock")))))); }));
 }
 function companies() {
   shell("companies", false, h("h1", {}, "20 companies to prepare for"), h("p", {}, "Nobody can tell you the exact questions you'll get. These sets use the topics and formats candidates have reported in public, rewritten as original problems. Half of the companies have reports behind them so far. For the rest, the set is a best guess, and the company page says so."), h("p", { class: "soft" }, "Researched December 2026. Check the job posting and ask your recruiter about the format."),
@@ -217,10 +245,10 @@ function profile() {
 
 /* ---------- routes ---------- */
 async function route() {
-  view++; if (leave) { const f = leave; leave = null; f(); }
+  view++; if (view > 1 && !/^#\/(p|mock|review)\//.test(location.hash)) document.getElementById("toast").className = ""; if (leave) { const f = leave; leave = null; f(); }
   const me = view; if (!S) return; if (S.user) { await load(); if (me !== view) return; } if (!S.user) return auth();
   const [a, b] = location.hash.replace(/^#\/?/, "").split("/");
-  const go = { "": today, lesson: () => lesson(+b), p: () => problem(b), review: () => problem(b, "review"), mock: () => problem(b, "mock"), quiz, plan: planPage, companies, company: () => company(b), progress: progressPage, profile }[a] || today;
+  const go = { "": today, lesson: () => lesson(b), p: () => problem(b), review: () => problem(b, "review"), mock: () => problem(b, "mock"), quiz, plan: planPage, companies, company: () => company(b), progress: progressPage, profile }[a] || today;
   await go(); if (me === view) window.scrollTo(0, 0);
 }
 addEventListener("hashchange", safe(route));

@@ -2,7 +2,7 @@
 
 This is for your own code on your own machine. It limits time and output, but it is not a sandbox.
 """
-import json, os, re, shutil, signal, subprocess, sys, tempfile
+import json, os, random, re, shutil, signal, subprocess, sys, tempfile
 
 TIME_LIMIT = 10
 JAVA_TYPES = {"int":"int","long":"long","bool":"boolean","str":"String","void":"void","int[]":"int[]","str[]":"String[]",
@@ -91,6 +91,17 @@ try:
     if entry is None: raise NameError("Keep the name %s so the tests can find it" % job["entry"])
 except BaseException:
     emit({"compile": trouble()}); sys.exit(0)
+if "speed" in job:
+    import random, time
+    def big(): return eval(job["speed"], {"N": job["n"], "rnd": random.Random(5)})
+    def flat(v): return sorted(json.dumps(sorted(x)) for x in v) if job["cmp"] == "deep" else v
+    model = {}; exec(job["model"], model)
+    args = big()
+    emit({"ready": 1})
+    try: got = dump(entry(*args))
+    except BaseException: emit({"error": trouble()})
+    else: emit({"right": flat(got) == flat(dump(model[job["entry"]](*big())))})
+    sys.exit(0)
 for t in job["tests"]:
     try:
         if job["kind"] == "fn":
@@ -106,8 +117,9 @@ for t in job["tests"]:
         emit({"error": trouble()})
 '''
 
-def _python_job(p, code, tests, d):
+def _python_job(p, code, tests, d, speed=False):
     job = {"kind": p["kind"], "tests": tests}
+    if speed: job.update(speed=p["speed"]["make"], n=p["speed"]["n"]["python"], model=p["py"], cmp=p["cmp"])
     if p["kind"] == "fn":
         job.update(entry=snake(p["sig"]["name"]), types=[t for _, t in p["sig"]["params"]], ret=p["sig"]["ret"])
     else:
@@ -160,6 +172,10 @@ class Dsa_ {
         return t.getClass().getSimpleName() + (t.getMessage() == null ? "" : ": " + t.getMessage()) + at;
     }
     static final int LINES = @LINES@;
+    // big inputs come from a file, because Java limits how much data a method may contain
+    static int[] ints(String s) { if (s.isEmpty()) return new int[0]; String[] p = s.split(","); int[] a = new int[p.length]; for (int i = 0; i < a.length; i++) a[i] = Integer.parseInt(p[i]); return a; }
+    static int[][] rows(String s) { String[] p = s.split(";", -1); int[][] a = new int[p.length][]; for (int i = 0; i < a.length; i++) a[i] = ints(p[i]); return a; }
+    static List<String> lines() { try { return java.nio.file.Files.readAllLines(java.nio.file.Paths.get("big.txt"), java.nio.charset.StandardCharsets.UTF_8); } catch (java.io.IOException e) { throw new RuntimeException(e); } }
 }
 '''
 
@@ -176,11 +192,30 @@ def _jlit(v, t):
         return "new %s{%s}" % (JAVA_TYPES[t], body)
     raise ValueError(t)
 
-def _java_job(p, code, tests, d):
+def big_args(p, lang):
+    return eval(p["speed"]["make"], {"N": p["speed"]["n"][lang], "rnd": random.Random(5)})     # from our own content files
+
+_answers = {}
+def big_answer(p):
+    """The model answer on the Java-sized input, worked out once."""
+    if p["id"] not in _answers:
+        ns = {}; exec(p["py"], ns)
+        _answers[p["id"]] = ns[snake(p["sig"]["name"])](*big_args(p, "java"))
+    return _answers[p["id"]]
+
+def _java_job(p, code, tests, d, speed=False):
     code = code.replace("public class ", "class ", 1) if re.search(r"^\s*public class ", code, re.M) else code
     # package lines and imports typed by the learner must sit above the class, so ours go first
     lines = JAVA_IMPORTS.count("\n")
     body = []
+    if speed:
+        text, get = [], []
+        for i, (v, (_, ty)) in enumerate(zip(big_args(p, "java"), p["sig"]["params"])):
+            text.append(";".join(",".join(map(str, r)) for r in v) if ty == "int[][]" else ",".join(map(str, v)) if ty in ("int[]", "str[]") else str(v))
+            get.append({"int": "Integer.parseInt(%s)", "int[]": "Dsa_.ints(%s)", "int[][]": "Dsa_.rows(%s)", "str[]": '%s.split(",")', "str": "%s"}[ty] % ("in.get(%d)" % i))
+        with open(os.path.join(d, "big.txt"), "w", encoding="utf-8") as f: f.write("\n".join(text) + "\n")
+        body.append("    static String t0() { List<String> in = Dsa_.lines(); return Dsa_.js(new Solution().%s(%s)); }" % (p["sig"]["name"], ", ".join(get)))
+        tests = []
     for i, t in enumerate(tests):
         if p["kind"] == "fn":
             s = p["sig"]
@@ -196,7 +231,7 @@ def _java_job(p, code, tests, d):
                 run += (" %s; l.add(null);" if m["ret"] == "void" else " l.add(%s);") % call
             run += " return Dsa_.js(l);"
         body.append("    static String t%d() { %s }" % (i, run))
-    calls = "\n".join('        go(out, () -> t%d());' % i for i in range(len(tests)))
+    calls = "\n".join('        go(out, () -> t%d());' % i for i in range(len(body)))
     main = JAVA_IMPORTS + "public class Main {\n" + "\n".join(body) + '''
     static void go(java.io.PrintWriter out, Supplier<String> s) {
         try { out.println("{\\"got\\":" + s.get() + "}"); } catch (Throwable t) { out.println("{\\"error\\":" + Dsa_.js(Dsa_.trouble(t)) + "}"); }
@@ -257,6 +292,7 @@ def same(a, b, how):
         except TypeError: return False
     return json.dumps(a) == json.dumps(b)          # keeps True and 1 apart
 
+SPEED_LIMIT = 5
 def run(p, lang, code, tests, wants):
     d = tempfile.mkdtemp(prefix="dsa-")
     try:
@@ -291,5 +327,31 @@ def run(p, lang, code, tests, wants):
                 results.append({"ok": False, "got": None, "error": msg})
                 break
         return {"compile": None, "results": results, "stdout": stdout}
+    finally:
+        shutil.rmtree(d, ignore_errors=True)
+
+def too_slow(p, lang, code):
+    """After the normal tests pass: tries one big input. Returns None if it's fine, or a dict saying what went wrong."""
+    if "speed" not in p: return None
+    d = tempfile.mkdtemp(prefix="dsa-")
+    info = {"n": p["speed"]["n"][lang], "goal": p["speed"]["goal"], "nudge": p["speed"]["nudge"]}
+    try:
+        if lang == "java":
+            tools = java_home()
+            _java_job(p, code, [], d, True)
+            _exec([tools[0], "-encoding", "UTF-8", "-nowarn", "Main.java", "Solution.java", "Support.java"], d, 30)
+            cmd = [tools[1], "-Xmx1g", "-Xss64m", "Main"]
+        else:
+            cmd = _python_job(p, code, [], d, True)
+        _, _, late = _exec(cmd, d, SPEED_LIMIT)
+        rows = []
+        try:
+            with open(os.path.join(d, "out.jsonl"), encoding="utf-8") as f: rows = [json.loads(x) for x in f if x.endswith("\n")]
+        except (OSError, ValueError): pass
+        last = rows[-1] if rows else {}
+        if late: return dict(info, why="slow")
+        if last.get("error"): return dict(info, why="error", error=last["error"])
+        right = last.get("right") if lang == "python" else "got" in last and same(last["got"], big_answer(p), p["cmp"])
+        return None if right else dict(info, why="wrong")
     finally:
         shutil.rmtree(d, ignore_errors=True)

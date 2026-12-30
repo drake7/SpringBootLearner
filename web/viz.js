@@ -209,6 +209,120 @@ const Viz = (() => {
       return { code, frames: f };
     } };
 
+  V.prefix = { title: "Count stretches that add up to k", fields: { list: ["Numbers", "2, -1, 2, 1, -1, 1"], k: ["k", "3"] },
+    build({ list, k }) {
+      const a = nums(list), t = nums(k)[0], seen = [[0, 1]], tot = a.map(() => ""), f = []; let total = 0, count = 0;
+      const code = ["seen = {0: 1}", "for x in nums:", "    total += x", "    count += seen.get(total - k, 0)", "    seen[total] = seen.get(total, 0) + 1"], java = ["seen.put(0, 1);", "for (int x : nums) {", "    total += x;", "    count += seen.getOrDefault(total - k, 0);", "    seen.merge(total, 1, Integer::sum); }"];
+      const show = (i, cls = {}, hot) => [arr(a, i == null ? {} : { x: i }, cls), arr(tot, {}, i == null ? {} : { [i]: "now" }, { label: "running total" }), { t: "kv", label: "earlier totals (total: how often)", items: seen.map(e => [...e]), hot }, vars({ k: t, count })];
+      f.push({ line: 0, note: "Before reading anything the total is 0, so 0 has been seen once.", parts: show(null) });
+      a.forEach((x, i) => {
+        total += x; tot[i] = total;
+        f.push({ line: 2, note: `Add ${x}. The running total is ${total}.`, parts: show(i, { [i]: "look" }) });
+        const hit = seen.find(e => e[0] === total - t), cls = { [i]: "look" };
+        if (hit) { count += hit[1]; let s = 0; for (let j = i; j >= 0; j--) { s += a[j]; if (s === t) { for (let m = j; m <= i; m++) cls[m] = "good"; break; } } }
+        f.push({ line: 3, note: hit ? `An earlier total of ${total} − ${t} = ${total - t} was seen ${hit[1] === 1 ? "once" : hit[1] + " times"}. That's ${hit[1]} more. The green stretch is one of them.` : `We'd need an earlier total of ${total} − ${t} = ${total - t}. There isn't one.`, parts: show(i, cls, hit?.[0]) });
+        const old = seen.find(e => e[0] === total); old ? old[1]++ : seen.push([total, 1]);
+        f.push({ line: 4, note: `Remember the total ${total}.`, parts: show(i, {}, total) });
+      });
+      f.push({ line: -1, note: `${count} ${count === 1 ? "stretch adds" : "stretches add"} up to ${t}, found in one pass.`, parts: show(null) });
+      return { code, java, frames: f };
+    } };
+
+  V.answer = { title: "Smallest daily limit", fields: { list: ["Job sizes", "3, 2, 4, 1, 5, 6"], days: ["Days", "3"] },
+    build({ list, days }) {
+      const a = nums(list), d = nums(days)[0], f = []; if (a.some(x => x < 1) || d < 1) throw Error("Use positive job sizes and at least 1 day.");
+      const code = ["lo, hi = max(jobs), sum(jobs)", "while lo < hi:", "    mid = (lo + hi) // 2", "    if days_needed(mid) <= days: hi = mid", "    else: lo = mid + 1", "return lo"], java = ["int lo = largest, hi = total;", "while (lo < hi) {", "    int mid = lo + (hi - lo) / 2;", "    if (daysNeeded(mid) <= days) hi = mid;", "    else lo = mid + 1; }", "return lo;"];
+      const pack = m => { const g = [[]]; let s = 0; a.forEach(x => { if (s + x > m) { g.push([]); s = 0; } g.at(-1).push(x); s += x; }); return g; };
+      const show = (o, g) => [vars(o), arr(a, {}, {}, { label: "jobs, in order" }), g ? { t: "kv", label: "filling each day", items: g.map((x, i) => [`day ${i + 1}`, x.join(" + ") + " = " + x.reduce((p, q) => p + q, 0)]) } : null].filter(Boolean);
+      let lo = Math.max(...a), hi = a.reduce((x, y) => x + y, 0);
+      f.push({ line: 0, note: `The limit is at least ${lo}, the largest job, and never needs to be more than ${hi}, all of them in one day.`, parts: show({ lo, hi, days: d }) });
+      while (lo < hi) {
+        const m = (lo + hi) >> 1, g = pack(m), ok = g.length <= d;
+        f.push({ line: 2, note: `Try a limit of ${m}. Fill each day until the next job doesn't fit.`, parts: show({ lo, mid: m, hi, days: d }, g), ask: { q: `That takes ${g.length} ${g.length === 1 ? "day" : "days"} and you have ${d}. What next?`, options: ["Try a smaller limit", "Try a larger limit"], a: ok ? 0 : 1, why: ok ? "It works, but a smaller one might too. Keep this one as hi." : "Too many days, so this limit and all smaller ones are out." } });
+        ok ? hi = m : lo = m + 1;
+        f.push({ line: ok ? 3 : 4, note: `The answer is between ${lo} and ${hi}.`, parts: show({ lo, hi, days: d }) });
+      }
+      f.push({ line: 5, note: `lo and hi meet at ${lo}. That's the smallest limit that works.`, parts: show({ answer: lo, days: d }, pack(lo)) });
+      return { code, java, frames: f };
+    } };
+
+  V.lru = { title: "A cache that holds 3 keys", fields: {},
+    build() {
+      const code = ["get(key):", "    move node to newest; return value", "put(key, value):", "    add or update, move to newest", "    if too many: drop oldest from list and map"], java = ["int get(int key)", "    unlink(node); addNewest(node);", "void put(int key, int value)", "    nodes.put(key, n); addNewest(n);", "    if (size > cap) drop oldest from both"];
+      let q = []; const val = {}, f = [];
+      const show = (cls = {}) => [{ t: "links", cells: q.length ? q.map(k => k) : ["–"], dir: q.map((_, i) => i < q.length - 1 ? 2 : 0), ptr: q.length > 1 ? { oldest: 0, newest: q.length - 1 } : {}, cls: Object.fromEntries(q.map((k, i) => [i, cls[k] || ""])) }, { t: "kv", label: "map (key: value), each pointing at its node", items: q.map(k => [k, val[k]]).sort(), hot: undefined }];
+      f.push({ line: -1, note: "The list is ordered by use, oldest on the left. The map finds any node at once.", parts: show() });
+      const put = (k, v) => { q = q.filter(x => x !== k); q.push(k); val[k] = v; f.push({ line: 3, note: `put(${k}, "${v}"). It goes to the newest end.`, parts: show({ [k]: "now" }) }); if (q.length > 3) { const o = q[0]; f.push({ line: 4, note: `That's four keys, one too many. ${o} was used longest ago.`, parts: show({ [o]: "bad" }) }); q.shift(); f.push({ line: 4, note: `Unlink ${o} from the list and delete it from the map.`, parts: show() }); } };
+      const get = k => { if (!q.includes(k)) { f.push({ line: 0, note: `get(${k}). It isn't in the map, so return -1. No searching needed.`, parts: show() }); return; } f.push({ line: 0, note: `get(${k}). The map leads straight to the node.`, parts: show({ [k]: "look" }) }); q = q.filter(x => x !== k); q.push(k); f.push({ line: 1, note: `Reading counts as use, so ${k} moves to the newest end.`, parts: show({ [k]: "good" }) }); };
+      put(1, "a"); put(2, "b"); put(3, "c"); get(1); put(4, "d"); get(2);
+      f.push({ line: -1, note: "Every step was a map lookup plus a few link changes, so each call is O(1).", parts: show() });
+      return { code, java, frames: f };
+    } };
+
+  V.merge = { title: "Merge overlapping intervals", fields: {},
+    build() {
+      const raw = [[5, 8], [1, 4], [14, 16], [2, 3], [7, 11]], s = [...raw].sort((a, b) => a[0] - b[0]), out = [], f = [];
+      const code = ["intervals.sort()", "for start, end in intervals:", "    if out and start <= out[-1][1]:", "        out[-1][1] = max(out[-1][1], end)", "    else: out.append([start, end])"], java = ["Arrays.sort(iv, byStart);", "for (int[] x : iv) {", "    if (last != null && x[0] <= last[1])", "        last[1] = Math.max(last[1], x[1]);", "    else out.add(x); }"];
+      const show = (list, i, cls = "now") => [{ t: "bars", label: "intervals", rows: list.map((x, n) => [...x, n === i ? cls : n < i ? "gone" : ""]) }, { t: "bars", label: "merged", rows: out.length ? [out.map(x => [...x, "good"])] : [] }];
+      f.push({ line: -1, note: "In this order, any interval might overlap any other.", parts: show(raw, -1) });
+      f.push({ line: 0, note: "Sort by start. Now an interval can only touch the last merged one.", parts: show(s, -1) });
+      s.forEach(([a, b], i) => {
+        const L = out.at(-1), join = L && a <= L[1];
+        f.push({ line: 1, note: L ? `${a}–${b}. Does it start by ${L[1]}, where the last merged one ends?` : `${a}–${b} is the first one.`, parts: show(s, i), ...(L ? { ask: { q: "What happens?", options: ["Join the last one", "Start a new one"], a: join ? 0 : 1, why: join ? `${a} is not past ${L[1]}, so they overlap. The end becomes the larger of ${L[1]} and ${b}.` : `${a} is past ${L[1]}, so there's a gap.` } } : {}) });
+        if (join) L[1] = Math.max(L[1], b); else out.push([a, b]);
+        f.push({ line: join ? 3 : 4, note: join ? `The merged interval is now ${L[0]}–${L[1]}.` : `Start a new merged interval, ${a}–${b}.`, parts: show(s, i, "look") });
+      });
+      f.push({ line: -1, note: `Five intervals became ${out.length}: ${out.map(x => x.join("–")).join(", ")}.`, parts: show(s, s.length) });
+      return { code, java, frames: f };
+    } };
+
+  const POS = [[40, 90], [150, 32], [150, 148], [260, 90], [260, 175], [360, 90]];
+  V.topo = { title: "Build in a valid order", fields: {},
+    build() {
+      const E = [[0, 1], [0, 2], [1, 3], [2, 3], [2, 4], [3, 5], [4, 5]], name = "ABCDEF", need = Array(6).fill(0), out = [], f = []; E.forEach(e => need[e[1]]++);
+      const code = ["ready = [x for x if needs[x] == 0]", "while ready:", "    x = ready.popleft(); order.append(x)", "    for y in unlocks[x]:", "        needs[y] -= 1", "        if needs[y] == 0: ready.append(y)"], java = ["if (needs[i] == 0) ready.add(i);", "while (!ready.isEmpty()) {", "    int x = ready.poll(); order.add(x);", "    for (int y : unlocks.get(x))", "        needs[y]--;", "        if (needs[y] == 0) ready.add(y); }"];
+      let q = [0];
+      const show = (now, hot = []) => [{ t: "graph", nodes: POS.map(([x, y], i) => ({ x, y, label: name[i], cls: i === now ? "now" : out.includes(i) ? "gone" : q.includes(i) ? "good" : "", tag: out.includes(i) ? "" : need[i] ? "waits for " + need[i] : "ready" })), edges: E.map(([a, b]) => [a, b, "", a === now && hot.includes(b) ? "hot" : out.includes(a) && a !== now ? "faded" : ""]) }, { t: "stack", row: 1, label: "ready", items: q.map(i => name[i]) }, { t: "stack", row: 1, label: "order", items: out.map(i => name[i]) }];
+      f.push({ line: 0, note: "An arrow from A to B means A must come first. Only A waits for nothing.", parts: show() });
+      while (q.length) { const x = q.shift(), ys = E.filter(e => e[0] === x).map(e => e[1]); out.push(x); f.push({ line: 2, note: `Take ${name[x]} and add it to the order.`, parts: show(x, ys) }); if (ys.length) { const fresh = []; ys.forEach(y => { if (!--need[y]) { q.push(y); fresh.push(name[y]); } }); f.push({ line: fresh.length ? 5 : 4, note: `${ys.map(y => name[y]).join(" and ")} ${ys.length > 1 ? "each wait" : "waits"} for one thing fewer. ${fresh.length ? fresh.join(" and ") + (fresh.length > 1 ? " are" : " is") + " now ready." : "Nothing new is ready."}`, parts: show(x, ys) }); } }
+      f.push({ line: -1, note: `All 6 were placed: ${out.map(i => name[i]).join(", ")}. If some had been left over, there would be a cycle.`, parts: show() });
+      return { code, java, frames: f };
+    } };
+
+  V.dijkstra = { title: "Cheapest way from A to F", fields: {},
+    build() {
+      const E = [[0, 1, 7], [0, 2, 2], [2, 1, 3], [1, 3, 1], [2, 4, 8], [3, 4, 2], [3, 5, 6], [4, 5, 1]], name = "ABCDEF", best = { 0: 0 }, done = [], f = [];
+      const code = ["heap = [(0, start)]", "while heap:", "    cost, x = heappop(heap)", "    if x in done: continue", "    done.add(x)", "    for y, w in graph[x]: heappush(heap, (cost + w, y))"], java = ["heap.add(new int[]{0, start});", "while (!heap.isEmpty()) {", "    int[] top = heap.poll();", "    if (done[x]) continue;", "    done[x] = true;", "    for (int[] e : graph.get(x)) heap.add(…); }"];
+      let h = [[0, 0]];
+      const show = (now, hot = []) => [{ t: "graph", nodes: POS.map(([x, y], i) => ({ x, y, label: name[i], cls: i === now ? "now" : done.includes(i) ? "good" : i in best ? "look" : "", tag: i in best ? "cost " + best[i] : "" })), edges: E.map(([a, b, w]) => [a, b, w, a === now && hot.includes(b) ? "hot" : ""]) }, { t: "stack", row: 1, label: "heap, cheapest first (cost, place)", items: h.map(([c, x]) => `${c}, ${name[x]}`) }];
+      f.push({ line: 0, note: "Numbers on the arrows are costs. Start at A with cost 0.", parts: show() });
+      while (h.length) {
+        const [c, x] = h.shift();
+        if (done.includes(x)) { f.push({ line: 3, note: `${name[x]} at cost ${c} is an older, dearer entry. ${name[x]} is already done, so skip it.`, parts: show() }); continue; }
+        done.push(x); f.push({ line: 4, note: `The cheapest entry is ${name[x]} at cost ${c}. That's final.`, parts: show(x) }); if (x === 5) break;
+        const out = E.filter(e => e[0] === x && !done.includes(e[1])), notes = out.map(([, y, w]) => { const n = c + w, old = best[y]; h.push([n, y]); if (old == null || n < old) best[y] = n; return `${name[y]} costs ${c} + ${w} = ${n}` + (old == null ? "" : n < old ? `, better than ${old}` : `, no better than ${old}`); }); h.sort((p, q) => p[0] - q[0]);
+        if (out.length) f.push({ line: 5, note: `From ${name[x]}: ${notes.join("; ")}.`, parts: show(x, out.map(e => e[1])) });
+      }
+      f.push({ line: -1, note: `The cheapest route to F costs ${best[5]}. The direct-looking first step, A to B for 7, wasn't on it.`, parts: show() });
+      return { code, java, frames: f };
+    } };
+
+  /* the same steps in Java, line for line */
+  const JAVA = {
+    hash: ["for (int i = 0; i < items.length; i++) {", "    int need = target - items[i];", "    if (seen.containsKey(need)) return …;", "    seen.put(items[i], i); }"],
+    two: ["int l = 0, r = a.length - 1;", "while (l < r) {", "    if (a[l] + a[r] == target) return …;", "    if (a[l] + a[r] < target) l++;", "    else r--; }"],
+    window: ["for (int right = 0; right < n; right++) {", "    if (last.getOrDefault(c, -1) >= left)", "        left = last.get(c) + 1;", "    last.put(c, right);", "    best = Math.max(best, right - left + 1); }"],
+    stack: ["for (int i = 0; i < orders.length; i++) {", "    while (!st.isEmpty() && orders[st.peek()] < orders[i]) {", "        int j = st.pop(); wait[j] = i - j; }", "    st.push(i); }"],
+    binary: ["int lo = 0, hi = a.length;", "while (lo < hi) {", "    int mid = lo + (hi - lo) / 2;", "    if (a[mid] < target) lo = mid + 1;", "    else hi = mid; }", "return lo;"],
+    list: ["ListNode prev = null, cur = head;", "while (cur != null) {", "    ListNode nxt = cur.next;", "    cur.next = prev;", "    prev = cur; cur = nxt; }", "return prev;"],
+    tree: ["int levels(TreeNode node) {", "    if (node == null) return 0;", "    int left = levels(node.left);", "    int right = levels(node.right);", "    return 1 + Math.max(left, right); }"],
+    heap: ["for (int x : stream) {", "    heap.add(x);", "    if (heap.size() > 3)", "        heap.poll(); }", "return heap.peek();"],
+    grid: ["q.add(start); seen[0][0] = true;", "while (!q.isEmpty()) {", "    int[] cell = q.poll();", "    for (int[] m : moves)", "        if (!seen[r][c]) { mark it; q.add(…); } }"],
+    back: ["void walk(int i) {", "    if (i == items.length) { save a copy; return; }", "    walk(i + 1);                 // skip", "    path.add(items[i]);          // choose", "    walk(i + 1);                 // explore", "    path.remove(path.size()-1);  // undo }"],
+    coin: ["Arrays.fill(best, INF); best[0] = 0;", "for (int a = 1; a <= amount; a++)", "    for (int n : notes)", "        best[a] = Math.min(best[a], best[a - n] + 1);"],
+    lcs: ["if (a.charAt(i-1) == b.charAt(j-1))", "    t[i][j] = t[i-1][j-1] + 1;", "else", "    t[i][j] = Math.max(t[i-1][j], t[i][j-1]);"]
+  };
+
   /* ---------- drawing ---------- */
   const S = (n, a = {}, ...k) => { const e = document.createElementNS("http://www.w3.org/2000/svg", n); for (const x in a) e.setAttribute(x, a[x]); k.flat().forEach(c => e.append(c)); return e; };
   const E = (n, c, ...k) => { const e = document.createElement(n); if (c) e.className = c; e.append(...k.flat().filter(x => x != null)); return e; };
@@ -228,9 +342,10 @@ const Viz = (() => {
     },
     links(p) {
       const w = 84, n = p.cells.length, x = i => 26 + i * w, k = [];
-      p.cells.forEach((c, i) => { k.push(S("circle", { cx: x(i), cy: 30, r: 22, class: "v-cell" }), S("text", { x: x(i), y: 36, class: "v-val" }, String(c)));
-        if (p.dir[i] === 1) k.push(S("path", { d: `M${x(i) + 24} 24H${x(i + 1) - 32}m-1 -6l9 6l-9 6z`, class: "v-arrow" }));
-        if (p.dir[i] === -1) k.push(S("path", { d: `M${x(i) - 24} 36H${x(i - 1) + 32}m1 -6l-9 6l9 6z`, class: "v-arrow back" })); });
+      p.cells.forEach((c, i) => { k.push(S("circle", { cx: x(i), cy: 30, r: 22, class: "v-cell " + (p.cls?.[i] || "") }), S("text", { x: x(i), y: 36, class: "v-val" }, String(c)));
+        if (p.dir[i] >= 1) k.push(S("path", { d: `M${x(i) + 24} 24H${x(i + 1) - 32}m-1 -6l9 6l-9 6z`, class: "v-arrow" }));
+        if (p.dir[i] === -1) k.push(S("path", { d: `M${x(i) - 24} 36H${x(i - 1) + 32}m1 -6l-9 6l9 6z`, class: "v-arrow back" }));
+        if (p.dir[i] === 2) k.push(S("path", { d: `M${x(i + 1) - 24} 38H${x(i) + 32}m1 -5l-8 5l8 5z`, class: "v-arrow" })); });
       return E("figure", "v-part", svg(n * w - 30, 100, k, pointers(p.ptr, x, 58)));
     },
     tree(p) {
@@ -247,12 +362,25 @@ const Viz = (() => {
       (p.rows || []).forEach((c, y) => k.push(S("text", { x: 14, y: oy + y * w + 28, class: "v-ptr p0" }, c)));
       return E("figure", "v-part", svg(ox + p.cells[0].length * w + 2, oy + p.cells.length * w + 2, k));
     },
+    graph(p) {
+      const R = 19, k = [];
+      p.edges.forEach(([a, b, w, c]) => { const A = p.nodes[a], B = p.nodes[b], dx = B.x - A.x, dy = B.y - A.y, L = Math.hypot(dx, dy), ux = dx / L, uy = dy / L, x1 = A.x + ux * R, y1 = A.y + uy * R, x2 = B.x - ux * (R + 9), y2 = B.y - uy * (R + 9);
+        k.push(S("path", { d: `M${x1} ${y1}L${x2} ${y2}M${x2 + ux * 9} ${y2 + uy * 9}l${-ux * 10 - uy * 5} ${-uy * 10 + ux * 5}l${uy * 10} ${-ux * 10}z`, class: "v-link " + c })); if (w !== "") k.push(S("text", { x: (A.x + B.x) / 2 - uy * 13, y: (A.y + B.y) / 2 + ux * 13 + 5, class: "v-lab mid" }, String(w))); });
+      p.nodes.forEach(n => { k.push(S("circle", { cx: n.x, cy: n.y, r: R, class: "v-cell " + n.cls }), S("text", { x: n.x, y: n.y + 6, class: "v-val" }, n.label)); if (n.tag) k.push(S("text", { x: n.x, y: n.y > 100 ? n.y + R + 13 : n.y - R - 5, class: "v-idx" }, n.tag)); });
+      return E("figure", "v-part", svg(405, 214, k));
+    },
+    bars(p) {
+      const w = 22, k = [], line = r => Array.isArray(r[0]) ? r : [r]; for (let i = 0; i <= 17; i += 1) k.push(S("line", { x1: 12 + i * w, x2: 12 + i * w, y1: 0, y2: Math.max(1, p.rows.length) * 28, class: "v-tick" }));
+      p.rows.forEach((r, y) => line(r).forEach(([a, b, c]) => k.push(S("rect", { x: 12 + a * w, y: y * 28 + 3, width: (b - a) * w, height: 22, class: "v-cell " + c }), S("text", { x: 12 + (a + b) / 2 * w, y: y * 28 + 19, class: "v-val sm" }, b - a > 1 ? `${a}–${b}` : ""))));
+      return E("figure", "v-part", E("figcaption", "", p.label), svg(400, Math.max(1, p.rows.length) * 28 + 2, k));
+    },
     kv(p) { return E("figure", "v-part", E("figcaption", "", p.label), E("div", "v-kv", p.items.length ? p.items.map(([k, v]) => E("span", k === p.hot ? "hot" : "", `${k}: ${v}`)) : E("em", "", "empty"))); },
     stack(p) { return E("figure", "v-part", E("figcaption", "", p.label), E("div", "v-kv" + (p.row ? "" : " st"), p.items.length ? p.items.map(k => E("span", "", k)) : E("em", "", "empty"))); },
     vars(p) { return E("div", "v-vars", Object.entries(p.o).map(([k, v]) => E("span", "", k + " ", E("b", "", String(v))))); }
   };
 
-  function mount(id) {
+  let lang = "java";
+  function mount(id, onlang) {
     const v = V[id], root = E("section", "viz"), board = E("div", "v-board"), code = E("pre", "v-code"), note = E("p", "v-note"), ask = E("div", "v-ask"), err = E("p", "err"), pos = E("span", "v-pos");
     let run, i = 0, timer = null, speed = 1400; const answered = new Set();
     const btn = (t, f, c = "btn small") => { const b = E("button", c, t); b.type = "button"; b.onclick = f; return b; };
@@ -261,13 +389,14 @@ const Viz = (() => {
     const blocked = () => run.frames[i].ask && !answered.has(i);
     const go = n => { i = Math.max(0, Math.min(run.frames.length - 1, n)); show(); };
     const next = () => { if (blocked()) { stop(); ask.querySelector("button")?.focus(); return; } if (i >= run.frames.length - 1) return stop(); go(i + 1); };
+    const pick = E("div", "tabs slim", [["java", "Java"], ["python", "Python"]].map(([k, t]) => { const b = btn(t, () => { api.lang(k); onlang?.(k); show(); }, ""); b.dataset.k = k; return b; }));
     const play = btn("Play", () => { if (timer) return stop(); if (i >= run.frames.length - 1) go(0); play.textContent = "Pause"; timer = setInterval(() => root.isConnected ? next() : stop(), speed); }, "btn small primary");
     const sp = E("select"); [["Slow", 2400], ["Normal", 1400], ["Fast", 700]].forEach(([t, s]) => { const o = E("option", "", t); o.value = s; sp.append(o); }); sp.value = 1400; sp.setAttribute("aria-label", "Speed"); sp.onchange = () => { speed = +sp.value; if (timer) { stop(); play.click(); } };
     range.oninput = () => { stop(); go(+range.value); };
     function show() {
-      const f = run.frames[i];
+      const f = run.frames[i]; [...pick.children].forEach(b => b.className = b.dataset.k === lang ? "on" : "");
       board.replaceChildren(...f.parts.map(p => draw[p.t](p)));
-      code.replaceChildren(...run.code.map((l, n) => E("span", n === f.line ? "on" : "", l + "\n")));
+      code.replaceChildren(...(lang === "java" ? run.java || JAVA[id] : run.code).map((l, n) => E("span", n === f.line ? "on" : "", l + "\n")));
       note.textContent = f.note; range.value = i; pos.textContent = `Step ${i + 1} of ${run.frames.length}`;
       ask.replaceChildren();
       if (f.ask) {
@@ -281,10 +410,11 @@ const Viz = (() => {
     for (const k in v.fields) { const inp = E("input"); inp.value = v.fields[k][1]; inp.name = k; fields[k] = inp; form.append(E("label", "", v.fields[k][0], inp)); }
     const load = () => { try { run = v.build(Object.fromEntries(Object.entries(fields).map(([k, e]) => [k, e.value]))); err.textContent = ""; answered.clear(); range.max = run.frames.length - 1; if (timer) stop(); go(0); } catch (e) { err.textContent = e.message; } };
     if (Object.keys(fields).length) { form.append(btn("Use my values", null)); form.lastChild.type = "submit"; form.onsubmit = e => { e.preventDefault(); load(); }; }
-    root.append(E("h2", "", v.title), form, err, E("div", "v-main", E("div", "v-left", board, note, ask), code), E("div", "v-ctl", btn("Back", () => { stop(); go(i - 1); }), play, btn("Next", () => { stop(); next(); }), range, pos, sp));
+    root.append(E("h2", "", v.title), form, err, E("div", "v-main", E("div", "v-left", board, note, ask), E("div", "v-right", pick, code)), E("div", "v-ctl", btn("Back", () => { stop(); go(i - 1); }), play, btn("Next", () => { stop(); next(); }), range, pos, sp));
     load();
     return root;
   }
-  return { mount, all: V };
+  const api = { mount, all: V, java: JAVA, lang: k => { lang = k; } };
+  return api;
 })();
 if (typeof module !== "undefined") module.exports = Viz;

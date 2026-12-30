@@ -36,24 +36,41 @@ def remind():
     c = sqlite3.connect(store.DB); return [x[1] for x in reminders.due(c, dt.datetime.fromisoformat(server.today() + "T19:00"))]
 assert remind() == ["Ana", "Ben"]
 # 84 days
-reviews = 0
+reviews, load, kinds, last_seen = 0, [], [], {}
+RATE = os.environ.get("RATE", "good")
+mock_ids = {t["id"] for d in server.PLAN for t in d["tasks"] if t["type"] == "mock"}
 for n in range(84):
     day(n); st = call("state", cookie=ana)[1]
     assert st["today"]["day"] == n + 1, (n, st["today"]["day"])
     if n == 1: assert "Ana" in remind()
-    for id in st["today"]["due"]: assert run(id, ANS[id])["passed"]; call("rate", {"id": id, "rating": "good"}, ana); reviews += 1
+    due = st["today"]["due"]; load.append(len(due)); assert len(due) <= 3
+    for id in due:
+        assert n - last_seen.get(id, -9) >= 1, ("reviewed twice in a day", id)
+        assert run(id, ANS[id])["passed"]; call("rate", {"id": id, "rating": RATE}, ana); reviews += 1; last_seen[id] = n
     for t in st["today"]["tasks"]:
-        if t["type"] == "problem": assert run(t["id"], ANS[t["id"]])["passed"]; assert call("rate", {"id": t["id"], "rating": "good"}, ana)[0] == 200
+        if t["type"] == "problem": assert run(t["id"], ANS[t["id"]])["passed"]; assert call("rate", {"id": t["id"], "rating": RATE}, ana)[0] == 200; last_seen[t["id"]] = n
         elif t["type"] in ("lesson", "quiz"): call("tick", {"key": t["key"]}, ana)
-        elif t["type"] == "mock": assert run(t["id"], ANS[t["id"]])["passed"]; call("mock", {"id": t["id"], "passed": True, "minutes": 20}, ana)
-        if t["type"] == "quiz": assert 3 <= len(call("quiz", {}, ana)[1]["questions"]) <= 6
+        elif t["type"] == "mock": assert t["id"] not in st["progress"], "mock already seen"; last_seen[t["id"]] = n; assert run(t["id"], ANS[t["id"]])["passed"]; call("mock", {"id": t["id"], "passed": True, "minutes": 20}, ana)
+        if t["type"] == "quiz": qs = call("quiz", {}, ana)[1]["questions"]; assert 7 <= len(qs) <= 8 and len({q["q"] for q in qs}) == len(qs), len(qs); kinds.append([q["q"] for q in qs])
     st = call("state", cookie=ana)[1]; assert st["today"]["finished"] and st["today"]["day"] == n + 1, (n, st["today"])
     assert "Ana" not in remind()
 assert st["streak"] == 84 and all(p["open"] for p in st["problems"]) and len(st["mocks"]) == 12
+assert not set(kinds[0]) & set(kinds[1]), "the two week 1 recaps repeat"
+# slow but correct: flagged, not solved, and can be counted for today
+day(200); cal = call("signup", {"name": "Cal", "password": "secret3"})[2]
+slow = "def first_repeat(a):\n for i in range(len(a)):\n  if a[i] in a[:i]: return a[i]\n return -1"
+assert call("accept", {"id": "first-repeat-charge"}, cal)[0] == 400
+x = run("first-repeat-charge", slow, cal); assert x["slow"]["why"] == "slow" and not x["passed"]
+assert not call("state", cookie=cal)[1]["progress"]["first-repeat-charge"]["solved_on"]
+a = call("accept", {"id": "first-repeat-charge"}, cal)[1]; assert a["due"] == "2027-07-21", a["due"]
+assert run("first-repeat-charge", ANS["first-repeat-charge"], cal)["ask"]["answer"] == "O(n)"
+# a database from the first release still opens
+old = sqlite3.connect(store.DB); old.execute("alter table progress drop column base"); old.execute("drop table picks"); old.commit(); store.init()
+assert call("state", cookie=cal)[0] == 200
 # missed days wait, and profiles are separate
 b = call("state", cookie=ben)[1]; assert b["today"]["day"] == 1 and not b["progress"]
 call("settings", {"pace": "open"}, ben); assert all(p["open"] for p in call("state", cookie=ben)[1]["problems"])
 assert call("settings", {"remind_at": "25:00"}, ben)[0] == 400
 call("logout", {}, ben); assert call("state", cookie=ben)[1]["user"] is None
 r = run("busiest-stretch", "def busiest(reqs, k):\n    while True: pass"); assert "Stopped after" in r["results"][0]["error"]
-print("all 84 days pass, %d reviews along the way" % reviews)
+print("all 84 days pass with every rating %r. Reviews: %d in total, by week %s" % (RATE, reviews, [sum(load[i:i+7]) for i in range(0, 84, 7)]))

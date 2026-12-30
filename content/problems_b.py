@@ -131,6 +131,41 @@ class Solution {
 }
 """)
 # ---------------------------------------------------------------- week 8
+D("live-leaderboard", 8, "Kth best score, live", "Easy", "heaps-intervals", """
+Scores stream in. `add(score)` records a score and returns the `k`th highest so far, counting duplicates. If there are fewer than `k` scores, return `-1`. Scores are never negative.
+""", "Leaderboard", "k:int", ["add(score:int)->int"],
+[[[2],["add",[50]],["add",[70]],["add",[60]],["add",[90]]],[[1],["add",[3]],["add",[1]],["add",[5]]],[[5]]+[["add",[v]] for v in ints(120,0,100)]],
+[[-1,50,60,70]],
+["Do you need to remember every score?",
+ "Only the best k matter. Which of those do you need to look at most?",
+ "Keep a min-heap of the best k. After each push, pop if it grows past k. The top is the kth highest."],
+"It feels backwards, but a min-heap finds the kth largest: the smallest of the best k sits on top, ready to be returned or thrown out.",
+"O(log k) per add, O(k) space", """
+import heapq
+
+class Leaderboard:
+    def __init__(self, k):
+        self.k, self.best = k, []
+
+    def add(self, score):
+        heapq.heappush(self.best, score)
+        if len(self.best) > self.k:
+            heapq.heappop(self.best)
+        return self.best[0] if len(self.best) == self.k else -1
+""", """
+class Leaderboard {
+    private final int k;
+    private final PriorityQueue<Integer> best = new PriorityQueue<>();
+
+    Leaderboard(int k) { this.k = k; }
+
+    int add(int score) {
+        best.add(score);
+        if (best.size() > k) best.poll();
+        return best.size() == k ? best.peek() : -1;
+    }
+}
+""")
 P("maintenance-windows", 8, "Merge maintenance windows", "Medium", "heaps-intervals", """
 Each maintenance window is `[start, end]`. Combine windows that overlap or touch, and return the result sorted by start.
 """, "mergeWindows(windows:int[][])->int[][]",
@@ -191,41 +226,6 @@ class Solution {
             ends.add(s[1]);
         }
         return ends.size();
-    }
-}
-""")
-D("live-leaderboard", 8, "Kth best score, live", "Easy", "heaps-intervals", """
-Scores stream in. `add(score)` records a score and returns the `k`th highest so far, counting duplicates. If there are fewer than `k` scores, return `-1`. Scores are never negative.
-""", "Leaderboard", "k:int", ["add(score:int)->int"],
-[[[2],["add",[50]],["add",[70]],["add",[60]],["add",[90]]],[[1],["add",[3]],["add",[1]],["add",[5]]],[[5]]+[["add",[v]] for v in ints(120,0,100)]],
-[[-1,50,60,70]],
-["Do you need to remember every score?",
- "Only the best k matter. Which of those do you need to look at most?",
- "Keep a min-heap of the best k. After each push, pop if it grows past k. The top is the kth highest."],
-"It feels backwards, but a min-heap finds the kth largest: the smallest of the best k sits on top, ready to be returned or thrown out.",
-"O(log k) per add, O(k) space", """
-import heapq
-
-class Leaderboard:
-    def __init__(self, k):
-        self.k, self.best = k, []
-
-    def add(self, score):
-        heapq.heappush(self.best, score)
-        if len(self.best) > self.k:
-            heapq.heappop(self.best)
-        return self.best[0] if len(self.best) == self.k else -1
-""", """
-class Leaderboard {
-    private final int k;
-    private final PriorityQueue<Integer> best = new PriorityQueue<>();
-
-    Leaderboard(int k) { this.k = k; }
-
-    int add(int score) {
-        best.add(score);
-        if (best.size() > k) best.poll();
-        return best.size() == k ? best.peek() : -1;
     }
 }
 """)

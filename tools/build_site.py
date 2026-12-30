@@ -6,7 +6,7 @@ PYODIDE = "314.0.8"
 out = os.path.join(ROOT, "docs")
 shutil.copytree(os.path.join(ROOT, "web"), out, dirs_exist_ok=True)
 C = json.load(open(os.path.join(ROOT, "data", "content.json"), encoding="utf-8"))
-C.update(plan=plan.build(C["problems"]), minutes=plan.MOCK_MINUTES, driver=runner.PY_DRIVER.replace("sys.setrecursionlimit(20000)", "sys.setrecursionlimit(1500)"))
+C.update(plan=plan.build(C["problems"], C["ideas"]), minutes=plan.MOCK_MINUTES, driver=runner.PY_DRIVER.replace("sys.setrecursionlimit(20000)", "sys.setrecursionlimit(1500)"))
 json.dump(C, open(os.path.join(out, "site.json"), "w", encoding="utf-8"), ensure_ascii=False)
 def edit(name, a, b):
     p = os.path.join(out, name); s = open(p, encoding="utf-8").read(); assert a in s

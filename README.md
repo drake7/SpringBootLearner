@@ -29,17 +29,19 @@ GitHub Pages serves it from `docs/`. Rebuild that folder with `python3 tools/bui
 
 | Day | What you do |
 | --- | --- |
-| 1 | Pattern lesson with a step-by-step picture, and one problem |
-| 2 | One problem, and reviews |
-| 3 | Name-the-pattern recap, and reviews |
-| 4 | One problem, and reviews |
-| 5 | One problem |
-| 6 | Timed mock interview, and reviews |
-| 7 | Recap and reviews |
+| 1 | Pattern lesson with a visual, a worked example and a quick check, then one problem |
+| 2 | One problem, and a review |
+| 3 | Mixed recap, and up to three reviews |
+| 4 | One problem, and a review or a short lesson on an idea it needs |
+| 5 | One problem, and a review or a short lesson on an idea it needs |
+| 6 | Timed mock interview on a problem you haven't seen, and a review |
+| 7 | Mixed recap, and up to three reviews |
 
 One new day opens per calendar day. If you miss a day, the plan waits for you. To open every problem at once, change the pace under Profile.
 
-After you solve a problem, you rate how hard it was. That decides when it comes back.
+A correct answer that's too slow doesn't count as solved: 25 of the 60 problems are also run on a large input. You can count a slow answer for the day, and it comes back tomorrow.
+
+After you solve a problem, you say what the best answer costs and rate how hard it was. The rating decides when the problem comes back. You never get more than three reviews a day.
 
 ## Reminders
 
@@ -63,7 +65,7 @@ The 20 company pages link to the public pages they're based on. All problems are
 
 ## Change it
 
-- `content/`: problems, lessons, recap questions and companies. After editing, run `python3 tools/build_content.py`, which checks every answer and rebuilds `data/content.json`.
+- `content/`: problems, lessons, speed checks, recap questions and companies. After editing, run `python3 tools/build_content.py`, which checks every answer and rebuilds `data/content.json`.
 - `plan.py`: the 84-day plan and review timing.
 - `runner.py`: runs Java and Python code against the tests.
 - `web/`: the pages. `viz.js` holds the step-by-step pictures.
@@ -72,7 +74,9 @@ Tests:
 
 ```
 python3 tests/test_api.py         # walks through all 84 days
-python3 tests/test_solutions.py   # runs all 104 model answers, needs a JDK
+python3 tests/test_solutions.py   # runs all 120 model answers, needs a JDK
+python3 tests/test_speed.py       # checks that slow answers are caught, needs a JDK
+node tests/test_web.js            # the 84 days again, on the web version
 ```
 
 `web/vendor` contains CodeMirror 5 (MIT) and the Schibsted Grotesk and JetBrains Mono fonts (OFL), with their licences.
