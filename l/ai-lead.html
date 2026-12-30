@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Leading AI work as a staff engineer · SpringBootJavaInterviewPrep</title>
+<meta name="description" content="Lead AI work as a staff engineer: choose the first project, move from demo to product, decide what to share as a platform, stop projects and answer interview questions.">
+<link rel="canonical" href="https://javaspringinterviewprep.vercel.app/l/ai-lead">
+<meta name="theme-color" content="#f7f8fa">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231d5fd1'/%3E%3Ctext x='16' y='22' font-size='16' text-anchor='middle' fill='white' font-family='monospace'%3E%7B%7D%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="/assets/style.css">
+<script type="module" src="/assets/app.js"></script>
+</head>
+<body>
+<a class="skip" href="#app">Skip to content</a>
+<header class="top">
+  <a class="brand" href="/"><span class="logo" aria-hidden="true">{}</span> SpringBootJavaInterviewPrep</a>
+  <div id="stats" class="stats"></div>
+</header>
+<main id="app" tabindex="-1">
+<!--ssr-->
+<p><a href="/c/ai">16. AI engineering with Claude</a></p>
+<h1>Leading AI work as a staff engineer</h1>
+<h2>Say it first</h2>
+<blockquote>I treat AI like any other investment. I choose the first project by value and by how easy it is to see a mistake, and I agree on the target and the stop rule before we build. A demo shows that it is possible, a test set shows how often it works, and a pilot shows if it is useful. When two or three teams have built features, I share the parts that are boring and dangerous: access, limits, masking, cost and the audit log. Prompts and test sets stay with the teams. And I report hours, money and risk, because leaders do not need to know which model we use.</blockquote>
+<h2>Code</h2>
+<h3>One-page decision</h3><pre><code># Use Claude to draft dispute replies
+
+**Problem.** 400 disputes a day, 18 minutes each.
+
+**Options**
+1. Templates only. Saves about 1 minute. Low risk.
+2. Collect facts with code, AI drafts, person sends. Saves about 11.
+3. Fully automatic replies. Saves about 16. Mistakes reach customers.
+
+**Decision.** Option 2.
+
+**Why.** Most of the gain, and a person sees each mistake.
+
+**Risks and answers**
+- Wrong amounts: code compares each number with the records.
+- API is down: staff work as today.
+- Personal data: no card numbers leave our systems.
+
+**Measure.** Minutes per dispute, reopened cases.
+**Stop if** the time is still above 16 minutes after 4 weeks.
+**Look again** in 6 months, or when prices or rules change.</code></pre>
+<h3>A thin shared client</h3><pre><code>public Message call(UseCase useCase, MessageCreateParams params) {
+    if (!switches.isOn(useCase)) {
+        throw new FeatureOffException(useCase);
+    }
+    budget.check(useCase);                       // limit per use case
+
+    Timer.Sample time = Timer.start(meters);
+    Message reply = claude.messages().create(params);
+    time.stop(meters.timer(&quot;ai.call&quot;, &quot;use_case&quot;, useCase.name()));
+
+    costs.record(useCase, reply.usage());
+    audit.record(useCase, reply.id(), params.model().toString());
+    return reply;
+}</code></pre>
+<h3>Tell it in an interview</h3><pre><code>&quot;I built an agent with RAG, a vector database and MCP,
+ and it worked really well.&quot;</code></pre><pre><code>Situation   400 disputes a day, 18 minutes each.
+Finding     Half of the time was copying facts. That needs no AI.
+Choice      A fixed flow with two model calls. I rejected an agent,
+            because the steps were known.
+Risk        A person decides. Code checks every number.
+Result      7 minutes, no more reopened cases.
+Learned     I would measure the old process a month earlier.</code></pre>
+<h2>Things candidates get wrong</h2>
+<ol><li><p><strong>Myth:</strong> A staff engineer must know how to train models.</p><p><strong>Correction:</strong> Most roles need you to build reliable features with existing models, and to judge results. Training is a separate speciality.</p></li><li><p><strong>Myth:</strong> Build the AI platform first, then the features.</p><p><strong>Correction:</strong> Without real features you guess what the platform needs.</p></li><li><p><strong>Myth:</strong> High accuracy means the project is a success.</p><p><strong>Correction:</strong> It also has to be used, save time or money, and stay within the risk you accepted.</p></li><li><p><strong>Myth:</strong> Stopping a project is a failure.</p><p><strong>Correction:</strong> Going on for a year without a result is worse. An agreed stop rule makes it normal.</p></li></ol>
+<h2>Follow-up questions</h2>
+<details><summary>Interview: how would you bring AI into a bank that has none?</summary><p>Make a list of possible uses, sort them by value and risk, and choose one internal use where a person checks the result. In parallel, agree with security, legal and risk on a provider, the data rules and an approval path. Show results after three months, then share the parts that repeat.</p></details>
+<details><summary>Interview: tell me about a time you said no to AI.</summary><p>Pick a case where a rule or a better screen solved the problem. Explain how you found that out, what you offered instead, and what it saved.</p></details>
+<details><summary>How do you keep up when everything changes so fast?</summary><p>Keep the model name and the prompts easy to change, and own a good test set. Then a new model is an afternoon of testing and not a project. Read release notes once a month, not every day.</p></details>
+<details><summary>What should you build to practise?</summary><p>One small feature end to end in Spring Boot: structured output, a test set of 50 cases, a fallback, cost numbers and a one-page decision. That shows more than five demos.</p></details>
+<p>The interactive demo and scored review load with JavaScript.</p>
+<!--/ssr-->
+</main>
+<noscript><p class="wrap">The interactive demos need JavaScript. The lesson text above still works without it.</p></noscript>
+<footer class="foot"><p>Progress stays in your browser.</p></footer>
+</body>
+</html>

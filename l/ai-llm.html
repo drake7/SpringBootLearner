@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How language models work · SpringBootJavaInterviewPrep</title>
+<meta name="description" content="How a large language model works, for backend engineers: tokens, the context window, why answers vary, why models invent facts, and why your service must hold the state.">
+<link rel="canonical" href="https://javaspringinterviewprep.vercel.app/l/ai-llm">
+<meta name="theme-color" content="#f7f8fa">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231d5fd1'/%3E%3Ctext x='16' y='22' font-size='16' text-anchor='middle' fill='white' font-family='monospace'%3E%7B%7D%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="/assets/style.css">
+<script type="module" src="/assets/app.js"></script>
+</head>
+<body>
+<a class="skip" href="#app">Skip to content</a>
+<header class="top">
+  <a class="brand" href="/"><span class="logo" aria-hidden="true">{}</span> SpringBootJavaInterviewPrep</a>
+  <div id="stats" class="stats"></div>
+</header>
+<main id="app" tabindex="-1">
+<!--ssr-->
+<p><a href="/c/ai">16. AI engineering with Claude</a></p>
+<h1>How language models work</h1>
+<h2>Say it first</h2>
+<blockquote>A language model predicts the next piece of text from everything in the request. That explains most of its behaviour. It has no access to our database, so if a fact is missing it may invent one. It has no memory between calls, so our service sends the history. And two calls can give two different answers. So I treat it as an unreliable remote service that is very good with language: our code supplies the facts, checks the output and makes the decision.</blockquote>
+<h2>Code</h2>
+<h3>Facts first</h3><pre><code>String prompt = &quot;Where is payment &quot; + paymentId + &quot;?&quot;;
+// The model has never seen this payment.</code></pre><pre><code>Payment p = payments.findForCustomer(paymentId, customerId)
+        .orElseThrow(() -&gt; new PaymentNotFoundException(paymentId));
+
+String prompt = &quot;&quot;&quot;
+        Explain this payment status to the customer.
+        Use only the data below. If something is missing, say so.
+
+        status: %s
+        waiting_for: %s
+        &quot;&quot;&quot;.formatted(p.status(), p.waitingFor());</code></pre>
+<h3>Estimate tokens and cost</h3><pre><code>100,000 questions a month
+input   1,500 tokens each = 150M tokens x $4  per 1M = $600
+output    300 tokens each =  30M tokens x $20 per 1M = $600
+                                               total  $1,200 a month
+
+Output includes the tokens the model spends on thinking.
+Measure real requests. Do not trust this estimate for long.</code></pre>
+<h2>Things candidates get wrong</h2>
+<ol><li><p><strong>Myth:</strong> The model looks up facts, like a database.</p><p><strong>Correction:</strong> It predicts text from patterns. For facts about your business, look them up and put them in the request.</p></li><li><p><strong>Myth:</strong> Setting temperature to 0 makes the output always the same.</p><p><strong>Correction:</strong> It never promised that. Current Claude models also reject changed temperature settings. Design for answers that vary.</p></li><li><p><strong>Myth:</strong> The model learns from my requests while I use it.</p><p><strong>Correction:</strong> A request does not change the model. It knows what is in this request and what it learned in training.</p></li><li><p><strong>Myth:</strong> A huge context window means I should send everything.</p><p><strong>Correction:</strong> You pay for all of it on each call, and important details are easier to miss. Send what the question needs.</p></li></ol>
+<h2>Follow-up questions</h2>
+<details><summary>How do you test something that gives different answers?</summary><p>Run a fixed set of examples and measure how many are good enough. That is an evaluation, and it has its own lesson in this chapter.</p></details>
+<details><summary>Should we train our own model?</summary><p>Almost never as a first step. Better instructions, better data in the request and tools solve most product problems. Training needs data, money and people to maintain it.</p></details>
+<details><summary>What do you do about the training cut-off date?</summary><p>Never rely on the model for things that change, such as fees, exchange rates or rules. Fetch the current value and put it in the request.</p></details>
+<p>The interactive demo and scored review load with JavaScript.</p>
+<!--/ssr-->
+</main>
+<noscript><p class="wrap">The interactive demos need JavaScript. The lesson text above still works without it.</p></noscript>
+<footer class="foot"><p>Progress stays in your browser.</p></footer>
+</body>
+</html>

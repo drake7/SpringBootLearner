@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Evaluations: prove that it works · SpringBootJavaInterviewPrep</title>
+<meta name="description" content="Prove that an AI feature works: build a test set from real cases, measure per group, grade free text, and use a release gate in the build. With a dispute example in Java.">
+<link rel="canonical" href="https://javaspringinterviewprep.vercel.app/l/ai-evals">
+<meta name="theme-color" content="#f7f8fa">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231d5fd1'/%3E%3Ctext x='16' y='22' font-size='16' text-anchor='middle' fill='white' font-family='monospace'%3E%7B%7D%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="/assets/style.css">
+<script type="module" src="/assets/app.js"></script>
+</head>
+<body>
+<a class="skip" href="#app">Skip to content</a>
+<header class="top">
+  <a class="brand" href="/"><span class="logo" aria-hidden="true">{}</span> SpringBootJavaInterviewPrep</a>
+  <div id="stats" class="stats"></div>
+</header>
+<main id="app" tabindex="-1">
+<!--ssr-->
+<p><a href="/c/ai">16. AI engineering with Claude</a></p>
+<h1>Evaluations: prove that it works</h1>
+<h2>Say it first</h2>
+<blockquote>Before we build, I ask what &quot;good&quot; means and who can judge it. We collect about 200 real cases, experts label them, and we agree on targets per group, because an average hides the rare, expensive cases such as fraud. What code can check, code checks. For free text I use a model as a judge with narrow yes or no questions, after comparing it with people. The set runs in the build for each prompt or model change, then we release to a small share of traffic and watch how often people correct the result.</blockquote>
+<h2>Code</h2>
+<h3>A gate per group</h3><pre><code>@Tag(&quot;eval&quot;)                       // runs on prompt or model changes
+class DisputeTriageEval {
+
+    @Test
+    void meetsTargetsPerGroup() {
+        List&lt;Example&gt; examples = TestSet.load(&quot;disputes.jsonl&quot;);
+
+        Map&lt;String, List&lt;Boolean&gt;&gt; byGroup = examples.stream()
+                .collect(groupingBy(Example::group,
+                        mapping(e -&gt; triage.classify(e.message())
+                                .category() == e.expected(), toList())));
+
+        assertThat(share(byGroup.get(&quot;fraud&quot;))).isGreaterThanOrEqualTo(0.98);
+        byGroup.forEach((group, results) -&gt;
+                assertThat(share(results)).as(group).isGreaterThanOrEqualTo(0.90));
+    }
+
+    static double share(List&lt;Boolean&gt; results) {
+        return results.stream().filter(ok -&gt; ok).count() / (double) results.size();
+    }
+}</code></pre>
+<h3>Judge questions</h3><pre><code>Rate this reply from 1 to 10 for quality.</code></pre><pre><code>Answer each question with yes or no and quote the words.
+
+1. Does the reply promise a refund or a date?
+2. Does it tell the customer how to escalate?
+3. Does it state a fact that is not in &lt;data&gt;?</code></pre>
+<h3>Is the difference real?</h3><pre><code>200 examples
+version A   188 right   94.0%
+version B   190 right   95.0%
+
+2 examples decide this. That is noise, not progress.
+Read the examples that changed, collect more of that kind,
+or choose the cheaper version.</code></pre>
+<h2>Things candidates get wrong</h2>
+<ol><li><p><strong>Myth:</strong> We test AI features by trying them for an afternoon.</p><p><strong>Correction:</strong> That finds obvious faults. It cannot tell you if today&#39;s change made something else worse.</p></li><li><p><strong>Myth:</strong> 96% correct is good.</p><p><strong>Correction:</strong> It depends on which 4% fail and what that costs. If only 2% of cases are fraud, always saying &quot;no fraud&quot; is 98% correct.</p></li><li><p><strong>Myth:</strong> A model cannot grade a model.</p><p><strong>Correction:</strong> It can, for narrow questions, if you have compared it with people first.</p></li><li><p><strong>Myth:</strong> We need thousands of examples before we can start.</p><p><strong>Correction:</strong> Fifty good ones already find big problems. Grow the set from real mistakes.</p></li></ol>
+<h2>Follow-up questions</h2>
+<details><summary>The answers vary. Will the build fail at random?</summary><p>Test a share, not single examples, and leave a small margin below the usual result. Run close cases several times. If the result still jumps around, the feature is not stable yet.</p></details>
+<details><summary>What do you measure in production?</summary><p>How often people change or reject the output, complaints, cost, time and the share of &quot;unclear&quot;. Take a random sample every week and have experts grade it.</p></details>
+<details><summary>Who owns the test set?</summary><p>The team that owns the feature, together with the business experts who label it. It is product knowledge and deserves the same care as code.</p></details>
+<p>The interactive demo and scored review load with JavaScript.</p>
+<!--/ssr-->
+</main>
+<noscript><p class="wrap">The interactive demos need JavaScript. The lesson text above still works without it.</p></noscript>
+<footer class="foot"><p>Progress stays in your browser.</p></footer>
+</body>
+</html>

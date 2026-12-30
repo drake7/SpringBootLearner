@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Structured output you can trust · SpringBootJavaInterviewPrep</title>
+<meta name="description" content="Get typed data from Claude in Java with structured outputs, check stop reasons, validate the values, and leave room for &quot;unclear&quot;. With a dispute triage example.">
+<link rel="canonical" href="https://javaspringinterviewprep.vercel.app/l/ai-structured">
+<meta name="theme-color" content="#f7f8fa">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231d5fd1'/%3E%3Ctext x='16' y='22' font-size='16' text-anchor='middle' fill='white' font-family='monospace'%3E%7B%7D%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="/assets/style.css">
+<script type="module" src="/assets/app.js"></script>
+</head>
+<body>
+<a class="skip" href="#app">Skip to content</a>
+<header class="top">
+  <a class="brand" href="/"><span class="logo" aria-hidden="true">{}</span> SpringBootJavaInterviewPrep</a>
+  <div id="stats" class="stats"></div>
+</header>
+<main id="app" tabindex="-1">
+<!--ssr-->
+<p><a href="/c/ai">16. AI engineering with Claude</a></p>
+<h1>Structured output you can trust</h1>
+<h2>Say it first</h2>
+<blockquote>When code reads the answer, I send a schema instead of asking for JSON in the prompt. In Java that is a record, and the SDK gives me the typed object. I check the stop reason first, because a refusal or a cut-off answer is not usable. Then I validate the values, because valid JSON can still be wrong. I do not ask the model for facts we already have, such as the amount, and I always include an &quot;unclear&quot; value so it does not have to guess.</blockquote>
+<h2>Code</h2>
+<h3>Typed result (SDK)</h3><pre><code>Triage triage(String message) {
+    StructuredMessageCreateParams&lt;Triage&gt; params = MessageCreateParams.builder()
+            .model(&quot;claude-haiku-5-5&quot;)
+            .maxTokens(4000L)
+            .system(TRIAGE_PROMPT)
+            .addUserMessage(&quot;&lt;message&gt;\n&quot; + message + &quot;\n&lt;/message&gt;&quot;)
+            .outputConfig(Triage.class)
+            .build();
+
+    StructuredMessage&lt;Triage&gt; reply = claude.messages().create(params);
+
+    StopReason stop = reply.stopReason().orElse(null);
+    if (!StopReason.END_TURN.equals(stop)) {
+        throw new UnusableAnswerException(stop);
+    }
+    return reply.content().stream()
+            .flatMap(block -&gt; block.text().stream())
+            .reduce((first, last) -&gt; last)
+            .orElseThrow()
+            .text();                       // a Triage, not a String
+}</code></pre>
+<h3>Check the values</h3><pre><code>Triage checked(String message, Triage t) {
+    boolean quoted = !t.quote().isBlank() &amp;&amp; message.contains(t.quote());
+    if (t.category() != Category.UNCLEAR &amp;&amp; !quoted) {
+        return new Triage(Category.UNCLEAR, &quot;&quot;, &quot;The quote is not in the message&quot;);
+    }
+    return t;
+}</code></pre>
+<h3>Same idea (Spring AI)</h3><pre><code>Triage t = chat.prompt()
+        .system(TRIAGE_PROMPT)
+        .user(message)
+        .call()
+        .entity(Triage.class);
+// entity() turns the reply into the record.
+// You still have to check the values.</code></pre>
+<h2>Things candidates get wrong</h2>
+<ol><li><p><strong>Myth:</strong> If the JSON is valid, the data is correct.</p><p><strong>Correction:</strong> The schema controls the shape only. A wrong amount is still a valid number.</p></li><li><p><strong>Myth:</strong> Adding &quot;confidence&quot;: 0.93 tells me when to trust it.</p><p><strong>Correction:</strong> The model writes that number like any other text. Measure on labelled examples how often it is right at each level before you use it.</p></li><li><p><strong>Myth:</strong> With a schema I can skip the stop reason.</p><p><strong>Correction:</strong> A refusal or a cut-off can still happen, and newer models have a stop reason for a schema that was not met.</p></li><li><p><strong>Myth:</strong> Ask for every field, it might be useful.</p><p><strong>Correction:</strong> Each field costs tokens and can be wrong. Ask only for what you use.</p></li></ol>
+<h2>Follow-up questions</h2>
+<details><summary>Which model would you use for this?</summary><p>Start by measuring a small one, because sorting short messages is an easy, high-volume task. If the test set shows too many errors, move up. Compare the cost per correct result.</p></details>
+<details><summary>What if a new category appears next year?</summary><p>Watch the UNCLEAR share. When it grows, read those messages, add the category and new test examples, and run the old ones again.</p></details>
+<details><summary>Can the schema hold personal data?</summary><p>Keep it out. Schemas are cached separately from messages. Personal data belongs in the message, and only if it is needed.</p></details>
+<p>The interactive demo and scored review load with JavaScript.</p>
+<!--/ssr-->
+</main>
+<noscript><p class="wrap">The interactive demos need JavaScript. The lesson text above still works without it.</p></noscript>
+<footer class="foot"><p>Progress stays in your browser.</p></footer>
+</body>
+</html>

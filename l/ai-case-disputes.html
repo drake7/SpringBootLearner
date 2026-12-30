@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Case: an assistant for card disputes · SpringBootJavaInterviewPrep</title>
+<meta name="description" content="Case study: design an AI assistant for card disputes from start to finish. Find the time, choose the flow, control the risks and launch in steps, with Java code.">
+<link rel="canonical" href="https://javaspringinterviewprep.vercel.app/l/ai-case-disputes">
+<meta name="theme-color" content="#f7f8fa">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231d5fd1'/%3E%3Ctext x='16' y='22' font-size='16' text-anchor='middle' fill='white' font-family='monospace'%3E%7B%7D%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="/assets/style.css">
+<script type="module" src="/assets/app.js"></script>
+</head>
+<body>
+<a class="skip" href="#app">Skip to content</a>
+<header class="top">
+  <a class="brand" href="/"><span class="logo" aria-hidden="true">{}</span> SpringBootJavaInterviewPrep</a>
+  <div id="stats" class="stats"></div>
+</header>
+<main id="app" tabindex="-1">
+<!--ssr-->
+<p><a href="/c/ai">16. AI engineering with Claude</a></p>
+<h1>Case: an assistant for card disputes</h1>
+<h2>Say it first</h2>
+<blockquote>First I measured the work. Of 18 minutes, nine went into collecting facts from five screens, which is a job for normal code. So the design is a fixed flow. A model sorts the message, code loads the facts, a model drafts the reply from those facts only, and a person decides. Code checks that each number in the draft exists in our records. If the API is down, staff work as before. We ran it in shadow mode, then with five people, then with half the team. The time went from 18 to 7 minutes, and we watched reopened cases to be sure that quality did not drop.</blockquote>
+<h2>Code</h2>
+<h3>The flow</h3><pre><code>public Draft prepare(DisputeId id) {
+    Dispute dispute = disputes.get(id);
+
+    Triage triage = triageService.classify(dispute.message());
+    if (triage.category() == Category.UNCLEAR) {
+        return Draft.none(&quot;Needs a person to read it&quot;);
+    }
+
+    Facts facts = factCollector.collect(dispute, triage.category());
+    String text = letterWriter.write(facts, policies.sectionFor(triage.category()));
+
+    List&lt;String&gt; unknown = numberCheck.notIn(facts, text);
+    if (!unknown.isEmpty()) {
+        return Draft.none(&quot;Draft had numbers that are not in the facts: &quot; + unknown);
+    }
+    return Draft.of(text, facts);          // a person edits, decides and sends
+}</code></pre>
+<h3>Check the numbers</h3><pre><code>private static final Pattern NUMBER = Pattern.compile(&quot;\\d+(?:[.,:-]\\d+)*&quot;);
+
+List&lt;String&gt; notIn(Facts facts, String text) {
+    Set&lt;String&gt; known = NUMBER.matcher(facts.asText()).results()
+            .map(MatchResult::group)
+            .collect(toSet());
+    return NUMBER.matcher(text).results()
+            .map(MatchResult::group)
+            .filter(n -&gt; !known.contains(n))
+            .toList();
+}</code></pre>
+<h3>Targets and a stop rule</h3><pre><code>Measure                  Before    Target    Stop if
+Minutes per dispute      18        &lt; 10      &gt; 16 after 4 weeks
+Reopened within 30 days  4.0%      &lt;= 4.0%   &gt; 5.0%
+Deadlines missed         0.1%      &lt;= 0.1%   any increase
+Drafts sent unchanged    -         watch     &gt; 95% (is anyone reading?)
+Cost per dispute         -         &lt; $0.05   &gt; $0.20</code></pre>
+<h2>Things candidates get wrong</h2>
+<ol><li><p><strong>Myth:</strong> The AI part brings the most value.</p><p><strong>Correction:</strong> Here half of the time was lost in collecting facts. Normal code fixed that.</p></li><li><p><strong>Myth:</strong> It should decide the dispute too, to save more time.</p><p><strong>Correction:</strong> That is three minutes of 18 and nearly all of the risk.</p></li><li><p><strong>Myth:</strong> An agent would be more modern.</p><p><strong>Correction:</strong> The steps are known. A fixed flow is cheaper and easier to test and explain.</p></li><li><p><strong>Myth:</strong> Launch to everyone, then improve.</p><p><strong>Correction:</strong> Without a comparison group you will never know what the feature changed.</p></li></ol>
+<h2>Follow-up questions</h2>
+<details><summary>What would you do next, after the launch?</summary><p>Look at the cases marked as unclear, and at the drafts that people changed the most. Then consider automatic replies for one simple, low-risk category, such as &quot;where is my refund?&quot; when the refund is already booked.</p></details>
+<details><summary>How do you keep the policy text correct?</summary><p>Load it by version from the place where the policy team maintains it. Save the version with each draft. A change in policy runs the test set.</p></details>
+<details><summary>What did you decide against?</summary><p>An agent, because the steps are known. A vector database, because the category already picks the right policy section. A trained model of our own, because there were too few labels.</p></details>
+<p>The interactive demo and scored review load with JavaScript.</p>
+<!--/ssr-->
+</main>
+<noscript><p class="wrap">The interactive demos need JavaScript. The lesson text above still works without it.</p></noscript>
+<footer class="foot"><p>Progress stays in your browser.</p></footer>
+</body>
+</html>

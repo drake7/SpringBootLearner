@@ -2,7 +2,7 @@
   "name": "springbootjavainterviewprep",
   "private": true,
   "type": "module",
-  "description": "Interview prep: Java, DSA and FDE courses served as one site.",
+  "description": "Interview prep: Java, AI, DSA and FDE courses served as one site.",
   "scripts": {
     "setup": "npm ci --prefix fde",
     "build": "node scripts/build-site.mjs",

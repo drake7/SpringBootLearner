@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>When the model is slow, down or wrong · SpringBootJavaInterviewPrep</title>
+<meta name="description" content="Keep a product working when the model is slow, limited, refusing or worse than yesterday: timeouts, retries, 429 and 529, fallbacks, quality alerts and a mode without AI.">
+<link rel="canonical" href="https://javaspringinterviewprep.vercel.app/l/ai-reliability">
+<meta name="theme-color" content="#f7f8fa">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231d5fd1'/%3E%3Ctext x='16' y='22' font-size='16' text-anchor='middle' fill='white' font-family='monospace'%3E%7B%7D%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="/assets/style.css">
+<script type="module" src="/assets/app.js"></script>
+</head>
+<body>
+<a class="skip" href="#app">Skip to content</a>
+<header class="top">
+  <a class="brand" href="/"><span class="logo" aria-hidden="true">{}</span> SpringBootJavaInterviewPrep</a>
+  <div id="stats" class="stats"></div>
+</header>
+<main id="app" tabindex="-1">
+<!--ssr-->
+<p><a href="/c/ai">16. AI engineering with Claude</a></p>
+<h1>When the model is slow, down or wrong</h1>
+<h2>Say it first</h2>
+<blockquote>The first question I ask is what the product does when the model is not there. The business record is saved first, and AI only adds to it, so an outage means slower work and not lost work. Around the call I put a timeout, the few retries of the SDK, a circuit breaker and a limit per feature. Batch jobs never share a limit with customers. Refusals and cut-off answers are normal results with their own path. And because a model can get worse without any error, I alert on how often people correct it, and I can switch back with one setting.</blockquote>
+<h2>Code</h2>
+<h3>Save first, then ask</h3><pre><code>public void submit(String message) {
+    Triage t = triage.classify(message);      // throws when the API is down
+    disputes.save(new Dispute(message, t.category()));
+}</code></pre><pre><code>public void submit(String message) {
+    Dispute d = disputes.save(Dispute.unsorted(message));
+    events.publish(new DisputeCreated(d.id()));      // outbox, same transaction
+}
+// A listener asks the model and fills in the category.
+// If that fails, the dispute stays in the manual queue.</code></pre>
+<h3>One result type</h3><pre><code>sealed interface Outcome {
+    record Ok(Triage triage) implements Outcome {}
+    record NeedsPerson(String why) implements Outcome {}
+}
+
+Outcome tryTriage(String message) {
+    try {
+        return new Outcome.Ok(triage.classify(message));
+    } catch (UnusableAnswerException e) {      // refusal, cut-off, schema
+        return new Outcome.NeedsPerson(&quot;stop reason &quot; + e.reason());
+    } catch (CallNotPermittedException e) {    // circuit breaker is open
+        return new Outcome.NeedsPerson(&quot;AI is paused&quot;);
+    } catch (AnthropicException e) {           // after the SDK retries
+        return new Outcome.NeedsPerson(&quot;AI is not available&quot;);
+    }
+}</code></pre>
+<h3>Alerts</h3><pre><code>Page someone
+  disputes waiting for a category &gt; 500 for 15 minutes
+
+Look at it today
+  corrected drafts      &gt; 12%   (normal 8%)
+  &quot;unclear&quot; share       &gt; 15%   (normal 6%)
+  refusals              &gt; 2%
+  cost per case         &gt; 1.5 x last week
+
+Not a page: single 429 or 529 responses. The retries handle them.</code></pre>
+<h2>Things candidates get wrong</h2>
+<ol><li><p><strong>Myth:</strong> A second AI provider is our whole backup plan.</p><p><strong>Correction:</strong> It helps, but it needs its own prompts, tests and approval. Your basic plan should be a mode without AI.</p></li><li><p><strong>Myth:</strong> If a call fails, retry until it works.</p><p><strong>Correction:</strong> That makes an overload worse and multiplies the cost. Retry a few times, then use the fallback.</p></li><li><p><strong>Myth:</strong> No errors means that the feature works.</p><p><strong>Correction:</strong> A worse answer is still HTTP 200. Measure how often people correct it.</p></li><li><p><strong>Myth:</strong> A 429 with no retry-after header will pass in a few seconds.</p><p><strong>Correction:</strong> It can mean that the monthly spend limit is reached. Then it stays until someone raises the limit.</p></li></ol>
+<h2>Follow-up questions</h2>
+<details><summary>How do you choose the timeout?</summary><p>From the user. If a person can wait 10 seconds, the whole operation with retries must fit in 10 seconds. Work that needs longer goes to the background.</p></details>
+<details><summary>Would you fall back to a smaller model?</summary><p>Only if it has passed the same test set for this task. A fallback that nobody tested is a second incident.</p></details>
+<details><summary>How do you test the mode without AI?</summary><p>Switch the feature off in production for an hour, at a planned time. The staff must be able to work, and the queue must catch up afterwards.</p></details>
+<p>The interactive demo and scored review load with JavaScript.</p>
+<!--/ssr-->
+</main>
+<noscript><p class="wrap">The interactive demos need JavaScript. The lesson text above still works without it.</p></noscript>
+<footer class="foot"><p>Progress stays in your browser.</p></footer>
+</body>
+</html>

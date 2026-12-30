@@ -20,6 +20,108 @@ const ROUTES = ['/', '/java', '/progress', '/backup', ...CHAPTERS.map((c) => `/c
 
 // Per-lesson flow checks: open a scenario tab, jump to the end, expect the computed outcome.
 const DEMO_CHECKS = {
+  'ai-llm': [
+    { scenario: 'answer', outcome: "Likely text, one token at a time" },
+    { scenario: 'invent', outcome: "Confident and wrong" },
+    { scenario: 'ground', outcome: "Facts from you, words from the model" },
+    { scenario: 'memory', outcome: "Your service keeps the history" },
+  ],
+  'ai-first-call': [
+    { scenario: 'ok', outcome: "Finished answer, safe to use" },
+    { scenario: 'cut', outcome: "HTTP 200, unusable answer" },
+    { scenario: 'stream', outcome: "Same total time, much shorter wait" },
+    { scenario: 'pool', outcome: "A slow model call blocks payments" },
+  ],
+  'ai-prompts': [
+    { scenario: 'vague', outcome: "The model decided your policy" },
+    { scenario: 'clear', outcome: "193 of 200 drafts acceptable" },
+    { scenario: 'change', outcome: "An untested prompt change broke a rule" },
+    { scenario: 'ship', outcome: "Caught by the build, not by customers" },
+  ],
+  'ai-structured': [
+    { scenario: 'text', outcome: "Works until it does not" },
+    { scenario: 'schema', outcome: "Right shape, then checked values" },
+    { scenario: 'wrong', outcome: "Take money values from the ledger" },
+    { scenario: 'unsure', outcome: "Always offer an honest way out" },
+  ],
+  'ai-tools': [
+    { scenario: 'read', outcome: "The model asks, your code acts" },
+    { scenario: 'idor', outcome: "The model chose whose data to read" },
+    { scenario: 'refund', outcome: "The model proposes, a person approves" },
+    { scenario: 'twice', outcome: "The retry paid again" },
+  ],
+  'ai-rag': [
+    { scenario: 'index', outcome: "Small pieces that make sense alone" },
+    { scenario: 'ask', outcome: "An answer with sources" },
+    { scenario: 'old', outcome: "Right quote, old document" },
+    { scenario: 'acl', outcome: "The search ignored permissions" },
+  ],
+  'ai-agents': [
+    { scenario: 'single', outcome: "Enough for most features" },
+    { scenario: 'flow', outcome: "Code decides the path" },
+    { scenario: 'agent', outcome: "The model decides the path" },
+    { scenario: 'over', outcome: "Freedom where rules were needed" },
+  ],
+  'ai-mcp': [
+    { scenario: 'copy', outcome: "The same tool, four times" },
+    { scenario: 'shared', outcome: "Written once, used by all" },
+    { scenario: 'token', outcome: "Everyone gets the server's access" },
+    { scenario: 'third', outcome: "An unknown server read your data" },
+  ],
+  'ai-evals': [
+    { scenario: 'build', outcome: "\"Good\" is now something you can measure" },
+    { scenario: 'average', outcome: "96% overall, 40% on fraud" },
+    { scenario: 'judge', outcome: "Code first, then a checked judge" },
+    { scenario: 'gate', outcome: "Switch with evidence" },
+  ],
+  'ai-cost': [
+    { scenario: 'plain', outcome: "$48,800 a month" },
+    { scenario: 'cache', outcome: "About $10,800, same answers" },
+    { scenario: 'broken', outcome: "Paying extra for no hits" },
+    { scenario: 'route', outcome: "Choose per task, with the test set" },
+  ],
+  'ai-reliability': [
+    { scenario: 'down', outcome: "Slower work, no lost disputes" },
+    { scenario: 'limit', outcome: "A background job blocked the customers" },
+    { scenario: 'refuse', outcome: "Handled like any other result" },
+    { scenario: 'bad', outcome: "Found by a quality number" },
+  ],
+  'ai-security': [
+    { scenario: 'inject', outcome: "Content became an instruction" },
+    { scenario: 'three', outcome: "Private data + strangers + a way out" },
+    { scenario: 'design', outcome: "The trick works and achieves nothing" },
+    { scenario: 'output', outcome: "Model output is untrusted input" },
+  ],
+  'ai-when-not': [
+    { scenario: 'rule', outcome: "Write the rule" },
+    { scenario: 'classic', outcome: "Train a classic model" },
+    { scenario: 'llm', outcome: "Messy text, easy to check" },
+    { scenario: 'mix', outcome: "Each tool does its own part" },
+  ],
+  'ai-governance': [
+    { scenario: 'level', outcome: "Control that fits the risk" },
+    { scenario: 'credit', outcome: "True reasons, saved at decision time" },
+    { scenario: 'stamp', outcome: "A click is not oversight" },
+    { scenario: 'audit', outcome: "Answered from the record" },
+  ],
+  'ai-case-disputes': [
+    { scenario: 'today', outcome: "400 × 18 min = 120 hours a day" },
+    { scenario: 'design', outcome: "Two small AI steps in a fixed flow" },
+    { scenario: 'fail', outcome: "Each failure has an answer" },
+    { scenario: 'launch', outcome: "18 minutes became 7" },
+  ],
+  'ai-case-alerts': [
+    { scenario: 'today', outcome: "400 hours to find 20 cases" },
+    { scenario: 'close', outcome: "One real fraud lost each day" },
+    { scenario: 'assist', outcome: "400 hours become 233" },
+    { scenario: 'bias', outcome: "Measure the people and the AI together" },
+  ],
+  'ai-lead': [
+    { scenario: 'pick', outcome: "High value, and mistakes are easy to see" },
+    { scenario: 'demo', outcome: "\"Not yet\", with a number and a date" },
+    { scenario: 'platform', outcome: "Share safety, not product decisions" },
+    { scenario: 'stop', outcome: "Stopped on time, with a lesson" },
+  ],
   'inc-p99-after-deploy': [
     { scenario: 'timeline', outcome: 'p99 up, median flat' },
     { scenario: 'compare', outcome: 'Slow traces full of queries' },
