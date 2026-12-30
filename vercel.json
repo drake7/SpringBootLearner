@@ -1,7 +1,10 @@
 {
+  "framework": null,
+  "installCommand": "npm ci --prefix fde",
+  "buildCommand": "node scripts/build-site.mjs",
+  "outputDirectory": "dist",
   "cleanUrls": true,
-  "trailingSlash": false,
-  "rewrites": [{ "source": "/((?!assets/).*)", "destination": "/index.html" }],
+  "rewrites": [{ "source": "/((?!assets/|dsa/|dsa$|fde/|fde$).*)", "destination": "/index.html" }],
   "headers": [
     { "source": "/assets/(.*)", "headers": [{ "key": "Cache-Control", "value": "public, max-age=3600" }] }
   ]

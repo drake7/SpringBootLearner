@@ -1,0 +1,14 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Export your progress</title>
+<!-- Goes in dsa-daily/docs/ as export.html. DSA Daily and FDE Notes share the drake7.github.io address, so this one page reads both. It only reads; it changes nothing. -->
+<style>body{font:17px/1.5 system-ui,sans-serif;max-width:34rem;margin:2rem auto;padding:0 1rem;color:#1b2a41}button{font:inherit;font-weight:600;min-height:44px;padding:.5rem 1rem;margin:0 .5rem .5rem 0}</style></head>
+<body><h1>Export your progress</h1><ul id="have"></ul><div id="go" hidden><button id="copy">Copy backup</button><button id="save">Download backup</button><p>Then open <a href="https://javaspringinterviewprep.vercel.app/backup">the combined site's backup page</a> and import it.</p></div>
+<script>
+"use strict";
+const names = { "dsa-daily": "DSA Daily", "fde-notes-progress": "FDE Notes" }, data = {}, el = id => document.getElementById(id);
+for (const k in names) { let v = null; try { v = JSON.parse(localStorage.getItem(k)); } catch {} if (v && typeof v === "object") data[k] = v; const li = document.createElement("li"); li.textContent = names[k] + ": " + (data[k] ? "progress found" : "nothing saved in this browser"); el("have").append(li); }
+el("go").hidden = !Object.keys(data).length;
+const text = () => JSON.stringify({ app: "interview-prep", version: 1, saved: new Date().toISOString(), data });
+el("copy").onclick = async e => { const b = e.currentTarget; try { await navigator.clipboard.writeText(text()); b.textContent = "Copied ✓"; } catch { b.textContent = "Couldn't copy. Use Download."; } };
+el("save").onclick = () => { const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([text()], { type: "application/json" })); a.download = "interview-prep-progress.json"; a.click(); };
+</script></body></html>

@@ -10,12 +10,12 @@ import { createRequire } from 'node:module';
 // Playwright is resolved like require() so a globally installed copy works without a package.json.
 const { chromium } = createRequire(import.meta.url)('playwright');
 
-const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', process.env.SITE_ROOT || '.');
 
 // Every route must be listed here. Lesson routes get the full interaction check.
 // Built from the registry: every chapter, plus every lesson marked ready.
 const { CHAPTERS } = await import(pathToFileURL(path.join(ROOT, 'assets/lessons.js')).href);
-const ROUTES = ['/', '/progress', ...CHAPTERS.map((c) => `/c/${c.id}`),
+const ROUTES = ['/', '/java', '/progress', '/backup', ...CHAPTERS.map((c) => `/c/${c.id}`),
   ...CHAPTERS.flatMap((c) => c.lessons.filter((l) => l.ready).map((l) => `/l/${l.id}`))];
 
 // Per-lesson flow checks: open a scenario tab, jump to the end, expect the computed outcome.
@@ -578,7 +578,7 @@ for (const route of ROUTES) {
 
 // Sitemap must list every public route.
 const sitemap = await readFile(path.join(ROOT, 'sitemap.xml'), 'utf8').catch(() => '');
-for (const r of ROUTES.filter((r) => r !== '/progress')) {
+for (const r of ROUTES.filter((r) => r !== '/progress' && r !== '/backup')) {
   if (!sitemap.includes(`${r === '/' ? '/' : r}</loc>`)) fail(r, 'missing from sitemap.xml');
 }
 

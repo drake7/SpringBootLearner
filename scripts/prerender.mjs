@@ -8,26 +8,30 @@ import path from 'node:path';
 import { CHAPTERS, SITE, allLessons } from '../assets/lessons.js';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-const SITE_URL = (process.env.SITE_URL || 'https://springbootjavainterviewprep.vercel.app').replace(/\/$/, '');
+const SITE_URL = (process.env.SITE_URL || 'https://javaspringinterviewprep.vercel.app').replace(/\/$/, '');
 const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
 const template = (await readFile(path.join(ROOT, 'index.html'), 'utf8')).replace(/\n?<link rel="canonical"[^>]*>/g, '');
 if (!template.includes('<!--ssr-->') || !template.includes('<!--/ssr-->')) throw new Error('index.html is missing <!--ssr--> markers');
 
 function page({ title, description, urlPath, body }) {
-  const fullTitle = title ? `${esc(title)} · ${SITE.name}` : `${SITE.name}: Java &amp; Spring Boot interview prep`;
+  const fullTitle = title ? `${esc(title)} · ${SITE.name}` : 'Interview prep: Java, DSA and FDE';
   return template
     .replace(/<title>[\s\S]*?<\/title>/, `<title>${fullTitle}</title>`)
     .replace(/<meta name="description" content="[^"]*">/, `<meta name="description" content="${esc(description)}">\n<link rel="canonical" href="${SITE_URL}${urlPath}">`)
     .replace(/<!--ssr-->[\s\S]*?<!--\/ssr-->/, `<!--ssr-->\n${body}\n<!--/ssr-->`);
 }
 
+const hubBody = `<h1>Interview prep</h1>
+<p>Three courses in one place.</p>
+<ul><li><a href="/java">Java and Spring</a></li><li><a href="/dsa">DSA Daily</a></li><li><a href="/fde">FDE Notes</a></li></ul>`;
+
 const homeBody = () => `<h1>Interview-grade Java and Spring, learned by breaking things</h1>
 <p>${esc(SITE.tagline)}</p>
 <h2>Chapters</h2>
 <ol>${CHAPTERS.map((c) => `<li><a href="/c/${c.id}">${c.n}. ${esc(c.title)}</a>: ${esc(c.blurb)}</li>`).join('')}</ol>`;
 
-const chapterBody = (c) => `<p><a href="/">All chapters</a></p>
+const chapterBody = (c) => `<p><a href="/java">All chapters</a></p>
 <h1>${c.n}. ${esc(c.title)}</h1>
 <p>${esc(c.blurb)}</p>
 <ol>${c.lessons.map((l) => `<li>${l.ready ? `<a href="/l/${l.id}">${esc(l.title)}</a>` : `${esc(l.title)} (coming soon)`}</li>`).join('')}</ol>`;
@@ -57,7 +61,8 @@ async function emit(rel, urlPath, html) {
 await rm(path.join(ROOT, 'c'), { recursive: true, force: true });
 await rm(path.join(ROOT, 'l'), { recursive: true, force: true });
 
-await emit('index.html', '/', page({ title: null, description: 'Interactive Java 25 and Spring Boot 4 interview prep: live demos, the traps interviewers set, and scored scenario reviews.', urlPath: '/', body: homeBody() }));
+await emit('index.html', '/', page({ title: null, description: 'Java and Spring, coding interview and forward deployed engineering courses in one place.', urlPath: '/', body: hubBody }));
+await emit('java.html', '/java', page({ title: 'Java and Spring', description: 'Interactive Java 25 and Spring Boot 4 interview prep: live demos, the traps interviewers set, and scored scenario reviews.', urlPath: '/java', body: homeBody() }));
 for (const c of CHAPTERS) {
   await emit(`c/${c.id}.html`, `/c/${c.id}`, page({ title: `${c.n}. ${c.title}`, description: `${c.title}: ${c.blurb}`, urlPath: `/c/${c.id}`, body: chapterBody(c) }));
 }
@@ -66,7 +71,9 @@ for (const meta of allLessons().filter((l) => l.ready)) {
   await emit(`l/${meta.id}.html`, `/l/${meta.id}`, page({ title: meta.title, description: mod.lesson.description, urlPath: `/l/${meta.id}`, body: lessonBody(meta, mod.lesson) }));
 }
 await emit('progress.html', '/progress', page({ title: 'Your progress', description: 'Your XP, streak and badges.', urlPath: '/progress', body: '<h1>Your progress</h1><p>Progress is stored in your browser and loads with JavaScript.</p>' }));
-routes.splice(routes.indexOf('/progress'), 1); // personal page: not in the sitemap
+await emit('backup.html', '/backup', page({ title: 'Back up or move your progress', description: 'Export or import your progress.', urlPath: '/backup', body: '<h1>Back up or move your progress</h1><p>This page needs JavaScript.</p>' }));
+routes.splice(routes.indexOf('/progress'), 2); // personal pages: not in the sitemap
+routes.push('/dsa', '/fde/'); // built by scripts/build-site.mjs
 
 const today = new Date().toISOString().slice(0, 10);
 await writeFile(path.join(ROOT, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>

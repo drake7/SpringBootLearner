@@ -20,6 +20,6 @@ Needs Node.js 22.23.4 or newer.
 
 ## Publishing
 
-A push to `main` builds and deploys the site to GitHub Pages. In the repository settings, under **Pages**, the source must be set to **GitHub Actions**.
+The combined site builds these notes and serves them at `/fde`. See the README one folder up.
 
 `transcripts/` and `src/content/docs/classes/` are private and ignored by Git.

@@ -6,7 +6,7 @@ import starlight from '@astrojs/starlight';
 import chapters from './src/data/chapters.json' with { type: 'json' };
 import classes from './src/data/classes.json' with { type: 'json' };
 
-// GitHub Pages serves the site from /fde-notes. Locally it's served from /.
+// The combined site serves it from /fde (see ../scripts/build-site.mjs). Locally it's served from /.
 const base = process.env.BASE_PATH ?? '/';
 const prefix = base.replace(/\/$/, '');
 
@@ -31,13 +31,15 @@ const baseLinks = {
 };
 
 export default defineConfig({
-  site: 'https://drake7.github.io',
+  site: process.env.SITE_URL ?? 'https://drake7.github.io',
   base,
   devToolbar: { enabled: false },
   integrations: [
     baseLinks,
     starlight({
       title: 'FDE Notes',
+      // In the combined site, the header also links back to the other courses.
+      ...(prefix === '/fde' ? { components: { SiteTitle: './src/components/SiteTitle.astro' } } : {}),
       customCss: ['@fontsource-variable/figtree', '@fontsource-variable/jetbrains-mono', './src/styles/site.css'],
       sidebar: [
         { label: 'Home', link: '/' },

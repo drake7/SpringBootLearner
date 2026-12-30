@@ -1,6 +1,6 @@
-content/
-scripts/
-tests/
-PLAN.md
-REFINEMENT_LOG.md
-package.json
+/content/
+/tests/
+/PLAN.md
+/REFINEMENT_LOG.md
+/dsa/content/
+/dsa/tests/
