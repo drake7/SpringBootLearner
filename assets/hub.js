@@ -36,11 +36,18 @@ const LOOK = { '/java': ['java', '#9a3f08'], '/c/ai': ['ai', '#5b3aa6'], '/dsa':
 
 // The hero's live card: read a short problem and name the pattern.
 const TRY = [
-  { q: 'Find the shortest run of neighbours that adds up to at least 7.', cells: [2, 1, 5, 2, 3], hot: [2, 3], a: 'Sliding window', o: ['Heap', 'Sliding window', 'Binary search', 'Backtracking'], why: "It's a run of neighbours, and dropping a number always lowers the sum. 5 + 2 does it." },
-  { q: 'This list is sorted. Find two values that add up to 11.', cells: [1, 3, 4, 7, 9], hot: [2, 3], a: 'Two pointers', o: ['Two pointers', 'Stack', 'DP', 'Heap'], why: "It's sorted, so each comparison rules one end out. 4 + 7 is the pair." },
-  { q: 'For each day, find how long until a busier one.', cells: [5, 3, 4, 8], hot: [3], a: 'Stack', o: ['Binary search', 'Hashing', 'Stack', 'Two pointers'], why: 'Days wait on a stack until a bigger one arrives. 8 answers 4, then 5.' },
-  { q: 'Every build after the first broken one is broken too. Find the first.', cells: ['ok', 'ok', 'ok', 'bad', 'bad'], hot: [3], a: 'Binary search', o: ['Sliding window', 'Hashing', 'Backtracking', 'Binary search'], why: 'No, no, no, yes, yes. Each check rules out half.' },
+  { q: 'Find the shortest run of neighbours that adds up to at least 7.', cells: [2, 1, 5, 2, 3], play: [[0], [0, 1], [0, 1, 2], [1, 2], [1, 2, 3], [2, 3]], hot: [2, 3], a: 'Sliding window', o: ['Heap', 'Sliding window', 'Binary search', 'Backtracking'], why: "It's a run of neighbours, and dropping a number always lowers the sum. 5 + 2 does it." },
+  { q: 'This list is sorted. Find two values that add up to 11.', cells: [1, 3, 4, 7, 9], play: [[0, 4], [1, 4], [1, 3], [2, 3]], hot: [2, 3], a: 'Two pointers', o: ['Two pointers', 'Stack', 'DP', 'Heap'], why: "It's sorted, so each comparison rules one end out. 4 + 7 is the pair." },
+  { q: 'For each day, find how long until a busier one.', cells: [5, 3, 4, 8], play: [[0], [1], [2, 1], [3, 2], [3, 0]], hot: [3], a: 'Stack', o: ['Binary search', 'Hashing', 'Stack', 'Two pointers'], why: 'Days wait on a stack until a bigger one arrives. 8 answers 4, then 5.' },
+  { q: 'Every build after the first broken one is broken too. Find the first.', cells: ['ok', 'ok', 'ok', 'bad', 'bad'], play: [[2], [4], [3]], hot: [3], a: 'Binary search', o: ['Sliding window', 'Hashing', 'Backtracking', 'Binary search'], why: 'No, no, no, yes, yes. Each check rules out half.' },
 ];
+// Moves through the cells the way the pattern does, then marks the answer.
+function watch(cells, t) {
+  const mark = (on, c) => [...cells.children].forEach((e, i) => { e.className = on.includes(i) ? c : ''; });
+  if (matchMedia('(prefers-reduced-motion:reduce)').matches) return mark(t.hot, 'hot');
+  t.play.forEach((on, n) => setTimeout(() => mark(on, 'look'), n * 420));
+  setTimeout(() => mark(t.hot, 'hot'), t.play.length * 420);
+}
 function tryCard() {
   let n = 0;
   const box = h('section', { class: 'try', 'aria-label': 'Name the pattern' });
@@ -54,7 +61,7 @@ function tryCard() {
       const ok = o === t.a;
       if (!ok) e.currentTarget.classList.add('wrong');
       [...opts.children].forEach((b) => { if (b.textContent === t.a) b.classList.add('right'); });
-      t.hot.forEach((i) => cells.children[i].classList.add('hot'));
+      watch(cells, t);
       say.textContent = `${ok ? 'Yes.' : `Not this time. It's ${t.a.toLowerCase()}.`} ${t.why}`;
       foot.replaceChildren(h('button', { type: 'button', class: 'key', onclick: () => { n = (n + 1) % TRY.length; draw(true); } }, 'Another one'), h('a', { href: '/dsa#/approach/drill' }, 'Take all 12'));
     } }, o)));

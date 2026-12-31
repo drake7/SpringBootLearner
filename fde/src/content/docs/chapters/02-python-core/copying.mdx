@@ -3,7 +3,7 @@ title: Copying lists and dictionaries
 description: Assignment, shallow copies and deep copies.
 sidebar: { order: 5 }
 ---
-import CopyFigure from '../../../../components/CopyFigure.astro';
+import Scene from '../../../../components/Scene.astro';
 
 There are three ways to "copy" a list, and they share different amounts.
 
@@ -23,7 +23,7 @@ shallow[0]   # [1, 2, 99]: inner list is shared
 deep[0]      # [1, 2]
 ```
 
-<CopyFigure />
+<Scene id="copies" />
 
 The shallow copy does protect the outer list:
 

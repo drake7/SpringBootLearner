@@ -304,7 +304,7 @@ main:has(.hubpage) { max-width: none; padding: 0 0 3rem; }
 .cells { display: flex; margin: 1.1rem 0 1.3rem; }
 .cells span { flex: 0 1 58px; display: grid; place-items: center; height: 48px; margin-left: -2px; border: 2px solid var(--ink); font: 600 1.05rem var(--mono); background: #fff; transition: background-color .2s; }
 .cells span:first-child { margin: 0; border-radius: 8px 0 0 8px; } .cells span:last-child { border-radius: 0 8px 8px 0; }
-.cells .hot { background: #ffe27a; }
+.cells .hot { background: #ffe27a; } .cells .look { background: #c7d9f7; }
 .try-o { display: grid; grid-template-columns: 1fr 1fr; gap: .7rem; }
 .try-o .key { font-size: .95rem; padding: .3rem .5rem; }
 .try-o[data-done] .key { cursor: default; }

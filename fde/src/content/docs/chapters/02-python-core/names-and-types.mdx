@@ -4,7 +4,7 @@ description: What a variable really is, the built-in types, and why some values 
 sidebar: { order: 1 }
 ---
 import Time from '../../../../components/Time.astro';
-import MemoryFigure from '../../../../components/MemoryFigure.astro';
+import Scene from '../../../../components/Scene.astro';
 
 ## Variables are names
 
@@ -91,7 +91,7 @@ For money, use `Decimal` or integer cents, as you would with `BigDecimal` in Jav
 
 **Immutable** objects can't: `int`, `float`, `bool`, `str`, `tuple`. An operation that looks like a change builds a new object and points the name at it. <Time at="51:59" />
 
-<MemoryFigure />
+<Scene id="names" />
 
 `id()` returns a number that identifies the object, which makes this visible: <Time at="55:19" />
 

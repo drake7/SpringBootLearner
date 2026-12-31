@@ -3,7 +3,7 @@ title: Processes, threads and asyncio
 description: What each one is, what the GIL does, and how to choose.
 sidebar: { order: 1 }
 ---
-import ConcurrencyFigure from '../../../../components/ConcurrencyFigure.astro';
+import Scene from '../../../../components/Scene.astro';
 
 ## The words
 
@@ -21,7 +21,7 @@ Everything depends on what your task spends its time doing.
 - **I/O-bound**: waiting for a network, disk or database. Example: calling a weather API.
 - **CPU-bound**: calculating. Example: counting primes or resizing images.
 
-<ConcurrencyFigure />
+<Scene id="waits" />
 
 ## The GIL
 

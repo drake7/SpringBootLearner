@@ -12,6 +12,12 @@ Three courses served as one static site. Progress stays in the reader's browser.
 
 `/` is the shared home page and `/backup` moves progress between browsers.
 
+## Animated pictures
+
+- DSA: `dsa/web/viz.js`. `Viz.mount(id)` is the full player, and `{ mini: true }` gives the small one that starts by itself.
+- Java and AI: `assets/scenes.js`, shown as "See it move". FDE: `fde/src/data/scenes.js`, placed with `<Scene id="..." />`. Both use `assets/lib/scene.js`, which explains the format.
+- With reduced motion turned on, nothing starts by itself.
+
 ## Build and preview
 
 Needs Node 24.

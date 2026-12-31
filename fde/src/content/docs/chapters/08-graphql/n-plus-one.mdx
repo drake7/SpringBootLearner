@@ -3,6 +3,7 @@ title: The N+1 problem and DataLoader
 description: Why a small query can cause hundreds of database calls.
 sidebar: { order: 3 }
 ---
+import Scene from '../../../../components/Scene.astro';
 
 Three orders, two items each. The client asks for each item's product. Watch what the server does:
 
@@ -15,6 +16,8 @@ SELECT * FROM products WHERE id = 1      again
 ```
 
 One query for the list, then **N** more for the details: **N+1**. With 4,000 items, that's 4,001 round trips. Each is fast, but together they take seconds.
+
+<Scene id="n-plus-one" />
 
 It isn't only a GraphQL problem. Any ORM that loads related rows inside a loop does the same.
 

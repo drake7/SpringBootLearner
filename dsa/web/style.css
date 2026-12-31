@@ -121,3 +121,13 @@ header.top{border-bottom:1px solid var(--rule)}.brand{font-family:Archivo,sans-s
 .finder{background:var(--blue-wash);border:0;border-radius:18px;padding:1.6rem 1.7rem}.finder h3{font-size:1.4rem}
 @media(max-width:900px){.band{padding:1.4rem 1.2rem 1rem}.finder{padding:1.2rem 1rem;margin:0}}
 @media(min-width:901px){.jump button{padding:0 .8rem}}
+
+/* motion: small players that start on sight, the travelling dot, the race */
+.v-dot{fill:var(--blue);stroke:#fff;stroke-width:1.5}
+.viz.mini{border:1px solid var(--rule);border-radius:14px;padding:1.1rem 1.2rem .5rem;margin:.9rem 0 1.2rem;max-width:760px}.v-title{font-weight:700;margin:0 0 .6rem}.mini .v-board{min-height:0}.mini .v-note{font-size:1rem;min-height:0}.mini .v-pos{margin-left:auto}.mini .v-ctl{margin:.6rem 0}
+.worked .work .mini .btn{margin:0;display:inline-flex}.f-viz{margin:1rem 0}
+.race{border:1px solid var(--rule);border-radius:14px;max-width:760px;margin:1rem 0 1.4rem}.r-top{margin-bottom:1rem}.r-top .on,.r-top .on:hover{background:var(--ink);border-color:var(--ink);box-shadow:0 3px 0 #000;color:#fff}
+.r-row{display:grid;grid-template-columns:5.4rem minmax(0,1fr) 13.5rem;gap:.9rem;align-items:center;min-height:34px}.r-n{font:600 .95rem var(--mono)}.r-bar{height:14px;border-radius:4px;background:#e9edf3;overflow:hidden}.r-bar i{display:block;height:100%;width:0;background:var(--blue)}.r-row.ok i{background:var(--green)}.r-row.late i{background:var(--red)}.r-say{font-size:.95rem;color:var(--soft);line-height:1.3}.r-row.ok .r-say{color:var(--green);font-weight:600}.r-row.late .r-say{color:var(--red)}.r-foot{margin:.8rem 0 0}.r-foot b{font-variant-numeric:tabular-nums}
+@media(max-width:640px){.viz.mini{padding:.9rem .9rem .3rem}.r-row{grid-template-columns:5rem minmax(0,1fr);gap:0 .7rem;padding:.25rem 0}.r-say{grid-column:2;min-height:1.5em}.mini .v-pos{flex:1 0 100%;margin:0}}
+.r-row{grid-template-columns:6.4rem minmax(0,1fr) 13.5rem}.r-n{white-space:nowrap}.v-kv span{display:inline-grid;align-items:center}
+@media(max-width:640px){.r-row{grid-template-columns:6.2rem minmax(0,1fr)}}

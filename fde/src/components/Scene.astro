@@ -1,0 +1,11 @@
+---
+// An animated picture from src/data/scenes.js. The player is shared with the other courses (assets/lib/scene.js).
+const { id } = Astro.props;
+---
+<div class="not-content" data-scene={id}></div>
+<noscript><p>This animated picture needs JavaScript. The text around it covers the same ideas.</p></noscript>
+<script>
+  import { scene } from '../../../assets/lib/scene.js';
+  import scenes from '../data/scenes.js';
+  document.querySelectorAll<HTMLElement>('[data-scene]').forEach((box) => box.replaceChildren(scene((scenes as any)[box.dataset.scene!])));
+</script>
