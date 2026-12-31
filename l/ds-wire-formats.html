@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>JSON, Protobuf and safe changes · SpringBootJavaInterviewPrep</title>
+<meta name="description" content="Distributed systems: how services exchange data. JSON versus Protocol Buffers, safe schema changes, why field numbers must never be reused, and why connections should be reused.">
+<link rel="canonical" href="https://javaspringinterviewprep.vercel.app/l/ds-wire-formats">
+<meta name="theme-color" content="#f7f8fa">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231d5fd1'/%3E%3Ctext x='16' y='22' font-size='16' text-anchor='middle' fill='white' font-family='monospace'%3E%7B%7D%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="/assets/style.css">
+<script type="module" src="/assets/app.js"></script>
+</head>
+<body>
+<a class="skip" href="#app">Skip to content</a>
+<header class="top">
+  <a class="brand" href="/"><span class="logo" aria-hidden="true">{}</span> SpringBootJavaInterviewPrep</a>
+  <div id="stats" class="stats"></div>
+</header>
+<main id="app" tabindex="-1">
+<!--ssr-->
+<p><a href="/c/distributed-systems">19. Distributed systems</a></p>
+<h1>JSON, Protobuf and safe changes</h1>
+<h2>Say it first</h2>
+<blockquote>For public APIs I use JSON, because everybody can read it. Between my own services with a lot of traffic I use Protobuf: messages are much smaller and typed, and the schema is a contract. In both cases old and new versions run at the same time during a deploy, so I only add optional fields. In Protobuf the field number is the identity, so I never change one, and I reserve the numbers of deleted fields. I also reuse connections, since connecting and encryption can take longer than the call itself.</blockquote>
+<h2>Code</h2>
+<h3>Change a message safely</h3><pre><code>message Payment {
+  int64  id        = 1;
+  string currency  = 2;
+  int64  fee_minor = 3;   // 3 used to be discount
+}</code></pre><pre><code>message Payment {
+  int64  id        = 1;
+  string currency  = 2;
+  reserved 3;
+  reserved &quot;discount&quot;;
+  int64  fee_minor = 4;   // new number
+}</code></pre>
+<h3>Reuse the client</h3><pre><code>String load(URI uri) throws Exception {
+    var client = HttpClient.newHttpClient();     // connects again every time
+    return client.send(HttpRequest.newBuilder(uri).build(),
+        BodyHandlers.ofString()).body();
+}</code></pre><pre><code>private final HttpClient client = HttpClient.newBuilder()
+    .connectTimeout(Duration.ofMillis(500)).build();
+
+String load(URI uri) throws Exception {
+    var request = HttpRequest.newBuilder(uri).timeout(Duration.ofSeconds(2)).build();
+    return client.send(request, BodyHandlers.ofString()).body();
+}</code></pre>
+<h2>Things candidates get wrong</h2>
+<ol><li><p><strong>Myth:</strong> Protobuf messages describe themselves.</p><p><strong>Correction:</strong> They contain numbers, not names. Without the schema you cannot tell what field 3 means.</p></li><li><p><strong>Myth:</strong> JSON is always too slow.</p><p><strong>Correction:</strong> For most services, the database takes far longer than parsing. Measure before you change the format.</p></li><li><p><strong>Myth:</strong> You can rename a Protobuf field number later.</p><p><strong>Correction:</strong> The number is the field. Renaming the text is safe on the wire, changing the number is not.</p></li><li><p><strong>Myth:</strong> Java serialization is fine between your own services.</p><p><strong>Correction:</strong> It ties both sides to the same classes, and reading untrusted data with it is a known security risk.</p></li></ol>
+<h2>Follow-up questions</h2>
+<details><summary>What happens to a field the receiver does not know?</summary><p>Protobuf keeps unknown fields and ignores them in your code. For JSON it depends on the library. Spring Boot sets Jackson up to ignore them.</p></details>
+<details><summary>How do you manage schemas for events?</summary><p>With a schema registry. It stores each version and rejects a new one that would break existing consumers.</p></details>
+<details><summary>Should you compress messages?</summary><p>It helps for large text such as JSON lists. For small messages, compression costs more than it saves.</p></details>
+<details><summary>What if a message is very large?</summary><p>Do not send it. Put the file into object storage and send its key.</p></details>
+<p>The interactive demo and scored review load with JavaScript.</p>
+<!--/ssr-->
+</main>
+<noscript><p class="wrap">The interactive demos need JavaScript. The lesson text above still works without it.</p></noscript>
+<footer class="foot"><p>Progress stays in your browser.</p></footer>
+</body>
+</html>

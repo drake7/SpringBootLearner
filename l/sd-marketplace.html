@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Case: online marketplace · SpringBootJavaInterviewPrep</title>
+<meta name="description" content="System design case study: an online marketplace. Catalogue and search, checkout as a saga, payment idempotency, overselling the last item and flash sales.">
+<link rel="canonical" href="https://javaspringinterviewprep.vercel.app/l/sd-marketplace">
+<meta name="theme-color" content="#f7f8fa">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231d5fd1'/%3E%3Ctext x='16' y='22' font-size='16' text-anchor='middle' fill='white' font-family='monospace'%3E%7B%7D%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="/assets/style.css">
+<script type="module" src="/assets/app.js"></script>
+</head>
+<body>
+<a class="skip" href="#app">Skip to content</a>
+<header class="top">
+  <a class="brand" href="/"><span class="logo" aria-hidden="true">{}</span> SpringBootJavaInterviewPrep</a>
+  <div id="stats" class="stats"></div>
+</header>
+<main id="app" tabindex="-1">
+<!--ssr-->
+<p><a href="/c/system-design">15. System design</a></p>
+<h1>Case: online marketplace</h1>
+<h2>Say it first</h2>
+<blockquote>I separate browsing from buying. Browsing is about 5,800 views per second, so it runs on a search index and a cache that events keep up to date, and it may be a little old. Buying is about 12 orders per second and must be correct. I save the order first, reserve stock with one conditional update so the last item cannot be sold twice, then charge the card with an idempotency key. It is a saga: if the payment fails, a compensating step releases the stock. The order row records how far we got, so a crashed checkout can continue. For flash sales I put a waiting room in front.</blockquote>
+<h2>Code</h2>
+<h3>Never sell twice</h3><pre><code>int available = stock.available(sku);
+if (available &gt;= 1) {
+    stock.setAvailable(sku, available - 1);   // another buyer was here too
+}</code></pre><pre><code>int rows = jdbc.sql(&quot;&quot;&quot;
+        UPDATE stock SET available = available - 1
+        WHERE sku = ? AND available &gt;= 1&quot;&quot;&quot;)
+    .param(sku)
+    .update();
+if (rows == 0) throw new SoldOutException(sku);</code></pre>
+<h3>Checkout steps</h3><pre><code>void advance(Order order) {
+    switch (order.state()) {
+        case PENDING -&gt; {
+            stock.reserve(order.id(), order.sku());          // unique per order id
+            orders.moveTo(order.id(), RESERVED);
+        }
+        case RESERVED -&gt; {
+            PaymentResult result = payments.charge(order.id(), order.total());  // key = order id
+            if (result.approved()) {
+                orders.moveTo(order.id(), PAID);
+            } else {
+                stock.release(order.id());
+                orders.moveTo(order.id(), PAYMENT_FAILED);
+            }
+        }
+        default -&gt; { }
+    }
+}</code></pre>
+<h3>Data model</h3><pre><code>product     (id, seller_id, title, attributes jsonb, price_minor, currency)
+stock       (sku PK, available CHECK (available &gt;= 0))
+reservation (order_id PK, sku, expires_at)
+orders      (id, buyer_id, state, total_minor, created_at)
+order_item  (order_id, sku, quantity, price_minor)   -- price at the time of purchase</code></pre>
+<h2>Things candidates get wrong</h2>
+<ol><li><p><strong>Myth:</strong> The cart should hold the stock.</p><p><strong>Correction:</strong> Carts are often abandoned. Reserve at checkout, and for a short time.</p></li><li><p><strong>Myth:</strong> The price in the search result is the price.</p><p><strong>Correction:</strong> It is a copy. Read the real price at checkout and show the buyer if it has changed.</p></li><li><p><strong>Myth:</strong> A payment timeout means the payment failed.</p><p><strong>Correction:</strong> The result is unknown. Ask the provider or retry with the same key.</p></li><li><p><strong>Myth:</strong> One distributed transaction over all services is the safe choice.</p><p><strong>Correction:</strong> Payment providers do not take part in it, and it locks everything while one service is slow. Use a saga.</p></li></ol>
+<h2>Follow-up questions</h2>
+<details><summary>What if the card was charged but the reservation has expired?</summary><p>Try to reserve again. If the item is gone, refund automatically and tell the buyer. Make reservations a bit longer than the payment can take.</p></details>
+<details><summary>Choreography or orchestration?</summary><p>For checkout I choose an orchestrator, because one place knows the state and the next step. Events between services work well for simple reactions such as emails.</p></details>
+<details><summary>How do buyers see their order at once?</summary><p>Read orders from the primary, or show the order from the response of the checkout call. Do not read it from a copy that may be behind.</p></details>
+<details><summary>How do you pay the sellers?</summary><p>Write each sale to a ledger, and pay out in a daily batch after the return period. Compare the totals with the payment provider each day.</p></details>
+<p>The interactive demo and scored review load with JavaScript.</p>
+<!--/ssr-->
+</main>
+<noscript><p class="wrap">The interactive demos need JavaScript. The lesson text above still works without it.</p></noscript>
+<footer class="foot"><p>Progress stays in your browser.</p></footer>
+</body>
+</html>

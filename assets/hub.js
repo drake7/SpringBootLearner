@@ -4,15 +4,16 @@ import { allLessons, findChapter } from './lessons.js';
 import { getProgress } from './lib/store.js';
 import { COURSES, readCourse, makeBackup, parseBackup, applyBackup } from './lib/backup.js';
 
+const lessonsDone = (list) => {
+  const ready = list.filter((l) => l.ready);
+  return `${ready.filter((l) => getProgress().lessons[l.id]?.done).length} of ${ready.length} lessons done`;
+};
+const OWN_BOOK = ['ai', 'system-design'];      // chapters with a book of their own on the shelf
+
 export const HUB = [
-  { href: '/java', title: 'Java and Spring', blurb: 'Java 25 and Spring Boot 4 lessons with flow diagrams, traps and scored checks.', status() {
-    const ready = allLessons().filter((l) => l.ready && l.chapter.id !== 'ai'), done = ready.filter((l) => getProgress().lessons[l.id]?.done).length;
-    return `${done} of ${ready.length} lessons done`;
-  } },
-  { href: '/c/ai', title: 'AI engineering with Claude', blurb: 'Build AI features you can trust in Java: tools, retrieval, tests, cost, security and fintech cases.', status() {
-    const ready = findChapter('ai').lessons.filter((l) => l.ready), done = ready.filter((l) => getProgress().lessons[l.id]?.done).length;
-    return `${done} of ${ready.length} lessons done`;
-  } },
+  { href: '/java', title: 'Java and Spring', blurb: 'Java 25, Spring Boot 4, distributed systems, fintech and staff skills, with diagrams, traps and scored checks.', status: () => lessonsDone(allLessons().filter((l) => !OWN_BOOK.includes(l.chapter.id))) },
+  { href: '/c/system-design', title: 'System design', blurb: 'Eight building blocks and seven case studies, from the first question to what breaks.', status: () => lessonsDone(findChapter('system-design').lessons) },
+  { href: '/c/ai', title: 'AI engineering with Claude', blurb: 'Build AI features you can trust in Java: tools, retrieval, tests, cost, security and fintech cases.', status: () => lessonsDone(findChapter('ai').lessons) },
   { href: '/dsa', title: 'DSA Daily', blurb: 'A 12-week coding interview course, about an hour a day. Runs Python here.', status() {
     const d = readCourse('dsa-daily'), u = d?.users?.[d.now];
     return u ? `${Object.keys(u.days || {}).length} of 84 days done` : 'Not started';
@@ -29,10 +30,11 @@ const ART = {
   dsa: '<path class="l" d="M12 46h136v30H12zM39 46v30M93 46v30M121 46v30"/><rect class="f" x="39" y="46" width="54" height="30"/><path class="l" d="M39 34v-8h54v8M52 98V86l-5 6M52 86l5 6M80 98V86l-5 6M80 86l5 6"/>',
   java: '<rect class="l" x="10" y="48" width="34" height="26" rx="3"/><rect class="l" x="63" y="48" width="34" height="26" rx="3"/><rect class="f" x="116" y="48" width="34" height="26" rx="3"/><path class="l" d="M44 61h19M97 61h19M80 48V26H27v22"/>',
   ai: '<circle class="f" cx="80" cy="60" r="16"/><path class="l" d="M80 44V26M80 76v18M64 60H40M96 60h24"/><rect class="l" x="70" y="12" width="20" height="14" rx="2"/><rect class="l" x="70" y="94" width="20" height="14" rx="2"/><rect class="l" x="20" y="53" width="20" height="14" rx="2"/><rect class="l" x="120" y="53" width="20" height="14" rx="2"/>',
+  design: '<rect class="l" x="62" y="10" width="36" height="20" rx="3"/><path class="l" d="M80 30v14M80 44H30v12M80 44v12M80 44h50v12M30 78v12h100V78M80 78v12"/><rect class="l" x="14" y="56" width="32" height="22" rx="3"/><rect class="f" x="64" y="56" width="32" height="22" rx="3"/><rect class="l" x="114" y="56" width="32" height="22" rx="3"/><ellipse class="l" cx="80" cy="99" rx="24" ry="8"/>',
   fde: '<path class="l" d="M14 98V54l36-22 36 22v44zM86 98h60V70H86"/><rect class="f" x="40" y="70" width="20" height="28"/><path class="l" d="M102 84h28"/>',
 };
 const cover = (art) => { const t = document.createElement('template'); t.innerHTML = `<svg viewBox="0 0 160 116" aria-hidden="true">${art}</svg>`; return t.content.firstChild; };
-const LOOK = { '/java': ['java', '#9a3f08'], '/c/ai': ['ai', '#5b3aa6'], '/dsa': ['dsa', '#a8242a'], '/fde': ['fde', '#0b6363'] };
+const LOOK = { '/java': ['java', '#9a3f08'], '/c/system-design': ['design', '#2f651d'], '/c/ai': ['ai', '#5b3aa6'], '/dsa': ['dsa', '#a8242a'], '/fde': ['fde', '#0b6363'] };
 
 // The hero's live card: read a short problem and name the pattern.
 const TRY = [
@@ -81,7 +83,7 @@ export function hubPage() {
     h('div', { class: 'hx' }, h('div', { class: 'hx-in' },
       h('div', { class: 'hx-copy' },
         h('h1', { tabindex: '-1' }, 'Read the problem. Pick the pattern. Write the code.'),
-        h('p', null, 'Coding, Java and Spring, AI engineering and forward deployed work, in one place. Your progress stays in this browser.'),
+        h('p', null, 'Coding, Java and Spring, system design, AI engineering and forward deployed work, in one place. Your progress stays in this browser.'),
         h('p', { class: 'quick' },
           h('a', { class: 'key', href: '/dsa#/approach' }, 'How to approach a problem'),
           h('a', { class: 'key blue', href: '/dsa' }, "Today's DSA hour"))),
@@ -90,7 +92,7 @@ export function hubPage() {
       h('h2', null, 'Pick up a course'),
       h('ul', { class: 'hub' },
         book('/dsa#/approach', 'How to approach a problem', 'Seven steps, a pattern finder, and five problems thought through.', 'Start here', 'approach', '#121826'),
-        ['/dsa', '/java', '/c/ai', '/fde'].map((href) => { const c = HUB.find((x) => x.href === href); return book(c.href, c.title, c.blurb, c.status(), ...LOOK[href]); })),
+        ['/dsa', '/java', '/c/system-design', '/c/ai', '/fde'].map((href) => { const c = HUB.find((x) => x.href === href); return book(c.href, c.title, c.blurb, c.status(), ...LOOK[href]); })),
       h('p', null, h('a', { href: '/backup' }, 'Back up or move your progress'))));
 }
 

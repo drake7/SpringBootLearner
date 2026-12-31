@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SLOs and disaster recovery for payments · SpringBootJavaInterviewPrep</title>
+<meta name="description" content="Reliability for payment systems: SLOs and error budgets, RTO and RPO, failover, synchronous and asynchronous copies, and split brain.">
+<link rel="canonical" href="https://javaspringinterviewprep.vercel.app/l/ft-reliability">
+<meta name="theme-color" content="#f7f8fa">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231d5fd1'/%3E%3Ctext x='16' y='22' font-size='16' text-anchor='middle' fill='white' font-family='monospace'%3E%7B%7D%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="/assets/style.css">
+<script type="module" src="/assets/app.js"></script>
+</head>
+<body>
+<a class="skip" href="#app">Skip to content</a>
+<header class="top">
+  <a class="brand" href="/"><span class="logo" aria-hidden="true">{}</span> SpringBootJavaInterviewPrep</a>
+  <div id="stats" class="stats"></div>
+</header>
+<main id="app" tabindex="-1">
+<!--ssr-->
+<p><a href="/c/fintech">17. Fintech engineering</a></p>
+<h1>SLOs and disaster recovery for payments</h1>
+<h2>Say it first</h2>
+<blockquote>I separate availability from correctness. Availability gets an SLO from the customer&#39;s view, for example 99.95% of payments confirmed over 30 days, and the error budget decides when we stop releasing features. Wrong balances get no budget. For disasters I ask the business for an RTO and an RPO per flow, because the ledger and the statement page do not need the same. For the ledger I copy synchronously between data centres in one region, so a confirmed payment is not lost, and asynchronously to a second region, with a repair process for the last seconds. There is only one writer, with a vote and fencing against split brain. If the regions cannot talk, I refuse some payments rather than pay twice. And we practise the failover.</blockquote>
+<h2>Code</h2>
+<h3>Alert on budget use</h3><pre><code># Prometheus rule for a 99.95 % goal
+- alert: PaymentsBurningBudgetFast
+  expr: &gt;
+    sum(rate(payments_total{result=&quot;error&quot;}[1h]))
+      / sum(rate(payments_total[1h])) &gt; 14.4 * 0.0005
+    and
+    sum(rate(payments_total{result=&quot;error&quot;}[5m]))
+      / sum(rate(payments_total[5m])) &gt; 14.4 * 0.0005
+  labels:
+    severity: page</code></pre>
+<h3>Degrade on purpose</h3><pre><code>Limits l = limitsClient.get(customer);    // down
+Rewards r = rewardsClient.get(customer);  // down
+return pay(customer, amount, l, r);       // no payments at all</code></pre><pre><code>Rewards r = tryGet(() -&gt; rewardsClient.get(customer), Rewards.NONE);  // nice to have
+
+Limits l;
+try {
+    l = limitsClient.get(customer);
+} catch (UnavailableException e) {
+    l = Limits.emergency();               // small amount, agreed with risk
+    metrics.counter(&quot;payments.emergency_limits&quot;).increment();
+}
+return pay(customer, amount, l, r);</code></pre>
+<h2>Things candidates get wrong</h2>
+<ol><li><p><strong>Myth:</strong> We need 100% uptime.</p><p><strong>Correction:</strong> Nobody can deliver it, and each extra nine costs much more. Agree on a number.</p></li><li><p><strong>Myth:</strong> We have backups, so we have disaster recovery.</p><p><strong>Correction:</strong> Only if you have restored them, and know how long it takes.</p></li><li><p><strong>Myth:</strong> Active/active in two regions is always best.</p><p><strong>Correction:</strong> For balances it brings conflicts or slow commits. Often one writer with a tested failover is better.</p></li><li><p><strong>Myth:</strong> RTO and RPO are the same for the whole company.</p><p><strong>Correction:</strong> Set them per flow. A ledger and a marketing page have different needs.</p></li></ol>
+<h2>Follow-up questions</h2>
+<details><summary>How do you run an active/active ledger?</summary><p>Give each account a home region that does all its writes. Transfers between regions use an in-transit account and messages, like transfers between two banks.</p></details>
+<details><summary>How do you test failover without hurting customers?</summary><p>Start in a test system, then do planned switches in quiet hours with a way back, then make it routine. Measure the real RTO each time.</p></details>
+<details><summary>What do regulators expect in Canada?</summary><p>OSFI&#39;s guideline E-21 asks federal banks and insurers to be resilient, with full adherence since September 1, 2026. In practice: know your critical operations, how much disruption is acceptable, and test it.</p></details>
+<details><summary>Your SLO is met, but customers complain. What now?</summary><p>The SLI measures the wrong thing. Look at one customer&#39;s path, for example payments that stay &quot;processing&quot; for hours count as successes in many dashboards.</p></details>
+<h2>Related lessons</h2>
+<ul><li><a href="/l/mp-observability">Observability (Micrometer, tracing)</a></li><li><a href="/l/mp-graceful-shutdown">Graceful shutdown and health probes</a></li><li><a href="/l/mp-circuit-breaker">Circuit breaker</a></li><li><a href="/l/data-isolation">Isolation levels and anomalies</a></li><li><a href="/l/sd-quality">Speed, scale and uptime</a></li><li><a href="/l/sd-scale-data">Indexes, replicas, shards and CAP</a></li></ul>
+<p>The interactive demo and scored review load with JavaScript.</p>
+<!--/ssr-->
+</main>
+<noscript><p class="wrap">The interactive demos need JavaScript. The lesson text above still works without it.</p></noscript>
+<footer class="foot"><p>Progress stays in your browser.</p></footer>
+</body>
+</html>

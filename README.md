@@ -15,7 +15,7 @@ Three courses served as one static site. Progress stays in the reader's browser.
 ## Animated pictures
 
 - DSA: `dsa/web/viz.js`. `Viz.mount(id)` is the full player, and `{ mini: true }` gives the small one that starts by itself.
-- Java and AI: `assets/scenes.js`, shown as "See it move". FDE: `fde/src/data/scenes.js`, placed with `<Scene id="..." />`. Both use `assets/lib/scene.js`, which explains the format.
+- Java and AI: `assets/scenes.js`, with system design in `assets/scenes-system.js`, shown as "See it move". FDE: `fde/src/data/scenes.js`, placed with `<Scene id="..." />`. Both use `assets/lib/scene.js`, which explains the format.
 - With reduced motion turned on, nothing starts by itself.
 
 ## Build and preview

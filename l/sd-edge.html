@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CDN, load balancer and gateway · SpringBootJavaInterviewPrep</title>
+<meta name="description" content="System design building blocks at the edge: CDN, load balancer and API gateway. What each does, balancing algorithms, health checks, caching rules and the failures interviewers ask about.">
+<link rel="canonical" href="https://javaspringinterviewprep.vercel.app/l/sd-edge">
+<meta name="theme-color" content="#f7f8fa">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231d5fd1'/%3E%3Ctext x='16' y='22' font-size='16' text-anchor='middle' fill='white' font-family='monospace'%3E%7B%7D%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="/assets/style.css">
+<script type="module" src="/assets/app.js"></script>
+</head>
+<body>
+<a class="skip" href="#app">Skip to content</a>
+<header class="top">
+  <a class="brand" href="/"><span class="logo" aria-hidden="true">{}</span> SpringBootJavaInterviewPrep</a>
+  <div id="stats" class="stats"></div>
+</header>
+<main id="app" tabindex="-1">
+<!--ssr-->
+<p><a href="/c/system-design">15. System design</a></p>
+<h1>CDN, load balancer and gateway</h1>
+<h2>Say it first</h2>
+<blockquote>I put a CDN in front for static files and public content, because it cuts latency for distant users and takes load off our servers. API calls go through a gateway that handles authentication, rate limits and routing, so each service does not repeat that work. Behind it, each service has several stateless copies and a load balancer that uses health checks. I start with round robin, and move to least connections when request times vary. Services still do their own authorisation. All three run in several zones, and I only cache responses that are explicitly marked as public.</blockquote>
+<h2>Code</h2>
+<h3>Cache headers in Spring</h3><pre><code>@GetMapping(&quot;/account&quot;)
+Account account(Principal user) {
+    return accounts.of(user.getName());   // may be cached for everyone
+}</code></pre><pre><code>@GetMapping(&quot;/account&quot;)
+ResponseEntity&lt;Account&gt; account(Principal user) {
+    return ResponseEntity.ok()
+        .cacheControl(CacheControl.noStore())
+        .body(accounts.of(user.getName()));
+}
+
+@GetMapping(&quot;/exchange-rates&quot;)
+ResponseEntity&lt;Rates&gt; rates() {
+    return ResponseEntity.ok()
+        .cacheControl(CacheControl.maxAge(Duration.ofSeconds(30)).cachePublic())
+        .body(rates.latest());
+}</code></pre>
+<h3>Who does what</h3><pre><code>CDN            files and public responses, close to the user
+API gateway    token check, rate limit, routing, one address
+Load balancer  picks a healthy copy of one service
+Service        business rules, and &quot;may this user see this account?&quot;</code></pre>
+<h2>Things candidates get wrong</h2>
+<ol><li><p><strong>Myth:</strong> An API gateway and a load balancer are the same thing.</p><p><strong>Correction:</strong> The gateway decides which service and applies policies. The load balancer decides which copy.</p></li><li><p><strong>Myth:</strong> The gateway checked the token, so services can trust everything.</p><p><strong>Correction:</strong> It knows who the user is. Only the service knows whether account 42 belongs to them.</p></li><li><p><strong>Myth:</strong> Round robin is fair.</p><p><strong>Correction:</strong> It is fair in the number of requests, not in work. One slow server or a few heavy requests break it.</p></li><li><p><strong>Myth:</strong> A CDN is only for images.</p><p><strong>Correction:</strong> It can also cache public API responses for a few seconds, which helps a lot at peak.</p></li></ol>
+<h2>Follow-up questions</h2>
+<details><summary>How do you update a file that is cached for a year?</summary><p>Put a content hash in the file name and change the reference. Old copies expire on their own. Purging works too, but it is slower to reason about.</p></details>
+<details><summary>When do you need sticky sessions?</summary><p>When a server keeps state for a user, such as a WebSocket or an in-memory session. Avoid them for normal requests by keeping state in a shared store.</p></details>
+<details><summary>What should a health check test?</summary><p>That this copy can serve requests. If it also tests a shared database, one database problem takes every copy out at the same time.</p></details>
+<details><summary>Does the gateway become a bottleneck?</summary><p>It can. Run several copies, keep business logic out of it, and set timeouts for each route so that one slow service does not use up its connections.</p></details>
+<p>The interactive demo and scored review load with JavaScript.</p>
+<!--/ssr-->
+</main>
+<noscript><p class="wrap">The interactive demos need JavaScript. The lesson text above still works without it.</p></noscript>
+<footer class="foot"><p>Progress stays in your browser.</p></footer>
+</body>
+</html>

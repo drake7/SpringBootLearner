@@ -1,6 +1,7 @@
 // Animated pictures for lessons where the idea is about things moving. Shown under "See it move".
 // Lesson id -> a scene for lib/scene.js, which explains the format.
 const label = (x, y, text, a = 'start') => ({ t: 'text', x, y, text, a, c: '' });
+import { SYSTEM_SCENES } from './scenes-system.js';
 
 /* ---------- HashMap: 8 buckets, threshold 6 ---------- */
 // Buckets are what hash & 7 and hash & 15 give for these spread hashes.
@@ -115,4 +116,4 @@ const tokens = (() => {
     ] };
 })();
 
-export const SCENES = { 'col-hashmap': hashmap, 'cc-thread-pools': pool, 'jvm-gc': gc, 'mp-kafka': kafka, 'core-pass-by-value': byValue, 'ai-llm': tokens };
+export const SCENES = { 'col-hashmap': hashmap, 'cc-thread-pools': pool, 'jvm-gc': gc, 'mp-kafka': kafka, 'core-pass-by-value': byValue, 'ai-llm': tokens, ...SYSTEM_SCENES };

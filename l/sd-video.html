@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Case: video streaming · SpringBootJavaInterviewPrep</title>
+<meta name="description" content="System design case study: a video on demand service. Resumable uploads, a parallel transcoding pipeline, adaptive bitrate streaming with playlists and segments, CDN delivery and bandwidth estimates.">
+<link rel="canonical" href="https://javaspringinterviewprep.vercel.app/l/sd-video">
+<meta name="theme-color" content="#f7f8fa">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231d5fd1'/%3E%3Ctext x='16' y='22' font-size='16' text-anchor='middle' fill='white' font-family='monospace'%3E%7B%7D%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="/assets/style.css">
+<script type="module" src="/assets/app.js"></script>
+</head>
+<body>
+<a class="skip" href="#app">Skip to content</a>
+<header class="top">
+  <a class="brand" href="/"><span class="logo" aria-hidden="true">{}</span> SpringBootJavaInterviewPrep</a>
+  <div id="stats" class="stats"></div>
+</header>
+<main id="app" tabindex="-1">
+<!--ssr-->
+<p><a href="/c/system-design">15. System design</a></p>
+<h1>Case: video streaming</h1>
+<h2>Say it first</h2>
+<blockquote>I split this into preparing and watching. A film is uploaded in parts to object storage, cut into six-second segments, and encoded in several qualities by many workers in parallel, so one failure repeats only one small job. The film becomes visible when all segments and playlists exist. For watching, my services only check the subscription and return a signed playlist link. The segments come from a CDN, because 10 million hours a day at 5 Mbps is more than 20 petabytes, which no data centre of mine could send. The player picks the quality for each segment, so a bad connection gives a softer picture and not a pause.</blockquote>
+<h2>Code</h2>
+<h3>Finish the pipeline once</h3><pre><code>void onPieceDone(PieceDone e) {
+    int left = counter.decrement(e.videoId());
+    if (left == 0) videos.markReady(e.videoId());   // a repeat makes it READY too early
+}</code></pre><pre><code>@Transactional
+void onPieceDone(PieceDone e) {
+    Video video = videos.lock(e.videoId());                      // one at a time per video
+    pieces.insertIfAbsent(e.videoId(), e.index(), e.quality());  // unique key
+    if (pieces.count(e.videoId()) == video.expectedPieces()) {
+        videos.markReady(e.videoId());
+    }
+}</code></pre>
+<h3>Bandwidth estimate</h3><pre><code>10,000,000 viewers x 1 hour per day
+1 hour at 5 Mbps = 3,600 s x 5 Mb = 18,000 Mb = 2.25 GB
+per day:  10,000,000 x 2.25 GB   = 22.5 PB
+average:  10,000,000 / 24        = about 417,000 viewers at once
+          417,000 x 5 Mbps       = about 2.1 Tbps, times 3 in the evening</code></pre>
+<h3>Data model</h3><pre><code>video    (id, title, state, original_key, duration_s, expected_pieces)
+piece    (video_id, idx, quality, object_key,  PRIMARY KEY (video_id, idx, quality))
+progress (user_id, video_id, position_s, updated_at)   -- &quot;continue watching&quot;</code></pre>
+<h2>Things candidates get wrong</h2>
+<ol><li><p><strong>Myth:</strong> Streaming needs a special always-open connection.</p><p><strong>Correction:</strong> Most video on demand is a series of normal HTTP downloads, which is why a CDN can cache it.</p></li><li><p><strong>Myth:</strong> The server chooses the quality.</p><p><strong>Correction:</strong> The player does. Only the player knows its network, buffer and screen.</p></li><li><p><strong>Myth:</strong> Encode when somebody asks for it.</p><p><strong>Correction:</strong> Popular videos should be ready before release. Encoding on demand can make sense for rare formats of old videos.</p></li><li><p><strong>Myth:</strong> Shorter segments are always better.</p><p><strong>Correction:</strong> They react faster, but mean more requests and less efficient compression. A few seconds is a common choice.</p></li></ol>
+<h2>Follow-up questions</h2>
+<details><summary>How do you prepare for a big release?</summary><p>Copy the first segments, or the whole film, to CDN locations before it goes live. Otherwise all locations ask your storage at the same time.</p></details>
+<details><summary>How do you save the watch position?</summary><p>The player sends it every 10 seconds or so. Store the latest value per user and video in a key-value store. Losing one update does not matter.</p></details>
+<details><summary>How do you stop people from sharing links?</summary><p>Use signed links that expire soon, and encrypt the segments with keys that are only given to logged-in viewers (DRM).</p></details>
+<details><summary>How do you keep storage costs down?</summary><p>Keep all qualities for popular videos. For rarely watched ones keep fewer, and move the originals to a cheaper storage class.</p></details>
+<p>The interactive demo and scored review load with JavaScript.</p>
+<!--/ssr-->
+</main>
+<noscript><p class="wrap">The interactive demos need JavaScript. The lesson text above still works without it.</p></noscript>
+<footer class="foot"><p>Progress stays in your browser.</p></footer>
+</body>
+</html>

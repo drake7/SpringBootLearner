@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Choosing an API style · SpringBootJavaInterviewPrep</title>
+<meta name="description" content="System design: choosing an API style. REST for public APIs, gRPC between services, 202 Accepted for long-running work, pagination and idempotency, and changing an API without breaking clients.">
+<link rel="canonical" href="https://javaspringinterviewprep.vercel.app/l/sd-apis">
+<meta name="theme-color" content="#f7f8fa">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231d5fd1'/%3E%3Ctext x='16' y='22' font-size='16' text-anchor='middle' fill='white' font-family='monospace'%3E%7B%7D%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="/assets/style.css">
+<script type="module" src="/assets/app.js"></script>
+</head>
+<body>
+<a class="skip" href="#app">Skip to content</a>
+<header class="top">
+  <a class="brand" href="/"><span class="logo" aria-hidden="true">{}</span> SpringBootJavaInterviewPrep</a>
+  <div id="stats" class="stats"></div>
+</header>
+<main id="app" tabindex="-1">
+<!--ssr-->
+<p><a href="/c/system-design">15. System design</a></p>
+<h1>Choosing an API style</h1>
+<h2>Say it first</h2>
+<blockquote>I pick the API style by who calls it. For partners, browsers and mobile I use REST, because every client speaks HTTP and GETs can be cached. Between our own services with a lot of traffic I use gRPC, since it gives a typed contract, small messages and deadlines. Whatever the style, lists are paged, writes accept an idempotency key so retries are safe, and work that takes longer than a few seconds returns 202 with a status URL. I evolve the contract by adding optional fields, because old mobile apps will keep calling it for years.</blockquote>
+<h2>Code</h2>
+<h3>Accept slow work</h3><pre><code>@PostMapping(&quot;/statements&quot;)
+ResponseEntity&lt;Void&gt; create(@RequestBody StatementRequest request) {
+    long id = jobs.save(request);                       // status QUEUED
+    return ResponseEntity.accepted()
+        .location(URI.create(&quot;/statements/&quot; + id))
+        .build();
+}
+
+@GetMapping(&quot;/statements/{id}&quot;)
+StatementStatus status(@PathVariable long id) {         // QUEUED, RUNNING, DONE + url
+    return jobs.status(id);
+}</code></pre>
+<h3>Page with a cursor</h3><pre><code>GET /transfers?page=5000&amp;size=20
+
+SELECT * FROM transfer
+ORDER BY id DESC
+LIMIT 20 OFFSET 100000;</code></pre><pre><code>GET /transfers?after=918273&amp;size=20
+
+SELECT * FROM transfer
+WHERE id &lt; 918273
+ORDER BY id DESC
+LIMIT 20;</code></pre>
+<h3>A gRPC contract</h3><pre><code>service FraudService {
+  rpc Score(ScoreRequest) returns (ScoreReply);
+}
+message ScoreRequest {
+  string transfer_id = 1;    // field numbers are the contract:
+  int64 amount_minor = 2;    // never reuse or renumber them
+}
+message ScoreReply {
+  int32 score = 1;
+}</code></pre>
+<h2>Things candidates get wrong</h2>
+<ol><li><p><strong>Myth:</strong> gRPC is always better because it is faster.</p><p><strong>Correction:</strong> For a public API, being easy to call matters more. Browsers cannot call gRPC directly.</p></li><li><p><strong>Myth:</strong> A remote call behaves like a local method.</p><p><strong>Correction:</strong> It can time out after the work was done. Set deadlines and make retries safe.</p></li><li><p><strong>Myth:</strong> You can expose your entities and change them later.</p><p><strong>Correction:</strong> Then every table change becomes an API change. Keep separate response types.</p></li><li><p><strong>Myth:</strong> Adding /v2 is free.</p><p><strong>Correction:</strong> You now run two contracts until the last old client is gone.</p></li></ol>
+<h2>Follow-up questions</h2>
+<details><summary>Where does GraphQL fit?</summary><p>When many different screens need different slices of the same data. The client picks the fields in one request. You pay with harder caching and the need to limit expensive queries.</p></details>
+<details><summary>How do you make POST safe to retry?</summary><p>The client sends a unique Idempotency-Key. The server stores it with the result, in the same transaction as the change, and returns the stored result for repeats.</p></details>
+<details><summary>Polling or webhooks?</summary><p>Polling is simple and works behind firewalls. Webhooks are quicker and save calls, but need signatures, retries and an endpoint on the client side. Many payment APIs offer both.</p></details>
+<details><summary>How do you know when an old field can go?</summary><p>Log which clients still use it, announce a date, and remove it in a new version when usage is close to zero.</p></details>
+<p>The interactive demo and scored review load with JavaScript.</p>
+<!--/ssr-->
+</main>
+<noscript><p class="wrap">The interactive demos need JavaScript. The lesson text above still works without it.</p></noscript>
+<footer class="foot"><p>Progress stays in your browser.</p></footer>
+</body>
+</html>

@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Case: instant messaging · SpringBootJavaInterviewPrep</title>
+<meta name="description" content="System design case study: real-time messaging. WebSocket gateways, ordering with sequence numbers, offline delivery, duplicates and retries, groups, reconnect storms and presence.">
+<link rel="canonical" href="https://javaspringinterviewprep.vercel.app/l/sd-chat">
+<meta name="theme-color" content="#f7f8fa">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231d5fd1'/%3E%3Ctext x='16' y='22' font-size='16' text-anchor='middle' fill='white' font-family='monospace'%3E%7B%7D%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="/assets/style.css">
+<script type="module" src="/assets/app.js"></script>
+</head>
+<body>
+<a class="skip" href="#app">Skip to content</a>
+<header class="top">
+  <a class="brand" href="/"><span class="logo" aria-hidden="true">{}</span> SpringBootJavaInterviewPrep</a>
+  <div id="stats" class="stats"></div>
+</header>
+<main id="app" tabindex="-1">
+<!--ssr-->
+<p><a href="/c/system-design">15. System design</a></p>
+<h1>Case: instant messaging</h1>
+<h2>Say it first</h2>
+<blockquote>Clients keep a WebSocket open to a gateway, and a session table records which gateway each user is on. The chat service gives each message a number within its chat, stores it, and only then confirms it. If the receiver is online, it goes to their gateway. If not, a push notification wakes the app, and the app asks for everything after its last number. That one rule covers offline users, lost connections and gateway crashes. Clients retry with their own message id, so duplicates are stored once. Group messages are stored once per group. When a gateway dies, clients reconnect after a random wait, so they do not take down the next one.</blockquote>
+<h2>Code</h2>
+<h3>Store, then confirm</h3><pre><code>void onSend(Send m) {
+    reply(m.clientId(), &quot;accepted&quot;);     // user sees a tick
+    deliver(m);
+    store.save(m);                       // a crash here loses the message
+}</code></pre><pre><code>void onSend(Send m) {
+    // returns the existing number if this clientId was stored before
+    long seq = store.append(m.chatId(), m.senderId(), m.clientId(), m.text());
+    reply(m.clientId(), seq);
+    deliver(m.chatId(), seq, m.text());  // may fail: sync repairs it
+}</code></pre>
+<h3>Reconnect with a random wait</h3><pre><code>Duration nextWait(int attempt) {
+    long capMillis = Math.min(60_000L, 1_000L &lt;&lt; Math.min(attempt, 6));
+    return Duration.ofMillis(ThreadLocalRandom.current().nextLong(capMillis));
+}</code></pre>
+<h3>Data model</h3><pre><code>message  (chat_id, seq, sender_id, client_id, text, sent_at)
+          partition: chat_id    sorted by: seq
+member   (chat_id, user_id, delivered_seq, read_seq)
+session  (user_id, device_id) -&gt; gateway      in Redis, expires without heartbeats
+
+unread = last seq in the chat - read_seq</code></pre>
+<h2>Things candidates get wrong</h2>
+<ol><li><p><strong>Myth:</strong> Sort messages by the time on the phone.</p><p><strong>Correction:</strong> Phone clocks are wrong and can be changed. Use a number given by the server for each chat.</p></li><li><p><strong>Myth:</strong> All messages need one global order.</p><p><strong>Correction:</strong> Only the order inside a chat is visible. A global counter would be a bottleneck for no benefit.</p></li><li><p><strong>Myth:</strong> A push notification delivers the message.</p><p><strong>Correction:</strong> It can be delayed or dropped. The app always syncs from the store.</p></li><li><p><strong>Myth:</strong> An open connection means that the user is online.</p><p><strong>Correction:</strong> Connections can be dead without anyone noticing. Use heartbeats with a timeout.</p></li></ol>
+<h2>Follow-up questions</h2>
+<details><summary>How many gateways do you need?</summary><p>With 10 million users connected at the same time and 100,000 connections per server, 100 gateways, plus spare ones for failures and deploys. Memory per connection is usually the limit.</p></details>
+<details><summary>Who gives out the sequence numbers?</summary><p>One owner per chat at any time, for example by sending each chat to the same partition. Different chats are independent, so this scales well.</p></details>
+<details><summary>How do you show who is online?</summary><p>Gateways refresh a key with a short expiry in Redis on each heartbeat. Tell only people who have the chat open, and wait a few seconds before showing &quot;offline&quot;.</p></details>
+<details><summary>What changes with end-to-end encryption?</summary><p>The server stores text it cannot read. Numbers and delivery stay the same, but search has to run on the phone, and each device of a user needs its own copy of the keys.</p></details>
+<p>The interactive demo and scored review load with JavaScript.</p>
+<!--/ssr-->
+</main>
+<noscript><p class="wrap">The interactive demos need JavaScript. The lesson text above still works without it.</p></noscript>
+<footer class="foot"><p>Progress stays in your browser.</p></footer>
+</body>
+</html>

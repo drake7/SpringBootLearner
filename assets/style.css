@@ -313,7 +313,7 @@ main:has(.hubpage) { max-width: none; padding: 0 0 3rem; }
 .try-foot { display: flex; align-items: center; gap: 1.1rem; min-height: 46px; margin: .5rem 0 0; color: var(--muted); }
 .shelf { max-width: 1240px; margin: 0 auto; padding: 64px 24px 0; }
 .shelf > h2 { font-size: clamp(1.8rem, 4vw, 2.7rem); margin-bottom: 1.6rem; }
-.hub { list-style: none; margin: 0 0 1.6rem; padding: 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 2rem 1.8rem; }
+.hub { list-style: none; margin: 0 0 1.6rem; padding: 0; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 2rem 1.5rem; }
 .hub li { position: relative; }
 .hub p { margin: .9rem 0 0; font-size: .97rem; line-height: 1.45; } .hub .meta { margin-top: .4rem; font-size: .92rem; }
 /* A clothbound book: a darker spine, page edges on the right, the drawing and title in light ink. */
@@ -321,7 +321,7 @@ main:has(.hubpage) { max-width: none; padding: 0 0 3rem; }
   box-shadow: 4px 0 0 -1px #f4f1ea, 5px 0 0 -1px #c9c5bb, 0 12px 22px rgba(18,24,38,.2); transition: transform .22s cubic-bezier(.23,1,.32,1); }
 .cover svg { width: 100%; height: auto; }
 .cover .l { fill: none; stroke: #fff; stroke-opacity: .8; stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; } .cover .f { fill: #fff; stroke: #fff; stroke-width: 2; }
-.cover h3 { margin: 0; font-size: 1.4rem; font-weight: 800; line-height: 1.06; letter-spacing: -.025em; overflow-wrap: normal; }
+.cover h3 { margin: 0; font-size: 1.25rem; font-weight: 800; line-height: 1.06; letter-spacing: -.025em; overflow-wrap: normal; }
 .cover a { color: inherit; text-decoration: none; } .cover a::after { content: ""; position: absolute; inset: 0; } .cover a:focus-visible { outline: none; } .hub li:has(a:focus-visible) { outline: 3px solid var(--focus); outline-offset: 8px; border-radius: 6px; }
 @media (hover: hover) { .hub li:hover .cover { transform: translateY(-6px) rotate(-1.2deg); } }
 
@@ -342,3 +342,25 @@ main:has(.hubpage) { max-width: none; padding: 0 0 3rem; }
 @media (max-width: 900px) { .hx-in { grid-template-columns: minmax(0, 1fr); gap: 36px; padding: 40px 16px 48px; } .shelf { padding: 44px 16px 0; } }
 @media (max-width: 640px) { .hub { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.8rem 1.2rem; } .cover { min-height: 214px; padding: 14px 10px 14px 24px; } .cover h3 { font-size: 1.13rem; } .hx-copy .key { flex: 1 1 100%; } .try { padding: 18px 16px; }
   .hero { padding: 1.5rem 1.2rem 1.6rem; } .chap { grid-template-columns: minmax(0, 1fr); padding-left: 3.7rem; padding-right: 0; } .chap .num { left: 0; } .chap-s { grid-column: 1; grid-row: auto; display: flex; align-items: center; gap: .8rem; margin-top: .3rem; } .chap-s .bar { flex: 1; } }
+
+/* ---------- company guide ---------- */
+.promo { margin: 0 0 2rem; background: #edf1ff; border: 0; border-radius: 14px; padding: 1.1rem 1.3rem; } .promo p { margin: .3rem 0 0; }
+.related { margin: 0; padding-left: 1.1rem; display: grid; gap: .5rem; }
+.co { border-top: 1px solid var(--line); }
+.co summary { padding: .85rem .2rem; cursor: pointer; display: grid; gap: .15rem; list-style: none; }
+.co summary::-webkit-details-marker { display: none; }
+.co-name { font-weight: 700; }
+.co-name::after { content: " +"; color: var(--brand); }
+.co[open] .co-name::after { content: " −"; }
+.co-where { color: var(--muted); font-size: .85rem; }
+.co dl { margin: 0; padding: 0 .2rem 1.2rem; display: grid; gap: .6rem; }
+.co dt { font-weight: 600; font-size: .85rem; }
+.co dd { margin: 0; overflow-wrap: anywhere; }
+.co-src { display: flex; flex-wrap: wrap; gap: .3rem .9rem; }
+.co-prep, .co-facts, .co-order { margin: 0; padding-left: 1.2rem; display: grid; gap: .4rem; }
+.co-order ul { padding-left: 1.1rem; margin: .25rem 0; }
+.co-group { scroll-margin-top: calc(var(--head) + 12px); margin-top: 2.4rem; }
+.co-how summary { font-weight: 700; cursor: pointer; }
+.co-how p { margin-top: .6rem; }
+.co-filter { display: inline-flex; align-items: center; min-height: 44px; gap: .5rem; }
+.co-filter input { width: 20px; height: 20px; }

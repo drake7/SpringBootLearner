@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Leading a migration across teams · SpringBootJavaInterviewPrep</title>
+<meta name="description" content="Leading a migration as a staff engineer: dual writes, comparison, gradual switch, a tested way back, and getting other teams to move.">
+<link rel="canonical" href="https://javaspringinterviewprep.vercel.app/l/st-migration">
+<meta name="theme-color" content="#f7f8fa">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231d5fd1'/%3E%3Ctext x='16' y='22' font-size='16' text-anchor='middle' fill='white' font-family='monospace'%3E%7B%7D%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="/assets/style.css">
+<script type="module" src="/assets/app.js"></script>
+</head>
+<body>
+<a class="skip" href="#app">Skip to content</a>
+<header class="top">
+  <a class="brand" href="/"><span class="logo" aria-hidden="true">{}</span> SpringBootJavaInterviewPrep</a>
+  <div id="stats" class="stats"></div>
+</header>
+<main id="app" tabindex="-1">
+<!--ssr-->
+<p><a href="/c/staff">18. Staff engineer skills</a></p>
+<h1>Leading a migration across teams</h1>
+<h2>Say it first</h2>
+<blockquote>I led it in small steps that we could each undo. First the old system stayed the truth and an outbox copied new writes to the new one. Then we copied the history, compared every balance daily, and fixed differences until we had two clean weeks. Only then did we switch, one percent of customers first, with a flag to go back in seconds. We had written the stop rule before we started, so when differences did not fall, moving the date was not an argument. The people part took longer. Other teams had no time, so we wrote a tool, opened the pull requests ourselves, and agreed on an end date with their directors. It was done when the old system was off.</blockquote>
+<h2>Templates and code</h2>
+<h3>One-page plan</h3><pre><code>Why now      Old ledger: $30,000 a month, 3 incidents a quarter
+Done means   Old database deleted. Not &quot;new service is live&quot;
+Steps        1 dual write   2 copy   3 compare   4 switch   5 delete
+Go on when   0 unexplained differences for 14 days
+Stop when    any wrong balance reaches a customer
+Way back     flag per customer, tested every week until step 5
+Who moves    6 teams, name and date for each
+Weekly note  % moved, differences, next risk. Five lines</code></pre>
+<h3>Switching</h3><pre><code>ledger.source=new        # restart everything, hope</code></pre><pre><code>boolean useNew(UUID customer) {
+    int bucket = Math.floorMod(customer.hashCode(), 100);  // same customer, same group
+    return bucket &lt; config.percentOnNewLedger();           // 0, 1, 10, 50, 100
+}</code></pre>
+<h2>Things candidates get wrong</h2>
+<ol><li><p><strong>Myth:</strong> The migration is done when the new system is live.</p><p><strong>Correction:</strong> It is done when the old one is off. Until then you pay for both.</p></li><li><p><strong>Myth:</strong> A rollback plan in a document is enough.</p><p><strong>Correction:</strong> Try it in production with a small group, more than once.</p></li><li><p><strong>Myth:</strong> Teams will move because the new system is better.</p><p><strong>Correction:</strong> They move when it is cheap for them and in their plan.</p></li><li><p><strong>Myth:</strong> Rewrite everything at the same time.</p><p><strong>Correction:</strong> Move first with the same behaviour. Improve later. Otherwise you cannot compare.</p></li></ol>
+<h2>Follow-up questions</h2>
+<details><summary>What if old and new differ because the old one is wrong?</summary><p>List it as a known difference with a decision from the business. Then either copy the old behaviour for now, or fix it in both before the switch.</p></details>
+<details><summary>How do you get time from other teams?</summary><p>Show their leaders the cost of staying, do most of the work for them, and ask for a date in the plan rather than a favour.</p></details>
+<details><summary>How do you report progress?</summary><p>A short weekly note with the same few numbers. Bad news goes in the first line.</p></details>
+<details><summary>When is a migration not worth it?</summary><p>When the old system is stable, cheap and rarely changed. Saying &quot;we should not do this&quot; is also staff work.</p></details>
+<h2>Related lessons</h2>
+<ul><li><a href="/l/ft-saga-outbox">Sagas and the outbox for money</a></li><li><a href="/l/ft-reconciliation">Reconciliation and audit trails</a></li><li><a href="/l/ft-ledger">Double-entry ledgers and money amounts</a></li><li><a href="/l/batch-scaling">Scaling batch jobs</a></li></ul>
+<p>The interactive demo and scored review load with JavaScript.</p>
+<!--/ssr-->
+</main>
+<noscript><p class="wrap">The interactive demos need JavaScript. The lesson text above still works without it.</p></noscript>
+<footer class="foot"><p>Progress stays in your browser.</p></footer>
+</body>
+</html>

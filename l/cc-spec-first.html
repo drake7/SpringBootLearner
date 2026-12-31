@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Spec first: rules and examples · SpringBootJavaInterviewPrep</title>
+<meta name="description" content="Spec-driven development for Spring Boot with an AI agent: find business rules with Example Mapping, write a short spec with concrete examples, and keep spec, tests and code together.">
+<link rel="canonical" href="https://javaspringinterviewprep.vercel.app/l/cc-spec-first">
+<meta name="theme-color" content="#f7f8fa">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231d5fd1'/%3E%3Ctext x='16' y='22' font-size='16' text-anchor='middle' fill='white' font-family='monospace'%3E%7B%7D%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="/assets/style.css">
+<script type="module" src="/assets/app.js"></script>
+</head>
+<body>
+<a class="skip" href="#app">Skip to content</a>
+<header class="top">
+  <a class="brand" href="/"><span class="logo" aria-hidden="true">{}</span> SpringBootJavaInterviewPrep</a>
+  <div id="stats" class="stats"></div>
+</header>
+<main id="app" tabindex="-1">
+<!--ssr-->
+<p><a href="/c/claude-code-tdd">20. Spring Boot with Claude Code</a></p>
+<h1>Spec first: rules and examples</h1>
+<h2>Say it first</h2>
+<blockquote>When I build with an AI agent, I put my effort into saying what is right. I collect the rules with the business and ask for an example with real numbers for each one, because examples uncover misunderstandings. That goes into a short spec in the repository, together with what is not included and which questions are open. The agent can interview me to find gaps, but the business decisions stay with people. Then the examples become tests, and the agent builds against them. When a rule changes, I change the spec first, then the test, then the code, all in one pull request.</blockquote>
+<h2>Code</h2>
+<h3>The prompt</h3><pre><code>Add a fee for instant transfers.</code></pre><pre><code>I want to add a fee for instant transfers.
+Do not write code yet.
+
+Interview me, one question at a time, until you can
+write a spec with rules, a table of examples,
+what is not included, and open questions.
+Do not answer business questions yourself.
+Then write it to doc/specs/instant-fee.md.</code></pre>
+<h3>Rule or example?</h3><pre><code>Rule:     &quot;The fee is at most 10.00 EUR.&quot;
+Example:  5,000.00 EUR on the 4th transfer costs 10.00 EUR
+
+Rule:     &quot;The first 3 per month are free.&quot;
+Example:  the 3rd costs 0.00, the 4th costs 0.40 (amount 40.00)
+Question: is it a calendar month, and in which time zone?</code></pre>
+<h2>Things candidates get wrong</h2>
+<ol><li><p><strong>Myth:</strong> A spec is a 30-page document.</p><p><strong>Correction:</strong> One page per story is enough: rules, examples, limits and questions.</p></li><li><p><strong>Myth:</strong> The agent can write the spec alone.</p><p><strong>Correction:</strong> It can write the text. Only people know what the business wants.</p></li><li><p><strong>Myth:</strong> With a good spec, tests are not needed.</p><p><strong>Correction:</strong> The spec says what is right. Tests show that the code does it, today and next year.</p></li><li><p><strong>Myth:</strong> This is the old waterfall model.</p><p><strong>Correction:</strong> You do it for one small story at a time, within an hour, and change it when you learn more.</p></li></ol>
+<h2>Follow-up questions</h2>
+<details><summary>When is a spec too much?</summary><p>For a small fix that you can describe in one sentence with a clear result. Write a failing test and go.</p></details>
+<details><summary>Where should specs live?</summary><p>In the repository next to the code, so they are versioned, reviewed, and easy for the agent to read.</p></details>
+<details><summary>How do you know that a story is ready?</summary><p>Every rule has at least one example, and no open question would change the design. If there are many rules, split the story.</p></details>
+<details><summary>What if the spec and the code disagree?</summary><p>Find out which one the business wants, and fix the other one. Turning the examples into tests makes a difference visible at once.</p></details>
+<p>The interactive demo and scored review load with JavaScript.</p>
+<!--/ssr-->
+</main>
+<noscript><p class="wrap">The interactive demos need JavaScript. The lesson text above still works without it.</p></noscript>
+<footer class="foot"><p>Progress stays in your browser.</p></footer>
+</body>
+</html>

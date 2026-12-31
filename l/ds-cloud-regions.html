@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Zones, regions and failover · SpringBootJavaInterviewPrep</title>
+<meta name="description" content="Distributed systems in the cloud: availability zones and regions, autoscaling delays, disaster recovery with RTO and RPO, failover, and why active-active writes are hard for money.">
+<link rel="canonical" href="https://javaspringinterviewprep.vercel.app/l/ds-cloud-regions">
+<meta name="theme-color" content="#f7f8fa">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231d5fd1'/%3E%3Ctext x='16' y='22' font-size='16' text-anchor='middle' fill='white' font-family='monospace'%3E%7B%7D%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="/assets/style.css">
+<script type="module" src="/assets/app.js"></script>
+</head>
+<body>
+<a class="skip" href="#app">Skip to content</a>
+<header class="top">
+  <a class="brand" href="/"><span class="logo" aria-hidden="true">{}</span> SpringBootJavaInterviewPrep</a>
+  <div id="stats" class="stats"></div>
+</header>
+<main id="app" tabindex="-1">
+<!--ssr-->
+<p><a href="/c/distributed-systems">19. Distributed systems</a></p>
+<h1>Zones, regions and failover</h1>
+<h2>Say it first</h2>
+<blockquote>My default is one region with three zones, because zones fail more often than regions, and copies between them can be synchronous. I plan the load so that two zones can carry everything. For losing a region, I ask the business for two numbers: how long can we be down, and how many seconds of data can we lose? Then I choose between backups, a pilot light, a warm standby and active-active. Copies between regions are asynchronous, so a failover can lose the last seconds, and we reconcile them. For money I avoid two regions writing the same account, and give each customer a home region. A failover plan that was never practised does not count.</blockquote>
+<h2>Code</h2>
+<h3>Spread over zones (Kubernetes)</h3><pre><code>spec:
+  replicas: 6
+  template:
+    spec:
+      topologySpreadConstraints:
+        - maxSkew: 1
+          topologyKey: topology.kubernetes.io/zone
+          whenUnsatisfiable: DoNotSchedule
+          labelSelector:
+            matchLabels:
+              app: payments</code></pre>
+<h3>Autoscaling with room</h3><pre><code>apiVersion: autoscaling/v2
+kind: HorizontalPodAutoscaler
+metadata:
+  name: payments
+spec:
+  scaleTargetRef:
+    apiVersion: apps/v1
+    kind: Deployment
+    name: payments
+  minReplicas: 6
+  maxReplicas: 30
+  metrics:
+    - type: Resource
+      resource:
+        name: cpu
+        target:
+          type: Utilization
+          averageUtilization: 50</code></pre>
+<h3>Home region per customer</h3><pre><code>Region home = customers.homeRegion(customerId);     // stored, changes rarely
+if (home != thisRegion) {
+    return regionClients.get(home).createPayment(request);  // slower, but one writer
+}
+return payments.create(request);</code></pre>
+<h2>Things candidates get wrong</h2>
+<ol><li><p><strong>Myth:</strong> The cloud makes my system highly available.</p><p><strong>Correction:</strong> It offers zones and regions. Your system has to use them.</p></li><li><p><strong>Myth:</strong> Autoscaling handles any peak.</p><p><strong>Correction:</strong> New servers take minutes. Keep some room, and scale up before known events.</p></li><li><p><strong>Myth:</strong> Active-active is the best plan for everyone.</p><p><strong>Correction:</strong> It is the most expensive, and conflicting writes are hard to solve. Many businesses can accept 15 minutes.</p></li><li><p><strong>Myth:</strong> We have a standby, so we are safe.</p><p><strong>Correction:</strong> Only if you test it. Missing permissions and old configuration show up during the first real failover.</p></li></ol>
+<h2>Follow-up questions</h2>
+<details><summary>Why not copy synchronously between regions?</summary><p>Each write would wait for a round trip, roughly 25 ms between Frankfurt and Dublin and far more across an ocean. Some databases do it, and you pay with slower writes.</p></details>
+<details><summary>Why keep a person in the failover decision?</summary><p>A wrong automatic failover can cause two primaries or lose data for a problem that lasts one minute. Automate the steps, and let a person press the button.</p></details>
+<details><summary>How do you send users to the closest region?</summary><p>With DNS that answers by location or latency, or with one global address whose traffic enters the provider&#39;s network nearby.</p></details>
+<details><summary>How do you practise?</summary><p>Move real traffic to the other region on a planned day, several times a year. Measure how long it takes and compare it with your RTO.</p></details>
+<p>The interactive demo and scored review load with JavaScript.</p>
+<!--/ssr-->
+</main>
+<noscript><p class="wrap">The interactive demos need JavaScript. The lesson text above still works without it.</p></noscript>
+<footer class="foot"><p>Progress stays in your browser.</p></footer>
+</body>
+</html>
