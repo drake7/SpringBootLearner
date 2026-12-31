@@ -4,6 +4,7 @@ description: Build a network, and see what really makes a subnet public.
 sidebar: { order: 2 }
 ---
 import VpcFigure from '../../../../components/VpcFigure.astro';
+import Scene from '../../../../components/Scene.astro';
 
 A **VPC** (virtual private cloud) is your own isolated network inside AWS.
 
@@ -19,6 +20,10 @@ Think of an office building:
 | The guard who checks who may enter a room | Security group |
 
 <VpcFigure />
+
+Follow the traffic through it:
+
+<Scene id="vpc" />
 
 ## Where things live
 

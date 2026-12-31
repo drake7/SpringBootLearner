@@ -132,10 +132,23 @@ function approach(part) {
     const path = trail.length > 0 && h("p", { class: "soft" }, trail.map(t => t.said).join(" → ")), p = !q && pat(at);
     const head = h("h3", { tabindex: "-1" }, q ? q[0] : p.name);
     finder.replaceChildren(...[path, head, q ? h("div", { class: "opts" }, q[1].map(([said, to]) => btn(said, () => { trail.push({ at, said }); draw(to, true); })))
-      : h("div", {}, h("p", {}, h("b", {}, "Why it fits: "), rich(p.fits)), h("p", {}, h("b", {}, "Test it first: "), rich(p.check)), h("p", {}, h("b", {}, "If the test fails: "), rich(p.fail)), h("p", {}, h("b", {}, "Usual cost: "), p.cost), p.lesson && h("p", {}, link("Open the lesson", "#/lesson/" + p.lesson, "btn primary"))), back].filter(Boolean));
+      : h("div", {}, h("p", {}, h("b", {}, "Why it fits: "), rich(p.fits)), h("p", {}, h("b", {}, "Test it first: "), rich(p.check)), h("p", {}, h("b", {}, "If the test fails: "), rich(p.fail)), h("p", {}, h("b", {}, "Usual cost: "), p.cost), h("div", { class: "f-viz" }, Viz.mount(A.show[at], null, { mini: true })), p.lesson && h("p", {}, link("Open the lesson", "#/lesson/" + p.lesson, "btn primary"))), back].filter(Boolean));
     if (focus) head.focus({ preventScroll: true });
   };
   draw("start");
+
+  /* the race: every cost fills its bar at its real speed for the size you pick, at 100 million steps a second */
+  const lg = Math.log10, race = h("div", { class: "viz race" }), raceRows = [["O(log n)", n => lg(Math.log2(n))], ["O(n)", n => lg(n)], ["O(n log n)", n => lg(n * Math.log2(n))], ["O(n²)", n => 2 * lg(n)], ["O(n³)", n => 3 * lg(n)], ["O(2ⁿ)", n => n * lg(2)], ["O(n!)", n => n > 170 ? n * lg(n / Math.E) + .5 * lg(2 * Math.PI * n) : Array.from({ length: n }, (_, k) => lg(k + 1)).reduce((a, b) => a + b)]];
+  const howLong = e => { const s = 10 ** e; if (e < -3) return "under 1 ms"; if (s < 1) return Math.round(s * 1000) + " ms"; for (const [u, t, max] of [["second", 1, 90], ["minute", 60, 90], ["hour", 3600, 36], ["day", 86400, 500], ["year", 31557600, 1e6]]) if (s / t < max) { const v = +(s / t).toFixed(s / t < 10 ? 1 : 0); return `${v.toLocaleString()} ${u}${v === 1 ? "" : "s"}`; } return e < 17.6 ? "over a million years" : "longer than the universe has existed"; };
+  let laps = 0;
+  const startRace = (n, hold) => {
+    const lap = ++laps, clock = h("b", {}, "0.0"), out = raceRows.map(([name, f]) => { const e = f(n) - 8, bar = h("i"), say = h("span", { class: "r-say" }); return { t: 10 ** e, e, bar, say, el: h("div", { class: "r-row" }, h("span", { class: "r-n" }, name), h("div", { class: "r-bar" }, bar), say) }; });
+    race.replaceChildren(h("div", { class: "row r-top" }, h("span", {}, "Items:"), [10, 20, 500, 5000, 1e6, 1e9].map(x => h("button", { type: "button", class: "btn small" + (x === n ? " on" : ""), "aria-pressed": String(x === n), onclick: () => { startRace(x); race.querySelector(".on").focus(); } }, x.toLocaleString()))), ...out.map(r => r.el), h("p", { class: "soft r-foot" }, clock, " of 2 seconds. Whatever hasn't finished by then is too slow."));
+    const paint = s => { clock.textContent = s.toFixed(1); out.forEach(r => { r.bar.style.width = Math.min(1, s / r.t) * 100 + "%"; const end = s >= r.t; if (end || s >= 2) { r.el.classList.add(end ? "ok" : "late"); r.say.textContent = (end ? "" : "needs ") + howLong(r.e); } }); };
+    if (hold) return; if (Viz.still()) return paint(2);
+    let t0 = null; const step = t => { if (lap !== laps || !race.isConnected) return; t0 ??= t; const s = Math.min(2, (t - t0) / 1000); paint(s); if (s < 2) requestAnimationFrame(step); };
+    requestAnimationFrame(step);
+  };
 
   /* worked examples: think first, then reveal one step at a time */
   const example = e => {
@@ -145,7 +158,7 @@ function approach(part) {
       const li = h("li", {}, h("b", { tabindex: "-1" }, label + ". "), rich(ask), show, say), open = () => { say.hidden = false; show.remove(); n++; n < e.steps.length ? step() : code(); };
       li.open = open; list.append(li); if (!quiet) li.querySelector("b").focus({ preventScroll: true });
     };
-    const code = () => { foot.remove(); box.append(h("h3", {}, "The code"), codeTabs(e)); };
+    const code = () => { foot.remove(); box.append(h("h3", {}, "Watch it run"), Viz.mount(e.id, null, { mini: true }), h("h3", {}, "The code"), codeTabs(e)); };
     foot.append(btn("Show every step", () => { while (n < e.steps.length) list.lastChild.open(); }, "btn small")); step(true);
     const box = h("div", { class: "work" }, h("p", {}, rich(e.text)), list, foot);
     return h("details", { class: "worked" }, h("summary", {}, e.title, h("span", { class: "soft" }, e.tag)), box);
@@ -165,19 +178,20 @@ function approach(part) {
   shell("approach", false, h("div", { class: "band" }, h("h1", {}, "How to approach a problem"), A.intro.map(p => h("p", {}, p))),
     jumps([["steps", "The 7 steps"], ["finder", "Pattern finder"], ["size", "Input size"], ["clues", "Clues"], ["alike", "Look-alikes"], ["examples", "Worked examples"], ["stuck", "Stuck?"], ["drill", "Test yourself"]], "Jump to a part of this chapter"),
     h("section", { id: "part-steps", class: "part" }, h("h2", {}, "Seven steps for any problem"), h("p", {}, "The times add up to 35 minutes, the length of a mock here. Typing is less than half of it."),
-      h("ol", { class: "seven" }, A.steps.map(s => h("li", {}, h("h3", {}, s.title, h("span", { class: "soft" }, s.min)), h("ul", {}, s.do.map(x => h("li", {}, rich(x)))), h("p", { class: "say" }, rich(s.say)), h("p", { class: "soft" }, h("b", {}, "Move on when: "), s.done))))),
+      h("ol", { class: "seven" }, A.steps.map(s => h("li", {}, h("h3", {}, s.title, h("span", { class: "soft" }, s.min)), h("ul", {}, s.do.map(x => h("li", {}, rich(x)))), h("p", { class: "say" }, rich(s.say)), s.viz && h("div", {}, h("p", {}, "This is what wasted work looks like. Both rows answer the same question."), Viz.mount(s.viz, null, { mini: true })), h("p", { class: "soft" }, h("b", {}, "Move on when: "), s.done))))),
     h("section", { id: "part-finder", class: "part" }, h("h2", {}, "Pattern finder"), h("p", {}, "Have a problem in front of you? Answer these about it. You'll get the pattern to try first, and a quick test to run before you trust it."), finder),
-    h("section", { id: "part-size", class: "part" }, h("h2", {}, "Let the input size narrow it down"), h("p", {}, "The size of the input tells you how slow your answer may be. That rules out most patterns before you've had an idea."),
+    h("section", { id: "part-size", class: "part" }, h("h2", {}, "Let the input size narrow it down"), h("p", {}, "The size of the input tells you how slow your answer may be. That rules out most patterns before you've had an idea. Pick a size and watch what finishes in time."), race,
       table("Input size and cost", ["Size of the input", "Slowest cost that's usually fine", "What costs that much"], A.sizes), h("p", { class: "soft" }, A.sizeNote)),
     h("section", { id: "part-clues", class: "part" }, h("h2", {}, "Clues in the wording"), h("p", {}, "A clue is a reason to test a pattern. It isn't proof. Always ask the question in the last column."),
       table("Clues and patterns", ["When you read", "Try", "Then ask"], A.clues.map(([w, k, c]) => [w, lessonLink(k), c]))),
     h("section", { id: "part-alike", class: "part" }, h("h2", {}, "Patterns that look alike"), h("p", {}, "Most wrong turns happen between two patterns that share a clue. Here's what separates them."),
-      A.alike.map(([t, both, sides, ex]) => h("details", { class: "worked" }, h("summary", {}, t), h("p", {}, both), h("ul", {}, sides.map(([k, w]) => h("li", {}, h("b", {}, k ? pat(k).name : "Sorting"), " when ", rich(w)))), h("p", { class: "note" }, rich(ex))))),
+      A.alike.map(([t, both, sides, ex, viz]) => h("details", { class: "worked", ontoggle: e => { const d = e.currentTarget; if (d.open && !d.querySelector(".viz")) d.append(Viz.mount(viz, null, { mini: true })); } }, h("summary", {}, t), h("p", {}, both), h("ul", {}, sides.map(([k, w]) => h("li", {}, h("b", {}, k ? pat(k).name : "Sorting"), " when ", rich(w)))), h("p", { class: "note" }, rich(ex))))),
     h("section", { id: "part-examples", class: "part" }, h("h2", {}, "Five problems, thought through"), h("p", {}, "Answer each question yourself before you open it. Two of these start with an idea that fails, because that's what really happens."), A.examples.map(example)),
     h("section", { id: "part-stuck", class: "part" }, h("h2", {}, "When you're stuck"), h("p", {}, "Try these in order. Give each about a minute."), h("ol", { class: "steps" }, A.stuck.map(([b, t]) => h("li", {}, h("b", {}, b), " ", t))),
       h("h3", {}, "How to get better at choosing"), h("ul", { class: "steps" }, A.habits.map(x => h("li", {}, x)))),
     h("section", { id: "part-drill", class: "part" }, h("h2", {}, "Test yourself"), h("p", {}, "Twelve short problems. Don't solve them. Only choose the pattern, and say why before you click."), h("div", { class: "panel" }, box)),
     h("p", { class: "row" }, link("Go to today's hour", "#/", "btn primary"), link("See the 12 pattern lessons", "#/plan", "btn")));
+  startRace(5000, true); Viz.onSight(race, () => { if (laps === 1) startRace(5000); });
   if (part) requestAnimationFrame(() => document.getElementById("part-" + part)?.scrollIntoView());
 }
 

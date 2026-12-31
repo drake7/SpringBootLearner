@@ -4,6 +4,8 @@
 import { h, nextId } from './dom.js';
 import { codeBlock, renderQuiz, renderPredict } from '../quiz.js';
 import { renderReview } from '../game.js';
+import { scene } from './scene.js';
+import { SCENES } from '../scenes.js';
 
 function section(id, title, ...body) {
   return h('section', { class: 'ls', id, 'aria-labelledby': `${id}-h` },
@@ -56,7 +58,7 @@ function basics(b) {
 export function renderLesson(root, lesson, ctx) {
   const meta = ctx.lesson;
   const cleanups = [];
-  const nav = [...(lesson.basics ? [['basics', 'Basics']] : []), ['say', 'Say it'], ['demo', 'Demo'], ['code', 'Code'], ['wrong', 'Gotchas'], ['follow', 'Follow-ups']];
+  const nav = [...(lesson.basics ? [['basics', 'Basics']] : []), ...(SCENES[meta.id] ? [['see', 'See it move']] : []), ['say', 'Say it'], ['demo', 'Demo'], ['code', 'Code'], ['wrong', 'Gotchas'], ['follow', 'Follow-ups']];
   if (lesson.predict?.length) nav.push(['predict', 'Predict']);
   nav.push(['assess', meta.kind === 'review' ? 'Review' : 'Quiz']);
 
@@ -75,6 +77,7 @@ export function renderLesson(root, lesson, ctx) {
         (lesson.versions || []).map((v) => h('span', { class: 'chip ver' }, v))),
       h('nav', { class: 'jump', 'aria-label': 'Lesson sections' }, nav.map(([id, t]) => h('a', { href: `#${id}` }, t)))),
     lesson.basics ? section('basics', 'Basics first', basics(lesson.basics)) : null,
+    SCENES[meta.id] ? section('see', 'See it move', scene(SCENES[meta.id])) : null,
     section('say', 'Say it first', h('blockquote', { class: 'sayit' }, lesson.sayIt)),
     section('demo', lesson.demoTitle || 'Interactive demo', lesson.demoIntro ? h('p', null, lesson.demoIntro) : null, demoEl),
     section('code', 'Code', tabs(lesson.code)),

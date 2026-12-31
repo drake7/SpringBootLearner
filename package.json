@@ -7,7 +7,7 @@
     "setup": "npm ci --prefix fde",
     "build": "node scripts/build-site.mjs",
     "prerender": "node scripts/prerender.mjs",
-    "test": "node tests/tx-model.mjs && node tests/backup.mjs && node tests/smoke.mjs && node tests/combined.mjs",
+    "test": "node tests/scenes.mjs && node tests/tx-model.mjs && node tests/backup.mjs && node tests/smoke.mjs && node tests/combined.mjs",
     "smoke": "node tests/smoke.mjs",
     "serve": "node scripts/serve.mjs"
   },

@@ -79,6 +79,12 @@ PATTERNS = {
  "design": ("Combining structures", "lru-idea", "No single structure makes every operation fast, so you use two that point at each other.", "List every method and the cost it needs. Then pick a structure for each, and check that each update keeps both in step.", "If only one method has to be fast, one structure is probably enough.", "Usually O(1) or O(log n) per call"),
 }
 
+# pattern key -> the picture in web/viz.js that shows it moving
+SHOW = {"hashing": "hash", "two-pointers": "two", "sliding-window": "window", "prefix": "prefix", "stack": "stack", "sorted-search": "binary", "answer": "answer", "linked-list": "list", "trees": "tree", "heap": "heap",
+ "intervals": "merge", "flood": "grid", "bfs": "grid", "dijkstra": "dijkstra", "topo": "topo", "backtracking": "back", "greedy": "greedy", "dp1": "coin", "dp2": "lcs", "design": "lru"}
+STEP_SHOW = {"Find the wasted work": "waste"}
+ALIKE_SHOW = ["winfail", "two", "greedyfail", "repeat", "cheap", "heap"]      # one for each entry in ALIKE
+
 FINDER = {
  "start": ("What are you given?", [("A list or a string", "list"), ("A grid, a map, or things linked to each other", "graph"), ("A tree", "trees"), ("A linked list", "linked-list"), ("Methods to build, such as a cache", "design"), ("Two strings to compare", "dp2")]),
  "list": ("What does the question want?", [("A run of neighbours (substring, stretch, in a row)", "run"), ("A pair, a match, a count or groups", "pair"), ("A position in sorted data, or the smallest value that works", "search"), ("The next bigger or smaller item, or matching brackets", "stack"), ("The top k, or the smallest again and again", "heap"), ("Time ranges that overlap", "intervals"), ("Every possible combination or order, listed out", "backtracking"), ("One best total, or the number of ways", "choices")]),
@@ -307,7 +313,8 @@ DRILL = [
  ("Some libraries need others to be compiled first. Return whether everything can be compiled.", ["flood", "topo", "dijkstra", "heap"], "topo", "\"Needs first\" is an order. If the sort can't take every library, there's a cycle."),
  ("You have a bag that holds 20 kg, and items with a weight and a value. You can't split items. Return the most value you can carry.", ["greedy", "dp2", "two-pointers", "answer"], "dp2", "To carry on you need two things: which item you're at and how much space is left. Taking the best value per kilo first can leave space you can't fill."),
 ]
+assert set(SHOW) == set(PATTERNS) and len(ALIKE) == len(ALIKE_SHOW)
 assert all(k in PATTERNS for _, k, _ in CLUES) and all(t in PATTERNS or t in FINDER for _, o in FINDER.values() for _, t in o)
 assert all(a in o and len(set(o)) == 4 and set(o) <= set(PATTERNS) for _, o, a, _ in DRILL)
-APPROACH = dict(intro=INTRO.split("\n\n"), steps=[dict(title=t, min=m, do=d, say=s, done=x) for t, m, d, s, x in STEPS], sizes=SIZES, sizeNote=SIZE_NOTE, clues=CLUES,
-    patterns={k: dict(name=n, lesson=l, fits=f, check=c, fail=x, cost=o) for k, (n, l, f, c, x, o) in PATTERNS.items()}, finder=FINDER, alike=ALIKE, examples=EXAMPLES, stuck=STUCK, habits=HABITS, drill=DRILL)
+APPROACH = dict(intro=INTRO.split("\n\n"), steps=[dict(title=t, min=m, do=d, say=s, done=x, viz=STEP_SHOW.get(t)) for t, m, d, s, x in STEPS], sizes=SIZES, sizeNote=SIZE_NOTE, clues=CLUES,
+    patterns={k: dict(name=n, lesson=l, fits=f, check=c, fail=x, cost=o) for k, (n, l, f, c, x, o) in PATTERNS.items()}, finder=FINDER, alike=[[*a, v] for a, v in zip(ALIKE, ALIKE_SHOW)], show=SHOW, examples=EXAMPLES, stuck=STUCK, habits=HABITS, drill=DRILL)
