@@ -24,7 +24,7 @@ function page({ title, description, urlPath, body }) {
 
 const hubBody = `<h1>Interview prep</h1>
 <p>Four courses in one place.</p>
-<ul><li><a href="/java">Java and Spring</a></li><li><a href="/c/ai">AI engineering with Claude</a></li><li><a href="/dsa">DSA Daily</a></li><li><a href="/fde">FDE Notes</a></li></ul>`;
+<ul><li><a href="/java">Java and Spring</a></li><li><a href="/c/ai">AI engineering with Claude</a></li><li><a href="/dsa">DSA Daily</a></li><li><a href="/dsa#/approach">How to approach a problem</a></li><li><a href="/fde">FDE Notes</a></li></ul>`;
 
 const homeBody = () => `<h1>Interview-grade Java and Spring, learned by breaking things</h1>
 <p>${esc(SITE.tagline)}</p>

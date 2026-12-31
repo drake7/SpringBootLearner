@@ -108,7 +108,7 @@
       m.users[n] = { name: n, goal: b.goal || "", lang: b.lang || "python", pace: b.pace || "daily", remind: 0, remind_at: "18:00", created: today(), progress: {}, drafts: {}, days: {}, tasks: {}, active: [], mocks: [] }; m.now = n; write(); return {};
     }
     if (name === "login") { if (!Object.hasOwn(m.users, String(b.name).trim())) throw Error("There's no profile with that name in this browser."); m.now = b.name.trim(); write(); return {}; }
-    const u = m.users[m.now], fixed = { static: { lessons: C.lessons, ideas: C.ideas, companies: C.companies, plan: C.plan, minutes: C.minutes }, env: { java: false, mac: false, reminders: false, web: true } };
+    const u = m.users[m.now], fixed = { static: { lessons: C.lessons, ideas: C.ideas, approach: C.approach, companies: C.companies, plan: C.plan, minutes: C.minutes }, env: { java: false, mac: false, reminders: false, web: true } };
     if (name === "state") {
       if (!u) return { user: null, names: Object.keys(m.users), ...fixed };
       const d = day(u), t = refresh(u); write();

@@ -16,8 +16,8 @@ function renderStats(p = getProgress()) {
   const s = p.streak?.count || 0;
   el.replaceChildren(
     h('a', { href: '/progress', class: 'stat', 'aria-label': `${p.xp} XP, ${s}-day streak, ${Object.keys(p.badges).length} badges. Open progress.` },
-      h('span', null, '⚡ ', h('strong', null, p.xp), ' XP'),
-      h('span', null, '🔥 ', h('strong', null, s), s === 1 ? ' day' : ' days')));
+      h('span', null, h('strong', null, p.xp), ' XP'),
+      h('span', null, h('strong', null, s), '-day streak')));
 }
 onProgress(renderStats);
 
@@ -42,6 +42,8 @@ function setTitle(t, desc) {
 }
 
 // ---------- pages ----------
+// One cloth colour per chapter, repeated in order.
+const CLOTH = ['#1f3fb8', '#0b6363', '#9a3f08', '#2f651d', '#7d5200', '#5b3aa6', '#a8242a', '#121826', '#23489e', '#962858', '#5a4e1c', '#0e5a6e', '#7a2e6e'];
 function javaHome() {
   setTitle('Java and Spring');
   return h('div', { class: 'home' },
@@ -50,15 +52,14 @@ function javaHome() {
       h('h1', { tabindex: '-1' }, 'Interview-grade Java and Spring, learned by breaking things'),
       h('p', null, SITE.tagline, ' Every lesson has a live demo, the trap interviewers set, and a scored check.'),
       h('p', { class: 'chips' }, h('span', { class: 'chip ver' }, SITE.baseline)),
-      h('p', null, h('a', { class: 'btn primary', href: '/l/data-transactional' }, 'Start with @Transactional →'))),
+      h('p', null, h('a', { class: 'btn primary', href: '/l/data-transactional' }, 'Start with @Transactional'))),
     h('h2', null, 'Chapters'),
-    h('ol', { class: 'grid' }, CHAPTERS.map((c) => {
+    h('ol', { class: 'chapters' }, CHAPTERS.map((c, i) => {
       const s = chapterStats(c);
-      return h('li', { class: 'card' },
+      return h('li', { class: 'chap', style: `--c:${CLOTH[i % CLOTH.length]}` },
         h('a', { href: `/c/${c.id}`, class: 'card-link' }, h('span', { class: 'num' }, c.n), ' ', c.title),
         h('p', null, c.blurb),
-        bar(s.done, s.total, `${c.title}: ${s.done} of ${s.total} lessons done`),
-        h('p', { class: 'meta' }, `${s.done}/${s.total} done · ${s.ready} live`));
+        h('div', { class: 'chap-s' }, h('p', { class: 'meta' }, `${s.done} of ${s.total} done`), bar(s.done, s.total, `${c.title}: ${s.done} of ${s.total} lessons done`)));
     })));
 }
 
@@ -120,10 +121,10 @@ function progressPage() {
   const badges = [...GLOBAL_BADGES, ...allLessons().filter((l) => l.badge).map((l) => l.badge)];
   return h('div', { class: 'progress' },
     h('h1', { tabindex: '-1' }, 'Your progress'),
-    h('p', null, `⚡ ${p.xp} XP · 🔥 ${p.streak?.count || 0}-day streak`),
+    h('p', null, `${p.xp} XP, ${p.streak?.count || 0}-day streak`),
     h('h2', null, 'Badges'),
     h('ul', { class: 'badges' }, badges.map((b) => h('li', { class: p.badges[b.id] ? 'got' : 'locked' },
-      h('strong', null, p.badges[b.id] ? '🏅 ' : '🔒 ', b.name), h('span', null, p.badges[b.id] ? ` Earned ${p.badges[b.id]}` : ` ${b.rule}`)))),
+      h('strong', null, b.name), h('span', null, p.badges[b.id] ? ` Earned ${p.badges[b.id]}` : ` Not yet. ${b.rule}`)))),
     h('h2', null, 'Chapters'),
     h('ul', { class: 'plist' }, CHAPTERS.map((c) => { const s = chapterStats(c); return h('li', null, `${c.n}. ${c.title}: ${s.done}/${s.total}`, bar(s.done, s.total, `${c.title} progress`)); })),
     h('p', null, h('button', { class: 'btn', type: 'button', onclick: (e) => {
@@ -156,6 +157,9 @@ async function render(path, { focus = true } = {}) {
   if (ac.signal.aborted || !view) return;
   clear(main).append(view);
   main.dataset.route = clean;
+  const inAi = clean === '/c/ai' || (m && clean.startsWith('/l/') && findLesson(m[1])?.chapter.id === 'ai');
+  const here = inAi ? 'ai' : /^\/(java$|c\/|l\/)/.test(clean) ? 'java' : '';
+  document.querySelectorAll('.site [data-c]').forEach((a) => a.dataset.c === here ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'));
   document.documentElement.dataset.ready = 'true';
   if (focus) {
     const hash = location.hash && document.getElementById(location.hash.slice(1));

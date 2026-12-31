@@ -29,7 +29,7 @@ for p in ALL:
 if bad: sys.exit("%d problems to fix" % bad)
 out = {"problems": ALL}
 try:
-    from content import lessons, companies, quiz, more
+    from content import lessons, companies, quiz, more, approach
     for l in lessons.LESSONS:
         w = l["week"]
         l.update(id=w, work=[x if isinstance(x, str) else {"text": x[0], "java": x[1], "py": x[2]} for x in more.WORK[w]],
@@ -39,7 +39,7 @@ try:
     # one recap pool: name-the-pattern, cost questions, and lesson checks that come back later
     pool = [dict(q, kind="pattern") for q in quiz.QUIZ] + [dict(q, kind="choice") for q in more.EXTRA]
     pool += [dict(week=x["week"], q=q, options=o, a=a, why=y, kind="choice", late=True) for x in lessons.LESSONS + more.IDEAS for q, o, a, y in x["check"]]
-    out.update(lessons=lessons.LESSONS, ideas=more.IDEAS, companies=companies.COMPANIES, quiz=pool)
+    out.update(lessons=lessons.LESSONS, ideas=more.IDEAS, companies=companies.COMPANIES, quiz=pool, approach=approach.APPROACH)
 except ImportError as e: print("skipping", e)
 os.makedirs(os.path.join(ROOT, "data"), exist_ok=True)
 json.dump(out, open(os.path.join(ROOT, "data", "content.json"), "w"), ensure_ascii=False)
