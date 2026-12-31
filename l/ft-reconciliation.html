@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Reconciliation and audit trails · SpringBootJavaInterviewPrep</title>
+<meta name="description" content="Reconciliation for fintech engineers: matching ledger, provider files and bank deposits, handling breaks, and building an audit trail.">
+<link rel="canonical" href="https://javaspringinterviewprep.vercel.app/l/ft-reconciliation">
+<meta name="theme-color" content="#f7f8fa">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231d5fd1'/%3E%3Ctext x='16' y='22' font-size='16' text-anchor='middle' fill='white' font-family='monospace'%3E%7B%7D%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="/assets/style.css">
+<script type="module" src="/assets/app.js"></script>
+</head>
+<body>
+<a class="skip" href="#app">Skip to content</a>
+<header class="top">
+  <a class="brand" href="/"><span class="logo" aria-hidden="true">{}</span> SpringBootJavaInterviewPrep</a>
+  <div id="stats" class="stats"></div>
+</header>
+<main id="app" tabindex="-1">
+<!--ssr-->
+<p><a href="/c/fintech">17. Fintech engineering</a></p>
+<h1>Reconciliation and audit trails</h1>
+<h2>Say it first</h2>
+<blockquote>Reconciliation is how I prove the system is right, not just that it ran. Each day I match three sides: our ledger, the provider&#39;s settlement file and the bank deposit. I check the file&#39;s own totals before loading, bring both sides to one format, and match by reference and amount. What is left becomes a break with a reason, an owner and a time limit. Timing breaks close by themselves; real ones get a new journal with a second person&#39;s approval and a ticket for the cause. I watch the match rate and the age of open breaks. The audit trail is written in the same transaction as the change and cannot be edited, because application logs are not evidence.</blockquote>
+<h2>Code</h2>
+<h3>Matching</h3><pre><code>for (Line f : file)
+    ledger.stream()
+        .filter(l -&gt; l.amount() == f.amount())   // many payments are $9.99
+        .findFirst()
+        .ifPresent(l -&gt; l.markMatched());</code></pre><pre><code>Map&lt;String, Entry&gt; open = byReference(ledgerDay);
+for (Line f : file) {
+    Entry e = open.remove(f.reference());
+    if (e == null)                        breaks.open(f, MISSING_IN_LEDGER);
+    else if (!e.money().equals(f.money())) breaks.open(e, f, AMOUNT_DIFFERS);
+    else                                  matches.add(e.id(), f.id());
+}
+open.values().forEach(e -&gt; breaks.open(e, MISSING_AT_PROVIDER));</code></pre>
+<h3>Audit trail</h3><pre><code>@Transactional
+void changeLimit(UUID customer, Money newLimit, Approval approval) {
+    if (approval.requestedBy().equals(approval.approvedBy()))
+        throw new FourEyesException();
+    Money old = limits.get(customer);
+    limits.set(customer, newLimit);
+    audit.append(new AuditEvent(&quot;LIMIT_CHANGED&quot;, customer, old, newLimit,
+        approval.requestedBy(), approval.approvedBy(), approval.reason(), clock.instant()));
+}
+// The application&#39;s database user has INSERT and SELECT on audit_event, nothing else</code></pre>
+<h2>Things candidates get wrong</h2>
+<ol><li><p><strong>Myth:</strong> If the totals match, everything is fine.</p><p><strong>Correction:</strong> Two errors can cancel each other out. Compare line by line.</p></li><li><p><strong>Myth:</strong> Reconciliation is a job for finance.</p><p><strong>Correction:</strong> Finance uses it, but engineers build it, and it is the best alarm for payment bugs.</p></li><li><p><strong>Myth:</strong> Small breaks can be ignored.</p><p><strong>Correction:</strong> A one-cent break every day is a bug. The amount is small, but the cause may not be.</p></li><li><p><strong>Myth:</strong> Application logs are an audit trail.</p><p><strong>Correction:</strong> They can be lost, sampled or deleted. An audit trail is complete and protected.</p></li></ol>
+<h2>Follow-up questions</h2>
+<details><summary>How do you reconcile real-time payments?</summary><p>Compare small windows during the day, for example every five minutes with a short delay, and keep a full daily check as the final word.</p></details>
+<details><summary>What if the file arrives twice?</summary><p>Store the file&#39;s id and checksum with a unique constraint, and give each line a key. A second load changes nothing.</p></details>
+<details><summary>What do you alert on?</summary><p>A missing file, a match rate below normal, the value of open breaks, and any break older than its limit.</p></details>
+<details><summary>How do personal data deletion and audit records fit together?</summary><p>Keep personal data out of the audit event and store an id instead. Then you can delete the personal data when the law allows it and keep the record.</p></details>
+<h2>Related lessons</h2>
+<ul><li><a href="/l/batch-restart">Restart, skip and retry</a></li><li><a href="/l/sftp-reliability">Reliable file transfer</a></li><li><a href="/l/batch-scaling">Scaling batch jobs</a></li><li><a href="/l/inc-duplicate-payments">Duplicate payments after retry</a></li></ul>
+<p>The interactive demo and scored review load with JavaScript.</p>
+<!--/ssr-->
+</main>
+<noscript><p class="wrap">The interactive demos need JavaScript. The lesson text above still works without it.</p></noscript>
+<footer class="foot"><p>Progress stays in your browser.</p></footer>
+</body>
+</html>

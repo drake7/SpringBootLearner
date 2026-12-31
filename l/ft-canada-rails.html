@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Canadian payment rails: EFT, Lynx, Interac and RTR · SpringBootJavaInterviewPrep</title>
+<meta name="description" content="How money moves in Canada for fintech interviews: ACSS batch payments, Lynx wires, Interac, the Real-Time Rail launched in November 2026, and open banking status.">
+<link rel="canonical" href="https://javaspringinterviewprep.vercel.app/l/ft-canada-rails">
+<meta name="theme-color" content="#f7f8fa">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231d5fd1'/%3E%3Ctext x='16' y='22' font-size='16' text-anchor='middle' fill='white' font-family='monospace'%3E%7B%7D%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="/assets/style.css">
+<script type="module" src="/assets/app.js"></script>
+</head>
+<body>
+<a class="skip" href="#app">Skip to content</a>
+<header class="top">
+  <a class="brand" href="/"><span class="logo" aria-hidden="true">{}</span> SpringBootJavaInterviewPrep</a>
+  <div id="stats" class="stats"></div>
+</header>
+<main id="app" tabindex="-1">
+<!--ssr-->
+<p><a href="/c/fintech">17. Fintech engineering</a></p>
+<h1>Canadian payment rails: EFT, Lynx, Interac and RTR</h1>
+<h2>Say it first</h2>
+<blockquote>I choose a rail by speed, size, cost and finality. Batch payments through ACSS are cheap and fit payroll and bills, but they run on business days, have cut-offs, and can come back: a consumer can dispute a pre-authorized debit for 90 days. Lynx is for large urgent wires. The Real-Time Rail launched in November 2026 and settles each payment in seconds, all day, and it is final. That changes the design. Fraud checks must finish before sending, the service must be up on Sunday night, and a mistake needs a new payment back. I hide the rails behind one payout interface, store which rail was used, and keep a fallback while banks are still joining.</blockquote>
+<h2>Code</h2>
+<h3>Fallback</h3><pre><code>try {
+    return rtr.send(payout);
+} catch (Exception e) {
+    return batch.send(payout);   // a timeout may already have paid: now twice
+}</code></pre><pre><code>RailResult r = rtr.send(payout);          // same payout id on every retry
+return switch (r.status()) {
+    case ACCEPTED -&gt; r;
+    case REJECTED -&gt; batch.send(payout);  // surely not paid
+    case UNKNOWN  -&gt; {
+        inquiries.schedule(payout.id());  // ask first, decide later
+        yield r;
+    }
+};</code></pre>
+<h3>Business days</h3><pre><code>/** Batch rails skip weekends and bank holidays. RTR does not. */
+LocalDate settlementDate(ZonedDateTime sentAt, LocalTime cutOff, Set&lt;LocalDate&gt; holidays) {
+    ZonedDateTime local = sentAt.withZoneSameInstant(ZoneId.of(&quot;America/Toronto&quot;));
+    LocalDate day = local.toLocalDate();
+    if (!local.toLocalTime().isBefore(cutOff)) day = day.plusDays(1);
+    while (!isBusinessDay(day, holidays)) day = day.plusDays(1);
+    return nextBusinessDay(day, holidays);   // net amounts settle the next business morning
+}</code></pre>
+<h2>Things candidates get wrong</h2>
+<ol><li><p><strong>Myth:</strong> All Canadian banks are on the Real-Time Rail.</p><p><strong>Correction:</strong> It started with eight participants, and others join during 2027. Check the current list before you promise instant payouts.</p></li><li><p><strong>Myth:</strong> An instant payment can be reversed if it was fraud.</p><p><strong>Correction:</strong> It is final. You can ask for the money back, but you cannot pull it back.</p></li><li><p><strong>Myth:</strong> A pre-authorized debit is safe after a week.</p><p><strong>Correction:</strong> A consumer has 90 days to claim an unauthorized one.</p></li><li><p><strong>Myth:</strong> Open banking is live in Canada.</p><p><strong>Correction:</strong> The law exists, but in November 2026 the Bank of Canada was still consulting on accreditation rules.</p></li></ol>
+<h2>Follow-up questions</h2>
+<details><summary>What changes in your system for real-time payments?</summary><p>No nightly window for maintenance, fraud decisions in milliseconds, enough money in the settlement account on weekends, and balances that are right all the time.</p></details>
+<details><summary>Why does ISO 20022 matter to a developer?</summary><p>Names, addresses and invoice data arrive in fixed fields instead of free text, so matching payments to invoices can be automatic. Older systems may cut the data off, so store the full message.</p></details>
+<details><summary>How do you test a rail?</summary><p>Use the provider&#39;s test system, a simulator that can reject, time out and repeat, and small real payments between your own accounts before launch.</p></details>
+<details><summary>What is a cut-off time?</summary><p>The last moment to send a file for today. A file one minute late settles a business day later, so alert well before the cut-off.</p></details>
+<h2>Related lessons</h2>
+<ul><li><a href="/l/batch-basics">Jobs, steps and chunks</a></li><li><a href="/l/sftp-reliability">Reliable file transfer</a></li><li><a href="/l/inc-duplicate-payments">Duplicate payments after retry</a></li></ul>
+<p>The interactive demo and scored review load with JavaScript.</p>
+<!--/ssr-->
+</main>
+<noscript><p class="wrap">The interactive demos need JavaScript. The lesson text above still works without it.</p></noscript>
+<footer class="foot"><p>Progress stays in your browser.</p></footer>
+</body>
+</html>

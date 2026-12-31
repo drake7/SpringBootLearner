@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fraud, KYC, AML and PCI scope · SpringBootJavaInterviewPrep</title>
+<meta name="description" content="Fraud checks, KYC and AML, PCI scope and Canadian regulators (FINTRAC, Bank of Canada, OSFI), explained for engineers.">
+<link rel="canonical" href="https://javaspringinterviewprep.vercel.app/l/ft-risk-compliance">
+<meta name="theme-color" content="#f7f8fa">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231d5fd1'/%3E%3Ctext x='16' y='22' font-size='16' text-anchor='middle' fill='white' font-family='monospace'%3E%7B%7D%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="/assets/style.css">
+<script type="module" src="/assets/app.js"></script>
+</head>
+<body>
+<a class="skip" href="#app">Skip to content</a>
+<header class="top">
+  <a class="brand" href="/"><span class="logo" aria-hidden="true">{}</span> SpringBootJavaInterviewPrep</a>
+  <div id="stats" class="stats"></div>
+</header>
+<main id="app" tabindex="-1">
+<!--ssr-->
+<p><a href="/c/fintech">17. Fintech engineering</a></p>
+<h1>Fraud, KYC, AML and PCI scope</h1>
+<h2>Say it first</h2>
+<blockquote>I treat compliance as design input. For onboarding, I verify identity, screen against sanctions lists, give the customer a risk level and screen again when the lists change. For payments, a rules engine and a model decide before the money leaves, with three answers: allow, challenge or block. For AML I work on totals over 24 hours, not single transactions, and I make sure no screen tips off the customer. For cards I use the provider&#39;s hosted fields and tokens, so card numbers never reach our servers and the PCI scope stays small. In every case I store the inputs, the rule version and the reason, because an auditor will ask, and I agree with the risk team what happens when a check is down.</blockquote>
+<h2>Code</h2>
+<h3>Card data in logs</h3><pre><code>log.info(&quot;charge request {}&quot;, request);
+// charge request ChargeRequest[pan=4111111111111111, cvv=123, ...]</code></pre><pre><code>record ChargeRequest(String cardToken, long amount, String currency) {}
+
+log.info(&quot;charge payment={} amount={} {}&quot;, paymentId, r.amount(), r.currency());
+// plus a scanner that alerts when a log line looks like a card number</code></pre>
+<h3>24-hour total</h3><pre><code>select customer_id, sum(amount) as total, count(*) as deposits
+from cash_deposit
+where received_at &gt;= :windowStart
+  and received_at &lt;  :windowStart + interval &#39;24 hours&#39;
+group by customer_id
+having sum(amount) &gt;= 1000000;     -- 10,000.00 CAD in cents</code></pre>
+<h2>Things candidates get wrong</h2>
+<ol><li><p><strong>Myth:</strong> Using a payment provider means PCI does not concern us.</p><p><strong>Correction:</strong> The scope gets smaller, not zero. The page that loads the card field still matters.</p></li><li><p><strong>Myth:</strong> We may store the CVV if it is encrypted.</p><p><strong>Correction:</strong> Not after authorization, in any form.</p></li><li><p><strong>Myth:</strong> Block everything that looks risky.</p><p><strong>Correction:</strong> Every false positive is a real customer who may leave. Measure both fraud and wrongly blocked payments.</p></li><li><p><strong>Myth:</strong> Only transactions of $10,000 or more matter for AML.</p><p><strong>Correction:</strong> Smaller ones add up over 24 hours, and suspicious ones have no minimum.</p></li></ol>
+<h2>Follow-up questions</h2>
+<details><summary>The fraud service is down. Do payments continue?</summary><p>It is a business decision made in advance. A common answer is to allow small payments to known receivers and hold the rest, and to log each payment that skipped the check.</p></details>
+<details><summary>How do you release a new fraud rule?</summary><p>Run it in shadow mode first: it scores real traffic without acting. Compare the results, turn it on for a small share, and keep a quick way back.</p></details>
+<details><summary>What must a payment provider do after an incident in Canada?</summary><p>Under the RPAA, an incident with a material impact on users must be reported to the Bank of Canada and to the affected parties without delay. So the incident process needs that step.</p></details>
+<details><summary>How does the cloud fit in?</summary><p>Banks answer to OSFI for their suppliers too. Expect questions about where data is stored, how you would leave a supplier, and what happens when it fails.</p></details>
+<h2>Related lessons</h2>
+<ul><li><a href="/l/sec-authn-authz">Authentication vs authorization</a></li><li><a href="/l/sec-jwt-oauth2">JWT and OAuth2 flows</a></li><li><a href="/l/sec-method-security">Method security</a></li><li><a href="/l/mp-caching">Caching</a></li></ul>
+<p>The interactive demo and scored review load with JavaScript.</p>
+<!--/ssr-->
+</main>
+<noscript><p class="wrap">The interactive demos need JavaScript. The lesson text above still works without it.</p></noscript>
+<footer class="foot"><p>Progress stays in your browser.</p></footer>
+</body>
+</html>

@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Stories that show leadership · SpringBootJavaInterviewPrep</title>
+<meta name="description" content="Behavioural interviews for staff engineers: how to build true stories about influence, conflict, incidents and failure, with follow-up questions.">
+<link rel="canonical" href="https://javaspringinterviewprep.vercel.app/l/st-stories">
+<meta name="theme-color" content="#f7f8fa">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231d5fd1'/%3E%3Ctext x='16' y='22' font-size='16' text-anchor='middle' fill='white' font-family='monospace'%3E%7B%7D%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="/assets/style.css">
+<script type="module" src="/assets/app.js"></script>
+</head>
+<body>
+<a class="skip" href="#app">Skip to content</a>
+<header class="top">
+  <a class="brand" href="/"><span class="logo" aria-hidden="true">{}</span> SpringBootJavaInterviewPrep</a>
+  <div id="stats" class="stats"></div>
+</header>
+<main id="app" tabindex="-1">
+<!--ssr-->
+<p><a href="/c/staff">18. Staff engineer skills</a></p>
+<h1>Stories that show leadership</h1>
+<h2>Say it first</h2>
+<blockquote>Two teams were blaming each other for about 300 duplicate payments a month. I could have fixed only our side, but the problem would have stayed. So I put the logs of both teams on one page, and it became clear that each retry created a new key. I wrote a two-page proposal for one shared key, asked each team what would make it hard for them, and changed the plan for wallet, because they could not release before a freeze. My team built the library, and I paired with one engineer from each team for the first use. After a quarter we were down to four a month, and it is still in use. I forgot the mobile team at the start, which cost two weeks. Now I list everyone who touches the flow first.</blockquote>
+<h2>Templates</h2>
+<h3>Six stories</h3><pre><code>1. Influence     A team that did not report to you changed its way of working
+2. Conflict      You disagreed with someone good. How did it end?
+3. Incident      You led while things were broken
+4. Failure       Your decision was wrong. What did it cost?
+5. Unclear goal  Nobody knew what to build. How did you find out?
+6. Growth        Someone does bigger work now because of you
+
+For fintech, make sure that at least two are about money,
+risk, audit or a regulator.</code></pre>
+<h3>Conflict</h3><pre><code>&quot;The architect was wrong, but nobody listened to me.
+In the end they saw that I was right.&quot;</code></pre><pre><code>&quot;The architect wanted one shared database, because
+audit is easier. I wanted separate ones, because
+releases were blocking each other.
+We listed what each of us was afraid of. We chose
+separate databases with one audit feed.
+They were right about one thing: reports became harder.
+We fixed that in the next quarter.&quot;</code></pre>
+<h2>Things candidates get wrong</h2>
+<ol><li><p><strong>Myth:</strong> I can make it up as I go.</p><p><strong>Correction:</strong> Under stress you will tell the history and forget the result. Practise aloud.</p></li><li><p><strong>Myth:</strong> Never show weakness.</p><p><strong>Correction:</strong> An honest mistake with a lesson builds trust. Perfect stories sound invented.</p></li><li><p><strong>Myth:</strong> Always say &quot;we&quot;, to be modest.</p><p><strong>Correction:</strong> Say &quot;we&quot; for the team&#39;s result and &quot;I&quot; for your part. They are hiring you.</p></li><li><p><strong>Myth:</strong> A bigger project makes a better story.</p><p><strong>Correction:</strong> Choose the one with a hard choice and people who disagreed.</p></li></ol>
+<h2>Follow-up questions</h2>
+<details><summary>Tell me about a time you failed.</summary><p>Choose a real decision with a real cost. Use most of the time for how you noticed it, what you told people, and what you changed.</p></details>
+<details><summary>How do you help others grow?</summary><p>Give one person as the example: what they could not do before, what you handed over, and what they lead now.</p></details>
+<details><summary>Tell me about a time you said no.</summary><p>Show that you understood the need, offered another way, and stayed on good terms.</p></details>
+<details><summary>What if I cannot share details from my company?</summary><p>Change names and round the numbers, and say that you did so. Never share secrets. How you handle this is also a signal, above all in finance.</p></details>
+<h2>Related lessons</h2>
+<ul><li><a href="/l/st-role">What staff means and how interviews test it</a></li><li><a href="/l/inc-duplicate-payments">Duplicate payments after retry</a></li><li><a href="/l/inc-pool-exhausted">Connection pool exhausted</a></li><li><a href="/l/st-migration">Leading a migration across teams</a></li></ul>
+<p>The interactive demo and scored review load with JavaScript.</p>
+<!--/ssr-->
+</main>
+<noscript><p class="wrap">The interactive demos need JavaScript. The lesson text above still works without it.</p></noscript>
+<footer class="foot"><p>Progress stays in your browser.</p></footer>
+</body>
+</html>

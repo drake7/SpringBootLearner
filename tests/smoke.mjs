@@ -15,7 +15,7 @@ const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', pr
 // Every route must be listed here. Lesson routes get the full interaction check.
 // Built from the registry: every chapter, plus every lesson marked ready.
 const { CHAPTERS } = await import(pathToFileURL(path.join(ROOT, 'assets/lessons.js')).href);
-const ROUTES = ['/', '/java', '/progress', '/backup', ...CHAPTERS.map((c) => `/c/${c.id}`),
+const ROUTES = ['/', '/java', '/canada', '/progress', '/backup', ...CHAPTERS.map((c) => `/c/${c.id}`),
   ...CHAPTERS.flatMap((c) => c.lessons.filter((l) => l.ready).map((l) => `/l/${l.id}`))];
 
 // Per-lesson flow checks: open a scenario tab, jump to the end, expect the computed outcome.
@@ -184,6 +184,72 @@ const DEMO_CHECKS = {
     { scenario: 'double', outcome: 'Driver promised to two riders' },
     { scenario: 'trip', outcome: 'Clear states, charged once' },
     { scenario: 'surge', outcome: 'Price fixed when the rider agrees' },
+  ],
+  'ft-canada-rails': [
+    { scenario: 'batch', outcome: 'Cheap, in bulk, returns possible' },
+    { scenario: 'rtr', outcome: 'Final in seconds, day and night' },
+    { scenario: 'pad', outcome: 'Returned after 70 days' },
+    { scenario: 'choose', outcome: 'Pick by speed, size and finality' },
+  ],
+  'ft-ledger': [
+    { scenario: 'transfer', outcome: 'Two entries, sum zero' },
+    { scenario: 'fee', outcome: 'Every cent has an owner' },
+    { scenario: 'reverse', outcome: 'Corrected without editing history' },
+    { scenario: 'hot', outcome: 'No shared lock on the fee account' },
+  ],
+  'ft-payment-flows': [
+    { scenario: 'happy', outcome: 'Captured and settled' },
+    { scenario: 'expired', outcome: 'Capture refused, sale at risk' },
+    { scenario: 'refund', outcome: '$45 returned, $75 still captured' },
+    { scenario: 'chargeback', outcome: 'Tracked until won or lost' },
+  ],
+  'ft-reconciliation': [
+    { scenario: 'match', outcome: '49,990 matched, 10 to explain' },
+    { scenario: 'timing', outcome: 'Closed by the next file' },
+    { scenario: 'missing', outcome: 'Customer credited, cause fixed' },
+    { scenario: 'audit', outcome: 'Answered in one query' },
+  ],
+  'ft-reliability': [
+    { scenario: 'budget', outcome: '70% of the budget spent' },
+    { scenario: 'async', outcome: 'Back in 5 minutes, 3 seconds to repair' },
+    { scenario: 'sync', outcome: 'No confirmed payment lost' },
+    { scenario: 'split', outcome: 'Same $100 paid twice' },
+  ],
+  'ft-risk-compliance': [
+    { scenario: 'onboard', outcome: 'Account open with fitting limits' },
+    { scenario: 'fraud', outcome: 'Extra check, then sent' },
+    { scenario: 'aml', outcome: 'Reported by the 24-hour total' },
+    { scenario: 'pci', outcome: 'Small PCI scope' },
+  ],
+  'ft-saga-outbox': [
+    { scenario: 'dual', outcome: 'Debited, but no payout' },
+    { scenario: 'outbox', outcome: 'Event delivered at least once' },
+    { scenario: 'compensate', outcome: 'Money returned to the customer' },
+    { scenario: 'pivot', outcome: 'Finished by moving forward' },
+  ],
+  'st-design-doc': [
+    { scenario: 'good', outcome: 'Decided, with the reasons written down' },
+    { scenario: 'surprise', outcome: 'Three weeks lost' },
+    { scenario: 'pushback', outcome: 'Disagreement became a condition' },
+    { scenario: 'interview', outcome: 'Calm, clear, open to change' },
+  ],
+  'st-migration': [
+    { scenario: 'steps', outcome: 'Moved without a maintenance window' },
+    { scenario: 'bigbang', outcome: 'Stuck between two ledgers' },
+    { scenario: 'people', outcome: 'All six moved, old service off' },
+    { scenario: 'stop', outcome: 'Late, but with correct balances' },
+  ],
+  'st-role': [
+    { scenario: 'loop', outcome: 'Level decided by design and leadership' },
+    { scenario: 'bank', outcome: 'Experience and judgment lead' },
+    { scenario: 'down', outcome: 'Right skills, missing evidence' },
+    { scenario: 'ai', outcome: 'Practise both ways' },
+  ],
+  'st-stories': [
+    { scenario: 'shape', outcome: 'Clear in about two minutes' },
+    { scenario: 'vague', outcome: 'Good work, no evidence' },
+    { scenario: 'incident', outcome: 'Leadership under pressure' },
+    { scenario: 'follow', outcome: 'Depth proves the story is yours' },
   ],
   'ai-llm': [
     { scenario: 'answer', outcome: "Likely text, one token at a time" },

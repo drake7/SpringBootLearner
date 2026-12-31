@@ -4,6 +4,8 @@ import { CHAPTERS, SITE, XP, GLOBAL_BADGES, findLesson, findChapter, allLessons 
 import { h, clear } from './lib/dom.js';
 import { rng } from './lib/prng.js';
 import { hubPage, backupPage } from './hub.js';
+import { canadaPage } from './canada.js';
+import { INTRO } from './canada-data.js';
 import { getProgress, onProgress, recordResult, awardBadge, resetProgress } from './lib/store.js';
 
 const main = document.getElementById('app');
@@ -53,6 +55,9 @@ function javaHome() {
       h('p', null, SITE.tagline, ' Every lesson has a live demo, the trap interviewers set, and a scored check.'),
       h('p', { class: 'chips' }, h('span', { class: 'chip ver' }, SITE.baseline)),
       h('p', null, h('a', { class: 'btn primary', href: '/l/data-transactional' }, 'Start with @Transactional'))),
+    h('div', { class: 'card promo' },
+      h('a', { href: '/canada', class: 'card-link' }, INTRO.title),
+      h('p', null, INTRO.lead)),
     h('h2', null, 'Chapters'),
     h('ol', { class: 'chapters' }, CHAPTERS.map((c, i) => {
       const s = chapterStats(c);
@@ -72,6 +77,7 @@ function chapter(id) {
     h('p', { class: 'crumb' }, h('a', { href: '/java' }, 'All chapters')),
     h('h1', { tabindex: '-1' }, `${c.n}. ${c.title}`),
     h('p', null, c.blurb),
+    ['fintech', 'staff'].includes(id) ? h('p', null, h('a', { href: '/canada' }, INTRO.title)) : null,
     bar(s.done, s.total, `${s.done} of ${s.total} lessons done`),
     h('ol', { class: 'lessons' }, c.lessons.map((l) => {
       const pct = lessonPct(l.id);
@@ -149,6 +155,7 @@ async function render(path, { focus = true } = {}) {
   let m, view;
   if (clean === '/') { setTitle(null); view = hubPage(); }
   else if (clean === '/java') view = javaHome();
+  else if (clean === '/canada') { setTitle(INTRO.title, INTRO.lead); view = canadaPage(); }
   else if (clean === '/backup') { setTitle('Back up or move your progress'); view = backupPage(); }
   else if ((m = clean.match(/^\/c\/([\w-]+)$/))) view = chapter(m[1]);
   else if ((m = clean.match(/^\/l\/([\w-]+)$/))) view = await lesson(m[1], ac.signal);
@@ -158,7 +165,7 @@ async function render(path, { focus = true } = {}) {
   clear(main).append(view);
   main.dataset.route = clean;
   const inAi = clean === '/c/ai' || (m && clean.startsWith('/l/') && findLesson(m[1])?.chapter.id === 'ai');
-  const here = inAi ? 'ai' : /^\/(java$|c\/|l\/)/.test(clean) ? 'java' : '';
+  const here = inAi ? 'ai' : /^\/(java$|canada$|c\/|l\/)/.test(clean) ? 'java' : '';
   document.querySelectorAll('.site [data-c]').forEach((a) => a.dataset.c === here ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'));
   document.documentElement.dataset.ready = 'true';
   if (focus) {

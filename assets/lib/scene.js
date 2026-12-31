@@ -19,7 +19,7 @@ const CSS = `
 .scene text{fill:var(--i);font:600 13px/1 ui-sans-serif,system-ui,sans-serif;font-family:inherit;text-anchor:middle}.scene .sub{font-weight:400;font-size:11.5px;fill:var(--m)}
 .scene line{stroke:var(--l);stroke-width:2;transition:stroke .4s}.scene .head{fill:var(--l);stroke:none;transition:fill .4s}
 .scene .now>rect,.scene .now>circle{fill:var(--now)}.scene .ok>rect,.scene .ok>circle{fill:var(--ok)}.scene .bad>rect,.scene .bad>circle{fill:var(--bad)}.scene .wait>rect,.scene .wait>circle{fill:var(--wait)}
-.scene .area>rect{fill:var(--area);stroke:var(--l)}.scene .ink>rect,.scene .ink>circle{fill:var(--i)}.scene .ink>text{fill:var(--s)}.scene .gone{opacity:.38}
+.scene .area>rect,.scene .area>circle{fill:var(--area);stroke:var(--l)}.scene .ink>rect,.scene .ink>circle{fill:var(--i)}.scene .ink>text{fill:var(--s)}.scene .gone{opacity:.38}
 .scene .now>line,.scene .ok>line{stroke:var(--b)}.scene .now>.head,.scene .ok>.head{fill:var(--b)}.scene .bad>line{stroke:#c9353d;stroke-dasharray:4 4}.scene .bad>.head{fill:#c9353d}
 .scene .sc-notes{display:grid;margin:12px 0 0}.scene .sc-notes p{grid-area:1/1;margin:0;line-height:1.5;visibility:hidden}.scene .sc-notes p.on{visibility:visible}
 .scene .sc-ctl{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:12px 0 8px}.scene .sc-ctl button{margin:0;min-height:40px;padding:4px 14px;border:1px solid var(--l);border-radius:9px;box-shadow:0 3px 0 var(--l);background:var(--s);color:var(--i);font:inherit;font-weight:700;font-size:15px;cursor:pointer}
