@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Case: discussion forum · SpringBootJavaInterviewPrep</title>
+<meta name="description" content="System design case study: a public discussion forum. Requirements, load estimate, API, data model, a ranked front page, votes on a viral post and deep comment threads.">
+<link rel="canonical" href="https://javaspringinterviewprep.vercel.app/l/sd-forum">
+<meta name="theme-color" content="#f7f8fa">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231d5fd1'/%3E%3Ctext x='16' y='22' font-size='16' text-anchor='middle' fill='white' font-family='monospace'%3E%7B%7D%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="/assets/style.css">
+<script type="module" src="/assets/app.js"></script>
+</head>
+<body>
+<a class="skip" href="#app">Skip to content</a>
+<header class="top">
+  <a class="brand" href="/"><span class="logo" aria-hidden="true">{}</span> SpringBootJavaInterviewPrep</a>
+  <div id="stats" class="stats"></div>
+</header>
+<main id="app" tabindex="-1">
+<!--ssr-->
+<p><a href="/c/system-design">15. System design</a></p>
+<h1>Case: discussion forum</h1>
+<h2>Say it first</h2>
+<blockquote>This is a read-heavy system: about 2,300 page views per second and one new post. So I keep posts, comments and votes in a relational database and make reading cheap. A background job ranks recent posts every minute and stores the list in Redis, and a CDN caches the public pages for 30 seconds. A vote is a row with a unique key on post and user, so nobody can vote twice, and the visible counter is updated in batches to avoid a hot row on viral posts. Comments load in pages, best threads first. If Redis is lost, I can rebuild everything in it from the database.</blockquote>
+<h2>Code</h2>
+<h3>Data model</h3><pre><code>post     (id PK, author_id, title, body, score, comment_count, created_at)
+comment  (id PK, post_id, parent_id, path, author_id, body, created_at)
+         index (post_id, path)
+vote     (post_id, user_id, value,  PRIMARY KEY (post_id, user_id))</code></pre>
+<h3>One vote per user</h3><pre><code>UPDATE post SET score = score + 1
+WHERE id = 42;
+-- a double tap or a retry adds 2,
+-- and every voter waits for this row</code></pre><pre><code>INSERT INTO vote (post_id, user_id, value)
+VALUES (42, 7, 1)
+ON CONFLICT (post_id, user_id)
+DO UPDATE SET value = EXCLUDED.value;
+-- a worker updates post.score in batches</code></pre>
+<h3>Rank in the background</h3><pre><code>@Scheduled(fixedDelay = 60_000)
+void rank() {
+    for (Post p : posts.createdSince(Instant.now().minus(Duration.ofDays(2)))) {
+        double hours = Duration.between(p.createdAt(), Instant.now()).toMinutes() / 60.0;
+        redis.opsForZSet().add(&quot;hot&quot;, p.id().toString(), p.score() / Math.pow(hours + 2, 1.5));
+    }
+    redis.opsForZSet().removeRange(&quot;hot&quot;, 0, -1001);   // keep the best 1,000
+}</code></pre>
+<h2>Things candidates get wrong</h2>
+<ol><li><p><strong>Myth:</strong> A forum with 10 million users needs microservices.</p><p><strong>Correction:</strong> With one new post per second, one application and one database are enough. Caching does the heavy work.</p></li><li><p><strong>Myth:</strong> The vote count must be exact on screen.</p><p><strong>Correction:</strong> Each vote must be stored exactly once. The number shown may be a second late.</p></li><li><p><strong>Myth:</strong> The front page must be calculated for each visitor.</p><p><strong>Correction:</strong> Visitors who are not logged in share one list. Prepare it once.</p></li><li><p><strong>Myth:</strong> Load all comments and build the tree in the browser.</p><p><strong>Correction:</strong> This fails on the most popular posts, which are the ones people open.</p></li></ol>
+<h2>Follow-up questions</h2>
+<details><summary>What if a personal front page is needed?</summary><p>Keep a ranked list per topic, and merge the lists of the topics a user follows when they open the page. Cache the result for a minute.</p></details>
+<details><summary>How do you stop fake votes?</summary><p>Rate limit by account and address, give new accounts less weight, and check for patterns in the background. Keep the vote rows, so you can remove bad ones and recount.</p></details>
+<details><summary>How do you add search?</summary><p>Send new and changed posts to a search index through events. The database stays the source of truth.</p></details>
+<details><summary>What happens when the cache is empty after a restart?</summary><p>Let one request rebuild each entry while others wait or get a slightly old copy. Run the ranking job before the service takes traffic.</p></details>
+<p>The interactive demo and scored review load with JavaScript.</p>
+<!--/ssr-->
+</main>
+<noscript><p class="wrap">The interactive demos need JavaScript. The lesson text above still works without it.</p></noscript>
+<footer class="foot"><p>Progress stays in your browser.</p></footer>
+</body>
+</html>

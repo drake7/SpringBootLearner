@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Batch and stream processing · SpringBootJavaInterviewPrep</title>
+<meta name="description" content="System design: big data processing. Batch versus stream, windows and late events, event time versus processing time, and the lambda and kappa architectures.">
+<link rel="canonical" href="https://javaspringinterviewprep.vercel.app/l/sd-big-data">
+<meta name="theme-color" content="#f7f8fa">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231d5fd1'/%3E%3Ctext x='16' y='22' font-size='16' text-anchor='middle' fill='white' font-family='monospace'%3E%7B%7D%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="/assets/style.css">
+<script type="module" src="/assets/app.js"></script>
+</head>
+<body>
+<a class="skip" href="#app">Skip to content</a>
+<header class="top">
+  <a class="brand" href="/"><span class="logo" aria-hidden="true">{}</span> SpringBootJavaInterviewPrep</a>
+  <div id="stats" class="stats"></div>
+</header>
+<main id="app" tabindex="-1">
+<!--ssr-->
+<p><a href="/c/system-design">15. System design</a></p>
+<h1>Batch and stream processing</h1>
+<h2>Say it first</h2>
+<blockquote>First I ask how fresh the result has to be. If hours are fine, I run a batch job over the raw data, because it is exact and easy to repeat. If somebody must react within seconds, I process a stream, with state per key and windows based on event time so late events land in the right place. If I need both, lambda combines a nightly exact view with a live one, but the logic exists twice. I would rather use kappa, a single stream job that I can replay from the log. In every case the raw events are kept unchanged, so I can always calculate again.</blockquote>
+<h2>Code</h2>
+<h3>Count per minute (Kafka Streams)</h3><pre><code>builder.stream(&quot;card-events&quot;, Consumed.with(Serdes.String(), cardEventSerde))
+    .groupByKey()                                        // key = card id
+    .windowedBy(TimeWindows.ofSizeAndGrace(
+        Duration.ofMinutes(1), Duration.ofMinutes(5)))
+    .count()
+    .toStream()
+    .filter((card, count) -&gt; count &gt; 5)
+    .foreach((card, count) -&gt; alerts.raise(card.key(), count));</code></pre>
+<h3>Keep the raw events</h3><pre><code>UPDATE merchant_total
+SET amount = amount + 5000
+WHERE merchant_id = 9 AND day = &#39;2026-12-30&#39;;
+-- a bug last week? the inputs are gone</code></pre><pre><code>events/2026/12/30/part-0001   (never changed)
+   -&gt; job -&gt; merchant_total
+-- a bug last week? fix the job and run it again</code></pre>
+<h2>Things candidates get wrong</h2>
+<ol><li><p><strong>Myth:</strong> Streaming replaces batch.</p><p><strong>Correction:</strong> Many jobs do not need fresh results. Batch is cheaper, and easier to check and repeat.</p></li><li><p><strong>Myth:</strong> Events arrive in the order they happened.</p><p><strong>Correction:</strong> Phones go offline and networks retry. Use the time inside the event.</p></li><li><p><strong>Myth:</strong> Lambda architecture has to do with AWS Lambda.</p><p><strong>Correction:</strong> It is only the same name. It means a batch path and a speed path side by side.</p></li><li><p><strong>Myth:</strong> You need big data tools for a few million rows.</p><p><strong>Correction:</strong> One relational database handles that well. Say so in the interview.</p></li></ol>
+<h2>Follow-up questions</h2>
+<details><summary>How do stream jobs survive a crash?</summary><p>They save their state and their position in the log at regular checkpoints. After a restart they continue from the last checkpoint, and results must be safe to write twice.</p></details>
+<details><summary>What if one key gets most of the events?</summary><p>One worker becomes the bottleneck. Split the key into parts, count each part, and add the parts together in a second step.</p></details>
+<details><summary>How long should you wait for late events?</summary><p>Look at how late they usually are. Wait long enough for most of them, publish the result, and correct it later if needed.</p></details>
+<details><summary>Where do the results go?</summary><p>Into a store that fits the reader: a key-value store for a live counter, or a column store for analysts who ask many different questions.</p></details>
+<p>The interactive demo and scored review load with JavaScript.</p>
+<!--/ssr-->
+</main>
+<noscript><p class="wrap">The interactive demos need JavaScript. The lesson text above still works without it.</p></noscript>
+<footer class="foot"><p>Progress stays in your browser.</p></footer>
+</body>
+</html>

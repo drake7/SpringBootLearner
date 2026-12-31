@@ -295,3 +295,8 @@
 
 ## 2026-11-30 — API p99 jumped after deploy
 - Added the p99 after deploy incident: tail vs median, slow vs fast traces, N+1 from a mapper, rollback first, warm-up spikes.
+
+## 2026-12-30 — System design, distributed systems, Spring Boot with Claude Code
+- Added chapter 15 "System design" (8 foundations, 7 case studies), chapter 19 "Distributed systems" (6 lessons) and chapter 20 "Spring Boot with Claude Code" (5 lessons). Chapter 16 is the AI course; 17 and 18 are reserved for chapters on another branch.
+- Topics chosen from public outlines of four courses; all text, diagrams and code are our own. Java snippets for search suggestions, retry waits, scatter and gather, the hash ring and the fee rule were run on JDK 21.
+- Lesson ids of chapter 20 start with cc-, like the older concurrency lessons; the ids do not overlap.

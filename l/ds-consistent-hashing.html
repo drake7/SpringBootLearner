@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Consistent hashing · SpringBootJavaInterviewPrep</title>
+<meta name="description" content="Distributed systems: consistent hashing and sharded storage. Why modulo hashing breaks when servers change, the hash ring, virtual nodes, and targeted versus broadcast queries in MongoDB.">
+<link rel="canonical" href="https://javaspringinterviewprep.vercel.app/l/ds-consistent-hashing">
+<meta name="theme-color" content="#f7f8fa">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231d5fd1'/%3E%3Ctext x='16' y='22' font-size='16' text-anchor='middle' fill='white' font-family='monospace'%3E%7B%7D%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="/assets/style.css">
+<script type="module" src="/assets/app.js"></script>
+</head>
+<body>
+<a class="skip" href="#app">Skip to content</a>
+<header class="top">
+  <a class="brand" href="/"><span class="logo" aria-hidden="true">{}</span> SpringBootJavaInterviewPrep</a>
+  <div id="stats" class="stats"></div>
+</header>
+<main id="app" tabindex="-1">
+<!--ssr-->
+<p><a href="/c/distributed-systems">19. Distributed systems</a></p>
+<h1>Consistent hashing</h1>
+<h2>Say it first</h2>
+<blockquote>If I spread keys with hash modulo the number of servers, adding one server moves most of the keys. For a cache, that means a wave of misses hitting the database. With consistent hashing, servers and keys are on a ring and each key belongs to the next server clockwise, so going from 4 to 5 servers moves only about a fifth. I give each server many virtual nodes, which evens out the load and spreads the work of a failed server over all the others. In a sharded database I also make sure that common queries contain the shard key, because otherwise the router has to ask every shard.</blockquote>
+<h2>Code</h2>
+<h3>A hash ring in Java</h3><pre><code>class HashRing {
+    private final NavigableMap&lt;Long, String&gt; ring = new TreeMap&lt;&gt;();
+
+    void add(String server) {
+        for (int i = 0; i &lt; 200; i++) ring.put(hash(server + &quot;#&quot; + i), server);
+    }
+
+    void remove(String server) {
+        for (int i = 0; i &lt; 200; i++) ring.remove(hash(server + &quot;#&quot; + i));
+    }
+
+    String serverFor(String key) {
+        var next = ring.ceilingEntry(hash(key));                       // clockwise
+        return (next != null ? next : ring.firstEntry()).getValue();   // around the end
+    }
+
+    private static long hash(String s) {
+        try {
+            byte[] d = MessageDigest.getInstance(&quot;SHA-256&quot;).digest(s.getBytes(UTF_8));
+            return ByteBuffer.wrap(d).getLong();
+        } catch (NoSuchAlgorithmException e) {
+            throw new IllegalStateException(e);
+        }
+    }
+}</code></pre>
+<h3>Queries on a sharded collection</h3><pre><code>db.payments.find({ status: &quot;FAILED&quot; })
+
+// no shard key: the router sends this
+// to all shards and merges the answers</code></pre><pre><code>sh.shardCollection(&quot;bank.payments&quot;, { accountId: &quot;hashed&quot; })
+
+db.payments.find({ accountId: 7, status: &quot;FAILED&quot; })</code></pre>
+<h2>Things candidates get wrong</h2>
+<ol><li><p><strong>Myth:</strong> Consistent hashing means that no keys move.</p><p><strong>Correction:</strong> Some must move, or the new server would be empty. It keeps the number as small as possible.</p></li><li><p><strong>Myth:</strong> The ring alone gives even load.</p><p><strong>Correction:</strong> You need virtual nodes. And even then, a single very popular key stays on one server.</p></li><li><p><strong>Myth:</strong> Java&#39;s hashCode() is good enough for a ring.</p><p><strong>Correction:</strong> Similar strings get similar values, so they end up close together. Use a hash that spreads them well.</p></li><li><p><strong>Myth:</strong> A sharded database makes all queries faster.</p><p><strong>Correction:</strong> Queries without the shard key can get slower, because every shard has to answer.</p></li></ol>
+<h2>Follow-up questions</h2>
+<details><summary>How do you handle one very popular key?</summary><p>Copy it: keep it in a local cache on every caller, or store it under several names and pick one at random.</p></details>
+<details><summary>Where do replicas go on the ring?</summary><p>On the next different physical servers clockwise, best in different zones. Skip virtual nodes of a server that you already have.</p></details>
+<details><summary>Ring or stored map?</summary><p>A ring needs no central map and suits caches. A map lets you move a single busy range and supports range queries, but all routers need the current version.</p></details>
+<details><summary>How do you move data while the system is running?</summary><p>Copy the range, apply the changes made in the meantime, switch the map, then delete the old copy. Requests with an old map are sent to the new place.</p></details>
+<p>The interactive demo and scored review load with JavaScript.</p>
+<!--/ssr-->
+</main>
+<noscript><p class="wrap">The interactive demos need JavaScript. The lesson text above still works without it.</p></noscript>
+<footer class="foot"><p>Progress stays in your browser.</p></footer>
+</body>
+</html>

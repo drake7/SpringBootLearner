@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Distributed document search · SpringBootJavaInterviewPrep</title>
+<meta name="description" content="Distributed systems: building a distributed document search. Scatter and gather, inverted index, TF-IDF ranking across shards, slow workers, replicas and partial results.">
+<link rel="canonical" href="https://javaspringinterviewprep.vercel.app/l/ds-document-search">
+<meta name="theme-color" content="#f7f8fa">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231d5fd1'/%3E%3Ctext x='16' y='22' font-size='16' text-anchor='middle' fill='white' font-family='monospace'%3E%7B%7D%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="/assets/style.css">
+<script type="module" src="/assets/app.js"></script>
+</head>
+<body>
+<a class="skip" href="#app">Skip to content</a>
+<header class="top">
+  <a class="brand" href="/"><span class="logo" aria-hidden="true">{}</span> SpringBootJavaInterviewPrep</a>
+  <div id="stats" class="stats"></div>
+</header>
+<main id="app" tabindex="-1">
+<!--ssr-->
+<p><a href="/c/distributed-systems">19. Distributed systems</a></p>
+<h1>Distributed document search</h1>
+<h2>Say it first</h2>
+<blockquote>I split the documents into shards, and each worker keeps an inverted index for its shard. For a search, a coordinator sends the query to all shards in parallel. Each one returns only its best ten, and the coordinator merges them, because the overall best ten must be among those. To rank, I give rare words more weight, and the counts behind that have to come from all shards, or scores would not be comparable. The response is as slow as the slowest shard, so each request has a deadline, each shard has a replica, and a late shard leads to a partial result that is marked as such. In production I would use Elasticsearch or OpenSearch.</blockquote>
+<h2>Code</h2>
+<h3>Scatter and gather in Java</h3><pre><code>record Hit(String docId, double score) {}
+record Result(List&lt;Hit&gt; hits, boolean complete) {}
+
+Result search(String query) throws InterruptedException {
+    try (var pool = Executors.newVirtualThreadPerTaskExecutor()) {
+        List&lt;Callable&lt;List&lt;Hit&gt;&gt;&gt; calls = shards.stream()
+            .&lt;Callable&lt;List&lt;Hit&gt;&gt;&gt;map(s -&gt; () -&gt; s.top10(query)).toList();
+        List&lt;Hit&gt; all = new ArrayList&lt;&gt;();
+        boolean complete = true;
+        // cancels everything that is not done after 300 ms
+        for (Future&lt;List&lt;Hit&gt;&gt; f : pool.invokeAll(calls, 300, TimeUnit.MILLISECONDS)) {
+            if (f.state() == Future.State.SUCCESS) all.addAll(f.resultNow());
+            else complete = false;
+        }
+        all.sort(Comparator.comparingDouble(Hit::score).reversed());
+        return new Result(all.stream().limit(10).toList(), complete);
+    }
+}</code></pre>
+<h3>TF-IDF</h3><pre><code>// documents: all documents on all shards
+double score(List&lt;String&gt; query, Map&lt;String, Integer&gt; countInDoc, int docLength,
+             Map&lt;String, Long&gt; docsWithWord, long documents) {
+    double score = 0;
+    for (String word : query) {
+        long df = docsWithWord.getOrDefault(word, 0L);
+        if (df == 0) continue;
+        double tf = countInDoc.getOrDefault(word, 0) / (double) docLength;
+        score += tf * Math.log((double) documents / df);
+    }
+    return score;
+}</code></pre>
+<h2>Things candidates get wrong</h2>
+<ol><li><p><strong>Myth:</strong> Twice as many shards means half the time.</p><p><strong>Correction:</strong> Only until merging and the slowest shard dominate. Every extra shard adds a chance for a delay.</p></li><li><p><strong>Myth:</strong> Each shard can return its single best result.</p><p><strong>Correction:</strong> All ten best could be on the same shard. Each one has to return ten.</p></li><li><p><strong>Myth:</strong> Page 1,000 costs the same as page 1.</p><p><strong>Correction:</strong> Every shard has to send its best 10,000 results. Deep paging is expensive in a distributed search.</p></li><li><p><strong>Myth:</strong> If one shard fails, the search fails.</p><p><strong>Correction:</strong> You can return the rest and say that it is incomplete. For search that is usually better.</p></li></ol>
+<h2>Follow-up questions</h2>
+<details><summary>How do you add documents?</summary><p>Send each one to the shard that a hash of its id selects, and then to the replicas of this shard. It becomes searchable after a short delay.</p></details>
+<details><summary>Why not split by word instead of by document?</summary><p>A query with three words would then need lists from three machines, and long lists would travel over the network. Common words would also overload one machine.</p></details>
+<details><summary>What are replicas good for here?</summary><p>They keep the shard available when a machine fails, and they share the search load.</p></details>
+<details><summary>Which other problems fit scatter and gather?</summary><p>Price comparison over many airlines, counting in parallel, or any question where each part can be answered alone and the answers can be merged.</p></details>
+<p>The interactive demo and scored review load with JavaScript.</p>
+<!--/ssr-->
+</main>
+<noscript><p class="wrap">The interactive demos need JavaScript. The lesson text above still works without it.</p></noscript>
+<footer class="foot"><p>Progress stays in your browser.</p></footer>
+</body>
+</html>

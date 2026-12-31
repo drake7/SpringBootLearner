@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Speed, scale and uptime · SpringBootJavaInterviewPrep</title>
+<meta name="description" content="System design quality attributes: latency percentiles, throughput and saturation, horizontal scaling, availability math, fault tolerance, and the difference between SLI, SLO and SLA.">
+<link rel="canonical" href="https://javaspringinterviewprep.vercel.app/l/sd-quality">
+<meta name="theme-color" content="#f7f8fa">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231d5fd1'/%3E%3Ctext x='16' y='22' font-size='16' text-anchor='middle' fill='white' font-family='monospace'%3E%7B%7D%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="/assets/style.css">
+<script type="module" src="/assets/app.js"></script>
+</head>
+<body>
+<a class="skip" href="#app">Skip to content</a>
+<header class="top">
+  <a class="brand" href="/"><span class="logo" aria-hidden="true">{}</span> SpringBootJavaInterviewPrep</a>
+  <div id="stats" class="stats"></div>
+</header>
+<main id="app" tabindex="-1">
+<!--ssr-->
+<p><a href="/c/system-design">15. System design</a></p>
+<h1>Speed, scale and uptime</h1>
+<h2>Say it first</h2>
+<blockquote>I look at three qualities. For performance I use p99 latency, because averages hide slow requests and one page often makes many calls. For scalability I ask what runs out first, keep servers stateless so I can add more behind a load balancer, and expect the database to be the next limit. For availability I multiply the hard dependencies, since three services at 99.9% give only 99.7%, so I remove dependencies or run redundant copies in separate zones with health checks. I set an SLO a bit stricter than the SLA, and use the error budget to decide how much risk we can take.</blockquote>
+<h2>Code</h2>
+<h3>Percentiles in Spring Boot</h3><pre><code>management:
+  metrics:
+    distribution:
+      percentiles-histogram:
+        http.server.requests: true
+      slo:
+        http.server.requests: 100ms,300ms,1s</code></pre>
+<h3>Stateless servers</h3><pre><code>private final Map&lt;String, Cart&gt; carts = new ConcurrentHashMap&lt;&gt;();
+
+Cart cart(String userId) {
+    return carts.get(userId);        // lost on restart, wrong on server 2
+}</code></pre><pre><code>private final CartRepository carts;  // Redis or a database
+
+Cart cart(String userId) {
+    return carts.find(userId);       // any server can answer
+}</code></pre>
+<h3>Availability math</h3><pre><code>In a chain (all needed):   0.999 x 0.999 x 0.999 = 0.997
+Redundant pair (one needed): 1 - (0.001 x 0.001)  = 0.999999
+
+The second line assumes the copies fail independently.
+A bad deploy or shared config breaks both at once.</code></pre>
+<h2>Things candidates get wrong</h2>
+<ol><li><p><strong>Myth:</strong> A good average means users are happy.</p><p><strong>Correction:</strong> Look at p95 and p99. Pages that make many calls often hit the slow ones.</p></li><li><p><strong>Myth:</strong> Fast means scalable.</p><p><strong>Correction:</strong> Speed is about one request. Scalability is about what happens when there are ten times as many.</p></li><li><p><strong>Myth:</strong> Two copies make a system highly available.</p><p><strong>Correction:</strong> Only with quick detection, spare capacity and separate failure domains.</p></li><li><p><strong>Myth:</strong> Aim for five nines.</p><p><strong>Correction:</strong> Each extra nine costs much more. Pick the target that users and the business need.</p></li></ol>
+<h2>Follow-up questions</h2>
+<details><summary>What is the difference between an SLO and an SLA?</summary><p>An SLO is your internal target. An SLA is a promise to customers with consequences. Keep the SLO stricter so you notice a problem before you break the contract.</p></details>
+<details><summary>When is a bigger machine the right answer?</summary><p>Early on, and often for databases. It needs no code changes. It stops working at the largest machine you can buy, and it stays a single point of failure.</p></details>
+<details><summary>Active-active or active-passive?</summary><p>Active-active uses every copy and switches quickly, but writes on both sides can conflict. Active-passive is simpler, and the spare capacity sits idle until failover.</p></details>
+<details><summary>How do you stop overload from becoming an outage?</summary><p>Limit queues, reject extra work early with 429 or 503, set timeouts, and scale out before you reach the knee.</p></details>
+<p>The interactive demo and scored review load with JavaScript.</p>
+<!--/ssr-->
+</main>
+<noscript><p class="wrap">The interactive demos need JavaScript. The lesson text above still works without it.</p></noscript>
+<footer class="foot"><p>Progress stays in your browser.</p></footer>
+</body>
+</html>

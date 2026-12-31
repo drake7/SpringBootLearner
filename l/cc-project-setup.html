@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CLAUDE.md, skills and hooks · SpringBootJavaInterviewPrep</title>
+<meta name="description" content="Set up a Spring Boot project for Claude Code: a short CLAUDE.md, rules for parts of the code, skills for repeated workflows, and hooks and deny rules for what must never happen.">
+<link rel="canonical" href="https://javaspringinterviewprep.vercel.app/l/cc-project-setup">
+<meta name="theme-color" content="#f7f8fa">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231d5fd1'/%3E%3Ctext x='16' y='22' font-size='16' text-anchor='middle' fill='white' font-family='monospace'%3E%7B%7D%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="/assets/style.css">
+<script type="module" src="/assets/app.js"></script>
+</head>
+<body>
+<a class="skip" href="#app">Skip to content</a>
+<header class="top">
+  <a class="brand" href="/"><span class="logo" aria-hidden="true">{}</span> SpringBootJavaInterviewPrep</a>
+  <div id="stats" class="stats"></div>
+</header>
+<main id="app" tabindex="-1">
+<!--ssr-->
+<p><a href="/c/claude-code-tdd">20. Spring Boot with Claude Code</a></p>
+<h1>CLAUDE.md, skills and hooks</h1>
+<h2>Say it first</h2>
+<blockquote>I prepare the repository so the agent does not have to guess. CLAUDE.md is short: how to run one test, our conventions such as BigDecimal for money, and known traps. Things that the agent can read from the code do not belong there. For workflows that we repeat I write skills, so the team starts them with one command. And I separate guidance from guarantees. &quot;Prefer constructor injection&quot; can be a line of text. &quot;Never change an old migration&quot; is a hook that blocks the edit, because a model follows text almost always, and almost is not enough there. CI still runs everything, whatever happened on my machine.</blockquote>
+<h2>Code</h2>
+<h3>Hooks</h3><pre><code>{
+  &quot;hooks&quot;: {
+    &quot;PreToolUse&quot;: [
+      {
+        &quot;matcher&quot;: &quot;Edit|Write&quot;,
+        &quot;hooks&quot;: [
+          { &quot;type&quot;: &quot;command&quot;,
+            &quot;command&quot;: &quot;\&quot;$CLAUDE_PROJECT_DIR\&quot;/.claude/hooks/protect-migrations.sh&quot; }
+        ]
+      }
+    ],
+    &quot;Stop&quot;: [
+      {
+        &quot;hooks&quot;: [
+          { &quot;type&quot;: &quot;command&quot;, &quot;command&quot;: &quot;./mvnw -q test 1&gt;&amp;2 || exit 2&quot; }
+        ]
+      }
+    ]
+  }
+}</code></pre>
+<h3>The script</h3><pre><code>#!/bin/bash
+path=$(jq -er &#39;.tool_input.file_path // &quot;&quot;&#39;) || {
+  echo &quot;Blocked: cannot read the hook input&quot; &gt;&amp;2; exit 2; }
+path=&quot;${path//\\//}&quot;        # Windows paths
+
+if [[ &quot;$path&quot; == *&quot;/db/migration/&quot;* &amp;&amp; -e &quot;$path&quot; ]]; then
+  echo &quot;Blocked: never change an existing migration. Add a new one.&quot; &gt;&amp;2
+  exit 2
+fi
+exit 0</code></pre>
+<h3>A skill</h3><pre><code>---
+name: tdd
+description: Implement one rule of a spec with a failing test first
+---
+Implement this rule: $ARGUMENTS
+
+1. Read the spec in doc/specs/ and find the examples for the rule.
+2. Add one failing test. Run it and show the failure.
+3. Write the least code that passes. Run the test class.
+4. Clean up while everything stays green.
+5. Show the diff and stop. Do not change existing tests.</code></pre>
+<h3>What goes in CLAUDE.md</h3><pre><code>- Write clean, high-quality code
+- IMPORTANT!!! ALWAYS write tests
+- src/main/java contains the Java code
+- This is a Spring Boot application
+... 300 more lines</code></pre><pre><code>- One test class: ./mvnw -q test -Dtest=FeePolicyTest
+- Money: BigDecimal, 2 decimals, HALF_UP
+- No Spring imports in domain/
+- Integration tests need Docker</code></pre>
+<h2>Things candidates get wrong</h2>
+<ol><li><p><strong>Myth:</strong> The longer CLAUDE.md is, the better the results.</p><p><strong>Correction:</strong> Important lines get lost in a long file. Remove what the agent does right without it.</p></li><li><p><strong>Myth:</strong> Writing NEVER in capitals makes a rule safe.</p><p><strong>Correction:</strong> It is still text. Use a hook or a deny rule if there is no exception.</p></li><li><p><strong>Myth:</strong> A hook on Edit and Write covers every change.</p><p><strong>Correction:</strong> A shell command can change files too. Add a deny rule, and check the result in CI.</p></li><li><p><strong>Myth:</strong> These files are personal.</p><p><strong>Correction:</strong> Commit them. The team shares them and reviews changes. Personal notes go into CLAUDE.local.md.</p></li></ol>
+<h2>Follow-up questions</h2>
+<details><summary>What must an agent never see?</summary><p>Production passwords and customer data. Keep them out of the repository, deny reading files such as .env, and use test data.</p></details>
+<details><summary>Is a Stop hook with all tests a good idea?</summary><p>Only while the tests are quick, because it runs each time the agent wants to finish. For slow suites, run the unit tests there and the rest in CI.</p></details>
+<details><summary>How do you know what to add to CLAUDE.md?</summary><p>When the agent makes the same mistake twice, add one line. When it was right without a line for weeks, remove that line.</p></details>
+<details><summary>Do these ideas work with other agents?</summary><p>Yes. File names differ, and many tools read a file called AGENTS.md. A clear check, short guidance and enforced limits help everywhere.</p></details>
+<p>The interactive demo and scored review load with JavaScript.</p>
+<!--/ssr-->
+</main>
+<noscript><p class="wrap">The interactive demos need JavaScript. The lesson text above still works without it.</p></noscript>
+<footer class="foot"><p>Progress stays in your browser.</p></footer>
+</body>
+</html>

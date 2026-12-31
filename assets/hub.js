@@ -5,7 +5,7 @@ import { getProgress } from './lib/store.js';
 import { COURSES, readCourse, makeBackup, parseBackup, applyBackup } from './lib/backup.js';
 
 export const HUB = [
-  { href: '/java', title: 'Java and Spring', blurb: 'Java 25 and Spring Boot 4 lessons with flow diagrams, traps and scored checks.', status() {
+  { href: '/java', title: 'Java and Spring', blurb: 'Java 25 and Spring Boot 4 lessons, plus system design, with flow diagrams, traps and scored checks.', status() {
     const ready = allLessons().filter((l) => l.ready && l.chapter.id !== 'ai'), done = ready.filter((l) => getProgress().lessons[l.id]?.done).length;
     return `${done} of ${ready.length} lessons done`;
   } },

@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Case: ride sharing · SpringBootJavaInterviewPrep</title>
+<meta name="description" content="System design case study: a ride sharing service. Driver location updates, map cells, matching by arrival time, double booking, trip states, surge pricing and payment.">
+<link rel="canonical" href="https://javaspringinterviewprep.vercel.app/l/sd-ride-sharing">
+<meta name="theme-color" content="#f7f8fa">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231d5fd1'/%3E%3Ctext x='16' y='22' font-size='16' text-anchor='middle' fill='white' font-family='monospace'%3E%7B%7D%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="/assets/style.css">
+<script type="module" src="/assets/app.js"></script>
+</head>
+<body>
+<a class="skip" href="#app">Skip to content</a>
+<header class="top">
+  <a class="brand" href="/"><span class="logo" aria-hidden="true">{}</span> SpringBootJavaInterviewPrep</a>
+  <div id="stats" class="stats"></div>
+</header>
+<main id="app" tabindex="-1">
+<!--ssr-->
+<p><a href="/c/system-design">15. System design</a></p>
+<h1>Case: ride sharing</h1>
+<h2>Say it first</h2>
+<blockquote>The numbers split this design in two. Positions arrive 100,000 times per second, but only the latest one matters, so I keep them in memory by map cell with a short expiry. Trips are about 58 per second and involve money, so they go into a relational database with clear states. To match, I read the rider&#39;s cell and its neighbours, rank the free drivers by arrival time, and claim one with an atomic operation before I send the offer, so nobody is promised twice. When a trip ends, an event starts the payment with the trip id as idempotency key. Everything is split by city, so a failure in one city stays there.</blockquote>
+<h2>Code</h2>
+<h3>Claim a driver</h3><pre><code>if (drivers.isFree(driverId)) {
+    drivers.markBusy(driverId);      // another server was here too
+    offer(driverId, tripId);
+}</code></pre><pre><code>Boolean claimed = redis.opsForValue().setIfAbsent(
+    &quot;claim:driver:&quot; + driverId, tripId.toString(), Duration.ofSeconds(20));
+if (Boolean.TRUE.equals(claimed)) {
+    offer(driverId, tripId);         // the driver has 15 s to accept
+} else {
+    tryNextDriver(tripId);
+}</code></pre>
+<h3>Allowed changes only</h3><pre><code>UPDATE trip SET state = &#39;IN_PROGRESS&#39;, started_at = now()
+WHERE id = 5512 AND state = &#39;ASSIGNED&#39;;
+-- 0 rows: it was cancelled in the meantime, so read it again
+
+CREATE UNIQUE INDEX one_active_trip ON trip (driver_id)
+WHERE state IN (&#39;ASSIGNED&#39;, &#39;IN_PROGRESS&#39;);</code></pre>
+<h3>Nearby drivers</h3><pre><code>GEOADD drivers:paris 2.3522 48.8566 driver:7
+
+GEOSEARCH drivers:paris FROMLONLAT 2.3500 48.8570
+  BYRADIUS 2 km ASC COUNT 20
+
+Members of a geo set do not expire one by one:
+keep a &quot;last seen&quot; time and skip drivers who are silent.</code></pre>
+<h2>Things candidates get wrong</h2>
+<ol><li><p><strong>Myth:</strong> Write every position to the main database.</p><p><strong>Correction:</strong> That is 100,000 writes per second for data that is old after 5 seconds. Keep the latest in memory, and store trip routes in batches.</p></li><li><p><strong>Myth:</strong> The nearest driver is the best one.</p><p><strong>Correction:</strong> Rivers, one-way streets and traffic matter. Rank by arrival time.</p></li><li><p><strong>Myth:</strong> Looking in the rider&#39;s cell is enough.</p><p><strong>Correction:</strong> The closest car may be just across the border of the cell. Always include the neighbours.</p></li><li><p><strong>Myth:</strong> Charge the card before the ride can end.</p><p><strong>Correction:</strong> Payment can be slow or fail. Finish the trip, then charge in the background and retry safely.</p></li></ol>
+<h2>Follow-up questions</h2>
+<details><summary>What size should the cells be?</summary><p>Small enough to hold tens of drivers, not thousands. A cell of a few hundred metres works in a city centre. In the countryside, search more rings of cells or use larger ones.</p></details>
+<details><summary>What happens if the location memory is lost?</summary><p>Matching gets worse for a few seconds until all drivers have sent their next position. Running trips are safe in the database.</p></details>
+<details><summary>Should each rider get the best driver at once?</summary><p>You can wait a few seconds, collect requests, and find the best overall assignment. Total waiting time falls, but each rider waits slightly longer for an answer.</p></details>
+<details><summary>How does the rider see the car move?</summary><p>The driver&#39;s position for this trip is sent to the rider over an open connection every few seconds, and the app draws a smooth movement in between.</p></details>
+<p>The interactive demo and scored review load with JavaScript.</p>
+<!--/ssr-->
+</main>
+<noscript><p class="wrap">The interactive demos need JavaScript. The lesson text above still works without it.</p></noscript>
+<footer class="foot"><p>Progress stays in your browser.</p></footer>
+</body>
+</html>

@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Leader election and fencing · SpringBootJavaInterviewPrep</title>
+<meta name="description" content="Distributed systems: leader election with ZooKeeper. Ephemeral sequential entries, session timeouts, the herd effect, split brain and fencing tokens, with Apache Curator in Java.">
+<link rel="canonical" href="https://javaspringinterviewprep.vercel.app/l/ds-leader-election">
+<meta name="theme-color" content="#f7f8fa">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231d5fd1'/%3E%3Ctext x='16' y='22' font-size='16' text-anchor='middle' fill='white' font-family='monospace'%3E%7B%7D%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="/assets/style.css">
+<script type="module" src="/assets/app.js"></script>
+</head>
+<body>
+<a class="skip" href="#app">Skip to content</a>
+<header class="top">
+  <a class="brand" href="/"><span class="logo" aria-hidden="true">{}</span> SpringBootJavaInterviewPrep</a>
+  <div id="stats" class="stats"></div>
+</header>
+<main id="app" tabindex="-1">
+<!--ssr-->
+<p><a href="/c/distributed-systems">19. Distributed systems</a></p>
+<h1>Leader election and fencing</h1>
+<h2>Say it first</h2>
+<blockquote>When one job must run on only one copy, I use a coordination service such as ZooKeeper, or a Kubernetes lease. Each copy creates an ephemeral, numbered entry. The lowest number leads, and every copy watches only the one before it, so a crash wakes one copy and not all of them. The part people forget is a leader that was paused: it can wake up after somebody else took over and still write. So I give each leader a rising token, and the database refuses writes with an older one. If the job is only a nightly task, I first ask whether a database lock would be enough.</blockquote>
+<h2>Code</h2>
+<h3>Check at the resource</h3><pre><code>if (latch.hasLeadership()) {
+    // a 20 s pause here, and another copy leads now
+    payouts.send(batch);
+}</code></pre><pre><code>long token = leadership.token();      // rises with each new leader
+int rows = jdbc.sql(&quot;&quot;&quot;
+        UPDATE payout_control
+           SET last_token = :t, last_batch = :b
+         WHERE last_token &lt;= :t&quot;&quot;&quot;)
+    .param(&quot;t&quot;, token).param(&quot;b&quot;, batch.id())
+    .update();
+if (rows == 0) throw new NoLongerLeaderException();</code></pre>
+<h3>When a database lock is enough</h3><pre><code>@Transactional
+@Scheduled(cron = &quot;0 0 2 * * *&quot;)
+public void nightlyPayouts() {
+    boolean mine = jdbc.sql(&quot;SELECT pg_try_advisory_xact_lock(4711)&quot;)
+        .query(Boolean.class).single();
+    if (!mine) return;          // another copy is running it
+    createPayoutRows();         // database work only, unique per account and day
+}</code></pre>
+<h2>Things candidates get wrong</h2>
+<ol><li><p><strong>Myth:</strong> With a leader election there is never more than one leader.</p><p><strong>Correction:</strong> For a short time there can be two: a new one, and an old one that has not noticed. Fence the resource.</p></li><li><p><strong>Myth:</strong> A short session timeout is better.</p><p><strong>Correction:</strong> A long pause or a slow network then looks like a crash, and leadership keeps moving.</p></li><li><p><strong>Myth:</strong> Four coordination servers are safer than three.</p><p><strong>Correction:</strong> Both survive only one failure, because a majority of four is three. Use 3 or 5.</p></li><li><p><strong>Myth:</strong> A coordination service is a good place for data.</p><p><strong>Correction:</strong> It is made for small facts such as &quot;who leads&quot;. Keep business data in a database.</p></li></ol>
+<h2>Follow-up questions</h2>
+<details><summary>Why must a majority agree?</summary><p>Two majorities of the same group always share at least one server. So two halves of a split network can never both choose a leader.</p></details>
+<details><summary>How do you do this on Kubernetes?</summary><p>With a Lease object. One pod writes its name and renews it every few seconds. If it stops, another pod takes the lease over. Client libraries include this.</p></details>
+<details><summary>What should a leader do when it loses the connection?</summary><p>Stop leading work at once, and check again after reconnecting. It cannot know whether somebody else has taken over.</p></details>
+<details><summary>Can you avoid having a leader?</summary><p>Often. Let all copies take work from a queue, or give each copy its own part of the data. That also scales better.</p></details>
+<p>The interactive demo and scored review load with JavaScript.</p>
+<!--/ssr-->
+</main>
+<noscript><p class="wrap">The interactive demos need JavaScript. The lesson text above still works without it.</p></noscript>
+<footer class="foot"><p>Progress stays in your browser.</p></footer>
+</body>
+</html>

@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Requirements: from vague to clear · SpringBootJavaInterviewPrep</title>
+<meta name="description" content="System design interviews: gathering requirements. Turn a vague prompt into features, measurable quality targets and constraints, with use cases and a sequence of steps, before drawing any boxes.">
+<link rel="canonical" href="https://javaspringinterviewprep.vercel.app/l/sd-requirements">
+<meta name="theme-color" content="#f7f8fa">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231d5fd1'/%3E%3Ctext x='16' y='22' font-size='16' text-anchor='middle' fill='white' font-family='monospace'%3E%7B%7D%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="/assets/style.css">
+<script type="module" src="/assets/app.js"></script>
+</head>
+<body>
+<a class="skip" href="#app">Skip to content</a>
+<header class="top">
+  <a class="brand" href="/"><span class="logo" aria-hidden="true">{}</span> SpringBootJavaInterviewPrep</a>
+  <div id="stats" class="stats"></div>
+</header>
+<main id="app" tabindex="-1">
+<!--ssr-->
+<p><a href="/c/system-design">15. System design</a></p>
+<h1>Requirements: from vague to clear</h1>
+<h2>Say it first</h2>
+<blockquote>Before I draw anything I want to agree on three things. First, the features: who uses this, what are the two or three things they must be able to do, and what can we leave out? Second, how well it must work: I will suggest numbers for latency, uptime and peak load, and I want to know which one matters most if they conflict. Third, what is already fixed, such as regulation or systems we must integrate with. I will write these down, and at the end I will check the design against the list.</blockquote>
+<h2>Code</h2>
+<h3>Vague to testable</h3><pre><code>The system should be fast.
+It should handle a lot of users.
+It should never go down.</code></pre><pre><code>p99 of &quot;send money&quot; &lt; 500 ms, measured at the gateway
+200 transfers/s at peak, growing 2x per year
+99.99% of requests succeed over 30 days</code></pre>
+<h3>Use case to API</h3><pre><code>Sender -&gt; App:    choose receiver, amount
+App    -&gt; System: POST /transfers          (Idempotency-Key)
+System -&gt; App:    201 Created, status PENDING
+System -&gt; Ledger: debit and credit
+System -&gt; Receiver: &quot;you received 50 EUR&quot;
+App    -&gt; System: GET /transfers/{id}      status COMPLETED</code></pre>
+<h3>Quick load estimate</h3><pre><code>2,000,000 transfers per day
+/ 86,400 seconds   = about 23 per second on average
+x 8 for the peak   = about 200 per second
+x 1 KB per record  = 2 GB per day, about 730 GB per year</code></pre>
+<h2>Things candidates get wrong</h2>
+<ol><li><p><strong>Myth:</strong> Asking questions makes you look unsure.</p><p><strong>Correction:</strong> Interviewers leave gaps to see whether you ask. Building the wrong thing looks far worse.</p></li><li><p><strong>Myth:</strong> One latency number covers the whole system.</p><p><strong>Correction:</strong> Targets belong to a feature. A transfer and a history page can have very different ones.</p></li><li><p><strong>Myth:</strong> All quality targets can be maximised together.</p><p><strong>Correction:</strong> They pull against each other. Stronger consistency usually costs latency or availability.</p></li><li><p><strong>Myth:</strong> Every constraint is a rule.</p><p><strong>Correction:</strong> Some are habits. Ask, because removing one can make the design much simpler.</p></li></ol>
+<h2>Follow-up questions</h2>
+<details><summary>How long should this take in a 45 minute interview?</summary><p>About five minutes. Agree on two or three features and the top quality targets, then move on. You can ask more as you go.</p></details>
+<details><summary>What if the interviewer says &quot;you decide&quot;?</summary><p>State an assumption with a number, say why, and write it down. For example: &quot;I will assume 200 transfers per second at peak.&quot;</p></details>
+<details><summary>Which requirements shape the architecture most?</summary><p>Quality attributes. Many designs can do the features. The load, latency and uptime targets decide between them.</p></details>
+<details><summary>What if two requirements conflict?</summary><p>Name the conflict and ask which one wins. If the interviewer has no view, pick the one that protects users or money, and say so.</p></details>
+<p>The interactive demo and scored review load with JavaScript.</p>
+<!--/ssr-->
+</main>
+<noscript><p class="wrap">The interactive demos need JavaScript. The lesson text above still works without it.</p></noscript>
+<footer class="foot"><p>Progress stays in your browser.</p></footer>
+</body>
+</html>

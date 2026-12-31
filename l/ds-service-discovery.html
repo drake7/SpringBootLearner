@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Service discovery and health checks · SpringBootJavaInterviewPrep</title>
+<meta name="description" content="Distributed systems: service registration and discovery. Heartbeats, stale entries, client-side and server-side discovery, and how Kubernetes Services do it.">
+<link rel="canonical" href="https://javaspringinterviewprep.vercel.app/l/ds-service-discovery">
+<meta name="theme-color" content="#f7f8fa">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231d5fd1'/%3E%3Ctext x='16' y='22' font-size='16' text-anchor='middle' fill='white' font-family='monospace'%3E%7B%7D%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="/assets/style.css">
+<script type="module" src="/assets/app.js"></script>
+</head>
+<body>
+<a class="skip" href="#app">Skip to content</a>
+<header class="top">
+  <a class="brand" href="/"><span class="logo" aria-hidden="true">{}</span> SpringBootJavaInterviewPrep</a>
+  <div id="stats" class="stats"></div>
+</header>
+<main id="app" tabindex="-1">
+<!--ssr-->
+<p><a href="/c/distributed-systems">19. Distributed systems</a></p>
+<h1>Service discovery and health checks</h1>
+<h2>Say it first</h2>
+<blockquote>Copies of a service change all the time, so callers look them up by name. Each copy registers when it is ready and is removed when its heartbeats stop. On Kubernetes this is built in: a Service has a stable name, and the readiness probe decides which pods are behind it. Outside Kubernetes I would use a registry such as Consul or Eureka. The list is always a few seconds behind, because a crashed copy looks the same as a slow one at first. So I combine it with short timeouts, one retry on another copy, and a graceful shutdown that keeps serving until the removal has spread.</blockquote>
+<h2>Code</h2>
+<h3>Call by name</h3><pre><code>// application.yml: payments.urls: 10.0.1.5,10.0.1.6
+String url = urls.get(random.nextInt(urls.size()));
+restClient.get().uri(url + &quot;/payments/{id}&quot;, id);</code></pre><pre><code>@Bean
+RestClient paymentsClient(RestClient.Builder builder) {
+    var http = HttpClient.newBuilder().connectTimeout(Duration.ofMillis(500)).build();
+    var factory = new JdkClientHttpRequestFactory(http);
+    factory.setReadTimeout(Duration.ofSeconds(2));
+    return builder.baseUrl(&quot;http://payments&quot;).requestFactory(factory).build();
+}</code></pre>
+<h3>Leave the list politely</h3><pre><code># application.yml
+server:
+  shutdown: graceful
+spring:
+  lifecycle:
+    timeout-per-shutdown-phase: 20s
+
+# pod spec
+lifecycle:
+  preStop:
+    sleep:
+      seconds: 5</code></pre>
+<h2>Things candidates get wrong</h2>
+<ol><li><p><strong>Myth:</strong> A registry always knows who is alive.</p><p><strong>Correction:</strong> It knows who was alive a few seconds ago. Callers must handle the difference.</p></li><li><p><strong>Myth:</strong> Register as soon as the process starts.</p><p><strong>Correction:</strong> Wait until it can serve requests. Otherwise the first callers get errors.</p></li><li><p><strong>Myth:</strong> On Kubernetes you still need Eureka.</p><p><strong>Correction:</strong> Services and DNS already do this job. A second registry is one more thing that can be wrong.</p></li><li><p><strong>Myth:</strong> If the registry is down, everything is down.</p><p><strong>Correction:</strong> Callers keep their last list. Only changes are missed until it is back.</p></li></ol>
+<h2>Follow-up questions</h2>
+<details><summary>Client-side or server-side discovery?</summary><p>Client-side saves a network hop and can choose cleverly, but every language needs a library. Server-side keeps callers simple. Kubernetes Services are server-side.</p></details>
+<details><summary>Why can gRPC calls all go to the same pod?</summary><p>gRPC keeps one connection open, and a Kubernetes Service balances connections, not calls. Balance in the client over all pod addresses, or use a proxy that understands HTTP/2.</p></details>
+<details><summary>What is a service mesh?</summary><p>A small proxy next to each pod that does discovery, retries, encryption and metrics. It takes this out of your code, and adds another system to run.</p></details>
+<details><summary>Should a registry prefer consistency or availability?</summary><p>Many people prefer availability here. A list that is slightly old is more useful than no answer.</p></details>
+<p>The interactive demo and scored review load with JavaScript.</p>
+<!--/ssr-->
+</main>
+<noscript><p class="wrap">The interactive demos need JavaScript. The lesson text above still works without it.</p></noscript>
+<footer class="foot"><p>Progress stays in your browser.</p></footer>
+</body>
+</html>

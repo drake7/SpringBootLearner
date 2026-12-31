@@ -847,6 +847,134 @@ export const CHAPTERS = [
     ]
   },
   {
+    id: "system-design",
+    n: 15,
+    title: "System design",
+    blurb: "The building blocks of large systems, then seven case studies from requirements to failure.",
+    lessons: [
+      {
+        id: "sd-requirements",
+        title: "Requirements: from vague to clear",
+        kind: "quiz",
+        predict: false,
+        tier: "free",
+        ready: true
+      },
+      {
+        id: "sd-quality",
+        title: "Speed, scale and uptime",
+        kind: "quiz",
+        predict: false,
+        tier: "free",
+        ready: true
+      },
+      {
+        id: "sd-apis",
+        title: "Choosing an API style",
+        kind: "quiz",
+        predict: false,
+        tier: "free",
+        ready: true
+      },
+      {
+        id: "sd-edge",
+        title: "CDN, load balancer and gateway",
+        kind: "quiz",
+        predict: false,
+        tier: "free",
+        ready: true
+      },
+      {
+        id: "sd-architecture",
+        title: "Monolith, services and events",
+        kind: "quiz",
+        predict: false,
+        tier: "free",
+        ready: true
+      },
+      {
+        id: "sd-databases",
+        title: "Choosing a database",
+        kind: "quiz",
+        predict: false,
+        tier: "free",
+        ready: true
+      },
+      {
+        id: "sd-scale-data",
+        title: "Indexes, replicas, shards and CAP",
+        kind: "review",
+        predict: false,
+        tier: "free",
+        ready: true
+      },
+      {
+        id: "sd-big-data",
+        title: "Batch and stream processing",
+        kind: "quiz",
+        predict: false,
+        tier: "free",
+        ready: true
+      },
+      {
+        id: "sd-forum",
+        title: "Case: discussion forum",
+        kind: "review",
+        predict: false,
+        tier: "free",
+        ready: true
+      },
+      {
+        id: "sd-marketplace",
+        title: "Case: online marketplace",
+        kind: "review",
+        predict: false,
+        tier: "free",
+        ready: true
+      },
+      {
+        id: "sd-image-sharing",
+        title: "Case: image sharing network",
+        kind: "review",
+        predict: false,
+        tier: "free",
+        ready: true
+      },
+      {
+        id: "sd-video",
+        title: "Case: video streaming",
+        kind: "review",
+        predict: false,
+        tier: "free",
+        ready: true
+      },
+      {
+        id: "sd-chat",
+        title: "Case: instant messaging",
+        kind: "review",
+        predict: false,
+        tier: "free",
+        ready: true
+      },
+      {
+        id: "sd-typeahead",
+        title: "Case: search suggestions",
+        kind: "review",
+        predict: false,
+        tier: "free",
+        ready: true
+      },
+      {
+        id: "sd-ride-sharing",
+        title: "Case: ride sharing",
+        kind: "review",
+        predict: false,
+        tier: "free",
+        ready: true
+      }
+    ]
+  },
+  {
     id: "ai",
     n: 16,
     title: "AI engineering with Claude",
@@ -984,6 +1112,110 @@ export const CHAPTERS = [
         id: "ai-lead",
         title: "Leading AI work as a staff engineer",
         kind: "quiz",
+        predict: false,
+        tier: "free",
+        ready: true
+      }
+    ]
+  },
+  {
+    id: "distributed-systems",
+    n: 19,
+    title: "Distributed systems",
+    blurb: "How many servers work together: choosing a leader, finding each other, sharing data and surviving a region failure.",
+    lessons: [
+      {
+        id: "ds-leader-election",
+        title: "Leader election and fencing",
+        kind: "quiz",
+        predict: false,
+        tier: "free",
+        ready: true
+      },
+      {
+        id: "ds-service-discovery",
+        title: "Service discovery and health checks",
+        kind: "quiz",
+        predict: false,
+        tier: "free",
+        ready: true
+      },
+      {
+        id: "ds-wire-formats",
+        title: "JSON, Protobuf and safe changes",
+        kind: "quiz",
+        predict: false,
+        tier: "free",
+        ready: true
+      },
+      {
+        id: "ds-document-search",
+        title: "Distributed document search",
+        kind: "quiz",
+        predict: false,
+        tier: "free",
+        ready: true
+      },
+      {
+        id: "ds-consistent-hashing",
+        title: "Consistent hashing",
+        kind: "quiz",
+        predict: false,
+        tier: "free",
+        ready: true
+      },
+      {
+        id: "ds-cloud-regions",
+        title: "Zones, regions and failover",
+        kind: "quiz",
+        predict: false,
+        tier: "free",
+        ready: true
+      }
+    ]
+  },
+  {
+    id: "claude-code-tdd",
+    n: 20,
+    title: "Spring Boot with Claude Code",
+    blurb: "Build with an AI agent and stay in control: spec first, tests before code, a well prepared project, careful review.",
+    lessons: [
+      {
+        id: "cc-spec-first",
+        title: "Spec first: rules and examples",
+        kind: "quiz",
+        predict: false,
+        tier: "free",
+        ready: true
+      },
+      {
+        id: "cc-acceptance-tests",
+        title: "Acceptance tests, ports and adapters",
+        kind: "quiz",
+        predict: false,
+        tier: "free",
+        ready: true
+      },
+      {
+        id: "cc-tdd-loop",
+        title: "The TDD loop with an agent",
+        kind: "quiz",
+        predict: false,
+        tier: "free",
+        ready: true
+      },
+      {
+        id: "cc-project-setup",
+        title: "CLAUDE.md, skills and hooks",
+        kind: "quiz",
+        predict: false,
+        tier: "free",
+        ready: true
+      },
+      {
+        id: "cc-review",
+        title: "Reviewing AI-written code",
+        kind: "review",
         predict: false,
         tier: "free",
         ready: true
