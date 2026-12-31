@@ -1,6 +1,6 @@
 // Builds dist/, the whole site: Java at /, DSA at /dsa, FDE notes at /fde.
 // Usage: node scripts/build-site.mjs   (needs `npm ci --prefix fde` first)
-import { cp, mkdir, readFile, rm, writeFile } from 'node:fs/promises';
+import { cp, mkdir, readFile, readdir, rm, writeFile } from 'node:fs/promises';
 import { execFileSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import path from 'node:path';
@@ -27,7 +27,25 @@ async function edit(file, pairs) {
   }
   await writeFile(p, s);
 }
-const BAR = '<nav aria-label="Courses" style="padding:.5rem 1.5rem;background:#1b2a41"><a href="/" style="color:#fff;font-weight:600">← All courses</a></nav>';
+// One bar on every Java, AI and DSA page, so each course is one click away. FDE has its own header, with a link home.
+const BAR = `<nav class="courses" aria-label="Courses"><style>
+nav.courses{display:flex;flex:none;flex-wrap:wrap;gap:0 1.2rem;padding:0 16px;background:#1b2a41;font:600 .92rem/1.4 system-ui,sans-serif}
+nav.courses a{display:inline-flex;flex:none;align-items:center;min-height:40px;padding:0;border:0;color:#fff;font:inherit;text-decoration:none}nav.courses a:hover{color:#fff;text-decoration:underline}nav.courses a:focus-visible{outline-color:#ffe27a}
+</style><a href="/">Home</a><a href="/java">Java</a><a href="/c/ai">AI</a><a href="/dsa">DSA</a><a href="/dsa#/approach">Approach a problem</a><a href="/fde">FDE</a></nav>`;
+async function addBar(dir) {
+  for (const f of await readdir(path.join(OUT, dir))) {
+    if (!f.endsWith('.html')) continue;
+    const p = path.join(OUT, dir, f), s = await readFile(p, 'utf8'), skip = '<a class="skip" href="#app">Skip to content</a>';
+    if (!s.includes(skip)) throw new Error(`${dir}/${f} has no skip link to put the course bar after`);
+    await writeFile(p, s.replace(skip, skip + BAR));
+  }
+}
+for (const dir of ['.', 'c', 'l']) await addBar(dir);
+
+// Short addresses to remember. Each is a small page that forwards to the right place.
+for (const [name, to] of [['approach', '/dsa#/approach'], ['finder', '/dsa#/approach/finder']]) {
+  await writeFile(path.join(OUT, `${name}.html`), `<!doctype html><html lang="en"><head><meta charset="utf-8"><title>How to approach a problem</title><meta name="robots" content="noindex"><meta http-equiv="refresh" content="0;url=${to}"></head><body><p><a href="${to}">How to approach a problem</a></p></body></html>\n`);
+}
 await edit('index.html', [
   ['href="vendor/', 'href="/dsa/vendor/'], ['href="icon.svg"', 'href="/dsa/icon.svg"'], ['href="style.css"', 'href="/dsa/style.css"'],
   ['src="viz.js"', 'src="/dsa/viz.js"'], ['src="static-api.js"', 'src="/dsa/static-api.js"'], ['src="app.js"', 'src="/dsa/app.js"'],

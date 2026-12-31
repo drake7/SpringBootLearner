@@ -269,3 +269,5 @@ main :is(p, li, dd, td, h1, h2, h3, summary, label) { overflow-wrap: anywhere; }
 .bk-row { display: flex; flex-wrap: wrap; gap: .5rem; }
 .bk-text, #bk-file { display: block; width: 100%; margin-top: .3rem; font: inherit; }
 .bk-text { font-family: var(--mono); font-size: .8rem; border: 1px solid var(--line); border-radius: 8px; padding: .6rem; }
+
+.quick { display: flex; flex-wrap: wrap; gap: .6rem; margin: 1rem 0 1.4rem; }

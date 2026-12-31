@@ -44,7 +44,7 @@ function choice(q, options, answer, why, done) {
 
 /* ---------- shell ---------- */
 function shell(active, wide, ...kids) {
-  const nav = [["", "Today"], ["plan", "Plan"], ["companies", "Companies"], ["progress", "Progress"]];
+  const nav = [["", "Today"], ["approach", "Approach"], ["plan", "Plan"], ["companies", "Companies"], ["progress", "Progress"]];
   $app.replaceChildren(btn("Skip to content", () => $app.querySelector("main").focus(), "skip"), h("header", { class: "top" }, h("a", { class: "brand", href: "#/" }, h("img", { src: "icon.svg", alt: "" }), "DSA Daily"),
     h("nav", { "aria-label": "Main" }, nav.map(([k, t]) => h("a", { href: "#/" + k, class: active === k ? "on" : null, "aria-current": active === k ? "page" : null }, t))), h("a", { href: "#/profile", class: "me" + (active === "profile" ? " on" : ""), "aria-current": active === "profile" ? "page" : null }, h("i", { "aria-hidden": "true" }, [...S.user.name][0].toUpperCase()), h("span", {}, S.user.name), h("span", { class: "sr" }, ", your profile"))),
     h("main", { class: wide ? "wide" : "", tabindex: "-1" }, ...kids));
@@ -91,7 +91,7 @@ function today() {
     h("div", { class: "week", role: "img", "aria-label": `Week ${T.week}. You're on day ${T.day}.` }, week),
     h("div", { class: "ptrs", "aria-hidden": "true" }, week.map((_, i) => i === T.day - 1 - start ? h("span", {}, "today") : h("i"))),
     h("div", { class: "split" }, h("section", { class: "panel" }, h("h2", {}, "Today's hour"), h("ul", { class: "tasks" }, T.tasks.map(t => { const [txt, href, act] = taskInfo(t); return h("li", {}, h("span", { class: "box" + (t.done ? " on" : ""), role: "img", "aria-label": t.done ? "Done" : "To do" }, t.done ? "✓" : ""), h("div", { class: "t" }, h("b", {}, TASKS[t.type]), txt, h("span", { class: "soft" }, `, ${minutes(t)} min`)), href && link(t.done ? "Open again" : act, href, "btn small" + (t === first ? " primary" : ""))); }))),
-      h("aside", {}, h("h2", {}, S.streak ? `${plural(S.streak, "day")} in a row` : "Start a streak today"), h("p", { class: "soft" }, "Missed a day? The plan waits for you. Nothing gets skipped."),
+      h("aside", {}, h("h2", {}, S.streak ? `${plural(S.streak, "day")} in a row` : "Start a streak today"), h("p", { class: "soft" }, "Missed a day? The plan waits for you. Nothing gets skipped."), h("h3", {}, "Stuck on where to start?"), h("p", {}, link("How to approach a problem", "#/approach")),
         h("h3", {}, "Today's reviews"), T.reviews.length ? h("ul", { class: "list" }, T.reviews.map(x => h("li", { class: "prow" }, h("span", { class: "tick" + (x.done ? " on" : ""), role: "img", "aria-label": x.done ? "Done" : "To do" }, x.done ? "✓" : ""), link(P(x.problem).title, "#/review/" + x.problem, "stretch")))) : h("p", { class: "soft" }, "None today. Problems come back here after you solve them, never more than three a day."))));
 }
 
@@ -117,6 +117,69 @@ function lesson(id) {
     h("h2", { style: "margin-top:2rem" }, idea ? "The problem that uses it" : "Problems for this pattern"), h("ul", { class: "list" }, probs.map(p => problemRow(p))));
 }
 
+/* ---------- how to approach a problem ---------- */
+const jumpTo = id => document.getElementById(id)?.scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion:reduce)").matches ? "auto" : "smooth" });
+const jumps = (items, label) => h("div", { class: "jump", role: "group", "aria-label": label }, items.filter(Boolean).map(([k, t]) => btn(t, () => jumpTo("part-" + k), "")));
+function approach(part) {
+  const A = S.static.approach, pat = k => A.patterns[k], lessonLink = (k, t) => pat(k).lesson ? link(t || pat(k).name, "#/lesson/" + pat(k).lesson) : t || pat(k).name;
+  const table = (label, heads, rows) => h("div", { class: "scroll", tabindex: "0", role: "region", "aria-label": label }, h("table", { class: "grid" }, h("thead", {}, h("tr", {}, heads.map(x => h("th", { scope: "col" }, x)))), h("tbody", {}, rows.map(r => h("tr", {}, r.map((c, i) => h("td", { "data-h": heads[i] }, typeof c === "string" ? rich(c) : c)))))));
+
+  /* pattern finder: a few questions, then one pattern and how to test it */
+  const finder = h("div", { class: "viz finder" }); let trail = [];
+  const draw = (at, focus) => {
+    const q = A.finder[at], back = trail.length > 0 && h("div", { class: "row" }, btn("Back", () => draw(trail.pop().at, true), "btn small"), btn("Start again", () => { trail = []; draw("start", true); }, "btn small"));
+    const path = trail.length > 0 && h("p", { class: "soft" }, trail.map(t => t.said).join(" → ")), p = !q && pat(at);
+    const head = h("h3", { tabindex: "-1" }, q ? q[0] : p.name);
+    finder.replaceChildren(...[path, head, q ? h("div", { class: "opts" }, q[1].map(([said, to]) => btn(said, () => { trail.push({ at, said }); draw(to, true); })))
+      : h("div", {}, h("p", {}, h("b", {}, "Why it fits: "), rich(p.fits)), h("p", {}, h("b", {}, "Test it first: "), rich(p.check)), h("p", {}, h("b", {}, "If the test fails: "), rich(p.fail)), h("p", {}, h("b", {}, "Usual cost: "), p.cost), p.lesson && h("p", {}, link("Open the lesson", "#/lesson/" + p.lesson, "btn primary"))), back].filter(Boolean));
+    if (focus) head.focus({ preventScroll: true });
+  };
+  draw("start");
+
+  /* worked examples: think first, then reveal one step at a time */
+  const example = e => {
+    const list = h("ol", {}), foot = h("div", { class: "row" }); let n = 0;
+    const step = quiet => {
+      const [label, ask, think] = e.steps[n], say = h("p", { hidden: true }, rich(think)), show = btn("Show the thinking", () => open(), "btn small");
+      const li = h("li", {}, h("b", { tabindex: "-1" }, label + ". "), rich(ask), show, say), open = () => { say.hidden = false; show.remove(); n++; n < e.steps.length ? step() : code(); };
+      li.open = open; list.append(li); if (!quiet) li.querySelector("b").focus({ preventScroll: true });
+    };
+    const code = () => { foot.remove(); box.append(h("h3", {}, "The code"), codeTabs(e)); };
+    foot.append(btn("Show every step", () => { while (n < e.steps.length) list.lastChild.open(); }, "btn small")); step(true);
+    const box = h("div", { class: "work" }, h("p", {}, rich(e.text)), list, foot);
+    return h("details", { class: "worked" }, h("summary", {}, e.title, h("span", { class: "soft" }, e.tag)), box);
+  };
+
+  /* drill */
+  const box = h("div"); let line = [], right = 0;
+  const ask = first => {
+    if (!line.length) return box.replaceChildren(h("h3", { tabindex: "-1" }, `${right} of ${A.drill.length} right`), h("p", {}, right === A.drill.length ? "You're reading the clues well. Next, do it on a problem you haven't seen." : "For each one you missed, open that pattern in the finder and read its test."), btn("Go again", () => { line = shuffle(A.drill); right = 0; ask(); }, "btn primary"));
+    const [q, opts, a, why] = line.shift();
+    const next = btn(line.length ? "Next question" : "See how you did", () => ask(), "btn primary");
+    const c = choice(q, shuffle(opts).map(k => pat(k).name), pat(a).name, why, ok => { if (ok) right++; box.append(next); next.focus({ preventScroll: true }); });
+    box.replaceChildren(h("p", { class: "soft", tabindex: "-1" }, `Question ${A.drill.length - line.length} of ${A.drill.length}`), c); if (!first) box.firstChild.focus({ preventScroll: true });
+  };
+  line = shuffle(A.drill); ask(true);
+
+  shell("approach", false, h("h1", {}, "How to approach a problem"), A.intro.map(p => h("p", {}, p)),
+    jumps([["steps", "The 7 steps"], ["finder", "Pattern finder"], ["size", "Input size"], ["clues", "Clues"], ["alike", "Look-alikes"], ["examples", "Worked examples"], ["stuck", "When you're stuck"], ["drill", "Test yourself"]], "Jump to a part of this chapter"),
+    h("section", { id: "part-steps", class: "part" }, h("h2", {}, "Seven steps for any problem"), h("p", {}, "The times add up to 35 minutes, the length of a mock here. Typing is less than half of it."),
+      h("ol", { class: "seven" }, A.steps.map(s => h("li", {}, h("h3", {}, s.title, h("span", { class: "soft" }, s.min)), h("ul", {}, s.do.map(x => h("li", {}, rich(x)))), h("p", { class: "say" }, rich(s.say)), h("p", { class: "soft" }, h("b", {}, "Move on when: "), s.done))))),
+    h("section", { id: "part-finder", class: "part" }, h("h2", {}, "Pattern finder"), h("p", {}, "Have a problem in front of you? Answer these about it. You'll get the pattern to try first, and a quick test to run before you trust it."), finder),
+    h("section", { id: "part-size", class: "part" }, h("h2", {}, "Let the input size narrow it down"), h("p", {}, "The size of the input tells you how slow your answer may be. That rules out most patterns before you've had an idea."),
+      table("Input size and cost", ["Size of the input", "Slowest cost that's usually fine", "What costs that much"], A.sizes), h("p", { class: "soft" }, A.sizeNote)),
+    h("section", { id: "part-clues", class: "part" }, h("h2", {}, "Clues in the wording"), h("p", {}, "A clue is a reason to test a pattern. It isn't proof. Always ask the question in the last column."),
+      table("Clues and patterns", ["When you read", "Try", "Then ask"], A.clues.map(([w, k, c]) => [w, lessonLink(k), c]))),
+    h("section", { id: "part-alike", class: "part" }, h("h2", {}, "Patterns that look alike"), h("p", {}, "Most wrong turns happen between two patterns that share a clue. Here's what separates them."),
+      A.alike.map(([t, both, sides, ex]) => h("details", { class: "worked" }, h("summary", {}, t), h("p", {}, both), h("ul", {}, sides.map(([k, w]) => h("li", {}, h("b", {}, k ? pat(k).name : "Sorting"), " when ", rich(w)))), h("p", { class: "note" }, rich(ex))))),
+    h("section", { id: "part-examples", class: "part" }, h("h2", {}, "Five problems, thought through"), h("p", {}, "Answer each question yourself before you open it. Two of these start with an idea that fails, because that's what really happens."), A.examples.map(example)),
+    h("section", { id: "part-stuck", class: "part" }, h("h2", {}, "When you're stuck"), h("p", {}, "Try these in order. Give each about a minute."), h("ol", { class: "steps" }, A.stuck.map(([b, t]) => h("li", {}, h("b", {}, b), " ", t))),
+      h("h3", {}, "How to get better at choosing"), h("ul", { class: "steps" }, A.habits.map(x => h("li", {}, x)))),
+    h("section", { id: "part-drill", class: "part" }, h("h2", {}, "Test yourself"), h("p", {}, "Twelve short problems. Don't solve them. Only choose the pattern, and say why before you click."), h("div", { class: "panel" }, box)),
+    h("p", { class: "row" }, link("Go to today's hour", "#/", "btn primary"), link("See the 12 pattern lessons", "#/plan", "btn")));
+  if (part) requestAnimationFrame(() => document.getElementById("part-" + part)?.scrollIntoView());
+}
+
 /* ---------- problem workbench ---------- */
 const show = v => JSON.stringify(v);
 function example(p, e) {
@@ -134,7 +197,7 @@ async function problem(id, mode) {
 
   /* left side */
   const side = h("div"), tabs = h("div", { class: "tabs", role: "tablist" });
-  const steps = h("details", { open: mock }, h("summary", {}, "How to work through it out loud"), h("ol", { class: "steps" }, STEPS.map(s => h("li", {}, s))));
+  const steps = h("details", { open: mock }, h("summary", {}, "How to work through it out loud"), h("ol", { class: "steps" }, STEPS.map(s => h("li", {}, s))), !mock && h("p", {}, "Not sure which pattern fits? ", link("Use the pattern finder", "#/approach/finder"), "."));
   const panes = {
     Problem: () => [p.idea && !mock && h("p", { class: "note" }, "Read first: ", link(p.idea.title, "#/lesson/" + p.idea.id)), p.taught && !mock && h("p", { class: "note" }, "The lesson worked through this idea. Now write it without looking back."), pages(p.text), p.examples.map((e, i) => [h("h2", { class: "small" }, `Example ${i + 1}`), h("div", { class: "ex" }, example(p, e))]), p.cmp === "deep" && h("p", { class: "soft" }, "Results can be in any order."), steps],
     Hints: () => { const box = h("div"), draw = () => { box.replaceChildren(h("p", { class: "soft" }, "Try for 15 minutes first. Then open one hint at a time."), h("ol", { class: "steps" }, p.hints.map(x => h("li", {}, rich(x)))), p.hints.length < p.hint_count && btn(`Show hint ${p.hints.length + 1} of ${p.hint_count}`, safe(async () => { p.hints = (await api("hint", { id })).hints; draw(); })) || ""); }; draw(); return box; },
@@ -258,10 +321,13 @@ function profile() {
 let moved = false;      // after the first page, a new page takes keyboard and screen reader focus
 async function route() {
   view++; if (view > 1 && !/^#\/(p|mock|review)\//.test(location.hash)) document.getElementById("toast").className = ""; if (leave) { const f = leave; leave = null; f(); }
-  const me = view; if (!S) return; if (S.user) { await load(); if (me !== view) return; } if (!S.user) return auth();
+  const me = view; if (!S) return; if (S.user) { await load(); if (me !== view) return; }
+  // On the web a first visit starts straight away as a guest. Signing out still offers named profiles.
+  if (!S.user && S.env.web && !S.names.length) { await api("signup", { name: "Guest", lang: "python", pace: "open" }); await load(); if (me !== view) return; }
+  if (!S.user) return auth();
   const [a, b] = location.hash.replace(/^#\/?/, "").split("/");
-  const go = { "": today, lesson: () => lesson(b), p: () => problem(b), review: () => problem(b, "review"), mock: () => problem(b, "mock"), quiz, plan: planPage, companies, company: () => company(b), progress: progressPage, profile }[a] || today;
-  await go(); if (me !== view) return; window.scrollTo(0, 0); if (moved) $app.querySelector("main")?.focus({ preventScroll: true }); moved = true;
+  const go = { "": today, approach: () => approach(b), lesson: () => lesson(b), p: () => problem(b), review: () => problem(b, "review"), mock: () => problem(b, "mock"), quiz, plan: planPage, companies, company: () => company(b), progress: progressPage, profile }[a] || today;
+  await go(); if (me !== view) return; if (!(a === "approach" && b)) window.scrollTo(0, 0); if (moved) $app.querySelector("main")?.focus({ preventScroll: true }); moved = true;
 }
 addEventListener("hashchange", safe(route));
 load().then(route).catch(e => $app.replaceChildren(h("main", {}, h("h1", {}, "The site couldn't load"), h("p", {}, e.message))));

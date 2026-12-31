@@ -8,6 +8,8 @@ Three courses served as one static site. Progress stays in the reader's browser.
 | `/dsa` | DSA Daily | `dsa/`. The site serves `dsa/docs/`. The laptop version still runs from `dsa/` ([README](dsa/README.md)) |
 | `/fde` | FDE Notes | `fde/`, an Astro site ([README](fde/README.md)) |
 
+`/approach` and `/finder` are short addresses for the "How to approach a problem" chapter and its pattern finder in the DSA course.
+
 `/` is the shared home page and `/backup` moves progress between browsers.
 
 ## Build and preview
@@ -27,6 +29,7 @@ Vercel runs the same build (`vercel.json`). Only `dist/` is published.
 
     npm test                       # needs Playwright, and a build first
     node dsa/tests/test_web.js
+    python3 dsa/tests/test_approach.py   # the approach chapter's examples, needs a JDK
 
 ## Moving progress from the old sites
 

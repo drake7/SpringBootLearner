@@ -95,3 +95,13 @@ h2.small{font-size:1.02rem;margin:1.4rem 0 .4rem}.split.fit{grid-template-column
 .viz{padding:1rem;margin:0 -.3rem}.v-ctl .btn{flex:1}.v-ctl input{flex:1 1 55%}.jump button{padding:0 .8rem}.v-board{min-height:0}
 }
 @media(max-width:360px){.list li.prow{flex-wrap:wrap}.prow .stretch,.prow .stretch-off{flex:1 1 70%}.prow .meta{padding-left:34px}main{padding-left:.75rem;padding-right:.75rem}nav a{font-size:.93rem;padding:.4rem .3rem}.seg .timer{font-size:1.05rem}}
+
+/* how to approach a problem */
+.part{margin:2.6rem 0}.part>details p,.part>details ul{margin-left:0}
+.seven{list-style:none;padding:0;counter-reset:s}.seven>li{counter-increment:s;position:relative;padding:.2rem 0 1.2rem 3.4rem}.seven>li::before{content:counter(s);position:absolute;left:0;top:0;width:36px;height:36px;border:2px solid var(--ink);background:var(--board);display:grid;place-items:center;font-weight:750;font-size:1.15rem}.seven>li:not(:last-child)::after{content:"";position:absolute;left:17px;top:38px;bottom:-2px;border-left:2px solid var(--ink)}
+.seven h3{margin:.3rem 0 .4rem;font-size:1.12rem;display:flex;gap:.8rem;align-items:baseline}.seven h3 .soft{font-weight:400;font-size:.95rem}.seven ul{padding-left:1.15rem;margin:.2rem 0 .7rem;max-width:72ch}.seven ul li{margin-bottom:.3rem}
+.scroll{overflow-x:auto;margin:.8rem 0}table.grid{border-collapse:collapse;width:100%;background:var(--board);border:1px solid var(--rule)}.grid th,.grid td{text-align:left;vertical-align:top;padding:.65rem .9rem;border-bottom:1px solid var(--rule)}.grid th{background:var(--blue-wash);font-weight:650}
+.finder h3{margin:.2rem 0 .9rem;font-size:1.2rem}.finder h3:focus,.part [tabindex="-1"]:focus{outline:none}.finder .opts{display:flex;flex-direction:column;align-items:stretch;gap:.5rem;max-width:620px;margin-bottom:1rem}.finder .opts .btn{justify-content:flex-start;text-align:left;font-weight:500}
+.worked{border-top:1px solid var(--rule);margin:0}.worked:last-of-type{border-bottom:1px solid var(--rule)}.worked summary{padding:.8rem 0;font-size:1.05rem}.worked summary .soft{font-weight:400;font-size:.95rem;margin-left:.8rem}.worked .work{margin:.3rem 0 1.5rem}.worked .work .btn{margin:.5rem 0;display:flex}.worked .work li p{margin:.4rem 0 0}
+@media(max-width:900px){.seven>li{padding-left:2.9rem}nav a{font-size:.95rem;padding:.4rem .2rem}
+.grid thead{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}.grid tr{display:block;border-bottom:1px solid var(--rule);padding:.6rem .9rem}.grid td{display:block;border:0;padding:.15rem 0}.grid td::before{content:attr(data-h) ": ";font-weight:650}}

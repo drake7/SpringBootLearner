@@ -23,7 +23,19 @@ try {
     await page.click('.hub a[href="/java"]'); await page.waitForSelector('main[data-route="/java"]'); await fits('java');
     // DSA: guest profile, plan, problem page with its editor, then back home
     await page.goto(URL0); await page.click('.hub a[href="/dsa"]');
-    await page.click('text=Look around as a guest'); await page.waitForSelector('header.top nav'); await fits('dsa');
+    await page.waitForSelector('header.top nav');
+    // Approach chapter: short address, finder, worked example, drill
+    await page.goto(`${URL0}/approach`); await page.waitForURL('**/dsa#/approach'); await page.waitForSelector('.seven'); await fits('approach');
+    for (const t of ['A list or a string', 'A run of neighbours', 'No, and removing']) await page.click(`.finder .opts button:has-text("${t}")`);
+    ok((await page.textContent('.finder h3')) === 'Sliding window', `${label}: the pattern finder ended in the wrong place`);
+    await page.click('.finder a:text-is("Open the lesson")'); await page.waitForURL('**/dsa#/lesson/3');
+    await page.goto(`${URL0}/finder`); await page.waitForURL('**/dsa#/approach/finder'); await page.waitForSelector('.seven');
+    await page.waitForFunction(() => Math.abs(document.getElementById('part-finder').getBoundingClientRect().top) < 200);
+    await page.click('.worked summary:has-text("balanced")'); await page.click('.worked[open] button:text-is("Show every step")');
+    ok(await page.locator('.worked[open] pre.code').count() === 1 && await page.locator('.worked[open] ol li').count() === 7, `${label}: the worked example did not open fully`); await fits('approach-example');
+    for (let i = 0; i < 12; i++) { await page.locator('#part-drill .opts button').first().click(); await page.click('#part-drill button.primary'); }
+    ok(/of 12 right/.test(await page.textContent('#part-drill h3')), `${label}: the drill did not finish`);
+    await page.goto(`${URL0}/dsa`); await page.waitForSelector('header.top nav'); await fits('dsa');
     await page.click('header.top nav a[href="#/plan"]'); await page.waitForURL('**/dsa#/plan'); await fits('dsa-plan');
     const id = await page.evaluate(async () => (await (await fetch('/dsa/site.json')).json()).problems[0].id);
     await page.goto(`${URL0}/dsa#/p/${id}`); await page.waitForSelector('.CodeMirror', { state: 'attached' }); await fits('dsa-problem');

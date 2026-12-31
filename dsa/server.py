@@ -246,7 +246,7 @@ class Handler(BaseHTTPRequestHandler):
                 if name != "state": raise Oops("Not found", 404)
                 if u: out = state(c, u)
                 else: out = {"user": None, "names": [r["name"] for r in c.execute("select name from users order by id")]}
-                out["static"] = {"lessons": C["lessons"], "ideas": C["ideas"], "companies": C["companies"], "plan": PLAN, "minutes": plan.MOCK_MINUTES}
+                out["static"] = {"lessons": C["lessons"], "ideas": C["ideas"], "approach": C["approach"], "companies": C["companies"], "plan": PLAN, "minutes": plan.MOCK_MINUTES}
                 out["env"] = {"java": bool(runner.java_home()), "mac": sys.platform == "darwin", "reminders": reminders.installed()}
             elif name in ("signup", "login"):
                 extra, out = cookie((signup if name == "signup" else login)(c, body), 31536000), {}

@@ -65,6 +65,7 @@ The 20 company pages link to the public pages they're based on. All problems are
 
 ## Change it
 
+- `content/approach.py`: the "How to approach a problem" chapter.
 - `content/`: problems, lessons, speed checks, recap questions and companies. After editing, run `python3 tools/build_content.py`, which checks every answer and rebuilds `data/content.json`.
 - `plan.py`: the 84-day plan and review timing.
 - `runner.py`: runs Java and Python code against the tests.
