@@ -97,7 +97,7 @@ export function renderLesson(root, lesson, ctx) {
     const res = ctx.complete(r);
     finish.replaceChildren(
       h('p', null, h('strong', null, `Lesson complete: ${Math.round(res.pct * 100)}%. `), res.earned ? `+${res.earned} XP.` : 'No new XP (beat your best score to earn more).'),
-      res.badges.length ? h('p', null, '🏅 Badge unlocked: ', res.badges.join(', ')) : null);
+      res.badges.length ? h('p', null, 'Badge unlocked: ', res.badges.join(', ')) : null);
     finish.dataset.complete = 'true';
   };
   if (meta.kind === 'review') renderReview(assessEl, lesson.review, { onDone });

@@ -48,6 +48,7 @@ function shell(active, wide, ...kids) {
   $app.replaceChildren(btn("Skip to content", () => $app.querySelector("main").focus(), "skip"), h("header", { class: "top" }, h("a", { class: "brand", href: "#/" }, h("img", { src: "icon.svg", alt: "" }), "DSA Daily"),
     h("nav", { "aria-label": "Main" }, nav.map(([k, t]) => h("a", { href: "#/" + k, class: active === k ? "on" : null, "aria-current": active === k ? "page" : null }, t))), h("a", { href: "#/profile", class: "me" + (active === "profile" ? " on" : ""), "aria-current": active === "profile" ? "page" : null }, h("i", { "aria-hidden": "true" }, [...S.user.name][0].toUpperCase()), h("span", {}, S.user.name), h("span", { class: "sr" }, ", your profile"))),
     h("main", { class: wide ? "wide" : "", tabindex: "-1" }, ...kids));
+  document.querySelectorAll(".site [data-c]").forEach(a => a.dataset.c === (active === "approach" ? "approach" : "dsa") ? a.setAttribute("aria-current", "page") : a.removeAttribute("aria-current"));   // the shared header on the combined site
   document.title = ($app.querySelector("main h1")?.textContent || "") + " | DSA Daily";
 }
 const level = p => h("span", { class: "lvl " + p.level }, p.level);
@@ -161,8 +162,8 @@ function approach(part) {
   };
   line = shuffle(A.drill); ask(true);
 
-  shell("approach", false, h("h1", {}, "How to approach a problem"), A.intro.map(p => h("p", {}, p)),
-    jumps([["steps", "The 7 steps"], ["finder", "Pattern finder"], ["size", "Input size"], ["clues", "Clues"], ["alike", "Look-alikes"], ["examples", "Worked examples"], ["stuck", "When you're stuck"], ["drill", "Test yourself"]], "Jump to a part of this chapter"),
+  shell("approach", false, h("div", { class: "band" }, h("h1", {}, "How to approach a problem"), A.intro.map(p => h("p", {}, p))),
+    jumps([["steps", "The 7 steps"], ["finder", "Pattern finder"], ["size", "Input size"], ["clues", "Clues"], ["alike", "Look-alikes"], ["examples", "Worked examples"], ["stuck", "Stuck?"], ["drill", "Test yourself"]], "Jump to a part of this chapter"),
     h("section", { id: "part-steps", class: "part" }, h("h2", {}, "Seven steps for any problem"), h("p", {}, "The times add up to 35 minutes, the length of a mock here. Typing is less than half of it."),
       h("ol", { class: "seven" }, A.steps.map(s => h("li", {}, h("h3", {}, s.title, h("span", { class: "soft" }, s.min)), h("ul", {}, s.do.map(x => h("li", {}, rich(x)))), h("p", { class: "say" }, rich(s.say)), h("p", { class: "soft" }, h("b", {}, "Move on when: "), s.done))))),
     h("section", { id: "part-finder", class: "part" }, h("h2", {}, "Pattern finder"), h("p", {}, "Have a problem in front of you? Answer these about it. You'll get the pattern to try first, and a quick test to run before you trust it."), finder),

@@ -40,7 +40,7 @@ export default defineConfig({
       title: 'FDE Notes',
       // In the combined site, the header also links back to the other courses.
       ...(prefix === '/fde' ? { components: { SiteTitle: './src/components/SiteTitle.astro' } } : {}),
-      customCss: ['@fontsource-variable/figtree', '@fontsource-variable/jetbrains-mono', './src/styles/site.css'],
+      customCss: ['@fontsource-variable/jetbrains-mono', './src/styles/site.css'],
       sidebar: [
         { label: 'Home', link: '/' },
         ...chapters.map((c, i) => ({

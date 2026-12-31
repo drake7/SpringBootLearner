@@ -27,20 +27,20 @@ async function edit(file, pairs) {
   }
   await writeFile(p, s);
 }
-// One bar on every Java, AI and DSA page, so each course is one click away. FDE has its own header, with a link home.
-const BAR = `<nav class="courses" aria-label="Courses"><style>
-nav.courses{display:flex;flex:none;flex-wrap:wrap;gap:0 1.2rem;padding:0 16px;background:#1b2a41;font:600 .92rem/1.4 system-ui,sans-serif}
-nav.courses a{display:inline-flex;flex:none;align-items:center;min-height:40px;padding:0;border:0;color:#fff;font:inherit;text-decoration:none}nav.courses a:hover{color:#fff;text-decoration:underline}nav.courses a:focus-visible{outline-color:#ffe27a}
-</style><a href="/">Home</a><a href="/java">Java</a><a href="/c/ai">AI</a><a href="/dsa">DSA</a><a href="/dsa#/approach">Approach a problem</a><a href="/fde">FDE</a></nav>`;
-async function addBar(dir) {
+// One header on every Java, AI and DSA page, so each course is one click away. FDE has its own, with a link home.
+// The pages mark the current course themselves (assets/app.js and dsa/web/app.js).
+const header = (stats) => `<header class="site"><a class="home-link" href="/"><i aria-hidden="true"></i>Interview prep</a><nav aria-label="Courses"><a href="/dsa#/approach" data-c="approach">Approach</a><a href="/dsa" data-c="dsa">DSA</a><a href="/java" data-c="java">Java</a><a href="/c/ai" data-c="ai">AI</a><a href="/fde" data-c="fde">FDE</a></nav>${stats}</header>`;
+const BAR = header('');
+const CSS = '<link rel="stylesheet" href="/assets/site.css">';
+for (const dir of ['.', 'c', 'l']) {
   for (const f of await readdir(path.join(OUT, dir))) {
     if (!f.endsWith('.html')) continue;
-    const p = path.join(OUT, dir, f), s = await readFile(p, 'utf8'), skip = '<a class="skip" href="#app">Skip to content</a>';
-    if (!s.includes(skip)) throw new Error(`${dir}/${f} has no skip link to put the course bar after`);
-    await writeFile(p, s.replace(skip, skip + BAR));
+    const p = path.join(OUT, dir, f), s = await readFile(p, 'utf8');
+    const next = s.replace(/<header class="top">[\s\S]*?<\/header>/, header('<div id="stats" class="stats"></div>')).replace('<link rel="stylesheet" href="/assets/style.css">', (m) => CSS + m);
+    if (!next.includes('class="site"') || !next.includes(CSS)) throw new Error(`${dir}/${f} has no header or stylesheet to replace`);
+    await writeFile(p, next);
   }
 }
-for (const dir of ['.', 'c', 'l']) await addBar(dir);
 
 // Short addresses to remember. Each is a small page that forwards to the right place.
 for (const [name, to] of [['approach', '/dsa#/approach'], ['finder', '/dsa#/approach/finder']]) {
@@ -49,7 +49,7 @@ for (const [name, to] of [['approach', '/dsa#/approach'], ['finder', '/dsa#/appr
 await edit('index.html', [
   ['href="vendor/', 'href="/dsa/vendor/'], ['href="icon.svg"', 'href="/dsa/icon.svg"'], ['href="style.css"', 'href="/dsa/style.css"'],
   ['src="viz.js"', 'src="/dsa/viz.js"'], ['src="static-api.js"', 'src="/dsa/static-api.js"'], ['src="app.js"', 'src="/dsa/app.js"'],
-  ['<body>', `<body>${BAR}`],
+  ['<body>', `<body>${BAR}`], ['<link rel="icon"', `${CSS}<link rel="icon"`],
 ]);
 await edit('app.js', [['"vendor/', '"/dsa/vendor/'], ['src: "icon.svg"', 'src: "/dsa/icon.svg"']]);
 await edit('static-api.js', [['fetch("site.json")', 'fetch("/dsa/site.json")'], ['new Worker("py-worker.js"', 'new Worker("/dsa/py-worker.js"']]);

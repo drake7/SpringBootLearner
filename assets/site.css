@@ -1,0 +1,17 @@
+/* Shared by the Java, AI and DSA pages: fonts and the site header. The look follows Designbench. */
+@import url(fonts/fonts.css);
+.site{position:sticky;top:0;z-index:12;display:flex;align-items:center;gap:0 1.6rem;min-height:60px;padding:0 24px;background:#fff;border-bottom:1px solid #dfe4ec;color:#121826;font:600 15px/1.3 "Public Sans","Public Sans Fallback",system-ui,sans-serif}
+.site a{color:inherit;text-decoration:none}
+.site .home-link{display:flex;align-items:center;gap:11px;min-height:44px;font:650 19px/1 Archivo,"Archivo Fallback",sans-serif;font-stretch:125%;letter-spacing:-.01em;white-space:nowrap}
+.site .home-link i{width:12px;height:12px;border-radius:3px;background:#2146de;box-shadow:0 0 0 3px #d5deff}
+.site nav{display:flex;flex:1;flex-wrap:nowrap;gap:2px;justify-content:flex-end;padding:0}
+.site nav a{display:inline-flex;flex:none;align-items:center;min-height:40px;padding:0 12px;border:0;border-radius:8px;color:#121826;font:inherit;white-space:nowrap}
+.site nav a[aria-current]{background:#e9eeff;color:#17339f}
+.site a:focus-visible{outline:3px solid #2e5bff;outline-offset:1px}
+.site #stats{flex:none}.site #stats:empty{display:none}
+.site .stat{display:flex;gap:14px;align-items:center;min-height:40px;font-weight:400;font-size:14px;color:#5a6478;white-space:nowrap}.site .stat strong{color:#121826;font-weight:700}
+@media (hover:hover){.site nav a:hover{background:#f1f4f9}.site nav a[aria-current]:hover{background:#e9eeff}}
+@media (max-width:760px){.site{position:static;flex-wrap:wrap;justify-content:space-between;padding:6px 16px 4px}.site nav{order:3;flex:1 0 100%;justify-content:space-between;gap:0;margin:0 -8px}.site nav a{padding:0 8px;min-height:44px;font-size:14.5px}}
+/* DSA's own sticky parts sit below this header where it stays on screen. */
+@media (min-width:761px){.site~#app .jump,.site~#app .seg{top:61px}.site~#app [id^=part-]{scroll-margin-top:130px}}
+@media (min-width:901px){.site~#app .bench>.panel{top:77px;max-height:calc(100vh - 93px)}}

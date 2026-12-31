@@ -39,7 +39,7 @@ try {
     await page.click('header.top nav a[href="#/plan"]'); await page.waitForURL('**/dsa#/plan'); await fits('dsa-plan');
     const id = await page.evaluate(async () => (await (await fetch('/dsa/site.json')).json()).problems[0].id);
     await page.goto(`${URL0}/dsa#/p/${id}`); await page.waitForSelector('.CodeMirror', { state: 'attached' }); await fits('dsa-problem');
-    await page.click('nav[aria-label="Courses"] a'); await page.waitForSelector('.hub');
+    await page.click('.site .home-link'); await page.waitForSelector('.hub');
     ok((await page.textContent('.hub')).includes('0 of 84 days done'), `${label}: DSA progress missing on the home page`);
     // FDE: mark a topic, follow a link with a trailing slash, search, then back home
     await page.click('.hub a[href="/fde"]'); await fits('fde');

@@ -80,4 +80,4 @@ python3 tests/test_speed.py       # checks that slow answers are caught, needs a
 node tests/test_web.js            # the 84 days again, on the web version
 ```
 
-`web/vendor` contains CodeMirror 5 (MIT) and the Schibsted Grotesk and JetBrains Mono fonts (OFL), with their licences.
+`web/vendor` contains CodeMirror 5 (MIT) and the Archivo, Public Sans and JetBrains Mono fonts (OFL), with their licences.
